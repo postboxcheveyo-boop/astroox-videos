@@ -1,0 +1,7 @@
+__pycache__/
+*.wav
+series/*/
+!series/__keep__
+long/*/vo/
+long/*/*.mp4
+long/*/*.wav

@@ -1,0 +1,35 @@
+# Lernnotizen astroox (lange Videos)
+
+## Video 1: Schwarzes Loch (14.12.2026)
+Neu ausprobiert:
+- Echt berechnetes Schwarzes Loch (Raytracer in C, Schwarzschild-Metrik): Linseneffekt, Bogen der Scheibenrückseite, Doppler-Helligkeit. Pro Kameraposition eine "Linsenkarte", danach pro Bild nur Texturverschiebung → schnell.
+- Filmischer Soundtrack statt Short-Beat: Klangflächen, Hall (Faltung), Swells vor Kapiteln, echte Stille beim Horizont.
+- Kapitelkarten + YouTube-Kapitel, dezente Untertitel unten, Endbildschirm-Layout eingebaut.
+- Physikalisch korrekte Lichtstrahlen im Diagramm (gleiche Bahngleichung wie der Raytracer).
+Gelernt:
+- Whisper-Prüfung kappt kurze Sätze (Token-Limit) → hohe Fehlerquote ist oft ein Messfehler, nicht die Stimme. Echte Fehler: "fährst" statt "fällst", "ihr" statt "dir" → umformulieren hilft.
+- ß im Sprechtext behalten (Füße, groß), im Untertitel ss.
+- Skript mit ~1000 Wörtern ergibt mit Pausen nur ~7:30 → für 8+ Minuten ~1100 Wörter planen.
+- Stark gedehnte Figur mit Hautton-Tönung wirkt komisch → Anzug weiss lassen, roter Schein dahinter.
+- Bei 2 Kernen: Teile parallel rendern; Szenen mit zwei Schwarzloch-Ansichten sind am langsamsten.
+Nächstes Mal besser:
+- Echte Aufnahmen (ESA/ESO/NASA, CC-Lizenz) einbinden, wo erlaubt.
+- Bessere Stimme prüfen (z. B. eigene Aufnahme oder lizenzierte KI-Stimme) – bei langen Videos fällt die Computerstimme stärker auf.
+- 3D-Kamerafahrt durch mehrere Linsenkarten (echte Annäherung statt Zoom).
+- Nach 48 h: Bindungskurve ansehen und hier eintragen, wo Zuschauer aussteigen.
+
+## Video 2 (Sterne) – Lektionen
+- Zielwort-Cues (S.w) fallen jetzt auf Zeilenstart zurück und werden als MISSING gemeldet, statt abzustürzen. Nach jedem Preview die Liste prüfen.
+- Zeilen nachträglich einfügen = VO-Indizes verschieben sich: Remap per gesprochenem Text (vo_old → vo) und meta-Felder (file/raw/shown) neu setzen.
+- Sternnamen phonetisch schreiben: «U Ypsilon Skuti», «V Ypsilon Kanis Majoris»; angezeigter Text bleibt korrekt.
+- Grössen-Leiter mit log-Zoom (Cam.key/Cam.mix) trägt ein ganzes Video; Labels nie über y=215, sonst kollidieren sie mit Pills.
+- Explosionen: kurzer heller Blitz + Nebelring als Rest, sonst bleibt ein beiger Schleier oder ein leeres Bild.
+- «Nicht einmal ein Pixel» nachrechnen: Sonnendurchmesser = 2·R_Stern_px/2150.
+- 8:00-Grenze: Text nach VO knapp (8:01) → Pausen an Pointen ergänzen gibt Luft (8:07) und wirkt besser.
+
+## Video 3 (Sonne weg) – Lektionen
+- Wichtige Grafik nur zwischen y≈150 und y≈820 platzieren: unten liegen die Untertitel (Thermometer, Zähler, Teiche, Pflanzen verschwanden dahinter).
+- Nachtszenen nicht fast schwarz lassen: Milchstrassen-Band, hellere Sterne, Horizontleuchten und grössere Stadtlichter machen «Dunkelheit» sichtbar.
+- Fakten mit Rechnung prüfen (Planeten-Lichtlaufzeit = Sonne→Planet + Planet→Erde − 8,3 min): Jupiter >1 h, Saturn ≈2,5 h, Neptun ≈8 h, nicht 30 min/1 h/4 h.
+- vo_remap.py nach Skriptänderungen benutzen; make_vo_long sammelt Re-Rolls jetzt in meta_0_re.json, statt sie zu überschreiben.
+- S.w() vergleicht mit dem angezeigten Text: Zahlen als Ziffer suchen («30», nicht «dreißig»).

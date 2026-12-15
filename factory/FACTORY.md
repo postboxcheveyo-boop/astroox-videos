@@ -1,0 +1,44 @@
+# astroox Content-Fabrik – Arbeitsanleitung für die Agenten
+
+Sprache: Deutsch (Schweizer Schreibweise, «ss» statt «ß»). Marke: astroox. Maskottchen: Oxi.
+
+## Harte Regeln
+1. Bereits geplante oder erstellte Videos (Studio-Sammlung «videos», alles bis 3.2.2027, alle Dateien im Repo-Hauptordner) **niemals** ändern, neu rendern, verschieben oder löschen.
+2. Keine API-Schlüssel oder Passwörter speichern, ausgeben oder in Webfelder eingeben.
+3. Nichts wird gepostet, bevor der Nutzer das fertige Video im Studio freigegeben hat (stage «geplant»).
+4. Pro Lauf höchstens **ein** Video bis «freigabe» bringen (Credits und Rechenzeit).
+5. Jede Zahl im Skript braucht eine Quelle und wird nachgerechnet.
+
+## Studio (Datenbank)
+Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools: db_list, db_get, db_query, db_write (ein bestehendes Dokument nur mit ifVersion aus dem letzten Lesen schreiben).
+- `ideas/<id>`: status neu | ok | nein, note (Wunsch des Nutzers), decidedAt
+- `jobs/<id>` (gleiche id wie die Idee): title, format, stage, status (ein Satz, was gerade passiert), error, scriptScore, scriptUrl, videoUrl, thumbUrl, plannedDate, note, approved, log (Liste kurzer Einträge)
+  - stages: skript → pruefung → stimme → video → qualitaet → freigabe → geplant → gepostet
+  - Nutzer klickt «Überarbeiten»: stage wird «video», note sagt, was zu ändern ist.
+  - Nutzer klickt «Freigeben»: stage wird «geplant», approved true.
+- `agents/<id>`: lastRun (ISO), lastStatus ok | fehler | läuft, lastNote
+- `videos/<id>`: Posting-Plan (date, title, kind, file, ig, tt, yt). Neue Fabrik-Videos mit kind «neu».
+- `stats/<JJJJ-Www>`: week, kpis [{label, value, delta}], best, lesson
+
+## Umgebung einrichten (jeder Lauf)
+1. Repo anhängen: Tool `add_repo` mit owner `postboxcheveyo-boop`, repo `astroox-videos`, access `push`; dann so klonen, wie das Tool es sagt, aber schlank:
+   `git clone --depth 1 --filter=blob:none --sparse <url> astroox-videos && cd astroox-videos && git sparse-checkout set factory`
+2. `bash factory/setup.sh` → muss «factory ready» ausgeben.
+3. Arbeitsordner der Shorts: `/home/claude/fx/series` (= factory/series). Lies dort zuerst `../docs/LERNEN.md`, `../docs/OXI.md`, `../docs/VIRALITAET.md`.
+
+## Ablauf eines Shorts
+1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
+   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`; erste Szene `hook`, letzte `end` (Frage an Zuschauer). Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
+2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
+3. **Stimmen-Agent**: ElevenLabs-Connector `creative_generate_speech`, voice_id `JiW03c2Gt43XNUQAumRP` (Helmut), generations_count 1, Text = alle gesprochenen Zeilen, getrennt durch Leerzeilen. Vorher `account_get_usage` prüfen: reichen die Credits nicht, stage bleibt «stimme», status «Wartet auf ElevenLabs-Credits», Nutzer informieren. MP3 über die Download-URL (creative_get_flow_run_status) mit curl laden, dann
+   `python vo_split.py <name> take.mp3` → jede Zeile ≤ 8 % CER, sonst nur diese Zeilen einzeln neu erzeugen und `i=datei.mp3` anhängen.
+   Danach `python word_times.py <name> && python mkdur.py <name>`.
+4. **Video-Agent**: `series/vid_<name>.py` schreiben (Vorlagen: `vid_test_oxi.py` mit Oxi, `vid_sonne_820.py`, `vid_venus_tag.py`, Bausteine in kit6.py/kit5.py/sunkit.py). Pro Szene eine Funktion mit klarer Grafik im Bereich y 560–1150; Untertitel liegen bei y 1250–1450. Oxi gemäss OXI.md fast die ganze Zeit im Bild: `def post(V, im, t, i): return oxi(im, V, t, x=..., y=..., s=...)`.
+   Vorschau: `python prev.py <name> auto` und die Bilder ansehen (Read). Fehler beheben, dann
+   `python audio.py <name> && python render_new.py <name> "<name>" && python mixcheck_new.py <name>` (Ziel ≤ 6 % CER).
+5. **Qualitäts-Agent**: 6 Standbilder aus dem fertigen Video (`ffmpeg -ss T -i ... -frames:v 1`) ansehen: Text lesbar, nichts verdeckt, Oxi sichtbar, keine leeren Szenen. Lautheit -14 LUFS. Fakten nochmals gegen Quellen.
+6. **Abgabe**: `cp series/<name>/<name>.mp4 ../<name>.mp4` (Repo-Hauptordner), Thumbnail-PNG ebenfalls, Skript als `factory/scripts/<name>.md`. Commit + push. job: videoUrl = `https://raw.githubusercontent.com/postboxcheveyo-boop/astroox-videos/main/<name>.mp4`, scriptUrl = GitHub-Link zur .md, stage «freigabe», status «Bereit zur Ansicht».
+7. Lerneintrag: 1–3 Zeilen in `factory/docs/LERNEN.md` (was gut lief, was nicht), mit committen.
+
+## Nach der Freigabe (stage «geplant»)
+Nächstes freies Datum nach dem bestehenden Plan (ab 4.2.2027, Studio «videos» prüfen) wählen, Dokument `videos/<datum>_<name>` anlegen (kind «neu», ig/tt/yt false), job.plannedDate setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen. Der Posting-Agent postet es an diesem Tag.
