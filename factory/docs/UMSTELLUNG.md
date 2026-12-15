@@ -1,0 +1,10 @@
+# Umstellung aller geplanten Videos auf Helmut + Oxi (Entscheid des Nutzers, 16.12.2026)
+
+Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
+
+- Alle geplanten Shorts ab 17.12.2026 bis 3.2.2027: Stimme Helmut (voice_id JiW03c2Gt43XNUQAumRP) + Oxi nach OXI.md, neu rendern, prüfen, Datei unter GLEICHEM Namen im Repo ersetzen (Posting-Automatik bleibt unverändert).
+- Alle drei langen Videos (Schwarzes Loch 3.1., Sterne 17.1., Sonne 31.1.): Helmut + Oxi; danach zusammen mit dem Nutzer in YouTube Studio (neu) hochladen.
+- TikTok: alle bereits eingeplanten Videos zusammen mit dem Nutzer in TikTok Studio durch die neuen Versionen ersetzen; weitere direkt mit den neuen Versionen einplanen.
+- NICHT ersetzen: bereits gepostete Venus (14.12.), Mars (15.12.), Schwarze Löcher (16.12.).
+- Reihenfolge chronologisch; alte Datei erst ersetzen, wenn die neue alle Prüfungen bestanden hat.
+- Credits: Umstellung hat Vorrang vor neuen Fabrik-Videos (ca. 75–80k von 100k Credits im ersten Monat).
