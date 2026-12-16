@@ -97,3 +97,6 @@ def sfx(V, fx):
     fx.buzzer(V.wt("iss", 0, "ausweichen"), 0.06)
     fx.chime(V.wt("glove", 0, "Handschuh"), (1319, 1568, 2093), 0.07, 0.07)
     fx.rumble(V.lt("chain", 0, end=True), 1.5, 0.3)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "weltraumschrott")
