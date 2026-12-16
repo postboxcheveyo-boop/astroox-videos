@@ -18,3 +18,8 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - Story-Videos: `mkdur.py <name> --min60` hebt die Dauer auf mindestens 60 s.
 - Oxi-Sätze müssen auch mit der hohen Stimme klar verständlich sein (Uranus: «Helm zu» wurde nicht verstanden → «Schnell die Nase zuhalten!»).
 - Nächste: milchstrasse, pluto, urknall, polarlichter, ehtfoto, finsternis2027, sl-reise, perihel, …
+
+## Abgeschlossen (16.12.2026)
+- Alle 49 geplanten Shorts umgestellt und im Repo ersetzt.
+- Alle 3 langen Videos (Schwarzes Loch, Grösste Sterne, Sonne weg) mit Helmut + 11–12 Oxi-Sätzen neu gerendert (-14 LUFS), Untertitel und Kapitel aktualisiert. Dateien liegen in /home/claude/long/<proj>/, alte Fassungen in /home/claude/long/old_piper/.
+- Offen (zusammen mit dem Nutzer): TikTok Studio – geplante Posts bis 12.1. ersetzen, Rest neu einplanen; YouTube Studio – die 3 langen Videos neu hochladen/ersetzen.
