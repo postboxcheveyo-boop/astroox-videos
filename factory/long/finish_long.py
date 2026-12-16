@@ -18,6 +18,6 @@ ch = "\n".join(f"{int(c['start'] // 60)}:{int(c['start'] % 60):02d} {c['label']}
 ch = re.sub(r"^0:\d\d ", "0:00 ", ch)
 if os.path.exists(md):
     s = open(md).read()
-    s = re.sub(r"(Kapitel\n)((?:\d+:\d\d [^\n]*\n?)+)", lambda m: m.group(1) + ch + "\n", s, count=1)
+    s = re.sub(r"(Kapitel:?\n)((?:\d+:\d\d [^\n]*\n?)+)", lambda m: m.group(1) + ch + "\n", s, count=1)
     open(md, "w").write(s)
 print(ch)
