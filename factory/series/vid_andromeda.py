@@ -92,3 +92,6 @@ def sfx(V, fx):
     fx.ding(V.wt("miss", 0, "kaum"), 1568, 0.1)
     fx.chime(V.wt("wide", 0, "Vollmond"), (1319, 1760, 2093), 0.07, 0.07)
     fx.chime(V.wt("name", 0, "Milkomeda"), (1568, 2093, 2637, 3136), 0.07, 0.09)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "andromeda")

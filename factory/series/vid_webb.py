@@ -107,3 +107,6 @@ def sfx(V, fx):
     fx.whistle_down(V.wt("cold", 0, "200") - 0.4, 0.8, 0.05)
     fx.rise(V.wt("ir", 0, "Infrarotlicht") - 0.3, 1.2, 300, 900, 0.04)
     fx.chime(V.wt("old", 0, "13"), (1319, 1568, 2093, 2637), 0.07, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "webb")

@@ -99,3 +99,6 @@ def sfx(V, fx):
     fx.rumble(V.lt("reuse"), 1.6, 0.15); fx.ding(V.wt("reuse", 0, "erneut"), 1568, 0.1)
     fx.rumble(V.lt("loud") - 0.2, 2.5, 0.35)
     for k in range(4): fx.beep(V.wt("sputnik", 0, "1957") + 0.3 + k * 0.6, 1300, 0.08, 0.05)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "raketen")

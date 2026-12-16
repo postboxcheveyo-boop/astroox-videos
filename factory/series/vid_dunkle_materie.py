@@ -131,3 +131,6 @@ def sfx(V, fx):
     fx.whoosh(V.lt("body") + 0.3, 1.5, 0.12)
     fx.rise(V.wt("lens", 0, "verbiegt") - 0.2, 0.8, 400, 900, 0.04); fx.ding(V.wt("lens", 0, "Lupe"), 2093, 0.1)
     fx.rumble(V.lt("energy", 0, end=True), 1.5, 0.25)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "dunkle-materie")

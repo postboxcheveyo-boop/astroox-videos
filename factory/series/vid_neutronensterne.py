@@ -135,3 +135,6 @@ def sfx(V, fx):
     fx.whistle_down(V.wt("mountain", 0, "Berge"), 1.0, 0.06); fx.ding(V.wt("mountain", 0, "Millimeter"), 1760, 0.12)
     fx.rise(V.lt("gold") - 0.1, max(0.5, V.wt("gold", 0, "zusammenstossen") - V.lt("gold") + 0.1), 200, 1200, 0.05)
     fx.impact(V.wt("gold", 0, "zusammenstossen"), 0.8); fx.chime(V.wt("gold", 0, "Gold"), (1568, 2093, 2637, 3136, 4186), 0.06, 0.09)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "neutronensterne")

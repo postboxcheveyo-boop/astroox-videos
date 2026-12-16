@@ -100,3 +100,6 @@ def sfx(V, fx):
     fx.impact(V.wt("red", 0, "blutrot"), 0.35)
     fx.buzzer(V.wt("eyes", 0, "nie"), 0.06)
     fx.whoosh(V.wt("future", 0, "Zukunft") - 0.3, 2.0, 0.15)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "finsternis")
