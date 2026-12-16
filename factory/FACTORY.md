@@ -47,3 +47,12 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 
 ## Nach der Freigabe (stage «geplant»)
 Nächstes freies Datum nach dem bestehenden Plan (ab 4.2.2027, Studio «videos» prüfen) wählen, Dokument `videos/<datum>_<name>` anlegen (kind «neu», ig/tt/yt false), job.plannedDate setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen. Der Posting-Agent postet es an diesem Tag.
+
+## Lange Videos mit Helmut + Oxi (seit 16.12.2026)
+1. Oxi-Sätze in `<proj>/script.py` mit `_oxi(scene, text)` anhängen (immer als letzte Zeile einer Szene, damit die Zeilennummern der Szenen gleich bleiben). Ca. 1 Oxi-Satz pro 45–60 s.
+2. `python3 prep_el.py <proj>` teilt den Text in Takes (≤ ~2400 Zeichen) → `<proj>/el/helmut_N.txt`, `oxi.txt`.
+3. Jeden Take mit ElevenLabs erzeugen (eleven_v4, Helmut JiW03c2Gt43XNUQAumRP, Oxi kWMPlWxejKeWQl1yXPc7), mit `fetch_takes.py` nach `<proj>/el/` laden.
+   Lange Takes (> ~60 s) liefern KEINE Wort-Zeitstempel: dann den Take mit `creative_transcribe_audio` (eleven_scribe_v1, kostet 0 Credits) transkribieren und dessen `words` als `helmut_N.words.json` speichern.
+4. `python3 make_vo_el.py <proj>` schneidet an den Wortgrenzen, Tempo 1.1, prüft jede Zeile mit Whisper (Zahlen als Ziffern sind ok).
+5. `python3 run.py <proj> timeline`, dann `run.py <proj> render 0 2` und `render 1 2` parallel.
+6. `python3 finish_long.py <proj> <mp4> <srt> <youtube-text.md>` → fertiges Video (-14 LUFS), Untertitel, Kapitel im YouTube-Text.
