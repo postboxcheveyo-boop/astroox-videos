@@ -23,3 +23,8 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - Alle 49 geplanten Shorts umgestellt und im Repo ersetzt.
 - Alle 3 langen Videos (Schwarzes Loch, Grösste Sterne, Sonne weg) mit Helmut + 11–12 Oxi-Sätzen neu gerendert (-14 LUFS), Untertitel und Kapitel aktualisiert. Dateien liegen in /home/claude/long/<proj>/, alte Fassungen in /home/claude/long/old_piper/.
 - Offen (zusammen mit dem Nutzer): TikTok Studio – geplante Posts bis 12.1. ersetzen, Rest neu einplanen; YouTube Studio – die 3 langen Videos neu hochladen/ersetzen.
+
+## 16.12.2026 abends: alles eingeplant
+- TikTok: 17.12.–15.1. neue Versionen (Helmut + Oxi) je 18:00 eingeplant, alte gelöscht. TikTok erlaubt max. 30 geplante Beiträge und ~30 Tage im Voraus → ab 16.1. später nachplanen.
+- Lehre: Alte Duplikate NIE nach Dauer «01:00» erkennen (neue Videos können genau 60 s haben, alte waren teils kürzer). Immer gegen die erwartete Dauer der neuen Datei prüfen und einzeln löschen.
+- YouTube: Schwarzes Loch (3.1.), Grösste Sterne (17.1.), Sonne weg (31.1.) je 17:00 neu hochgeladen mit Thumbnail, Tags, Sprache, Untertiteln. Altes Schwarzes Loch (8:11) gelöscht. Endbildschirme noch nicht gesetzt.
