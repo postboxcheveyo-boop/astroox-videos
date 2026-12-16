@@ -24,7 +24,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 1. Repo anhängen: Tool `add_repo` mit owner `postboxcheveyo-boop`, repo `astroox-videos`, access `push`; dann so klonen, wie das Tool es sagt, aber schlank:
    `git clone --depth 1 --filter=blob:none --sparse <url> astroox-videos && cd astroox-videos && git sparse-checkout set factory`
 2. `bash factory/setup.sh` → muss «factory ready» ausgeben.
-3. Arbeitsordner der Shorts: `/home/claude/fx/series` (= factory/series). Lies dort zuerst `../docs/LERNEN.md`, `../docs/OXI.md`, `../docs/VIRALITAET.md`.
+3. Arbeitsordner der Shorts: `/home/claude/fx/series` (= factory/series). Lies dort zuerst `../docs/MONETARISIERUNG.md`, `../docs/LERNEN.md`, `../docs/OXI.md`, `../docs/VIRALITAET.md`.
 
 ## Ablauf eines Shorts
 1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
