@@ -120,3 +120,8 @@ def sfx(V, fx):
     fx.rumble(V.lt("wind", 0, end=True), 1.2, 0.3)
     for k in range(10): fx.ding(V.wt("rain", 0, "regnen") + k * 0.25, 2000 + 200 * (k % 3), 0.04, 0.4)
     fx.whistle_down(V.wt("rain", 1, "verschwinden"), 1.2, 0.06)
+
+
+# Umstellung Helmut + Oxi (16.12.2026)
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "saturn")

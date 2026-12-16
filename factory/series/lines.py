@@ -13,7 +13,7 @@ VIDEOS = {
     ("gravity", "Viertens: Die Schwerkraft ist dort viel schwächer.", "Viertens: Die Schwerkraft ist dort viel schwächer."),
     ("gravity", "Du könntest fast dreimal so hoch springen.", "Du könntest fast dreimal so hoch springen."),
     ("storm", "Fünftens: [[ ʃtˈaʊp ʃtˈʏɾmə ]] können den ganzen Planeten bedecken, manchmal monatelang.", "Fünftens: Staubstürme können den ganzen Planeten bedecken, manchmal monatelang."),
-    ("sol", "[[ zˈɛkstəns, ]] Ein Tag auf dem Mars ist nur rund vierzig Minuten länger als bei uns.", "Sechstens: Ein Tag auf dem Mars ist nur rund 40 Minuten länger als bei uns."),
+    ("sol", "Sechstens: Ein Tag auf dem Mars ist nur rund vierzig Minuten länger als bei uns.", "Sechstens: Ein Tag auf dem Mars ist nur rund 40 Minuten länger als bei uns."),
     ("phobos", "Und [[ zˈiːptəns: ]] Sein Mond [[ fˈoːbɔs ]] kommt dem Mars immer näher.", "Und siebtens: Sein Mond Phobos kommt dem Mars immer näher."),
     ("phobos", "In etwa fünfzig Millionen Jahren wird er zerbrechen.", "In etwa 50 Millionen Jahren wird er zerbrechen."),
     OUTRO,
@@ -26,7 +26,7 @@ VIDEOS = {
     ("spot", "Und er tobt schon seit fast zweihundert Jahren.", "Und er tobt schon seit fast 200 Jahren."),
     ("day", "Viertens: Ein Tag auf Jupiter dauert nicht einmal zehn Stunden.", "Viertens: Ein Tag auf Jupiter dauert nicht einmal 10 Stunden."),
     ("moons", "Fünftens: Über hundert Monde kreisen um Jupiter.", "Fünftens: Über 100 Monde kreisen um Jupiter."),
-    ("ganymede", "[[ zˈɛkstəns, ]] Sein Mond, [[ ɡˈaːnymeːt, ]] ist größer als der Planet Merkur.", "Sechstens: Sein Mond, Ganymed, ist grösser als der Planet Merkur."),
+    ("ganymede", "Sechstens: Sein Mond, [[ ɡˈaːnymeːt, ]] ist größer als der Planet Merkur.", "Sechstens: Sein Mond, Ganymed, ist grösser als der Planet Merkur."),
     ("rings", "Und siebtens: Auch Jupiter hat Ringe. Sie sind nur sehr schwach.", "Und siebtens: Auch Jupiter hat Ringe. Sie sind nur sehr schwach."),
     OUTRO,
 ],
@@ -39,7 +39,7 @@ VIDEOS = {
     ("light", "Du siehst die Sonne also immer, wie sie vor acht Minuten war.", "Du siehst die Sonne also immer, wie sie vor 8 Minuten war."),
     ("core", "Viertens: In ihrem Kern ist es fünfzehn Millionen Grad heiß.", "Viertens: In ihrem Kern ist es 15 Millionen Grad heiss."),
     ("photon", "Fünftens: Energie aus dem Kern braucht bis zu eine Million Jahre an die Oberfläche.", "Fünftens: Energie aus dem Kern braucht bis zu 1 Million Jahre an die Oberfläche."),
-    ("loss", "[[ zˈɛkstəns, ]] Jede Sekunde verliert die Sonne rund vier Millionen Tonnen Masse.", "Sechstens: Jede Sekunde verliert die Sonne rund 4 Millionen Tonnen Masse."),
+    ("loss", "Sechstens: Jede Sekunde verliert die Sonne rund vier Millionen Tonnen Masse.", "Sechstens: Jede Sekunde verliert die Sonne rund 4 Millionen Tonnen Masse."),
     ("giant", "Und siebtens: In etwa fünf Milliarden Jahren wird sie zum Roten Riesen.", "Und siebtens: In etwa 5 Milliarden Jahren wird sie zum Roten Riesen."),
     OUTRO,
 ],
@@ -50,7 +50,7 @@ VIDEOS = {
     ("spaghetti", "Drittens: Wer hineinfällt, wird in die Länge gezogen, wie eine Spaghetti.", "Drittens: Wer hineinfällt, wird in die Länge gezogen, wie eine Spaghetti."),
     ("sgr", "Viertens: Im Zentrum unserer Milchstraße sitzt ein Schwarzes Loch mit vier Millionen Sonnenmassen.", "Viertens: Im Zentrum unserer Milchstrasse sitzt ein Schwarzes Loch mit 4 Millionen Sonnenmassen."),
     ("marble", "Fünftens: Würde man die Erde zu einem Schwarzen Loch pressen, wäre sie so klein wie eine Murmel.", "Fünftens: Würde man die Erde zu einem Schwarzen Loch pressen, wäre sie so klein wie eine Murmel."),
-    ("photo", "[[ zˈɛkstəns, ]] Das erste Foto eines Schwarzen Lochs gibt es erst seit zweitausendneunzehn.", "Sechstens: Das erste Foto eines Schwarzen Lochs gibt es erst seit 2019."),
+    ("photo", "Sechstens: Das erste Foto eines Schwarzen Lochs gibt es erst seit zweitausendneunzehn.", "Sechstens: Das erste Foto eines Schwarzen Lochs gibt es erst seit 2019."),
     ("sun", "Und siebtens: Wäre die Sonne ein Schwarzes Loch, würde die Erde einfach weiter kreisen.", "Und siebtens: Wäre die Sonne ein Schwarzes Loch, würde die Erde einfach weiter kreisen."),
     ("sun", "Nur dunkel wäre es.", "Nur dunkel wäre es."),
     OUTRO,
@@ -627,3 +627,25 @@ VIDEOS["erde-stoppt"] = [
     ("bremse", "Ein Tag wird in hundert Jahren rund zwei Millisekunden länger.", "Ein Tag wird in 100 Jahren rund 2 Millisekunden länger."),
     ("end", "Wo fliegst du los? Schreib deine Stadt!", "Wo fliegst du los? Schreib deine Stadt!"),
 ]
+
+
+# ---- Umstellung Helmut + Oxi (16.12.2026)
+# Thorsten brauchte Lautschrift [[ ... ]]; Helmut (ElevenLabs) spricht die normalen Wörter richtig.
+_IPA = {"zˈɛkstəns,": "Sechstens:", "mɪlkoˈmeːda": "Milkomeda", "ɛntsˈeːladʊs": "Enceladus", "ˈaɪsmoːndə": "Eismonde",
+        "ɡˈaːnymeːt,": "Ganymed,", "ʃtˈaʊp ʃtˈʏɾmə": "Staubstürme", "zˈiːptəns:": "siebtens:", "fˈoːbɔs": "Phobos",
+        "nˈiːl ˈaɾmstɾɔŋ": "Neil Armstrong", "lˈɔʏçt tʊɾm": "Leuchtturm", "klˈaɪt tˈɔmbaʊ.": "Clyde Tombaugh.",
+        "stˈaːɐʃɪp": "Starship", "pɛɾzeˈiːdən,": "Perseiden,", "bətˈaɪɡɔʏtsə": "Beteigeuze", "ʃˈeːkspiːɐ": "Shakespeare"}
+def _helmut(txt):
+    import re as _re
+    txt = _re.sub(r"\[\[\s*(.*?)\s*\]\]", lambda m: _IPA.get(m.group(1).strip(), m.group(1)), txt)
+    return txt.replace("Satuurn", "Saturn")
+for _n, _L in VIDEOS.items():
+    VIDEOS[_n] = [(l[0], _helmut(l[1])) + tuple(l[2:]) for l in _L]
+# Oxi-Einwürfe jeweils als letzte Zeile einer Szene
+def _oxi(name, after_key, text):
+    L = VIDEOS[name]; last = max(i for i, l in enumerate(L) if l[0] == after_key)
+    L.insert(last + 1, (after_key, text, text, "oxi"))
+_oxi("saturn", "float", "Ich hol schon mal die Badeente!")
+_oxi("saturn", "hexagon", "Ein Sechseck? Wer hat das gemalt?!")
+_oxi("mond", "away", "Tschüss, Mond! Komm bald wieder!")
+_oxi("mond", "weight", "Ein Sechstel? Dann wieg ich ja fast nichts!")

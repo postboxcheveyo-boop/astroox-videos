@@ -134,3 +134,8 @@ def sfx(V, fx):
     for k in range(6): fx.tick(V.S("steps")["start"] + 0.3 + k * 0.25, 0.12)
     fx.whistle_down(V.wt("birth", 0, "rammte") - 1.6, 1.6, 0.07); fx.impact(V.wt("birth", 0, "rammte"), 0.9)
     fx.boing(V.wt("weight", 0, "Sechstel"), 0.14)
+
+
+# Umstellung Helmut + Oxi (16.12.2026)
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "mond")

@@ -17,7 +17,9 @@ from lines import VIDEOS
 from asr import transcribe, cer, caption_text
 
 name, take = sys.argv[1], sys.argv[2]
-rest = sys.argv[3:]; oxi_take = None
+rest = sys.argv[3:]; oxi_take = None; tempo = 1.0
+if "--tempo" in rest:                      # speed Helmut up a little (Helmut speaks slower than Thorsten)
+    j = rest.index("--tempo"); tempo = float(rest[j + 1]); rest = rest[:j] + rest[j + 2:]
 if "--oxi" in rest:
     j = rest.index("--oxi"); oxi_take = rest[j + 1]; rest = rest[:j] + rest[j + 2:]
 fixes = {int(k): v for k, v in (a.split("=", 1) for a in rest)}
@@ -97,6 +99,9 @@ for idx, L in enumerate(lines):
     seg = trim(load(fixes[idx])) if idx in fixes else segs[idx]
     raw, out = f"{OUT}/raw_{idx}.wav", f"{OUT}/{idx}.wav"
     sf.write(raw, seg, SR)
+    if tempo != 1.0 and spk[idx] != "oxi":
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", f"atempo={tempo}", f"{OUT}/_t.wav"], check=True)
+        os.replace(f"{OUT}/_t.wav", raw); seg, _ = sf.read(raw)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", AF, "-ac", "1", out], check=True)
     h = transcribe(seg, SR); s = cer(caption_text(shown), h)
     if s > (0.15 if spk[idx] == "oxi" else 0.08): bad.append(idx)

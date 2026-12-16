@@ -6,9 +6,17 @@ for m in meta:
     if m["key"] not in keys: keys.append(m["key"])
 LEAD0, LEAD, GAP, TAIL = 0.35, 0.60, 0.50, 0.95
 TIGHT = "--tight" in sys.argv            # fast pacing for scripts with many scenes (aim: 30-45 s)
+FAKT = "--fakt" in sys.argv              # 7-Fakten format: keep fact counter + outro, medium pacing, at least 60 s
 if TIGHT:
     LEAD0, LEAD, GAP, TAIL = 0.25, 0.25, 0.22, 0.35
     json.dump([LEAD0, LEAD, GAP, TAIL], open(f"/home/claude/fx/series/{name}/pace.json", "w"))
+if FAKT:
+    LEAD0, LEAD, GAP, TAIL = 0.3, 0.45, 0.35, 0.55
+    json.dump([LEAD0, LEAD, GAP, TAIL], open(f"/home/claude/fx/series/{name}/pace.json", "w"))
 need = sum(m["dur"] for m in meta) + LEAD0 + LEAD * (len(keys) - 1) + GAP * (len(meta) - len(keys)) + TAIL * (len(keys) - 1)
 dur = round(need + 3.0 + (0 if TIGHT else 0.35 * (len(keys) - 1)), 1)
-open(f"/home/claude/fx/series/{name}/dur.txt", "w").write(str(dur)); print(name, "DUR", dur)
+if FAKT:
+    dur = max(60.0, round(need + 3.6, 1))
+    open(f"/home/claude/fx/series/{name}/dur7.txt", "w").write(str(dur)); print(name, "DUR (7 Fakten)", dur)
+else:
+    open(f"/home/claude/fx/series/{name}/dur.txt", "w").write(str(dur)); print(name, "DUR", dur)
