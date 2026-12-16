@@ -132,3 +132,6 @@ def sfx(V, fx):
     fx.chime(V.wt("day", 0, "Tag"), (1319, 1760, 2093), 0.08, 0.07)
     fx.pop(V.wt("rate", 0, "zweimal"), 900, 0.2); fx.pop(V.wt("rate", 0, "zweimal") + 0.5, 1100, 0.2)
     fx.impact(V.wt("betel", 0, "explodieren"), 0.5); fx.ding(V.wt("betel", 0, "Tag"), 1568, 0.12)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "supernova")

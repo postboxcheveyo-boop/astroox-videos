@@ -114,7 +114,7 @@ LINES = [
     ("uhren", "Je näher du dem Horizont kommst, desto langsamer scheinst du dich zu bewegen.", None),
     ("uhren", "Denn in starker Schwerkraft vergeht die Zeit langsamer.", None),
     ("uhren", "Das hat Einstein vorhergesagt. Und es ist längst gemessen.", None),
-    ("gps", "Sogar die Uhren in G P S-Satelliten müssen das berücksichtigen.",
+    ("gps", "Sogar die Uhren in GPS-Satelliten müssen das berücksichtigen.",
             "Sogar die Uhren in GPS-Satelliten müssen das berücksichtigen."),
     ("gps", "Sonst wäre dein Navi nach einem Tag schon kilometerweit daneben.", None),
     ("einfrieren", "Dein Winken wird zur Zeitlupe.", None),
@@ -172,10 +172,29 @@ LINES = [
 ]
 
 
+
+def _oxi(scene, text, shown=None):
+    """Oxi's interjection as the last line of a scene (keeps the line numbers the scenes use)"""
+    i = max(j for j, l in enumerate(LINES) if l[0] == scene)
+    LINES.insert(i + 1, (scene, text, shown, "oxi"))
+_oxi('dichte', 'Die Erde als Murmel? Die steck ich in meine Tasche!')
+_oxi('mythos', 'Puh, dann bleibt die Erde ja, wo sie ist!')
+_oxi('klein', 'So gross wie der Bodensee? Und das nennst du klein?!')
+_oxi('spaghetti', 'Spaghetti-Oxi? Nein danke!')
+_oxi('riese', 'Achtzehn Sonnen? Das ist ja ein Monster!', '18 Sonnen? Das ist ja ein Monster!')
+_oxi('photon', 'Meinen eigenen Hinterkopf? Hallo, Helm!')
+_oxi('crossing', 'Gar nichts gemerkt? Das ist ja unheimlich!')
+_oxi('gps', 'Ohne Einstein würde ich mich also verfahren!')
+_oxi('einfrieren', 'Zwei Wahrheiten? Mir platzt gleich der Helm!')
+_oxi('countdown', 'Fliehen macht es schlimmer? Dann bleib ich lieber zu Hause!')
+_oxi('hawking', 'Dann sind sie die Letzten auf der Party!')
+_oxi('fazit', 'Ich nehm den Riesen!')
+
+
 def shown(spoken, sh):
     return sh if sh is not None else spoken.replace("ß", "ss")
 
 
 if __name__ == "__main__":
-    w = sum(len(shown(s, h).split()) for _, s, h in LINES)
+    w = sum(len(shown(s, h).split()) for _, s, h, *_ in LINES)
     print(len(LINES), "lines", w, "words", "≈", round(w / 2.85 / 60, 1), "min speech")

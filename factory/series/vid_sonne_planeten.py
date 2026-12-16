@@ -66,3 +66,6 @@ DRAW = dict(hook=hook, warum=warum, venus=mk("venus", "VENUS + MARS", "nach weni
 def sfx(V, fx):
     story_sfx(V, fx); fx.drone(0.3, 5.0, 38, 0.08)
     for k, w in gone_at(V).items(): fx.ding(w, 880, 0.08, 0.6)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sonne-planeten")

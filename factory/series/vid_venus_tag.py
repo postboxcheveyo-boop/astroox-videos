@@ -52,3 +52,6 @@ def end(V, im, d, t, sc):
 
 DRAW = dict(hook=hook, spin=spin, year=year, back=back, solar=solar, end=end)
 def sfx(V, fx): story_sfx(V, fx); fx.ding(V.wt("spin", 1, "243") + 0.1, 1568, 0.1); fx.ding(V.wt("year", 0, "225") + 0.1, 2093, 0.1)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "venus-tag")

@@ -64,3 +64,6 @@ def end(V, im, d, t, sc):
 
 DRAW = dict(hook=hook, forest=forest, bright=bright, age=age, stretch=stretch, end=end)
 def sfx(V, fx): story_sfx(V, fx); fx.rise(V.lt("bright") + 0.2, 3.0, 200, 1200, 0.05)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "schwarz")

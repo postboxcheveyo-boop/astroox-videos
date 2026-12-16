@@ -127,3 +127,6 @@ def sfx(V, fx):
     fx.chime(V.wt("dust", 0, "Tonnen"), (1568, 2093, 2637), 0.07, 0.06)
     fx.whoosh(V.lt("meteorite") - 0.3, 0.6, 0.15); fx.impact(V.wt("meteorite", 0, "Boden"), 0.4)
     fx.whoosh(V.wt("mars", 0, "Mars"), 1.4, 0.2); fx.ding(V.wt("mars", 0, "Mars") + 1.5, 1568, 0.12)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sternschnuppen")

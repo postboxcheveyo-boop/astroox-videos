@@ -129,3 +129,6 @@ def sfx(V, fx):
     fx.rumble(V.wt("flag", 0, "Rückstart"), 1.2, 0.3); fx.whoosh(V.wt("flag", 0, "um") - 0.2, 0.6, 0.2)
     fx.ding(V.wt("mirror", 0, "Spiegel"), 2093, 0.1)
     for k in range(4): fx.beep(V.wt("mirror", 0, "Lasern") + k * 0.84, 2400, 0.05, 0.03)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "mondlandung")

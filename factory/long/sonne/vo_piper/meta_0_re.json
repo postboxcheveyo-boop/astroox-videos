@@ -1,0 +1,18 @@
+[
+ {
+  "idx": 44,
+  "scene": "bahn",
+  "spoken": "Auch Kometen und Asteroiden ziehen davon. Unser Sonnensystem löst sich einfach auf.",
+  "shown": "Auch Kometen und Asteroiden ziehen davon. Unser Sonnensystem löst sich einfach auf.",
+  "file": "/home/claude/long/sonne/vo/44.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_44.wav",
+  "dur": 4.312834467120181,
+  "cer": 0.05714285714285714,
+  "hyp": "auch Komiten und Asteroiden ziehen davon. Unser Sonnensstimm löst sich einfach auf.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ }
+]

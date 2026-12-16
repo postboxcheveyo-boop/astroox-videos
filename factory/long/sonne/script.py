@@ -151,10 +151,28 @@ PAUSES = {
 }
 
 
+
+def _oxi(scene, text, shown=None):
+    """Oxi's interjection as the last line of a scene (keeps the line numbers the scenes use)"""
+    i = max(j for j, l in enumerate(LINES) if l[0] == scene)
+    LINES.insert(i + 1, (scene, text, shown, "oxi"))
+_oxi('schwer', 'Die Erde kreist um gar nichts? Komisch!')
+_oxi('dunkel', 'Hey! Wer hat das Licht ausgemacht?')
+_oxi('planeten', 'Tschüss, Jupiter! Tschüss, Saturn!')
+_oxi('bahn', 'Huiii! Die Erde geht auf Reisen!')
+_oxi('spuer', 'Kein Ruck? Dann schlaf ich einfach weiter!')
+_oxi('woche', 'Ich hol meinen dicksten Pulli!')
+_oxi('pflanzen', 'Puh, wenigstens kann ich noch atmen!')
+_oxi('jahr', 'Minus dreiundsiebzig? Meine Nase friert ab!', 'Minus 73? Meine Nase friert ab!')
+_oxi('ozean', 'Die Krebse in der Tiefsee haben es gut!')
+_oxi('ferne', 'Schnee aus Luft? Unglaublich!')
+_oxi('fazit', 'Danke, liebe Sonne!')
+
+
 def shown(spoken, sh):
     return sh if sh is not None else spoken.replace("ß", "ss")
 
 
 if __name__ == "__main__":
-    w = sum(len(shown(s, h).split()) for _, s, h in LINES)
+    w = sum(len(shown(s, h).split()) for _, s, h, *_ in LINES)
     print(len(LINES), "lines", w, "words", "≈", round(w / 2.85 / 60, 1), "min speech")

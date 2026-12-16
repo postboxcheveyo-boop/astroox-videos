@@ -65,3 +65,6 @@ DRAW = dict(hook=hook, light=light, orbit=orbit, cold=cold, ocean=ocean, end=end
 def sfx(V, fx):
     story_sfx(V, fx); fx.drone(0.6, 1.5, 55, 0.08)
     for k in range(8): fx.tick(V.lt("light") + k * 0.5, 0.05)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sonne-aus")

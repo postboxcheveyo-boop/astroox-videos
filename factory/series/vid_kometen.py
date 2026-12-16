@@ -139,3 +139,6 @@ def sfx(V, fx):
     fx.whoosh(V.wt("belt", 0, "Raumsonden"), 2.5, 0.2)
     ti = V.wt("dart", 0, "rammte") + 0.3
     fx.whoosh(ti - 1.2, 1.2, 0.3); fx.impact(ti, 0.7); fx.ding(V.wt("dart", 0, "Bahn"), 1568, 0.15)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "kometen")

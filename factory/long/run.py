@@ -16,8 +16,8 @@ PAUSES = {"Und du fällst. Langsam, aber unaufhaltsam.": 0.5, "Nicht einmal Lich
 if cmd == "timeline":
     S = engine.load_script(proj)
     P = getattr(S, "PAUSES", PAUSES)
-    extra = {i: P[S.shown(sp, sh)] for i, (_, sp, sh) in enumerate(S.LINES) if S.shown(sp, sh) in P}
-    assert len(extra) == len(P), ("pause text mismatch", set(P) - {S.shown(sp, sh) for _, sp, sh in S.LINES})
+    extra = {i: P[S.shown(L[1], L[2])] for i, L in enumerate(S.LINES) if S.shown(L[1], L[2]) in P}
+    assert len(extra) == len(P), ("pause text mismatch", set(P) - {S.shown(L[1], L[2]) for L in S.LINES})
     tl = engine.build_timeline(proj, extra=extra, gap=0.5, card=3.6)
     print("total", round(tl["total"], 1), "s =", f"{int(tl['total'] // 60)}:{int(tl['total'] % 60):02d}")
     for c in tl["chapters"]: print(f"{int(c['start'] // 60)}:{int(c['start'] % 60):02d} {c['label']}")

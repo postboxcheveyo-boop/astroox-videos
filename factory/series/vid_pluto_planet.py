@@ -55,3 +55,6 @@ def end(V, im, d, t, sc):
 
 DRAW = dict(hook=hook, found=found, small=small, rule=rule, nh=nh, end=end)
 def sfx(V, fx): story_sfx(V, fx); fx.buzzer(V.wt("hook", 0, "Dann") + 0.1, 0.06); fx.buzzer(V.lt("rule", 1) + 0.6, 0.05)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "pluto-planet")

@@ -1,0 +1,1554 @@
+[
+ {
+  "idx": 0,
+  "scene": "hook",
+  "spoken": "Stell dir vor, die Sonne verschwindet. Jetzt. In diesem Moment.",
+  "shown": "Stell dir vor, die Sonne verschwindet. Jetzt. In diesem Moment.",
+  "file": "/home/claude/long/sonne/vo/0.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_0.wav",
+  "dur": 3.574467120181406,
+  "cer": 0.0,
+  "hyp": "Stell dir vor, die Sonne verschwindet. Jetzt in diesem Moment.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 1,
+  "scene": "hook",
+  "spoken": "Kein Knall, keine Explosion. Sie ist einfach weg.",
+  "shown": "Kein Knall, keine Explosion. Sie ist einfach weg.",
+  "file": "/home/claude/long/sonne/vo/1.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_1.wav",
+  "dur": 3.0788208616780044,
+  "cer": 0.0,
+  "hyp": "Kein Knall, keine Explosion, sie ist einfach weg.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 2,
+  "scene": "hook",
+  "spoken": "Und das Seltsame ist: Du würdest es zuerst gar nicht merken.",
+  "shown": "Und das Seltsame ist: Du würdest es zuerst gar nicht merken.",
+  "file": "/home/claude/long/sonne/vo/2.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_2.wav",
+  "dur": 2.902902494331066,
+  "cer": 0.0,
+  "hyp": "und das Seltsame ist, du würdest es zuerst gar nicht merken",
+  "cfg": [
+   0.5,
+   0.65,
+   1.1
+  ]
+ },
+ {
+  "idx": 3,
+  "scene": "teaser",
+  "spoken": "In diesem Video gehen wir Schritt für Schritt durch, was dann passiert.",
+  "shown": "In diesem Video gehen wir Schritt für Schritt durch, was dann passiert.",
+  "file": "/home/claude/long/sonne/vo/3.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_3.wav",
+  "dur": 3.47015873015873,
+  "cer": 0.0,
+  "hyp": "In diesem Video gehen wir Schritt für Schritt durch, was dann passiert.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 4,
+  "scene": "teaser",
+  "spoken": "Warum die Erde noch acht Minuten lang so tut, als wäre nichts.",
+  "shown": "Warum die Erde noch 8 Minuten lang so tut, als wäre nichts.",
+  "file": "/home/claude/long/sonne/vo/4.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_4.wav",
+  "dur": 3.357687074829932,
+  "cer": 0.0,
+  "hyp": "Warum die Erde noch acht Minuten lang so tut, als wäre nichts.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 5,
+  "scene": "teaser",
+  "spoken": "Wie die Planeten nacheinander vom Himmel verschwinden.",
+  "shown": "Wie die Planeten nacheinander vom Himmel verschwinden.",
+  "file": "/home/claude/long/sonne/vo/5.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_5.wav",
+  "dur": 2.455827664399093,
+  "cer": 0.0,
+  "hyp": "wie die Planeten nacheinander vom Himmel verschwinden.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 6,
+  "scene": "teaser",
+  "spoken": "Wie kalt es nach einer Woche wird. Und nach einem Jahr.",
+  "shown": "Wie kalt es nach einer Woche wird. Und nach einem Jahr.",
+  "file": "/home/claude/long/sonne/vo/6.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_6.wav",
+  "dur": 2.6984580498866215,
+  "cer": 0.0,
+  "hyp": "Wie kalt es nach einer Woche wird und nach einem Jahr.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 7,
+  "scene": "teaser",
+  "spoken": "Und wo auf der Erde trotzdem noch Leben überleben könnte.",
+  "shown": "Und wo auf der Erde trotzdem noch Leben überleben könnte.",
+  "file": "/home/claude/long/sonne/vo/7.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_7.wav",
+  "dur": 2.8275736961451248,
+  "cer": 0.0,
+  "hyp": "und wo auf der Erde trotzdem noch Leben überleben könnte.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 8,
+  "scene": "acht",
+  "spoken": "Die Sonne ist rund hundertfünfzig Millionen Kilometer von uns entfernt.",
+  "shown": "Die Sonne ist rund 150 Millionen Kilometer von uns entfernt.",
+  "file": "/home/claude/long/sonne/vo/8.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_8.wav",
+  "dur": 3.8746485260770975,
+  "cer": 0.04918032786885246,
+  "hyp": "Die Sonne ist rund 150 Millionen Kilometer von uns entfernt.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 9,
+  "scene": "acht",
+  "spoken": "Ihr Licht braucht für diese Strecke etwa acht Minuten und zwanzig Sekunden.",
+  "shown": "Ihr Licht braucht für diese Strecke etwa 8 Minuten und 20 Sekunden.",
+  "file": "/home/claude/long/sonne/vo/9.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_9.wav",
+  "dur": 3.657278911564626,
+  "cer": 0.0,
+  "hyp": "Ihr Licht braucht für diese Strecke etwa 8 Minuten und 20 Sekunden.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 10,
+  "scene": "acht",
+  "spoken": "Das heißt: Wenn du in die Sonne schaust, siehst du sie immer so, wie sie vor acht Minuten war.",
+  "shown": "Das heisst: Wenn du in die Sonne schaust, siehst du sie immer so, wie sie vor 8 Minuten war.",
+  "file": "/home/claude/long/sonne/vo/10.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_10.wav",
+  "dur": 4.701269841269841,
+  "cer": 0.0,
+  "hyp": "Das heißt, wenn du in die Sonne schaust, siehst du sie immer so, wie sie vor 8 Minuten war.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 11,
+  "scene": "acht",
+  "spoken": "Verschwindet sie also, ist das letzte Licht noch unterwegs zu uns.",
+  "shown": "Verschwindet sie also, ist das letzte Licht noch unterwegs zu uns.",
+  "file": "/home/claude/long/sonne/vo/11.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_11.wav",
+  "dur": 3.376734693877551,
+  "cer": 0.0,
+  "hyp": "Verschwindet sie also, ist das letzte Licht noch unterwegs zu uns.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 12,
+  "scene": "schwer",
+  "spoken": "Aber was ist mit der Schwerkraft? Die Sonne hält die Erde ja auf ihrer Bahn.",
+  "shown": "Aber was ist mit der Schwerkraft? Die Sonne hält die Erde ja auf ihrer Bahn.",
+  "file": "/home/claude/long/sonne/vo/12.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_12.wav",
+  "dur": 3.549342403628118,
+  "cer": 0.0,
+  "hyp": "Aber was ist mit der Schwerkraft? Die Sonne hält die Erde ja auf ihrer Bahn.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 13,
+  "scene": "schwer",
+  "spoken": "Lange dachte man, die Schwerkraft wirkt sofort, über jede Entfernung.",
+  "shown": "Lange dachte man, die Schwerkraft wirkt sofort, über jede Entfernung.",
+  "file": "/home/claude/long/sonne/vo/13.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_13.wav",
+  "dur": 3.79578231292517,
+  "cer": 0.0,
+  "hyp": "Lange dachte man, die Schwerkraft wirkt sofort über jede Entfernung.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 14,
+  "scene": "schwer",
+  "spoken": "Dann kam Albert Einstein. Er sagte: Auch die Schwerkraft breitet sich nur mit Lichtgeschwindigkeit aus.",
+  "shown": "Dann kam Albert Einstein. Er sagte: Auch die Schwerkraft breitet sich nur mit Lichtgeschwindigkeit aus.",
+  "file": "/home/claude/long/sonne/vo/14.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_14.wav",
+  "dur": 5.277959183673469,
+  "cer": 0.0,
+  "hyp": "Dann kam Albert Einstein. Er sagte, auch die Schwerkraft breitet sich nur mit Lichtgeschwindigkeit aus.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 15,
+  "scene": "schwer",
+  "spoken": "Und im Jahr zweitausendsiebzehn wurde das tatsächlich gemessen.",
+  "shown": "Und im Jahr 2017 wurde das tatsächlich gemessen.",
+  "file": "/home/claude/long/sonne/vo/15.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_15.wav",
+  "dur": 3.161541950113379,
+  "cer": 0.0,
+  "hyp": "und im Jahr 2017 wurde das tatsächlich gemessen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 16,
+  "scene": "schwer",
+  "spoken": "Gravitationswellen und Licht aus einer fernen Sternkollision kamen fast gleichzeitig an.",
+  "shown": "Gravitationswellen und Licht aus einer fernen Sternkollision kamen fast gleichzeitig an.",
+  "file": "/home/claude/long/sonne/vo/16.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_16.wav",
+  "dur": 5.158004535147392,
+  "cer": 0.0,
+  "hyp": "Gravitationswellen und Licht aus einer fernen Sternkollision kamen fast gleichzeitig an.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 17,
+  "scene": "schwer",
+  "spoken": "Nach einer Reise von rund hundertdreißig Millionen Jahren.",
+  "shown": "Nach einer Reise von rund 130 Millionen Jahren.",
+  "file": "/home/claude/long/sonne/vo/17.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_17.wav",
+  "dur": 3.125124716553288,
+  "cer": 0.09803921568627451,
+  "hyp": "nach einer Reise von rund 130 Millionen Jahren.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 18,
+  "scene": "schwer",
+  "spoken": "Das bedeutet: Die Erde merkt erst nach acht Minuten, dass die Sonne fehlt.",
+  "shown": "Das bedeutet: Die Erde merkt erst nach 8 Minuten, dass die Sonne fehlt.",
+  "file": "/home/claude/long/sonne/vo/18.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_18.wav",
+  "dur": 3.7323356009070294,
+  "cer": 0.0,
+  "hyp": "Das bedeutet, die Erde merkt erst nach acht Minuten, dass die Sonne fehlt.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 19,
+  "scene": "schwer",
+  "spoken": "Bis dahin kreist sie brav weiter um einen Punkt, an dem gar nichts mehr ist.",
+  "shown": "Bis dahin kreist sie brav weiter um einen Punkt, an dem gar nichts mehr ist.",
+  "file": "/home/claude/long/sonne/vo/19.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_19.wav",
+  "dur": 3.7078004535147393,
+  "cer": 0.0,
+  "hyp": "Bis dahin kreist sie brav weiter um einen Punkt, an dem gar nichts mehr ist.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 20,
+  "scene": "dunkel",
+  "spoken": "Dann, nach acht Minuten und zwanzig Sekunden, geht das Licht aus.",
+  "shown": "Dann, nach 8 Minuten und 20 Sekunden, geht das Licht aus.",
+  "file": "/home/claude/long/sonne/vo/20.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_20.wav",
+  "dur": 4.070657596371882,
+  "cer": 0.0,
+  "hyp": "Dann nach 8 Minuten und 20 Sekunden geht das Licht aus.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 21,
+  "scene": "dunkel",
+  "spoken": "Mitten am Tag wird es Nacht. Überall gleichzeitig.",
+  "shown": "Mitten am Tag wird es Nacht. Überall gleichzeitig.",
+  "file": "/home/claude/long/sonne/vo/21.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_21.wav",
+  "dur": 2.5963265306122447,
+  "cer": 0.0,
+  "hyp": "Mitten am Tag wird es Nacht, überall gleichzeitig.",
+  "cfg": [
+   0.4,
+   0.5,
+   1.16
+  ]
+ },
+ {
+  "idx": 22,
+  "scene": "dunkel",
+  "spoken": "Es ist wie eine Sonnenfinsternis. Nur dass sie nie wieder aufhört.",
+  "shown": "Es ist wie eine Sonnenfinsternis. Nur dass sie nie wieder aufhört.",
+  "file": "/home/claude/long/sonne/vo/22.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_22.wav",
+  "dur": 3.32140589569161,
+  "cer": 0.037037037037037035,
+  "hyp": "Es ist hier eine Sonnenfinsternis, nur dass sie nie wieder aufhört",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 23,
+  "scene": "dunkel",
+  "spoken": "Und wer gerade nach oben schaut, sieht auf einmal tausende Sterne. Am Mittag.",
+  "shown": "Und wer gerade nach oben schaut, sieht auf einmal tausende Sterne. Am Mittag.",
+  "file": "/home/claude/long/sonne/vo/23.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_23.wav",
+  "dur": 3.986439909297052,
+  "cer": 0.0,
+  "hyp": "und wer gerade nach oben schaut, sieht auf einmal tausende Sterne am Mittag.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 24,
+  "scene": "dunkel",
+  "spoken": "Auch die Tiere wären völlig verwirrt.",
+  "shown": "Auch die Tiere wären völlig verwirrt.",
+  "file": "/home/claude/long/sonne/vo/24.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_24.wav",
+  "dur": 1.8188208616780046,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 25,
+  "scene": "dunkel",
+  "spoken": "Schon bei Sonnenfinsternissen verstummen oft die Vögel. Und Grillen beginnen zu zirpen, als wäre es Abend.",
+  "shown": "Schon bei Sonnenfinsternissen verstummen oft die Vögel. Und Grillen beginnen zu zirpen, als wäre es Abend.",
+  "file": "/home/claude/long/sonne/vo/25.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_25.wav",
+  "dur": 5.310204081632653,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 26,
+  "scene": "mond",
+  "spoken": "Auch der Mond wird dunkel. Er leuchtet ja nicht selbst, er spiegelt nur das Sonnenlicht.",
+  "shown": "Auch der Mond wird dunkel. Er leuchtet ja nicht selbst, er spiegelt nur das Sonnenlicht.",
+  "file": "/home/claude/long/sonne/vo/26.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_26.wav",
+  "dur": 4.414965986394558,
+  "cer": 0.0,
+  "hyp": "Auch der Mond wird dunkel, er leuchtet ja nicht selbst, er spiegelt nur das Sonnenlicht.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 27,
+  "scene": "mond",
+  "spoken": "Nach etwas mehr als einer Sekunde ist auch sein letztes Licht bei uns angekommen.",
+  "shown": "Nach etwas mehr als einer Sekunde ist auch sein letztes Licht bei uns angekommen.",
+  "file": "/home/claude/long/sonne/vo/27.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_27.wav",
+  "dur": 4.0212698412698415,
+  "cer": 0.0,
+  "hyp": "Nach etwas mehr als einer Sekunde ist auch sein letztes Licht bei uns angekommen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 28,
+  "scene": "planeten",
+  "spoken": "Dann beginnt ein seltsames Schauspiel am Himmel.",
+  "shown": "Dann beginnt ein seltsames Schauspiel am Himmel.",
+  "file": "/home/claude/long/sonne/vo/28.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_28.wav",
+  "dur": 2.431065759637188,
+  "cer": 0.0,
+  "hyp": "dann beginnt ein seltsames Schauspiel am Himmel.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 29,
+  "scene": "planeten",
+  "spoken": "Die Planeten verschwinden. Einer nach dem anderen.",
+  "shown": "Die Planeten verschwinden. Einer nach dem anderen.",
+  "file": "/home/claude/long/sonne/vo/29.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_29.wav",
+  "dur": 2.438775510204082,
+  "cer": 0.0,
+  "hyp": "die Planeten verschwinden, einer nach dem anderen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 30,
+  "scene": "planeten",
+  "spoken": "Venus und Mars verschwinden schon in den ersten Minuten danach.",
+  "shown": "Venus und Mars verschwinden schon in den ersten Minuten danach.",
+  "file": "/home/claude/long/sonne/vo/30.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_30.wav",
+  "dur": 2.9960544217687075,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 31,
+  "scene": "planeten",
+  "spoken": "Jupiter leuchtet noch über eine Stunde lang weiter. So lange war sein letztes Licht unterwegs.",
+  "shown": "Jupiter leuchtet noch über eine Stunde lang weiter. So lange war sein letztes Licht unterwegs.",
+  "file": "/home/claude/long/sonne/vo/31.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_31.wav",
+  "dur": 4.352834467120181,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 32,
+  "scene": "planeten",
+  "spoken": "Saturn verschwindet erst nach etwa zweieinhalb Stunden.",
+  "shown": "Saturn verschwindet erst nach etwa zweieinhalb Stunden.",
+  "file": "/home/claude/long/sonne/vo/32.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_32.wav",
+  "dur": 2.8695238095238094,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 33,
+  "scene": "planeten",
+  "spoken": "Und der ferne Planet Neptun erst nach rund acht Stunden.",
+  "shown": "Und der ferne Planet Neptun erst nach rund acht Stunden.",
+  "file": "/home/claude/long/sonne/vo/33.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_33.wav",
+  "dur": 2.882358276643991,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 34,
+  "scene": "planeten",
+  "spoken": "Danach ist am Himmel nur noch eines übrig: die Sterne. Die meisten sind viel weiter weg und leuchten einfach weiter.",
+  "shown": "Danach ist am Himmel nur noch eines übrig: die Sterne. Die meisten sind viel weiter weg und leuchten einfach weiter.",
+  "file": "/home/claude/long/sonne/vo/34.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_34.wav",
+  "dur": 6.167482993197279,
+  "cer": 0.0,
+  "hyp": "Danach ist am Himmel nur noch eines übrig, die Sterne. Die meisten sind viel weiter weg und leuchten einfach weiter.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 35,
+  "scene": "strom",
+  "spoken": "Auf der Erde kommt jetzt kein Strom mehr von der Sonne. Solaranlagen liefern nichts.",
+  "shown": "Auf der Erde kommt jetzt kein Strom mehr von der Sonne. Solaranlagen liefern nichts.",
+  "file": "/home/claude/long/sonne/vo/35.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_35.wav",
+  "dur": 4.130839002267574,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 36,
+  "scene": "strom",
+  "spoken": "Die Raumstation ISS läuft nur noch mit ihren Batterien.",
+  "shown": "Die Raumstation ISS läuft nur noch mit ihren Batterien.",
+  "file": "/home/claude/long/sonne/vo/36.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_36.wav",
+  "dur": 2.89718820861678,
+  "cer": 0.0,
+  "hyp": "die Raumstation ISS läuft nur noch mit ihren Batterien.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 37,
+  "scene": "strom",
+  "spoken": "Aber die Lichter in den Städten brennen weiter. Zumindest am Anfang.",
+  "shown": "Aber die Lichter in den Städten brennen weiter. Zumindest am Anfang.",
+  "file": "/home/claude/long/sonne/vo/37.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_37.wav",
+  "dur": 3.4324263038548755,
+  "cer": 0.0,
+  "hyp": "Aber die Lichter in den Städten brennen weiter, zumindest am Anfang.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 38,
+  "scene": "bahn",
+  "spoken": "Jetzt zur Schwerkraft. Nach acht Minuten hält nichts mehr die Erde auf ihrer Bahn.",
+  "shown": "Jetzt zur Schwerkraft. Nach 8 Minuten hält nichts mehr die Erde auf ihrer Bahn.",
+  "file": "/home/claude/long/sonne/vo/38.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_38.wav",
+  "dur": 3.7774603174603176,
+  "cer": 0.0,
+  "hyp": "Jetzt zur Schwerkraft. Nach 8 Minuten hält nichts mehr die Erde auf ihrer Bahn.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 39,
+  "scene": "bahn",
+  "spoken": "Stell dir einen Hammerwerfer vor. Er dreht sich, und dann lässt er los.",
+  "shown": "Stell dir einen Hammerwerfer vor. Er dreht sich, und dann lässt er los.",
+  "file": "/home/claude/long/sonne/vo/39.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_39.wav",
+  "dur": 3.623628117913832,
+  "cer": 0.0,
+  "hyp": "Stell dir einen Hammerwerfer vor, er dreht sich und dann lässt er los.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 40,
+  "scene": "bahn",
+  "spoken": "Der Hammer fliegt nicht im Kreis weiter, sondern geradeaus.",
+  "shown": "Der Hammer fliegt nicht im Kreis weiter, sondern geradeaus.",
+  "file": "/home/claude/long/sonne/vo/40.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_40.wav",
+  "dur": 2.98312925170068,
+  "cer": 0.0,
+  "hyp": "Der Hammer fliegt nicht im Kreis weiter, sondern geradeaus.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 41,
+  "scene": "bahn",
+  "spoken": "Genau das passiert mit der Erde. Mit rund dreißig Kilometern pro Sekunde fliegt sie einfach geradeaus in den Weltraum.",
+  "shown": "Genau das passiert mit der Erde. Mit rund 30 Kilometern pro Sekunde fliegt sie einfach geradeaus in den Weltraum.",
+  "file": "/home/claude/long/sonne/vo/41.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_41.wav",
+  "dur": 6.585532879818594,
+  "cer": 0.020202020202020204,
+  "hyp": "Genau das passiert mit der Erde. Mit rund 30 Kilometern pro Sekunde fliegt sie einfach geradeaus in den Weltraum.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 42,
+  "scene": "bahn",
+  "spoken": "Das sind über hunderttausend Kilometer pro Stunde.",
+  "shown": "Das sind über 100'000 Kilometer pro Stunde.",
+  "file": "/home/claude/long/sonne/vo/42.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_42.wav",
+  "dur": 2.428480725623583,
+  "cer": 0.20930232558139536,
+  "hyp": "Das sind über 100.000 Kilometer pro Stunde.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 43,
+  "scene": "bahn",
+  "spoken": "Und alle anderen Planeten machen dasselbe. Jeder fliegt in seine eigene Richtung davon.",
+  "shown": "Und alle anderen Planeten machen dasselbe. Jeder fliegt in seine eigene Richtung davon.",
+  "file": "/home/claude/long/sonne/vo/43.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_43.wav",
+  "dur": 4.446303854875284,
+  "cer": 0.0,
+  "hyp": "und alle anderen Planeten machen dasselbe. Jeder fliegt in seine eigene Richtung davon.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 45,
+  "scene": "bahn",
+  "spoken": "Der Mond aber bleibt bei uns. Er wird von der Erde festgehalten und fliegt einfach mit.",
+  "shown": "Der Mond aber bleibt bei uns. Er wird von der Erde festgehalten und fliegt einfach mit.",
+  "file": "/home/claude/long/sonne/vo/45.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_45.wav",
+  "dur": 4.593877551020408,
+  "cer": 0.0,
+  "hyp": "Der Mond aber bleibt bei uns. Er wird von der Erde festgehalten und fliegt einfach mit.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 46,
+  "scene": "spuer",
+  "spoken": "Spüren würdest du davon übrigens nichts. Kein Ruck, kein Beben.",
+  "shown": "Spüren würdest du davon übrigens nichts. Kein Ruck, kein Beben.",
+  "file": "/home/claude/long/sonne/vo/46.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_46.wav",
+  "dur": 3.337596371882086,
+  "cer": 0.0,
+  "hyp": "Spüren würdest du davon übrigens nichts. Kein Ruck, kein Beben.",
+  "cfg": [
+   0.4,
+   0.5,
+   1.16
+  ]
+ },
+ {
+  "idx": 47,
+  "scene": "spuer",
+  "spoken": "Auch die Tage bleiben gleich lang. Die Erde dreht sich weiter wie bisher.",
+  "shown": "Auch die Tage bleiben gleich lang. Die Erde dreht sich weiter wie bisher.",
+  "file": "/home/claude/long/sonne/vo/47.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_47.wav",
+  "dur": 3.3737414965986394,
+  "cer": 0.0,
+  "hyp": "Auch die Tage bleiben gleich lang. Die Erde dreht sich weiter wie bisher.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 48,
+  "scene": "spuer",
+  "spoken": "Nur dass es nie wieder hell wird.",
+  "shown": "Nur dass es nie wieder hell wird.",
+  "file": "/home/claude/long/sonne/vo/48.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_48.wav",
+  "dur": 1.426031746031746,
+  "cer": 0.0,
+  "hyp": "nur dass es nie wieder hell wird.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 49,
+  "scene": "spuer",
+  "spoken": "Wie lange dauert es eigentlich, bis die Erde einem anderen Stern nahekommt?",
+  "shown": "Wie lange dauert es eigentlich, bis die Erde einem anderen Stern nahekommt?",
+  "file": "/home/claude/long/sonne/vo/49.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_49.wav",
+  "dur": 3.7424489795918365,
+  "cer": 0.0,
+  "hyp": "Wie lange dauert es eigentlich bis die Erde einem anderen Stern nahe kommt?",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 50,
+  "scene": "spuer",
+  "spoken": "Der nächste ist über vier Lichtjahre entfernt. Mit unserem Tempo wären wir zehntausende Jahre unterwegs.",
+  "shown": "Der nächste ist über 4 Lichtjahre entfernt. Mit unserem Tempo wären wir zehntausende Jahre unterwegs.",
+  "file": "/home/claude/long/sonne/vo/50.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_50.wav",
+  "dur": 5.48843537414966,
+  "cer": 0.07954545454545454,
+  "hyp": "Der nächste ist über vier Lichtjahre entfernt. Mit unserem Tempo wären wir 10.000 Jahre unterwegs.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 51,
+  "scene": "spuer",
+  "spoken": "Und selbst dann würden wir wohl einfach an ihm vorbeifliegen.",
+  "shown": "Und selbst dann würden wir wohl einfach an ihm vorbeifliegen.",
+  "file": "/home/claude/long/sonne/vo/51.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_51.wav",
+  "dur": 2.605714285714286,
+  "cer": 0.0,
+  "hyp": "Und selbst dann würden wir wohl einfach an ihm vorbeifliegen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 52,
+  "scene": "woche",
+  "spoken": "Und jetzt kommt die Kälte.",
+  "shown": "Und jetzt kommt die Kälte.",
+  "file": "/home/claude/long/sonne/vo/52.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_52.wav",
+  "dur": 1.2395918367346939,
+  "cer": 0.0,
+  "hyp": "Und jetzt kommt die Kälte",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 53,
+  "scene": "woche",
+  "spoken": "Am Anfang geht es noch langsam. Die Erde hat viel Wärme gespeichert, vor allem in den Ozeanen.",
+  "shown": "Am Anfang geht es noch langsam. Die Erde hat viel Wärme gespeichert, vor allem in den Ozeanen.",
+  "file": "/home/claude/long/sonne/vo/53.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_53.wav",
+  "dur": 4.983038548752835,
+  "cer": 0.0,
+  "hyp": "Am Anfang geht es noch langsam. Die Erde hat viel Wärme gespeichert, vor allem in den Ozeanen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 54,
+  "scene": "woche",
+  "spoken": "Wie eine heiße Tasse Tee, die man in den Kühlschrank stellt. Sie wird nicht sofort kalt.",
+  "shown": "Wie eine heisse Tasse Tee, die man in den Kühlschrank stellt. Sie wird nicht sofort kalt.",
+  "file": "/home/claude/long/sonne/vo/54.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_54.wav",
+  "dur": 4.446848072562358,
+  "cer": 0.0,
+  "hyp": "wie eine heiße Tasse Tee, die man in den Kühlschrank stellt. Sie wird nicht sofort kalt.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 55,
+  "scene": "woche",
+  "spoken": "Aber nach einer Woche liegt die Durchschnittstemperatur auf der Erde schon bei etwa minus achtzehn Grad.",
+  "shown": "Aber nach einer Woche liegt die Durchschnittstemperatur auf der Erde schon bei etwa minus 18 Grad.",
+  "file": "/home/claude/long/sonne/vo/55.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_55.wav",
+  "dur": 4.948253968253968,
+  "cer": 0.10227272727272728,
+  "hyp": "Aber nach einer Woche liegt die Durchschnittstemperatur auf der Erde schon bei etwa -18°C.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 56,
+  "scene": "woche",
+  "spoken": "Schon bei einer totalen Sonnenfinsternis wird es in wenigen Minuten um einige Grad kälter. Jetzt hört das einfach nie mehr auf.",
+  "shown": "Schon bei einer totalen Sonnenfinsternis wird es in wenigen Minuten um einige Grad kälter. Jetzt hört das einfach nie mehr auf.",
+  "file": "/home/claude/long/sonne/vo/56.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_56.wav",
+  "dur": 6.3225396825396825,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 57,
+  "scene": "pflanzen",
+  "spoken": "Für die Pflanzen ist das ein riesiges Problem. Ohne Licht gibt es keine Fotosynthese.",
+  "shown": "Für die Pflanzen ist das ein riesiges Problem. Ohne Licht gibt es keine Fotosynthese.",
+  "file": "/home/claude/long/sonne/vo/57.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_57.wav",
+  "dur": 4.086167800453515,
+  "cer": 0.02857142857142857,
+  "hyp": "Für die Pflanzen ist das ein riesiges Problem. Ohne Licht gibt es keine Photosynthese.",
+  "cfg": [
+   0.35,
+   0.45,
+   1.13
+  ]
+ },
+ {
+  "idx": 58,
+  "scene": "pflanzen",
+  "spoken": "Kleine Pflanzen sterben schon nach wenigen Tagen.",
+  "shown": "Kleine Pflanzen sterben schon nach wenigen Tagen.",
+  "file": "/home/claude/long/sonne/vo/58.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_58.wav",
+  "dur": 2.25859410430839,
+  "cer": 0.0,
+  "hyp": "Kleine Pflanzen sterben schon nach wenigen Tagen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 59,
+  "scene": "pflanzen",
+  "spoken": "Große Bäume haben Zucker gespeichert und könnten länger durchhalten. Doch die Kälte erwischt auch sie.",
+  "shown": "Grosse Bäume haben Zucker gespeichert und könnten länger durchhalten. Doch die Kälte erwischt auch sie.",
+  "file": "/home/claude/long/sonne/vo/59.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_59.wav",
+  "dur": 5.088299319727891,
+  "cer": 0.0,
+  "hyp": "Große Bäume haben Zucker gespeichert und könnten länger durchhalten. Doch die Kälte erwischt auch sie.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 60,
+  "scene": "pflanzen",
+  "spoken": "Und mit den Pflanzen beginnt die Nahrungskette zu zerfallen.",
+  "shown": "Und mit den Pflanzen beginnt die Nahrungskette zu zerfallen.",
+  "file": "/home/claude/long/sonne/vo/60.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_60.wav",
+  "dur": 2.9072562358276643,
+  "cer": 0.0,
+  "hyp": "und mit den Pflanzen beginnt die Nahrungskette zu zerfallen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 61,
+  "scene": "pflanzen",
+  "spoken": "Immerhin: Atmen könnten wir noch lange. Der Sauerstoff in der Luft reicht für viele tausend Jahre.",
+  "shown": "Immerhin: Atmen könnten wir noch lange. Der Sauerstoff in der Luft reicht für viele tausend Jahre.",
+  "file": "/home/claude/long/sonne/vo/61.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_61.wav",
+  "dur": 5.366575963718821,
+  "cer": 0.0,
+  "hyp": "Immerhin atmen könnten wir noch lange. Der Sauerstoff in der Luft reicht für viele tausend Jahre.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 62,
+  "scene": "wetter",
+  "spoken": "Auch das Wetter verändert sich. Es regnet nicht mehr, es schneit nur noch.",
+  "shown": "Auch das Wetter verändert sich. Es regnet nicht mehr, es schneit nur noch.",
+  "file": "/home/claude/long/sonne/vo/62.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_62.wav",
+  "dur": 3.3369160997732425,
+  "cer": 0.0,
+  "hyp": "Auch das Wetter verändert sich. Es regnet nicht mehr, es schneit nur noch.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 63,
+  "scene": "wetter",
+  "spoken": "Und dann hört auch der Schnee auf. Ohne Sonne verdunstet kaum noch Wasser.",
+  "shown": "Und dann hört auch der Schnee auf. Ohne Sonne verdunstet kaum noch Wasser.",
+  "file": "/home/claude/long/sonne/vo/63.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_63.wav",
+  "dur": 3.5096598639455783,
+  "cer": 0.0,
+  "hyp": "und dann hört auch der Schnee auf. Ohne Sonne verdunstet kaum noch Wasser.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 64,
+  "scene": "wetter",
+  "spoken": "Kleine Teiche frieren nach wenigen Tagen zu. Große Seen nach Wochen oder Monaten.",
+  "shown": "Kleine Teiche frieren nach wenigen Tagen zu. Grosse Seen nach Wochen oder Monaten.",
+  "file": "/home/claude/long/sonne/vo/64.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_64.wav",
+  "dur": 4.643628117913832,
+  "cer": 0.0,
+  "hyp": "kleine Teiche frieren nach wenigen Tagen zu. Große Seen nach Wochen oder Monaten.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 65,
+  "scene": "jahr",
+  "spoken": "Ein Jahr nach dem Verschwinden der Sonne.",
+  "shown": "Ein Jahr nach dem Verschwinden der Sonne.",
+  "file": "/home/claude/long/sonne/vo/65.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_65.wav",
+  "dur": 1.8961904761904762,
+  "cer": 0.0,
+  "hyp": "ein Jahr nach dem Verschwinden der Sonne.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 66,
+  "scene": "jahr",
+  "spoken": "Die Durchschnittstemperatur liegt jetzt bei etwa minus dreiundsiebzig Grad.",
+  "shown": "Die Durchschnittstemperatur liegt jetzt bei etwa minus 73 Grad.",
+  "file": "/home/claude/long/sonne/vo/66.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_66.wav",
+  "dur": 3.79297052154195,
+  "cer": 0.13636363636363635,
+  "hyp": "Die Durchschnittstemperatur liegt jetzt bei etwa -73°C.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 67,
+  "scene": "jahr",
+  "spoken": "Das ist kälter als jeder Winter in der Antarktis.",
+  "shown": "Das ist kälter als jeder Winter in der Antarktis.",
+  "file": "/home/claude/long/sonne/vo/67.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_67.wav",
+  "dur": 2.587800453514739,
+  "cer": 0.0,
+  "hyp": "Das ist kälter als jeder Winter in der Antarktis.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 68,
+  "scene": "ozean",
+  "spoken": "Die Ozeane sind jetzt von einer dicken Eisschicht bedeckt.",
+  "shown": "Die Ozeane sind jetzt von einer dicken Eisschicht bedeckt.",
+  "file": "/home/claude/long/sonne/vo/68.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_68.wav",
+  "dur": 2.9044444444444446,
+  "cer": 0.0,
+  "hyp": "Die Ozeane sind jetzt von einer dicken Eisschicht bedeckt.",
+  "cfg": [
+   0.5,
+   0.65,
+   1.1
+  ]
+ },
+ {
+  "idx": 69,
+  "scene": "ozean",
+  "spoken": "Aber genau dieses Eis schützt das Wasser darunter. Es wirkt wie eine Decke.",
+  "shown": "Aber genau dieses Eis schützt das Wasser darunter. Es wirkt wie eine Decke.",
+  "file": "/home/claude/long/sonne/vo/69.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_69.wav",
+  "dur": 3.772879818594104,
+  "cer": 0.0,
+  "hyp": "Aber genau dieses Eis schützt das Wasser darunter. Es wirkt wie eine Decke.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 70,
+  "scene": "ozean",
+  "spoken": "Darum bleibt das Meer in der Tiefe noch sehr lange flüssig.",
+  "shown": "Darum bleibt das Meer in der Tiefe noch sehr lange flüssig.",
+  "file": "/home/claude/long/sonne/vo/70.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_70.wav",
+  "dur": 2.5755555555555554,
+  "cer": 0.0,
+  "hyp": "Darum bleibt das Meer in der Tiefe noch sehr lange flüssig",
+  "cfg": [
+   0.4,
+   0.5,
+   1.16
+  ]
+ },
+ {
+  "idx": 71,
+  "scene": "ozean",
+  "spoken": "Und dort unten gibt es Leben, das die Sonne gar nicht braucht.",
+  "shown": "Und dort unten gibt es Leben, das die Sonne gar nicht braucht.",
+  "file": "/home/claude/long/sonne/vo/71.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_71.wav",
+  "dur": 3.0424943310657597,
+  "cer": 0.0,
+  "hyp": "und dort unten gibt es Leben, das die Sonne gar nicht braucht.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 72,
+  "scene": "ozean",
+  "spoken": "An heißen Quellen am Meeresboden leben Bakterien, Würmer und Krebse von der Wärme und den Stoffen aus dem Erdinneren.",
+  "shown": "An heissen Quellen am Meeresboden leben Bakterien, Würmer und Krebse von der Wärme und den Stoffen aus dem Erdinneren.",
+  "file": "/home/claude/long/sonne/vo/72.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_72.wav",
+  "dur": 6.4940589569161,
+  "cer": 0.030612244897959183,
+  "hyp": "An heißen Quellen am Meeresboden leben Bakterien, Warmer und Krebse von der Wärme und den Storfen aus dem Erinneren.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 73,
+  "scene": "ozean",
+  "spoken": "Für sie würde sich fast nichts ändern.",
+  "shown": "Für sie würde sich fast nichts ändern.",
+  "file": "/home/claude/long/sonne/vo/73.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_73.wav",
+  "dur": 1.8184126984126985,
+  "cer": 0.0,
+  "hyp": "Für sie würde sich fast nichts ändern.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 74,
+  "scene": "menschen",
+  "spoken": "Und wir Menschen?",
+  "shown": "Und wir Menschen?",
+  "file": "/home/claude/long/sonne/vo/74.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_74.wav",
+  "dur": 0.8545124716553288,
+  "cer": 0.0,
+  "hyp": "und wir Menschen.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 75,
+  "scene": "menschen",
+  "spoken": "Überleben wäre extrem schwer, aber nicht ganz unmöglich.",
+  "shown": "Überleben wäre extrem schwer, aber nicht ganz unmöglich.",
+  "file": "/home/claude/long/sonne/vo/75.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_75.wav",
+  "dur": 3.2881179138321994,
+  "cer": 0.0,
+  "hyp": "überleben wäre extrem schwer, aber nicht ganz unmöglich.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 76,
+  "scene": "menschen",
+  "spoken": "Zum Beispiel an Orten mit viel Erdwärme, wie in Island.",
+  "shown": "Zum Beispiel an Orten mit viel Erdwärme, wie in Island.",
+  "file": "/home/claude/long/sonne/vo/76.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_76.wav",
+  "dur": 3.24421768707483,
+  "cer": 0.0,
+  "hyp": "zum Beispiel an Orten mit viel Erdwärme wie in Island.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 77,
+  "scene": "menschen",
+  "spoken": "Oder in Bunkern mit Atomstrom, in denen Pflanzen unter künstlichem Licht wachsen.",
+  "shown": "Oder in Bunkern mit Atomstrom, in denen Pflanzen unter künstlichem Licht wachsen.",
+  "file": "/home/claude/long/sonne/vo/77.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_77.wav",
+  "dur": 4.337823129251701,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 78,
+  "scene": "menschen",
+  "spoken": "Ein Leben in ewiger Nacht. Für wenige Menschen, und für lange Zeit.",
+  "shown": "Ein Leben in ewiger Nacht. Für wenige Menschen, und für lange Zeit.",
+  "file": "/home/claude/long/sonne/vo/78.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_78.wav",
+  "dur": 3.5955555555555554,
+  "cer": 0.0,
+  "hyp": "Ein Leben in ewiger Nacht für wenige Menschen und für lange Zeit.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 79,
+  "scene": "ferne",
+  "spoken": "Und in der fernen Zukunft?",
+  "shown": "Und in der fernen Zukunft?",
+  "file": "/home/claude/long/sonne/vo/79.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_79.wav",
+  "dur": 1.400907029478458,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 80,
+  "scene": "ferne",
+  "spoken": "Über Millionen von Jahren kühlt die Erde immer weiter ab.",
+  "shown": "Über Millionen von Jahren kühlt die Erde immer weiter ab.",
+  "file": "/home/claude/long/sonne/vo/80.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_80.wav",
+  "dur": 2.934104308390023,
+  "cer": 0.0,
+  "hyp": "Über Millionen von Jahren kühlt die Erde immer weiter ab.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 81,
+  "scene": "ferne",
+  "spoken": "Irgendwann wird es so kalt, dass selbst die Luft gefriert.",
+  "shown": "Irgendwann wird es so kalt, dass selbst die Luft gefriert.",
+  "file": "/home/claude/long/sonne/vo/81.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_81.wav",
+  "dur": 2.71265306122449,
+  "cer": 0.0425531914893617,
+  "hyp": "Irgendwann wird es so kalt, dass selbst die Luft gefried",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 82,
+  "scene": "ferne",
+  "spoken": "Sauerstoff und Stickstoff fallen als Schnee auf das Eis.",
+  "shown": "Sauerstoff und Stickstoff fallen als Schnee auf das Eis.",
+  "file": "/home/claude/long/sonne/vo/82.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_82.wav",
+  "dur": 3.172471655328798,
+  "cer": 0.0,
+  "hyp": "Sauerstoff und Stickstoff fallen als Schnee auf das Eis.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 83,
+  "scene": "ferne",
+  "spoken": "Am Ende pendelt sich die Oberfläche bei etwa minus zweihundertvierzig Grad ein.",
+  "shown": "Am Ende pendelt sich die Oberfläche bei etwa minus 240 Grad ein.",
+  "file": "/home/claude/long/sonne/vo/83.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_83.wav",
+  "dur": 4.31015873015873,
+  "cer": 0.07462686567164178,
+  "hyp": "Am Ende pendelt sich die Oberfläche bei etwa -240 Grad ein.",
+  "cfg": [
+   0.4,
+   0.5,
+   1.16
+  ]
+ },
+ {
+  "idx": 84,
+  "scene": "ferne",
+  "spoken": "Wärmer wird es nicht, weil die Erde von innen noch ein wenig heizt.",
+  "shown": "Wärmer wird es nicht, weil die Erde von innen noch ein wenig heizt.",
+  "file": "/home/claude/long/sonne/vo/84.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_84.wav",
+  "dur": 3.1751020408163266,
+  "cer": 0.0,
+  "hyp": "Wärmer wird es nicht, weil die Erde von innen noch ein wenig heizt",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 85,
+  "scene": "ferne",
+  "spoken": "Denn tief in ihrem Inneren ist die Erde noch rund fünftausend Grad heiß. Fast so heiß wie die Oberfläche der Sonne.",
+  "shown": "Denn tief in ihrem Inneren ist die Erde noch rund 5000 Grad heiss. Fast so heiss wie die Oberfläche der Sonne.",
+  "file": "/home/claude/long/sonne/vo/85.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_85.wav",
+  "dur": 5.838140589569161,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 86,
+  "scene": "ferne",
+  "spoken": "Die Erde ist dann ein gefrorener, dunkler Planet. Allein im Weltall.",
+  "shown": "Die Erde ist dann ein gefrorener, dunkler Planet. Allein im Weltall.",
+  "file": "/home/claude/long/sonne/vo/86.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_86.wav",
+  "dur": 3.9235374149659865,
+  "cer": 0.01818181818181818,
+  "hyp": "Die Erde ist dann ein gefrorener, dunkler Planet, allein im Welthall.",
+  "cfg": [
+   0.4,
+   0.5,
+   1.16
+  ]
+ },
+ {
+  "idx": 87,
+  "scene": "ferne",
+  "spoken": "Und damit wäre sie nicht einmal etwas Besonderes.",
+  "shown": "Und damit wäre sie nicht einmal etwas Besonderes.",
+  "file": "/home/claude/long/sonne/vo/87.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_87.wav",
+  "dur": 2.3669387755102043,
+  "cer": 0.0,
+  "hyp": "und damit wäre sie nicht einmal etwas besonderes.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 88,
+  "scene": "ferne",
+  "spoken": "Forscher haben schon viele solcher Planeten ohne Stern entdeckt. Man nennt sie Einzelgänger-Planeten.",
+  "shown": "Forscher haben schon viele solcher Planeten ohne Stern entdeckt. Man nennt sie Einzelgänger-Planeten.",
+  "file": "/home/claude/long/sonne/vo/88.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_88.wav",
+  "dur": 5.3375510204081635,
+  "cer": 0.0,
+  "hyp": "Forscher haben schon viele solcher Planeten ohne Stern entdeckt. Man nennt sie Einzelgängerplaneten.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ },
+ {
+  "idx": 89,
+  "scene": "ferne",
+  "spoken": "Allein in unserer Milchstraße könnte es Milliarden davon geben.",
+  "shown": "Allein in unserer Milchstrasse könnte es Milliarden davon geben.",
+  "file": "/home/claude/long/sonne/vo/89.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_89.wav",
+  "dur": 3.4299319727891158,
+  "cer": 0.0,
+  "hyp": "Allein in unserer Milchstraße könnte es Milliarden davon geben.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 90,
+  "scene": "fazit",
+  "spoken": "Die gute Nachricht: Die Sonne kann gar nicht einfach so verschwinden.",
+  "shown": "Die gute Nachricht: Die Sonne kann gar nicht einfach so verschwinden.",
+  "file": "/home/claude/long/sonne/vo/90.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_90.wav",
+  "dur": 3.216190476190476,
+  "cer": 0.0,
+  "hyp": "Die gute Nachricht, die Sonne kann gar nicht einfach so verschwinden.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 91,
+  "scene": "fazit",
+  "spoken": "Ihre gewaltige Masse kann sich nicht in Luft auflösen.",
+  "shown": "Ihre gewaltige Masse kann sich nicht in Luft auflösen.",
+  "file": "/home/claude/long/sonne/vo/91.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_91.wav",
+  "dur": 2.59156462585034,
+  "cer": 0.0,
+  "hyp": "Ihre gewaltige Masse kann sich nicht in Luft auflösen",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 92,
+  "scene": "fazit",
+  "spoken": "Sie wird noch rund fünf Milliarden Jahre leuchten, bevor sie sich zum Roten Riesen aufbläht.",
+  "shown": "Sie wird noch rund fünf Milliarden Jahre leuchten, bevor sie sich zum Roten Riesen aufbläht.",
+  "file": "/home/claude/long/sonne/vo/92.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_92.wav",
+  "dur": 4.652018140589569,
+  "cer": 0.0,
+  "hyp": "Sie wird noch rund 5 Milliarden Jahre leuchten, bevor sie sich zum roten Riesen aufbläht.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 93,
+  "scene": "fazit",
+  "spoken": "Bis dahin wärmt sie uns jeden Tag. Aus hundertfünfzig Millionen Kilometern Entfernung.",
+  "shown": "Bis dahin wärmt sie uns jeden Tag. Aus 150 Millionen Kilometern Entfernung.",
+  "file": "/home/claude/long/sonne/vo/93.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_93.wav",
+  "dur": 4.284671201814059,
+  "cer": 0.0410958904109589,
+  "hyp": "Bis dahin wärmt sie uns jeden Tag aus 150 Millionen Kilometern Entfernung.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 94,
+  "scene": "fazit",
+  "spoken": "Ohne sie gäbe es keine Pflanzen, kein Wetter, keinen Tag. Und auch dich nicht.",
+  "shown": "Ohne sie gäbe es keine Pflanzen, kein Wetter, keinen Tag. Und auch dich nicht.",
+  "file": "/home/claude/long/sonne/vo/94.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_94.wav",
+  "dur": 4.384943310657596,
+  "cer": 0.0,
+  "hyp": "",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 95,
+  "scene": "fazit",
+  "spoken": "Also, wenn du das nächste Mal in den Himmel schaust: Sei ein bisschen dankbar.",
+  "shown": "Also, wenn du das nächste Mal in den Himmel schaust: Sei ein bisschen dankbar.",
+  "file": "/home/claude/long/sonne/vo/95.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_95.wav",
+  "dur": 3.6481179138321997,
+  "cer": 0.0,
+  "hyp": "Also wenn du das nächste Mal in den Himmel schaust, sei ein bisschen dankbar.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 96,
+  "scene": "fazit",
+  "spoken": "Was würdest du in den letzten acht Minuten machen? Schreib es in die Kommentare.",
+  "shown": "Was würdest du in den letzten 8 Minuten machen? Schreib es in die Kommentare.",
+  "file": "/home/claude/long/sonne/vo/96.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_96.wav",
+  "dur": 3.5529251700680273,
+  "cer": 0.0,
+  "hyp": "Was würdest du in den letzten 8 Minuten machen? Schreib es in die Kommentare.",
+  "cfg": [
+   0.45,
+   0.6,
+   1.13
+  ]
+ },
+ {
+  "idx": 97,
+  "scene": "ende",
+  "spoken": "Und wenn du wissen willst, wie groß die größten Sterne wirklich sind, schau dir dieses Video an.",
+  "shown": "Und wenn du wissen willst, wie gross die grössten Sterne wirklich sind, schau dir dieses Video an.",
+  "file": "/home/claude/long/sonne/vo/97.wav",
+  "raw": "/home/claude/long/sonne/vo/raw_97.wav",
+  "dur": 5.048344671201814,
+  "cer": 0.0,
+  "hyp": "Und wenn du wissen willst, wie groß die größten Sterne wirklich sind, schau dir dieses Video an.",
+  "cfg": [
+   0.55,
+   0.7,
+   1.13
+  ]
+ }
+]

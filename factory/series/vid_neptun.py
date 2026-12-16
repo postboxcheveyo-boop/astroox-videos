@@ -111,3 +111,6 @@ def sfx(V, fx):
     fx.buzzer(V.wt("eye", 0, "nicht"), 0.06)
     fx.whoosh(V.wt("triton", 0, "falsche") - 0.2, 0.8, 0.35, rev=True)
     for k in range(10): fx.ding(V.wt("diamonds", 0, "Diamanten") - 0.2 + k * 0.18, 2400 + 300 * (k % 4), 0.05, 0.5)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "neptun")

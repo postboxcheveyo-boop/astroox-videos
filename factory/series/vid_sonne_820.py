@@ -88,3 +88,6 @@ def sfx(V, fx):
     story_sfx(V, fx); fx.drone(0.3, 5.0, 41, 0.09)
     for k in range(10): fx.tick(V.lt("licht") + k * 0.5, 0.05)
     fx.impact(V.wt("dunkel", 0, "Licht"), 0.7)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sonne-820")

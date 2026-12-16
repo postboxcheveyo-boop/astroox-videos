@@ -166,10 +166,28 @@ PAUSES = {
     "Vom Neutronenstern, so gross wie eine Stadt, bis zum Riesen hinter der Saturnbahn.": 1.5,
 }
 
+
+def _oxi(scene, text, shown=None):
+    """Oxi's interjection as the last line of a scene (keeps the line numbers the scenes use)"""
+    i = max(j for j, l in enumerate(LINES) if l[0] == scene)
+    LINES.insert(i + 1, (scene, text, shown, "oxi"))
+_oxi('neutron', 'So klein und so schwer? Ein echtes Mini-Monster!')
+_oxi('zwerge', 'Proxima ist ja ein richtiger Winzling!')
+_oxi('leiter1', 'Ein Planet um Pollux? Den will ich besuchen!')
+_oxi('antares', 'Unsere Sonne ist jetzt nur noch ein Krümel!')
+_oxi('dimming', 'Huch! Hat da jemand das Licht gedimmt?')
+_oxi('uyscuti', 'Geschrumpft? Hoppla!')
+_oxi('vycma', 'Sechs Stunden für eine Runde? Mir wird schwindlig!')
+_oxi('stephenson', 'Nicht mal ein Pixel? Arme Sonne!')
+_oxi('duenn', 'Ein Riese aus fast nichts? Wie Zuckerwatte!')
+_oxi('explosion', 'Ich bin aus Sternenstaub? Darum funkle ich so!')
+_oxi('fazit', 'Ich bleib bei unserer Sonne!')
+
+
 def shown(spoken, sh):
     return sh if sh is not None else spoken.replace("ß", "ss")
 
 
 if __name__ == "__main__":
-    w = sum(len(shown(s, h).split()) for _, s, h in LINES)
+    w = sum(len(shown(s, h).split()) for _, s, h, *_ in LINES)
     print(len(LINES), "lines", w, "words", "≈", round(w / 2.85 / 60, 1), "min speech")

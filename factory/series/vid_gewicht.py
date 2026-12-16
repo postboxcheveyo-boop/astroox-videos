@@ -46,3 +46,6 @@ def sfx(V, fx):
     story_sfx(V, fx)
     for key, w in (("hook", "177"), ("earth", "70"), ("moon", "12"), ("mars", "27"), ("jupiter", "177")): fx.ding(V.wt(key, 0, w) + 0.3, 1568, 0.09)
     fx.boing(V.lt("moon", 1), 0.12)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "gewicht")

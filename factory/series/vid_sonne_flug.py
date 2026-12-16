@@ -87,3 +87,6 @@ DRAW = dict(hook=hook, hammer=hammer, mond=mond, proxima=proxima, rogue=rogue, e
 def sfx(V, fx):
     story_sfx(V, fx); fx.drone(0.3, 5.0, 43, 0.08)
     fx.whoosh(1.5, 1.2, 0.2); fx.whoosh(V.wt("hammer", 0, "los"), 1.0, 0.2)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sonne-flug")

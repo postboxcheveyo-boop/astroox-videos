@@ -61,3 +61,6 @@ def end(V, im, d, t, sc):
 
 DRAW = dict(hook=hook, air=air, point=point, calm=calm, sirius=sirius, end=end)
 def sfx(V, fx): story_sfx(V, fx); fx.chime(0.4, (2093, 2637, 3136), 0.06, 0.05)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "funkeln")

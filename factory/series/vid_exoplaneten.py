@@ -115,3 +115,6 @@ def sfx(V, fx):
     for i in range(7): fx.pop(V.wt("trappist", 0, "sieben") - 0.3 + i * 0.12, 700 + i * 90, 0.12)
     fx.whistle_down(V.wt("dark", 0, "Kohle"), 0.8, 0.05)
     fx.chime(V.wt("every", 0, "Planeten"), (1319, 1568, 2093, 2637), 0.07, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "exoplaneten")
