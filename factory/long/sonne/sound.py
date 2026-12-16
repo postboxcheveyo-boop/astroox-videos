@@ -183,7 +183,7 @@ qz = np.ones(N, np.float32)
 for a, b in quiet:
     ia, ib = int(a * SR), int(b * SR); qz[ia:ib] = 0.12
 qz = np.convolve(qz, np.ones(int(0.8 * SR), np.float32) / int(0.8 * SR), "same")
-fade_in = np.minimum(1, T(N / SR) / 1.5)[:N]; fade_out = np.clip((TOT - T(N / SR)[:N]) / 3.0, 0, 1)
+_tt = np.arange(N, dtype=np.float32) / SR; fade_in = np.minimum(1, _tt / 1.5); fade_out = np.clip((TOT - _tt) / 3.0, 0, 1)
 mL = (musL * duck * qz * 1.0 + (fx + fxwL) * (1 - 0.35 * np.clip(env * 4, 0, 1)) + vo + vwet) * fade_in * fade_out
 mR = (musR * duck * qz * 1.0 + (fxR + fxwR) * (1 - 0.35 * np.clip(env * 4, 0, 1)) + vo + vwet) * fade_in * fade_out
 mix = np.stack([mL, mR], 1)
