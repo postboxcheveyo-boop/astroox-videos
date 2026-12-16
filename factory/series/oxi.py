@@ -44,3 +44,26 @@ def oxi(im, V, t, x=880, y=1000, s=0.72, pose=None, face=None, flip=False, enter
     ap, af = _auto(V, t)
     k = min(1.0, max(0.0, t / enter)) if enter else 1.0            # slide in at the start
     return draw_on(im, x + (1 - k) * 400, y, s, pose or ap, face or af, t, flip, alpha=1.0)
+
+
+# ---- per-scene placement from oxi_layout.json (made by oxi_place.py, checked by eye) ----
+import json as _json, os as _os
+_LAY = None
+def _layout():
+    global _LAY
+    if _LAY is None:
+        p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "oxi_layout.json")
+        _LAY = _json.load(open(p)) if _os.path.exists(p) else {}
+    return _LAY
+
+def oxi_scene(im, V, t, name, default=(880, 1000, 0.6, True), glide=0.35):
+    """Oxi at the spot stored for the current scene; glides from the previous scene's spot."""
+    lay = _layout().get(name, {})
+    sc = V.at(t); i = V.scenes.index(sc)
+    x, y, s, flip = lay.get(sc["key"], default)
+    lt = t - sc["start"]
+    if i > 0 and lt < glide:
+        px, py, ps, _ = lay.get(V.scenes[i - 1]["key"], default)
+        k = lt / glide; k = k * k * (3 - 2 * k)
+        x, y, s = px + (x - px) * k, py + (y - py) * k, ps + (s - ps) * k
+    return oxi(im, V, t, x=x, y=y, s=s, flip=flip, enter=0.4 if i == 0 else 0)

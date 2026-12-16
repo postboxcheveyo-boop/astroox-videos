@@ -91,4 +91,4 @@ def sfx(V, fx):
 
 from oxi import oxi
 def post(V, im, t, i):
-    return oxi(im, V, t, x=860, y=1020, s=0.55)
+    return oxi(im, V, t, x=860, y=1020, s=0.55)  # factory example; planned videos use oxi_scene()

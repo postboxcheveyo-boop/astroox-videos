@@ -10,3 +10,5 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - Credits: Umstellung hat Vorrang vor neuen Fabrik-Videos (ca. 75–80k von 100k Credits im ersten Monat).
 
 - NEU (16.12.): Erzähler Helmut + Oxi-Zwischenrufe (Tibble Tink). Bei der Umstellung pro Short 1–3 Oxi-Zeilen ergänzen, bei langen Videos etwa jede Minute eine. Vor dem Start der Umstellung dem Nutzer 1–2 umgestellte Beispiele zur Freigabe zeigen.
+
+- Oxi-Positionen für alle 49 geplanten Shorts sind vorbereitet: factory/series/oxi_layout.json (pro Szene x, y, Grösse, Blickrichtung). Einbau im Video: `def post(V, im, t, i): return oxi_scene(im, V, t, "<name>")`. Szenen mit wenig Platz (sonne size, webb gold, schwarz forest/bright, teeloeffel size, supernova fuel) beim Umstellen nochmals von Auge prüfen.
