@@ -101,3 +101,6 @@ def sfx(V, fx):
     fx.buzzer(V.wt("limit", 0, "Nichts"), 0.06)
     fx.chime(V.wt("diamond", 0, "Diamanten"), (2093, 2637, 3136, 4186), 0.06, 0.08)
     fx.impact(V.wt("year", 0, "Billionen"), 0.3)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "licht")

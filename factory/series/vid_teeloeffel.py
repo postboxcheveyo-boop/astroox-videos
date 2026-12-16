@@ -115,3 +115,6 @@ def sfx(V, fx):
     fx.whoosh(V.wt("spin", 0, "700") - 0.4, 0.7, 0.25)
     tsp = V.lt("end", 0, end=True)
     fx.ding(tsp + 0.4, 1319, 0.18, 0.8); fx.ding(tsp + 0.52, 1760, 0.18, 0.8)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "teeloeffel")

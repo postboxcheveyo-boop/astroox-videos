@@ -109,3 +109,6 @@ def sfx(V, fx):
     fx.whoosh(V.wt("wave", 0, "Tsunamis"), 1.5, 0.2)
     fx.buzzer(V.wt("species", 0, "Viertel"), 0.05)
     fx.chime(V.wt("birds", 0, "Vögel"), (1568, 2093, 2637, 3136), 0.07, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "dino-asteroid")

@@ -102,3 +102,6 @@ def sfx(V, fx):
     fx.chime(V.wt("record", 0, "Schallplatte"), (1047, 1319, 1568), 0.1, 0.08)
     fx.drone(V.lt("none"), 2.5, 60, 0.04)
     fx.chime(V.wt("billions", 0, "Milliarden"), (1568, 2093, 2637, 3136), 0.07, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "leben-im-all")

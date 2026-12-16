@@ -98,3 +98,6 @@ def sfx(V, fx):
     for k in range(3): fx.beep(V.lt("delay") + 0.4 + k * 1.1, 1500, 0.06, 0.04)
     fx.whistle_down(V.wt("slow", 0, "langsam"), 1.0, 0.04)
     fx.chime(V.wt("song", 0, "Geburtstagslied"), (1047, 1319, 1568, 2093), 0.12, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "marsrover")

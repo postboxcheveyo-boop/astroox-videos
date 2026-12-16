@@ -96,3 +96,6 @@ def sfx(V, fx):
     fx.ding(V.wt("mountain", 0, "winziges"), 1760, 0.1)
     for k in range(6): fx.tick(V.lt("time") + 0.3 + k * 0.5, 0.04)
     fx.pop(V.wt("weak", 0, "hebt"), 1200, 0.2)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "schwerkraft")
