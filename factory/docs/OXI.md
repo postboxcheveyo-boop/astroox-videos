@@ -16,3 +16,9 @@ Gilt nur für NEUE Videos. Bereits geplante oder erstellte Videos bleiben unver�
 - Shorts: 1–3 Oxi-Zeilen pro Video (z. B. nach dem Hook und vor dem Schluss). Lange Videos: etwa alle 45–60 Sekunden eine.
 - Im Skript: `VIDEOS["name"] = [(key, gesprochen, angezeigt), (key, gesprochen, angezeigt, "oxi"), ...]`.
 - Untertitel von Oxi erscheinen automatisch in einer orangen Box mit dunkler Schrift; Oxi wechselt dabei automatisch in eine aufgeregte Pose mit sprechendem Mund. Beim Platzieren darauf achten, dass Oxi die orange Box nicht überdeckt.
+
+## Oxi in den langen Videos (16:9)
+- Der Long-Engine (factory/long/engine.py) zeichnet Oxi automatisch fast die ganze Zeit unten rechts neben den Untertiteln (OXI_HOME), mit sanftem Wechsel zwischen Szenen.
+- Eigene Plätze pro Szene: im scenes.py des Projekts `OXI = {"szene": (x, y, grösse, nach_links_schauen)}`; ganz ausblenden: `NO_OXI = True`.
+- Oxi-Zeilen im script.py: `("szene", "gesprochen", "angezeigt oder None", "oxi")` → orange Untertitel-Box, sprechende Pose.
+- Die bestehenden langen Videos (Schwarzes Loch, Sterne, Sonne) werden bei der Umstellung mit Helmut + Oxi neu vertont; dafür muss make_vo_long.py die Stimmen über ElevenLabs holen (Helmut/Tibble Tink) statt Thorsten – bei der Umstellung umbauen.

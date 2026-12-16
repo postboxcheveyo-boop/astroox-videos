@@ -200,7 +200,8 @@ def build_timeline(proj, gap=0.42, scene_gap=0.85, card=3.3, title=4.6, tail=19.
         else:
             t += gap
         words = word_timing(m)
-        L = dict(idx=idx, file=m["file"], shown=m["shown"], t0=t, t1=t + m["dur"], dur=m["dur"], words=words)
+        spk = S.LINES[idx][3] if len(S.LINES[idx]) > 3 else m.get("speaker", "helmut")
+        L = dict(idx=idx, file=m["file"], shown=m["shown"], t0=t, t1=t + m["dur"], dur=m["dur"], words=words, speaker=spk)
         cur["lines"].append(L); lines.append(L)
         t += m["dur"] + extra.get(idx, 0.0)
     cur["end"] = t + tail
@@ -254,7 +255,9 @@ def captions(cv, tl, t, a_scale=1.0):
         rows = [rows[0][:-2], rows[0][-2:] + rows[1]]
     lh = 62; top = 1000 - len(rows) * lh
     maxr = max(sum(x[2] for x in r) + sp * (len(r) - 1) for r in rows)
-    cv.rrect(W / 2 - maxr / 2 - 30, top - 14, W / 2 + maxr / 2 + 30, top + len(rows) * lh + 10, 20, fill=(0.02, 0.02, 0.05), a=0.7 * k)
+    oxi_line = cur.get("speaker") == "oxi"          # Oxi's interjections: orange box, dark text
+    cv.rrect(W / 2 - maxr / 2 - 30, top - 14, W / 2 + maxr / 2 + 30, top + len(rows) * lh + 10, 20,
+             fill=ORANGE if oxi_line else (0.02, 0.02, 0.05), a=(0.95 if oxi_line else 0.7) * k)
     lt = t - cur["t0"]; active = -1
     for wi, (w, a, b) in enumerate(words):
         if lt >= a - 0.03: active = wi
@@ -262,7 +265,38 @@ def captions(cv, tl, t, a_scale=1.0):
         rw = sum(x[2] for x in r) + sp * (len(r) - 1); x = W / 2 - rw / 2; y = top + ri * lh + lh / 2 - 2
         for wi, w, wl in r:
             col = GOLD if wi == active else WHITE
-            cv.text(w, x, y, size, "xb", col, k * (1.0 if wi <= active else 0.62), anchor="l", shadow=0.5); x += wl + sp
+            if oxi_line: col = (0.04, 0.06, 0.15)
+            cv.text(w, x, y, size, "xb", col, k * (1.0 if wi <= active else 0.62), anchor="l", shadow=0 if oxi_line else 0.5); x += wl + sp
+
+# ------------------------------------------------------------------ Oxi (mascot) in the long videos
+OXI_HOME = (1795, 835, 0.5, True)    # bottom right, beside the captions, facing the picture
+def oxi_overlay(cv, tl, t, mod):
+    """Oxi is on screen almost all the time. Per-scene spots: mod.OXI = {scene: (x, y, s, flip)}."""
+    if getattr(mod, "NO_OXI", False): return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mascot as M
+    segs = tl["segs"]
+    cur = max((s for s in segs if s["start"] <= t), key=lambda s: s["start"], default=segs[0])
+    spots = getattr(mod, "OXI", {})
+    x, y, sc, flip = spots.get(cur["scene"], OXI_HOME)
+    i = segs.index(cur); lt = t - cur["start"]
+    if i > 0 and lt < 0.5:                               # glide from the previous spot
+        px, py, ps, _ = spots.get(segs[i - 1]["scene"], OXI_HOME); k = eio(lt / 0.5)
+        x, y, sc = lerp(px, x, k), lerp(py, y, k), lerp(ps, sc, k)
+    pose, face = ("float", "happy") if int(t / 7) % 2 else ("idle", "happy")
+    for L in tl["lines"]:
+        if L["t0"] - 0.1 <= t < L["t1"] + 0.2:
+            if L.get("speaker") == "oxi":
+                pose, face = ("shock" if int(L["t0"] * 10) % 2 else "wave"), ("wow" if int(t * 7) % 2 else "grin")
+            elif t < L["t0"] + 1.0 and L["idx"] % 3 == 0:
+                pose, face = "point", ("think" if L["idx"] % 2 else "happy")
+            break
+    if cur["scene"] == "__title": pose, face = "wave", "grin"
+    k = eio(t / 0.6)
+    if k <= 0.01: return
+    cv.c.save(); cv.c.push_group()
+    M.draw(cv.c, x + (1 - k) * 300, y, sc, pose, face, t, flip=flip)
+    cv.c.pop_group_to_source(); cv.c.paint_with_alpha(k); cv.c.restore()
 
 def chapter_label(cv, tl, t):
     ch = [c for c in tl["chapters"] if c["start"] <= t]
@@ -302,6 +336,7 @@ def frame(mod, tl, t):
         img = cv2.addWeighted(prev, 1 - k, img, k, 0)
     vignette(img)
     cv = Canvas(img)
+    oxi_overlay(cv, tl, t, mod)
     captions(cv, tl, t)
     chapter_label(cv, tl, t)
     if hasattr(mod, "overlay"): mod.overlay(cv, tl, t)

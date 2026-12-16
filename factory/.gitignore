@@ -5,3 +5,6 @@ series/*/
 long/*/vo/
 long/*/*.mp4
 long/*/*.wav
+bh/*.png
+bh/bhmap
+bh/maps/

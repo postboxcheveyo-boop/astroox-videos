@@ -104,7 +104,11 @@ def sgra_s(): return surf("ring_sgra", lambda: _ring(9, 2.2, (0.2, 1.9, 3.6)))
 _sky = None
 def sky():
     global _sky
-    if _sky is None: _sky = cv2.imread("/home/claude/fx/long/bh/sky_8192.png")   # BGR
+    if _sky is None:
+        fn = "/home/claude/fx/long/bh/sky_8192.png"
+        if not os.path.exists(fn):                    # fresh session: build the star texture once
+            sys.path.insert(0, "/home/claude/fx/long/bh"); import bhrender; bhrender.sky_texture()
+        _sky = cv2.imread(fn)   # BGR
     return _sky
 _bgc = {}
 def space_bg(t, region=0, drift=(6, 2), dim=1.0, tint=None):
