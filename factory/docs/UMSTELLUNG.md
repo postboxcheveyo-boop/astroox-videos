@@ -8,3 +8,5 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - NICHT ersetzen: bereits gepostete Venus (14.12.), Mars (15.12.), Schwarze Löcher (16.12.).
 - Reihenfolge chronologisch; alte Datei erst ersetzen, wenn die neue alle Prüfungen bestanden hat.
 - Credits: Umstellung hat Vorrang vor neuen Fabrik-Videos (ca. 75–80k von 100k Credits im ersten Monat).
+
+- NEU (16.12.): Erzähler Helmut + Oxi-Zwischenrufe (Tibble Tink). Bei der Umstellung pro Short 1–3 Oxi-Zeilen ergänzen, bei langen Videos etwa jede Minute eine. Vor dem Start der Umstellung dem Nutzer 1–2 umgestellte Beispiele zur Freigabe zeigen.

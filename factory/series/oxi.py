@@ -2,7 +2,7 @@
     from oxi import oxi
     im = oxi(im, V, t)                 # automatic pose from the current scene/line, default spot
     im = oxi(im, V, t, x=200, y=1000, s=0.7, pose="point", face="think", flip=True)
-Pose logic (auto): hook -> shock/wow for 1.2 s, then idle; 'end' scene -> wave/grin;
+Pose logic (auto): while Oxi speaks (line speaker "oxi") -> excited pose, talking mouth; hook -> shock/wow for 1.2 s, then idle; 'end' scene -> wave/grin;
 first 1.0 s of every other line -> point (alternating think/happy), otherwise idle/float.
 Never place him over the captions (y 1250-1450)."""
 import sys, math
@@ -15,6 +15,9 @@ BOX = 560   # drawing box in px at s=1 (figure is ~450 px tall)
 
 def _auto(V, t):
     sc = V.at(t); key = sc["key"]; lt = t - sc["start"]
+    for L in sc["lines"]:                      # Oxi speaks: excited pose, mouth flaps (wow/grin) at ~7 Hz
+        if L.get("speaker") == "oxi" and L["t0"] - 0.1 <= t < L["t1"] + 0.2:
+            return ("shock" if (L["t0"] * 10) % 2 < 1 else "wave"), ("wow" if int(t * 7) % 2 else "grin")
     if key == "hook":
         return ("shock", "wow") if lt < 1.2 else ("idle", "happy")
     if key == "end":

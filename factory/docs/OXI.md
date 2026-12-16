@@ -8,3 +8,11 @@ Gilt nur für NEUE Videos. Bereits geplante oder erstellte Videos bleiben unver�
 - Pose passend zum Satz: Hook = shock/wow, Erklärung = point/think, Vergleich = point, Überraschung = wow, Abschluss/Frage = wave/grin, sonst idle/float.
 - Übergänge zwischen Posen weich (etwa 0.2 s). Wippen und Blinzeln laufen immer weiter.
 - Er lenkt nicht von den Fakten ab: keine Bewegung direkt über Zahlen oder Untertiteln.
+
+## Oxi spricht (Entscheid des Nutzers 16.12.2026)
+- Helmut (ElevenLabs JiW03c2Gt43XNUQAumRP) bleibt der Erzähler. Oxi wirft kurze Sätze dazwischen.
+- Oxis Stimme: ElevenLabs «Tibble Tink – Quirky & Zippy», voice_id kWMPlWxejKeWQl1yXPc7.
+- Oxi-Zeilen: kurz (2–8 Wörter), Reaktion oder Frage aus Zuschauersicht, z. B. «Waaas? Echt jetzt?!», «Ich will da hin!», «Moment… wie schwer?!». Nie Fakten erklären – das macht Helmut.
+- Shorts: 1–3 Oxi-Zeilen pro Video (z. B. nach dem Hook und vor dem Schluss). Lange Videos: etwa alle 45–60 Sekunden eine.
+- Im Skript: `VIDEOS["name"] = [(key, gesprochen, angezeigt), (key, gesprochen, angezeigt, "oxi"), ...]`.
+- Untertitel von Oxi erscheinen automatisch in einer orangen Box mit dunkler Schrift; Oxi wechselt dabei automatisch in eine aufgeregte Pose mit sprechendem Mund. Beim Platzieren darauf achten, dass Oxi die orange Box nicht überdeckt.

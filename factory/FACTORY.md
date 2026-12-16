@@ -28,12 +28,15 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 
 ## Ablauf eines Shorts
 1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
-   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`; erste Szene `hook`, letzte `end` (Frage an Zuschauer). Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
+   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Frage an Zuschauer). Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
 2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
-3. **Stimmen-Agent**: ElevenLabs-Connector `creative_generate_speech`, voice_id `JiW03c2Gt43XNUQAumRP` (Helmut), generations_count 1, Text = alle gesprochenen Zeilen, getrennt durch Leerzeilen. Vorher `account_get_usage` prüfen: reichen die Credits nicht, stage bleibt «stimme», status «Wartet auf ElevenLabs-Credits», Nutzer informieren. MP3 über die Download-URL (creative_get_flow_run_status) mit curl laden, dann
-   `python vo_split.py <name> take.mp3` → jede Zeile ≤ 8 % CER, sonst nur diese Zeilen einzeln neu erzeugen und `i=datei.mp3` anhängen.
+3. **Stimmen-Agent**: Helmut erzählt, Oxi ruft dazwischen (siehe docs/OXI.md). ElevenLabs-Connector `creative_generate_speech`, model `eleven_v4`, generations_count 1:
+   - Helmut: voice_id `JiW03c2Gt43XNUQAumRP`, Text = alle Helmut-Zeilen, getrennt durch Leerzeilen.
+   - Oxi: voice_id `kWMPlWxejKeWQl1yXPc7` (Tibble Tink), Text = alle Oxi-Zeilen, getrennt durch Leerzeilen.
+   Vorher `account_get_usage` prüfen: reichen die Credits nicht, stage bleibt «stimme», status «Wartet auf ElevenLabs-Credits», Nutzer informieren. MP3s über die Download-URLs (creative_get_flow_run_status) mit curl laden, dann
+   `python vo_split.py <name> helmut.mp3 --oxi oxi.mp3` → Helmut-Zeilen ≤ 8 % CER, Oxi-Zeilen ≤ 15 %, sonst nur diese Zeilen einzeln neu erzeugen und `i=datei.mp3` anhängen.
    Danach `python word_times.py <name> && python mkdur.py <name>`.
-4. **Video-Agent**: `series/vid_<name>.py` schreiben (Vorlagen: `vid_test_oxi.py` mit Oxi, `vid_sonne_820.py`, `vid_venus_tag.py`, Bausteine in kit6.py/kit5.py/sunkit.py). Pro Szene eine Funktion mit klarer Grafik im Bereich y 560–1150; Untertitel liegen bei y 1250–1450. Oxi gemäss OXI.md fast die ganze Zeit im Bild: `def post(V, im, t, i): return oxi(im, V, t, x=..., y=..., s=...)`.
+4. **Video-Agent**: `series/vid_<name>.py` schreiben (Vorlagen: `vid_test_oxi.py` mit Oxi, `vid_test_oxi2.py` mit sprechendem Oxi, `vid_sonne_820.py`, `vid_venus_tag.py`, Bausteine in kit6.py/kit5.py/sunkit.py). Pro Szene eine Funktion mit klarer Grafik im Bereich y 560–1150; Untertitel liegen bei y 1250–1450. Oxi gemäss OXI.md fast die ganze Zeit im Bild: `def post(V, im, t, i): return oxi(im, V, t, x=..., y=..., s=...)`.
    Vorschau: `python prev.py <name> auto` und die Bilder ansehen (Read). Fehler beheben, dann
    `python audio.py <name> && python render_new.py <name> "<name>" && python mixcheck_new.py <name>` (Ziel ≤ 6 % CER).
 5. **Qualitäts-Agent**: 6 Standbilder aus dem fertigen Video (`ffmpeg -ss T -i ... -frames:v 1`) ansehen: Text lesbar, nichts verdeckt, Oxi sichtbar, keine leeren Szenen. Lautheit -14 LUFS. Fakten nochmals gegen Quellen.

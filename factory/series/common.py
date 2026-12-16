@@ -216,7 +216,9 @@ def captions(V, d, t):
     lh = 84; top = 1325 - len(rows) * lh / 2
     kin = eo((t - cur["t0"] + 0.12) / 0.2)
     maxw = max(sum(x[2] for x in r) + sp * (len(r) - 1) for r in rows)
-    d.rounded_rectangle([540 - maxw / 2 - 36, top - 22, 540 + maxw / 2 + 36, top + len(rows) * lh + 14], 32, fill=(10, 4, 12, int(150 * kin)))
+    oxi_line = cur.get("speaker") == "oxi"          # Oxi's interjections: orange speech box
+    d.rounded_rectangle([540 - maxw / 2 - 36, top - 22, 540 + maxw / 2 + 36, top + len(rows) * lh + 14], 32,
+                        fill=(255, 138, 61, int(235 * kin)) if oxi_line else (10, 4, 12, int(150 * kin)))
     lt = t - cur["t0"]; active = -1
     for wi, (w, a, b) in enumerate(words):
         if lt >= a - 0.03: active = wi
@@ -225,7 +227,8 @@ def captions(V, d, t):
         y = top + ri * lh + lh / 2 + (1 - kin) * 20
         for wi, w, wl in r:
             col = GOLD + (255,) if wi == active else (255, 255, 255, int((255 if wi < active else 150) * kin))
-            d.text((x + 3, y + 5), w, font=font, fill=(0, 0, 0, int(160 * kin)), anchor="lm")
+            if oxi_line: col = (11, 15, 38, int(255 * kin)) if wi <= active else (11, 15, 38, int(150 * kin))
+            if not oxi_line: d.text((x + 3, y + 5), w, font=font, fill=(0, 0, 0, int(160 * kin)), anchor="lm")
             d.text((x, y), w, font=font, fill=col, anchor="lm"); x += wl + sp
 
 def draw_hook_common(V, im, d, t, sc, title, sprite_fn, title_col=CREAM, pill_col=ORANGE):

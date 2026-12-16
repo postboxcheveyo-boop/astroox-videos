@@ -1,9 +1,11 @@
-"""Helmut voice for a new short: one ElevenLabs take of the whole script (lines separated by
-blank lines) -> one file per line, cut at the longest pauses -> vo/meta_raw.json in the format
-make_vo.py writes, so word_times.py / mkdur.py / audio.py / common.py work unchanged.
-    python vo_split.py <name> <take.mp3> [i=line_i.mp3 ...]
-i=file replaces line i with a separately generated take (for lines with high CER or when the
-cut count does not match). Prints CER per line; aim for every line <= 8 %."""
+"""Voices for a new short: Helmut narrates, Oxi (Tibble Tink) throws in short lines.
+VIDEOS entries are (key, spoken, shown) for Helmut or (key, spoken, shown, "oxi") for Oxi.
+One ElevenLabs take for all Helmut lines (separated by blank lines) and, if the script has Oxi
+lines, one take for all Oxi lines -> one file per line, cut at the longest pauses ->
+vo/meta_raw.json (with "speaker"), so word_times.py / mkdur.py / audio.py / common.py work unchanged.
+    python vo_split.py <name> <helmut_take.mp3> [--oxi oxi_take.mp3] [i=line_i.mp3 ...]
+i=file replaces line i (global index) with a separately generated take (high CER or wrong cut
+count). Prints CER per line; aim for every line <= 8 % (Oxi lines: <= 15 %, they are short)."""
 import sys, os, json, subprocess
 import numpy as np, soundfile as sf
 sys.path.insert(0, "/home/claude/fx/series")
@@ -11,7 +13,10 @@ from lines import VIDEOS
 from asr import transcribe, cer, caption_text
 
 name, take = sys.argv[1], sys.argv[2]
-fixes = {int(k): v for k, v in (a.split("=", 1) for a in sys.argv[3:])}
+rest = sys.argv[3:]; oxi_take = None
+if "--oxi" in rest:
+    j = rest.index("--oxi"); oxi_take = rest[j + 1]; rest = rest[:j] + rest[j + 2:]
+fixes = {int(k): v for k, v in (a.split("=", 1) for a in rest)}
 OUT = f"/home/claude/fx/series/{name}/vo"; os.makedirs(OUT, exist_ok=True)
 SR = 44100
 AF = "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120:makeup=2,alimiter=limit=0.89"
@@ -41,27 +46,37 @@ def trim(seg):
     a = max(0, a * 441 - SR // 5 - 700); b = min(len(seg), b * 441 - SR // 5 + 2000)
     return seg[a:b]
 
-lines = VIDEOS[name]; n = len(lines)
-x = load(take)
-gaps, s0, s1 = speech_gaps(x)
-cuts = sorted(sorted(gaps, reverse=True)[: n - 1], key=lambda g: g[1])
-segs = []
-if len(cuts) == n - 1:
-    st = s0
-    for g in cuts: segs.append(x[st * 441: g[1] * 441 + 1500]); st = g[2]
-    segs.append(x[st * 441: s1 * 441 + 2000])
-elif len(fixes) < n:
-    sys.exit(f"found {len(cuts) + 1} segments for {n} lines: generate the lines separately and pass i=file for each")
+lines = VIDEOS[name]
+spk = [(L[3] if len(L) > 3 else "helmut") for L in lines]
+
+def split_take(path, idxs):
+    """cut one take into len(idxs) segments; returns {global_idx: samples}"""
+    if path is None or all(i in fixes for i in idxs): return {}
+    x = load(path); n = len(idxs)
+    gaps, s0, s1 = speech_gaps(x)
+    cuts = sorted(sorted(gaps, reverse=True)[: n - 1], key=lambda g: g[1])
+    if len(cuts) != n - 1:
+        sys.exit(f"{path}: found {len(cuts) + 1} segments for {n} lines - generate the lines separately and pass i=file")
+    out, st = {}, s0
+    for k, g in zip(idxs, cuts): out[k] = x[st * 441: g[1] * 441 + 1500]; st = g[2]
+    out[idxs[-1]] = x[st * 441: s1 * 441 + 2000]
+    return out
+
+segs = split_take(take, [i for i, s in enumerate(spk) if s != "oxi"])
+if "oxi" in spk:
+    if oxi_take is None and not all(i in fixes for i, s in enumerate(spk) if s == "oxi"): sys.exit("script has Oxi lines: pass --oxi oxi_take.mp3")
+    segs.update(split_take(oxi_take, [i for i, s in enumerate(spk) if s == "oxi"]))
 meta, keys_seen, bad = [], {}, []
-for idx, (key, spoken, shown) in enumerate(lines):
+for idx, L in enumerate(lines):
+    key, spoken, shown = L[:3]
     li = keys_seen.get(key, 0); keys_seen[key] = li + 1
     seg = trim(load(fixes[idx])) if idx in fixes else segs[idx]
     raw, out = f"{OUT}/raw_{idx}.wav", f"{OUT}/{idx}.wav"
     sf.write(raw, seg, SR)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", AF, "-ac", "1", out], check=True)
     h = transcribe(seg, SR); s = cer(caption_text(shown), h)
-    if s > 0.08: bad.append(idx)
-    meta.append(dict(idx=idx, key=key, line=li, file=out, raw=raw, dur=len(seg) / SR, shown=shown, score=float(s), hyp=h))
-    print(f"{idx} {key}/{li} {len(seg)/SR:5.2f}s CER {s*100:4.1f}%  {h}", flush=True)
+    if s > (0.15 if spk[idx] == "oxi" else 0.08): bad.append(idx)
+    meta.append(dict(idx=idx, key=key, line=li, file=out, raw=raw, dur=len(seg) / SR, shown=shown, score=float(s), hyp=h, speaker=spk[idx]))
+    print(f"{idx} {spk[idx]:6s} {key}/{li} {len(seg)/SR:5.2f}s CER {s*100:4.1f}%  {h}", flush=True)
 json.dump(meta, open(f"{OUT}/meta_raw.json", "w"), indent=1, ensure_ascii=False)
 print("speech total", round(sum(m["dur"] for m in meta), 1), "| lines over 8 % CER:", bad or "none")
