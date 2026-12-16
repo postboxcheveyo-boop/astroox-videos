@@ -38,3 +38,7 @@ Nächstes Mal besser:
 - 9 Szenen mit normalen Pausen ergaben 57 s → `python mkdur.py <name> --tight` (kurze Pausen) plus `atempo=1.05` für Helmut brachte 45 s. Skripte auf rund 85 Wörter planen.
 - Untertitel mit mehr als 2 Zeilen verdecken die Grafik: lange Sätze am Doppelpunkt in zwei Zeilen teilen. Schnittpunkte aus den Wortzeiten von ElevenLabs sind genauer als die Pausensuche.
 - Prüfer fand Bildfehler, die im Text nicht sichtbar sind (Flugzeug hat denselben Schwung wie du): geplante Bilder immer mitgeben. Oxis Irrtum («Pinguine am Südpol») mit Korrektur durch Helmut gibt eine gute Pointe.
+
+## 16.12.2026 – erstes Fabrik-Video (Erde stoppt)
+- Nutzer: Wisch-Geräusch bei jedem Szenenwechsel zu laut → audio.py SCENE_WHOOSH 0.45 → 0.16. Gilt für alle neuen und umgestellten Videos.
+- Aufnahmen und Wortzeiten werden jetzt in factory/takes/<name>/ gesichert, damit Überarbeitungen ohne neue Credits gehen.

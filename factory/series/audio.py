@@ -9,6 +9,8 @@ def T(d): return np.arange(int(d * SR)) / SR
 def lp(x, k): return np.convolve(x, np.ones(k) / k, "same")
 def note(m): return 440 * 2 ** ((m - 69) / 12)
 
+SCENE_WHOOSH = 0.16   # was 0.45; the user found the whoosh at every scene change too loud (16.12.2026)
+
 class FX:
     def __init__(self, seed):
         self.buf = np.zeros(N); self.rng = np.random.default_rng(seed)
@@ -124,9 +126,9 @@ def build(name):
         for L in sc["lines"]:
             v, sr = sf.read(L["file"]); assert sr == SR
             fx.at(v / (np.abs(v).max() + 1e-9) * 0.85, L["t0"], buf=vo)
-    # shared effects: whoosh + pop into every scene, impact on the first fact, outro sparkle
+    # shared effects: whoosh + pop into every scene (whoosh at scene changes quieter: user's wish 16.12.2026), impact on the first fact, outro sparkle
     for sc in V.scenes[1:]:
-        fx.whoosh(sc["start"] - 0.35, 0.55, 0.45); fx.pop(sc["start"] + 0.05, 800, 0.3)
+        fx.whoosh(sc["start"] - 0.35, 0.55, SCENE_WHOOSH); fx.pop(sc["start"] + 0.05, 800, 0.3)
     fx.pop(0.12, 600, 0.35); fx.ding(0.6, 1568, 0.18, 1.2); fx.ding(0.68, 2093, 0.12, 1.2)
     fx.impact(V.scenes[1]["start"], 0.9)
     if any(s["key"] == "outro" for s in V.scenes):

@@ -14,7 +14,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 - `ideas/<id>`: status neu | ok | nein, note (Wunsch des Nutzers), decidedAt
 - `jobs/<id>` (gleiche id wie die Idee): title, format, stage, status (ein Satz, was gerade passiert), error, scriptScore, scriptUrl, videoUrl, thumbUrl, plannedDate, note, approved, log (Liste kurzer Einträge)
   - stages: skript → pruefung → stimme → video → qualitaet → freigabe → geplant → gepostet
-  - Nutzer klickt «Überarbeiten»: stage wird «video», note sagt, was zu ändern ist.
+  - Nutzer klickt «Überarbeiten»: stage wird «video», note sagt, was zu ändern ist. Dann die Aufnahmen aus factory/takes/<name>/ wiederverwenden (keine neuen Credits), nur ändern, was die Notiz verlangt, neu rendern, prüfen, wieder auf «freigabe».
   - Nutzer klickt «Freigeben»: stage wird «geplant», approved true.
 - `agents/<id>`: lastRun (ISO), lastStatus ok | fehler | läuft, lastNote
 - `videos/<id>`: Posting-Plan (date, title, kind, file, ig, tt, yt). Neue Fabrik-Videos mit kind «neu».
@@ -35,7 +35,9 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
    - Oxi: voice_id `kWMPlWxejKeWQl1yXPc7` (Tibble Tink), Text = alle Oxi-Zeilen, getrennt durch Leerzeilen.
    Vorher `account_get_usage` prüfen: reichen die Credits nicht, stage bleibt «stimme», status «Wartet auf ElevenLabs-Credits», Nutzer informieren. MP3s über die Download-URLs (creative_get_flow_run_status) mit curl laden, dann
    `python vo_split.py <name> helmut.mp3 --oxi oxi.mp3` → Helmut-Zeilen ≤ 8 % CER, Oxi-Zeilen ≤ 15 %, sonst nur diese Zeilen einzeln neu erzeugen und `i=datei.mp3` anhängen.
-   Danach `python word_times.py <name> && python mkdur.py <name>`.
+   **Wortzeiten mitspeichern:** creative_get_flow_run_status liefert pro Aufnahme `media[].words`. Speichere sie als `<aufnahme>.words.json` neben die MP3 (z. B. helmut.words.json) – vo_split schneidet dann exakt an Wortgrenzen.
+   **Aufnahmen sichern:** alle MP3 + .words.json nach `factory/takes/<name>/` kopieren, dazu eine README.txt mit dem genauen vo_split- und mkdur-Befehl, und mit committen. So kann ein Video später ohne neue Credits überarbeitet werden.
+   Danach `python word_times.py <name> && python mkdur.py <name>` (bei vielen kurzen Szenen `--tight`).
 4. **Video-Agent**: `series/vid_<name>.py` schreiben (Vorlagen: `vid_test_oxi.py` mit Oxi, `vid_test_oxi2.py` mit sprechendem Oxi, `vid_sonne_820.py`, `vid_venus_tag.py`, Bausteine in kit6.py/kit5.py/sunkit.py). Pro Szene eine Funktion mit klarer Grafik im Bereich y 560–1150; Untertitel liegen bei y 1250–1450. Oxi gemäss OXI.md fast die ganze Zeit im Bild: `def post(V, im, t, i): return oxi(im, V, t, x=..., y=..., s=...)`.
    Vorschau: `python prev.py <name> auto` und die Bilder ansehen (Read). Fehler beheben, dann
    `python audio.py <name> && python render_new.py <name> "<name>" && python mixcheck_new.py <name>` (Ziel ≤ 6 % CER).

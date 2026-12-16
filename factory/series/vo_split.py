@@ -5,7 +5,11 @@ lines, one take for all Oxi lines -> one file per line, cut at the longest pause
 vo/meta_raw.json (with "speaker"), so word_times.py / mkdur.py / audio.py / common.py work unchanged.
     python vo_split.py <name> <helmut_take.mp3> [--oxi oxi_take.mp3] [i=line_i.mp3 ...]
 i=file replaces line i (global index) with a separately generated take (high CER or wrong cut
-count). Prints CER per line; aim for every line <= 8 % (Oxi lines: <= 15 %, they are short)."""
+count). Prints CER per line; aim for every line <= 8 % (Oxi lines: <= 15 %, they are short).
+BEST: save ElevenLabs' word timestamps next to each take as <take>.words.json (the list
+media[].words from creative_get_flow_run_status: [{"text","start","end"}, ...]). Then lines are
+cut exactly at word boundaries, even where Helmut makes no pause (e.g. after a colon).
+Without that file the take is cut at its longest pauses."""
 import sys, os, json, subprocess
 import numpy as np, soundfile as sf
 sys.path.insert(0, "/home/claude/fx/series")
@@ -49,10 +53,30 @@ def trim(seg):
 lines = VIDEOS[name]
 spk = [(L[3] if len(L) > 3 else "helmut") for L in lines]
 
+def split_by_words(x, words, idxs):
+    """cut at word timestamps: each line takes the next len(spoken.split()) words"""
+    words = [w for w in words if w.get("type", "word") == "word"]
+    out, p = {}, 0
+    spans = []
+    for k in idxs:
+        n = len(lines[k][1].split())
+        if p + n > len(words): sys.exit(f"words file too short for line {k}")
+        spans.append((k, words[p]["start"], words[p + n - 1]["end"])); p += n
+    if p != len(words): print(f"note: {len(words) - p} extra words in take (ignored)")
+    for j, (k, a, b) in enumerate(spans):
+        lo = 0.0 if j == 0 else (spans[j - 1][2] + a) / 2
+        hi = len(x) / SR if j == len(spans) - 1 else (b + spans[j + 1][1]) / 2
+        a0, b0 = max(lo, a - 0.08), min(hi, b + 0.15)
+        if k not in fixes: out[k] = x[int(a0 * SR): int(b0 * SR)]
+    return out
+
 def split_take(path, idxs):
     """cut one take into len(idxs) segments; returns {global_idx: samples}"""
     if path is None or all(i in fixes for i in idxs): return {}
     x = load(path); n = len(idxs)
+    wf = os.path.splitext(path)[0] + ".words.json"
+    if os.path.exists(wf):
+        return split_by_words(x, json.load(open(wf)), idxs)
     gaps, s0, s1 = speech_gaps(x)
     cuts = sorted(sorted(gaps, reverse=True)[: n - 1], key=lambda g: g[1])
     if len(cuts) != n - 1:
