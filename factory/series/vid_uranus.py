@@ -118,3 +118,6 @@ def sfx(V, fx):
     fx.ding(V.wt("telescope", 0, "Teleskop"), 1568, 0.15); fx.impact(V.wt("telescope", 0, "1781"), 0.35)
     for k in range(6): fx.pop(V.wt("names", 0, "Monde") + k * 0.15, 900 + k * 80, 0.08)
     for k in range(13): fx.ding(V.wt("rings", 0, "13") - 0.3 + k * 0.06, 1500 + k * 60, 0.03, 0.5)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "uranus")

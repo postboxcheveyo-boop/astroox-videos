@@ -12,3 +12,9 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - NEU (16.12.): Erzähler Helmut + Oxi-Zwischenrufe (Tibble Tink). Bei der Umstellung pro Short 1–3 Oxi-Zeilen ergänzen, bei langen Videos etwa jede Minute eine. Vor dem Start der Umstellung dem Nutzer 1–2 umgestellte Beispiele zur Freigabe zeigen.
 
 - Oxi-Positionen für alle 49 geplanten Shorts sind vorbereitet: factory/series/oxi_layout.json (pro Szene x, y, Grösse, Blickrichtung). Einbau im Video: `def post(V, im, t, i): return oxi_scene(im, V, t, "<name>")`. Szenen mit wenig Platz (sonne size, webb gold, schwarz forest/bright, teeloeffel size, supernova fuel) beim Umstellen nochmals von Auge prüfen.
+
+## Stand (16.12.2026)
+- Fertig umgestellt (Helmut + 3 Oxi-Sätze, ≥ 60 s, ersetzt im Repo): saturn, mond, jupiter, erde, sonne, merkur, uranus, bethlehem, earthrise, astronaut (bis 28.12.).
+- Story-Videos: `mkdur.py <name> --min60` hebt die Dauer auf mindestens 60 s.
+- Oxi-Sätze müssen auch mit der hohen Stimme klar verständlich sein (Uranus: «Helm zu» wurde nicht verstanden → «Schnell die Nase zuhalten!»).
+- Nächste: milchstrasse, pluto, urknall, polarlichter, ehtfoto, finsternis2027, sl-reise, perihel, …

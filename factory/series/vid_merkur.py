@@ -107,3 +107,6 @@ def sfx(V, fx):
     fx.chime(V.wt("ice", 0, "Eis"), (2093, 2637, 3136), 0.08, 0.08)
     fx.whoosh(V.lt("speed") - 0.2, 0.8, 0.4); fx.whoosh(V.lt("speed", 0, end=True), 0.8, 0.35)
     fx.crack(V.wt("shrink", 0, "schrumpft") + 0.5, 0.3); fx.crack(V.wt("shrink", 0, "schrumpft") + 1.3, 0.25)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "merkur")

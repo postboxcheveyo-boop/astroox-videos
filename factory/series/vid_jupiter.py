@@ -168,3 +168,6 @@ def sfx(V, fx):
     for k in range(16): fx.pop(V.wt("moons", 0, "100") - 0.3 + k * 0.1, 1200 + k * 40, 0.05)
     fx.impact(V.wt("ganymede", 0, "Merkur") + 0.3, 0.45)
     fx.chime(V.wt("rings", 0, "Ringe") - 0.1, (1047, 1319, 1568, 2093), 0.08, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "jupiter")

@@ -137,3 +137,6 @@ def sfx(V, fx):
     ts = V.wt("loss", 0, "Sekunde")
     for k in range(4): fx.beep(ts + k * 1.0, 1400, 0.05, 0.04)
     fx.rumble(V.wt("giant", 0, "Roten") - 0.3, 2.2, 0.4); fx.impact(V.wt("giant", 0, "Riesen"), 0.5)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sonne")

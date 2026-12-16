@@ -116,3 +116,6 @@ def sfx(V, fx):
     for k in range(8): fx.pop(V.wt("trees", 0, "Bäume") + k * 0.06, 700 + k * 50, 0.06)
     fx.chime(V.wt("trees", 0, "Sterne"), (1568, 2093, 2637), 0.07, 0.07); fx.impact(V.wt("trees", 0, "Milchstrasse"), 0.4)
     fx.whistle_down(V.wt("days", 0, "langsam"), 1.0, 0.05); fx.ding(V.wt("days", 0, "länger"), 1760, 0.15)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "erde")

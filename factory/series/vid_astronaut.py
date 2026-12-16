@@ -106,3 +106,6 @@ def sfx(V, fx):
     fx.chime(V.lt("sleep") + 0.2, (523, 659, 784), 0.3, 0.05)
     for k in range(5): fx.tick(V.lt("bones") + k * 0.67, 0.08)
     fx.chime(V.wt("tears", 0, "Tränen"), (1319, 1568, 2093), 0.15, 0.06)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "astronaut")

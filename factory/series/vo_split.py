@@ -55,15 +55,21 @@ def trim(seg):
 lines = VIDEOS[name]
 spk = [(L[3] if len(L) > 3 else "helmut") for L in lines]
 
+def _letters(t):
+    import re as _re
+    return _re.sub(r"[^0-9a-zäöü]", "", t.lower().replace("ß", "ss"))
+
 def split_by_words(x, words, idxs):
-    """cut at word timestamps: each line takes the next len(spoken.split()) words"""
+    """cut at word timestamps: walk through the take's words until the letters of each line are used up
+    (robust when ElevenLabs splits or joins words, e.g. at hyphens)"""
     words = [w for w in words if w.get("type", "word") == "word"]
-    out, p = {}, 0
-    spans = []
+    out, p, spans = {}, 0, []
     for k in idxs:
-        n = len(lines[k][1].split())
-        if p + n > len(words): sys.exit(f"words file too short for line {k}")
-        spans.append((k, words[p]["start"], words[p + n - 1]["end"])); p += n
+        need = len(_letters(lines[k][1])); got = 0; first = p
+        while p < len(words) and got < need:
+            got += len(_letters(words[p]["text"])); p += 1
+        if got < need: sys.exit(f"words file too short for line {k}")
+        spans.append((k, words[first]["start"], words[p - 1]["end"]))
     if p != len(words): print(f"note: {len(words) - p} extra words in take (ignored)")
     for j, (k, a, b) in enumerate(spans):
         lo = 0.0 if j == 0 else (spans[j - 1][2] + a) / 2

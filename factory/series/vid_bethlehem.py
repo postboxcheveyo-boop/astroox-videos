@@ -64,3 +64,6 @@ DRAW = dict(hook=hook, kepler=kepler, meet=meet, other=other, y2020=y2020, end=e
 def sfx(V, fx):
     story_sfx(V, fx); fx.chime(0.3, (1568, 2093, 2637), 0.08, 0.06)
     fx.ding(V.wt("other", 1, "aufleuchtete"), 2093, 0.1); fx.whoosh(V.lt("other") + 0.1, 1.0, 0.25)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "bethlehem")

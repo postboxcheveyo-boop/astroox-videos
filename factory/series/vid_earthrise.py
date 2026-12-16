@@ -58,3 +58,6 @@ DRAW = dict(hook=hook, apollo=apollo, orbit=orbit, rise=rise, blue=blue, end=end
 def sfx(V, fx):
     story_sfx(V, fx); fx.rumble(V.lt("apollo") + 0.2, 2.5, 0.3)
     fx.shutter(V.wt("rise", 1, "Kamera") + 0.2, 0.3); fx.chime(V.lt("blue") + 0.3, (1568, 2093, 2637), 0.08, 0.06)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "earthrise")

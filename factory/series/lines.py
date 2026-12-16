@@ -638,16 +638,40 @@ _IPA = {"zˈɛkstəns,": "Sechstens:", "mɪlkoˈmeːda": "Milkomeda", "ɛntsˈe�
 def _helmut(txt):
     import re as _re
     txt = _re.sub(r"\[\[\s*(.*?)\s*\]\]", lambda m: _IPA.get(m.group(1).strip(), m.group(1)), txt)
-    return txt.replace("Satuurn", "Saturn")
+    return txt.replace("Satuurn", "Saturn").replace("I S S", "ISS")
 for _n, _L in VIDEOS.items():
     VIDEOS[_n] = [(l[0], _helmut(l[1])) + tuple(l[2:]) for l in _L]
 # Oxi-Einwürfe jeweils als letzte Zeile einer Szene
-def _oxi(name, after_key, text):
+def _oxi(name, after_key, text, shown=None):
     L = VIDEOS[name]; last = max(i for i, l in enumerate(L) if l[0] == after_key)
-    L.insert(last + 1, (after_key, text, text, "oxi"))
+    L.insert(last + 1, (after_key, text, shown or text, "oxi"))
 _oxi("saturn", "float", "Ich hol schon mal die Badeente!")
 _oxi("saturn", "hexagon", "Ein Sechseck? Wer hat das gemalt?!")
 _oxi("mond", "away", "Tschüss, Mond! Komm bald wieder!")
 _oxi("mond", "weight", "Ein Sechstel? Dann wieg ich ja fast nichts!")
 _oxi("saturn", "wind", "Huiii, da fliegt mein Helm weg!")
 _oxi("mond", "walk", "Nur zwölf? Ich will Nummer dreizehn sein!")
+_oxi("jupiter", "size", "Über tausenddreihundert? Da wird's aber eng!", "Über 1300? Da wird's aber eng!")
+_oxi("jupiter", "gas", "Kein Boden? Wo soll ich denn landen?!")
+_oxi("jupiter", "spot", "Zweihundert Jahre schlechtes Wetter? Puh!", "200 Jahre schlechtes Wetter? Puh!")
+_oxi("erde", "spin", "Kein Wunder, dass mir manchmal schwindlig ist!")
+_oxi("erde", "core", "So heiss wie die Sonne? Und wir stehen da drauf?!")
+_oxi("erde", "trees", "Dann pflanz ich heute noch einen dazu!")
+_oxi("sonne", "size", "Eine Million? Wer hat die denn gezählt?!")
+_oxi("sonne", "light", "Dann winke ich der Sonne von vor acht Minuten!", "Dann winke ich der Sonne von vor 8 Minuten!")
+_oxi("sonne", "giant", "Gut, dass ich bis dann umgezogen bin!")
+_oxi("merkur", "day", "Zwei Jahre für einen Tag? Da mach ich Ferien!")
+_oxi("merkur", "temp", "Mittags schwitzen, nachts frieren? Nein danke!")
+_oxi("merkur", "speed", "So schnell? Den hol ich nie ein!")
+_oxi("uranus", "tilt", "Der rollt ja wie eine Bowlingkugel!")
+_oxi("uranus", "smell", "Iiih! Schnell die Nase zuhalten!")
+_oxi("uranus", "names", "Gibt's da etwa auch eine Julia?")
+_oxi("bethlehem", "kepler", "Ein Planeten-Treffen? Wie romantisch!")
+_oxi("bethlehem", "other", "Komet, Nova, Planeten? Jetzt bin ich verwirrt!")
+_oxi("bethlehem", "y2020", "Das hab ich gesehen! Ganz nah beieinander!")
+_oxi("earthrise", "apollo", "Als Erste zum Mond? Ganz schön mutig!")
+_oxi("earthrise", "rise", "Schnell, die Kamera! Nicht verwackeln!")
+_oxi("earthrise", "blue", "Klein, blau und unser Zuhause!")
+_oxi("astronaut", "sunrise", "Sechzehnmal Frühstück am Tag? Super!", "16-mal Frühstück am Tag? Super!")
+_oxi("astronaut", "taller", "Endlich bin ich mal gross!")
+_oxi("astronaut", "water", "Ähm... ich trink lieber Saft.")

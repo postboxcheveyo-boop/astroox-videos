@@ -19,4 +19,5 @@ if FAKT:
     dur = max(60.0, round(need + 3.6, 1))
     open(f"/home/claude/fx/series/{name}/dur7.txt", "w").write(str(dur)); print(name, "DUR (7 Fakten)", dur)
 else:
+    if "--min60" in sys.argv: dur = max(60.0, dur)      # every short at least one minute (user's wish 16.12.2026)
     open(f"/home/claude/fx/series/{name}/dur.txt", "w").write(str(dur)); print(name, "DUR", dur)
