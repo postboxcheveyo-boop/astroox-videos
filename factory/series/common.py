@@ -153,6 +153,8 @@ def de_num(n, dec=0):
 
 # ------------------------------------------------------------------ timeline
 LEAD0, LEAD, GAP, TAIL = 0.35, 0.60, 0.50, 0.95
+_PF = f"/home/claude/fx/series/{_NM}/pace.json"      # optional per video: [LEAD0, LEAD, GAP, TAIL] (written by mkdur.py --tight)
+if _NM and os.path.exists(_PF): LEAD0, LEAD, GAP, TAIL = json.load(open(_PF))
 class Video:
     def __init__(self, name):
         self.name = name

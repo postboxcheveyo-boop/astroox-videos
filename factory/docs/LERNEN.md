@@ -33,3 +33,8 @@ Nächstes Mal besser:
 - Fakten mit Rechnung prüfen (Planeten-Lichtlaufzeit = Sonne→Planet + Planet→Erde − 8,3 min): Jupiter >1 h, Saturn ≈2,5 h, Neptun ≈8 h, nicht 30 min/1 h/4 h.
 - vo_remap.py nach Skriptänderungen benutzen; make_vo_long sammelt Re-Rolls jetzt in meta_0_re.json, statt sie zu überschreiben.
 - S.w() vergleicht mit dem angezeigten Text: Zahlen als Ziffer suchen («30», nicht «dreißig»).
+
+## Fabrik-Short 1: erde-stoppt (16.12.2026)
+- 9 Szenen mit normalen Pausen ergaben 57 s → `python mkdur.py <name> --tight` (kurze Pausen) plus `atempo=1.05` für Helmut brachte 45 s. Skripte auf rund 85 Wörter planen.
+- Untertitel mit mehr als 2 Zeilen verdecken die Grafik: lange Sätze am Doppelpunkt in zwei Zeilen teilen. Schnittpunkte aus den Wortzeiten von ElevenLabs sind genauer als die Pausensuche.
+- Prüfer fand Bildfehler, die im Text nicht sichtbar sind (Flugzeug hat denselben Schwung wie du): geplante Bilder immer mitgeben. Oxis Irrtum («Pinguine am Südpol») mit Korrektur durch Helmut gibt eine gute Pointe.

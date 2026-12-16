@@ -610,3 +610,20 @@ VIDEOS["test-oxi"] = [
 ]
 
 VIDEOS["test-oxi2"] = [('hook', 'Die Sonne verschwindet. Und acht Minuten lang passiert: nichts.', 'Die Sonne verschwindet. Und 8 Minuten lang passiert: nichts.'), ('licht', 'Ihr letztes Licht ist ja noch acht Minuten und zwanzig Sekunden zu uns unterwegs.', 'Ihr letztes Licht ist ja noch 8 Minuten und 20 Sekunden zu uns unterwegs.'), ('licht', 'Saturn würde in einer riesigen Badewanne schwimmen! Er ist so leicht, dass er auf dem Wasser treiben könnte. Und das ist noch nicht alles: An seinem Nordpol tobt ein Sturm in Form eines Sechsecks.', 'Saturn würde in einer riesigen Badewanne schwimmen! Er ist so leicht, dass er auf dem Wasser treiben könnte. Und das ist noch nicht alles: An seinem Nordpol tobt ein Sturm in Form eines Sechsecks.', 'oxi'), ('schwer', 'Und die Schwerkraft? Die ist genauso schnell wie das Licht.', 'Und die Schwerkraft? Die ist genauso schnell wie das Licht.'), ('schwer', 'Das hat Einstein vorhergesagt. Und zweitausendsiebzehn wurde es gemessen.', 'Das hat Einstein vorhergesagt. Und 2017 wurde es gemessen.'), ('kreis', 'Die Erde kreist also noch acht Minuten lang um einen Punkt, an dem gar nichts mehr ist.', 'Die Erde kreist also noch 8 Minuten lang um einen Punkt, an dem gar nichts mehr ist.'), ('dunkel', 'Und dann geht auf einen Schlag das Licht aus.', 'Und dann geht auf einen Schlag das Licht aus.'), ('end', 'Was danach passiert, siehst du im langen Video auf YouTube bei astroox.', 'Was danach passiert, siehst du im langen Video auf YouTube bei astroox.')]
+
+VIDEOS["erde-stoppt"] = [
+    ("hook", "Die Erde stoppt. Du fliegst los. Außer an zwei Orten.", "Die Erde stoppt. Du fliegst los. Ausser an 2 Orten."),
+    ("osten", "Waaas? Welche zwei?!", "Waaas? Welche zwei?!", "oxi"),
+    ("osten", "Dein Schwung reißt dich nach Osten.", "Dein Schwung reisst dich nach Osten."),
+    ("tempo", "In Zürich mit über tausendeinhundert Kilometern pro Stunde:", "In Zürich mit über 1100 Kilometern pro Stunde:"),
+    ("tempo", "drei Fußballfelder pro Sekunde!", "3 Fussballfelder pro Sekunde!"),
+    ("sturm", "Auch die Luft rast los:", "Auch die Luft rast los:"),
+    ("sturm", "doppelt so schnell wie der stärkste Tornado.", "doppelt so schnell wie der stärkste Tornado."),
+    ("meer", "Und das Meer rollt weit ins Land.", "Und das Meer rollt weit ins Land."),
+    ("pole", "Stehen bleibst du nur am Nordpol und am Südpol.", "Stehen bleibst du nur am Nordpol und am Südpol."),
+    ("pingu", "Ich ziehe zu den Pinguinen!", "Ich ziehe zu den Pinguinen!", "oxi"),
+    ("pingu", "Pech: Die wohnen an der Küste. Die fliegen mit.", "Pech: Die wohnen an der Küste. Die fliegen mit."),
+    ("bremse", "Zum Glück bremst die Erde nur sanft:", "Zum Glück bremst die Erde nur sanft:"),
+    ("bremse", "Ein Tag wird in hundert Jahren rund zwei Millisekunden länger.", "Ein Tag wird in 100 Jahren rund 2 Millisekunden länger."),
+    ("end", "Wo fliegst du los? Schreib deine Stadt!", "Wo fliegst du los? Schreib deine Stadt!"),
+]
