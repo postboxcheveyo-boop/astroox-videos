@@ -130,3 +130,6 @@ def sfx(V, fx):
     fx.drone(V.lt("tv"), 2.0, 110, 0.03)
     fx.whoosh(V.wt("expand", 0, "immer"), 1.4, 0.25)
     fx.ding(V.wt("center", 0, "Zentrum"), 1320, 0.12); fx.chime(V.wt("center", 0, "überall"), (2093, 2637, 3136, 4186), 0.06, 0.07)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "urknall")

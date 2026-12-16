@@ -1,3 +1,4 @@
+import os, sys
 """Story short A for the long video: the first photo of a black hole (EHT, M87*)."""
 from kit6 import *
 
@@ -10,6 +11,8 @@ def theme_for(V, t):
 def backdrop_wanted(V, t): return False
 def backdrop(im, t, cy): pass
 
+if not os.path.exists("/home/claude/fx/long/cache/ring_m87.png"):     # cache is not in the repo: build it
+    sys.path.insert(0, "/home/claude/fx/long"); import art; art.m87_s()
 _ring = Image.open("/home/claude/fx/long/cache/ring_m87.png").convert("RGBA")
 def ring(r):
     return _ring.resize((int(2 * r * 520 / 300), int(2 * r * 520 / 300)), Image.BICUBIC)
@@ -80,3 +83,6 @@ def sfx(V, fx):
     for i in range(8): fx.pop(V.wt("erde", 0, "8") + i * 0.15, 1200, 0.05)
     fx.whoosh(V.lt("daten") + 0.8, 2.6, 0.35)
     fx.shutter(V.wt("bild", 0, "Bild"), 0.3); fx.chime(V.wt("bild", 0, "Bild") + 0.1)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "ehtfoto")

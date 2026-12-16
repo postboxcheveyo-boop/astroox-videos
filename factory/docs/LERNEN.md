@@ -42,3 +42,9 @@ Nächstes Mal besser:
 ## 16.12.2026 – erstes Fabrik-Video (Erde stoppt)
 - Nutzer: Wisch-Geräusch bei jedem Szenenwechsel zu laut → audio.py SCENE_WHOOSH 0.45 → 0.16. Gilt für alle neuen und umgestellten Videos.
 - Aufnahmen und Wortzeiten werden jetzt in factory/takes/<name>/ gesichert, damit Überarbeitungen ohne neue Credits gehen.
+
+## 16.12.2026 – Umstellung Helmut + Oxi
+- Oxi-Platzfinder hält dunkle Bildmitten (z. B. Inneres eines Schwarzen Lochs) für «frei»: bei Bildern mit Ring/Loch in der Mitte Oxi immer seitlich setzen und Standbilder prüfen.
+- Kurze Story-Shorts (< 45 s Sprache) nicht nur mit Pausen auf 60 s strecken, sondern 2–3 Erzählsätze ergänzen (`_add()` in lines.py). Oxi-Satz danach auf den neuen Inhalt abstimmen.
+- Oxi-Sätze kurz und klar halten: hohe Stimme verschluckt Wörter wie «Helm zu».
+- Fehlende Cache-Dateien (ring_m87.png, bhmap) baut die Pipeline jetzt selbst.

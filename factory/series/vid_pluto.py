@@ -111,3 +111,6 @@ def sfx(V, fx):
     fx.chime(V.lt("name", 0, end=True), (1319, 1568, 2093), 0.08, 0.08)
     fx.whoosh(V.wt("probe", 0, "flog"), 3.0, 0.04); fx.ding(V.wt("probe", 0, "flog") + 3.0, 1760, 0.15)
     fx.chime(V.lt("ashes", 0, end=True), (784, 988, 1175, 1568), 0.15, 0.07)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "pluto")

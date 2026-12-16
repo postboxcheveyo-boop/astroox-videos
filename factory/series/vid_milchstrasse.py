@@ -113,3 +113,6 @@ def sfx(V, fx):
     fx.drone(V.wt("andromeda", 0, "stösst") - 0.6, 3.0, 50, 0.07); fx.impact(V.wt("andromeda", 0, "stösst") + 1.6, 0.6)
     fx.chime(V.lt("band"), (523, 659, 784, 1047), 0.25, 0.06)
     fx.whoosh(V.wt("center", 0, "Zentrum"), 1.6, 0.3); fx.drone(V.wt("center", 0, "Schwarzes"), 3.0, 40, 0.08)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "milchstrasse")

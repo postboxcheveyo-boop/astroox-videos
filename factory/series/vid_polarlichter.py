@@ -125,3 +125,6 @@ def sfx(V, fx):
     fx.chime(V.wt("swiss", 0, "Schweiz"), (1568, 2093, 2637, 3136), 0.07, 0.09)
     fx.pop(V.wt("planets", 0, "Jupiter"), 700, 0.2); fx.pop(V.wt("planets", 0, "Saturn"), 900, 0.2)
     fx.pop(V.wt("south", 0, "Südpol"), 800, 0.2); fx.ding(V.wt("south", 0, "Spiegelbild"), 1760, 0.12)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "polarlichter")

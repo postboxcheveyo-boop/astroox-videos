@@ -128,3 +128,6 @@ def sfx(V, fx):
     fx.rise(V.wt("giant", 0, "1000") - 0.3, 1.6, 150, 600, 0.06); fx.impact(V.wt("giant", 0, "1000") + 1.3, 0.4)
     fx.whoosh(V.wt("near", 0, "vier") - 0.3, 1.6, 0.15); fx.ding(V.wt("near", 0, "vier") + 1.3, 1568, 0.12)
     fx.rise(V.wt("dust", 0, "Sternen") - 0.4, 2.0, 400, 1200, 0.04); fx.chime(V.wt("dust", 0, "Sternenstaub"), (1568, 2093, 2637, 3136), 0.07, 0.09)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sterne")

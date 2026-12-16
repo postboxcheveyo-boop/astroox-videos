@@ -120,3 +120,6 @@ def sfx(V, fx):
     fx.pop(V.wt("air", 0, "Erde"), 800, 0.2)
     fx.rise(V.wt("ganymede", 0, "Magnetfeld") - 0.3, 0.8, 300, 900, 0.05); fx.impact(V.wt("ganymede", 0, "grösste"), 0.35)
     fx.chime(V.wt("life", 0, "Leben"), (1568, 2093, 2637), 0.07, 0.08); fx.whoosh(V.wt("life", 0, "Raumsonden"), 1.0, 0.2)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "eismonde")

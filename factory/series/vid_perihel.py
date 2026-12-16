@@ -67,3 +67,6 @@ def end(V, im, d, t, sc):
 DRAW = dict(hook=hook, orbit=orbit, july=july, axis=axis, end=end)
 def sfx(V, fx):
     story_sfx(V, fx); fx.ding(V.wt("orbit", 2, "147") + 0.05, 1568, 0.1); fx.whoosh(V.lt("july") + 0.2, 1.2, 0.25)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "perihel")

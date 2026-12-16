@@ -11,6 +11,8 @@ def make_map(name, W, H, r_obs, elev, fov, yaw=0, pitch=0, roll=0, rin=RIN, rout
     fn = f"{HERE}/maps/{name}_{W}x{H}.bin"
     if not os.path.exists(fn):
         os.makedirs(f"{HERE}/maps", exist_ok=True)
+        if not os.path.exists(f"{HERE}/bhmap"):      # binary is not in the repo: build it once
+            subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-o", f"{HERE}/bhmap", f"{HERE}/bhmap.c", "-lm"], check=True)
         subprocess.run([f"{HERE}/bhmap", str(W), str(H), str(r_obs), str(elev), str(fov), str(yaw), str(pitch), str(roll), str(rin), str(rout), fn + ".tmp"], check=True)
         os.replace(fn + ".tmp", fn)
     return np.fromfile(fn, np.float32).reshape(H, W, NP)

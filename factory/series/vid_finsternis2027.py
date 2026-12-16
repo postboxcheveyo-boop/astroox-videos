@@ -56,3 +56,6 @@ def sfx(V, fx):
     story_sfx(V, fx)
     for k in range(4): fx.tick(V.lt("time") + 0.2 + k * 0.4, 0.05)
     fx.impact(V.wt("total", 0, "dunkel"), 0.4); fx.chime(V.lt("record") + 0.3, (1568, 2093, 2637, 3136), 0.07, 0.07)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "finsternis2027")

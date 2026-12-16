@@ -86,3 +86,6 @@ def sfx(V, fx):
     fx.rumble(V.lt("klein"), 3.0, 0.3)
     fx.whoosh(V.wt("riese", 0, "hindurch") - 0.2, 1.2, 0.5)
     for k in range(6): fx.tick(V.lt("freunde") + k * 0.5 * (1.3 ** k), 0.05)
+
+from oxi import oxi_scene
+def post(V, im, t, i): return oxi_scene(im, V, t, "sl-reise")
