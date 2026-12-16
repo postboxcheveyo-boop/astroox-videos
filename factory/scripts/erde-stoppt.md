@@ -30,3 +30,7 @@ Short, 45 s · Datei `erde-stoppt.mp4` · Thumbnail `erde-stoppt.png` · Prüfer
 - https://en.wikipedia.org/wiki/Tornado_records
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC5247521/
 - https://scientificamerican.com/article/earth-rotation-summer-solstice/
+
+## Posting (eingeplant für Do 4.2.2027, 18:00)
+- **YouTube-Titel:** Was wäre, wenn die Erde plötzlich stehen bleibt? 🌍
+- **Caption:** Die Erde stoppt – und du fliegst mit über 1100 km/h los 🌍💨 Nur an zwei Orten bleibst du stehen. Wo würdest du losfliegen? Schreib deine Stadt! #erde #waswärewenn #weltall #space #fakten #wissen #fy #fürdich
