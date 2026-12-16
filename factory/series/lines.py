@@ -823,3 +823,33 @@ _oxi("venus-tag", "solar", "Hundertsiebzehn Tage? So lange schlaf ich nicht mal!
 _oxi("sternschnuppen", "sand", "So klein? Und trotzdem so hell?")
 _oxi("sternschnuppen", "perseids", "Hundert pro Stunde? Dann wünsch ich mir ganz viel!", "100 pro Stunde? Dann wünsch ich mir ganz viel!")
 _oxi("sternschnuppen", "mars", "Ein Stück Mars auf der Erde? Will ich sehen!")
+
+# ---- Fabrik-Short 2: Was passiert im All ohne Raumanzug? (16.12.2026)
+VIDEOS["ohne-raumanzug"] = [
+    ("hook", "Deine Spucke kocht.", "Deine Spucke kocht."),
+    ("hook", "In zehn Sekunden wird alles schwarz.", "In 10 Sekunden wird alles schwarz."),
+    ("hook", "Überlebst du das?", "Überlebst du das?"),
+    ("luft", "Der schlimmste Fehler: Luft anhalten!", "Der schlimmste Fehler: Luft anhalten!"),
+    ("luft", "Hä? Luft anhalten hilft doch!", "Hä? Luft anhalten hilft doch!", "oxi"),
+    ("luft", "Nein! Ohne Druck von außen dehnt sich die Luft aus.", "Nein! Ohne Druck von aussen dehnt sich die Luft aus."),
+    ("luft", "Das kann deine Lunge zerreißen.", "Das kann deine Lunge zerreissen."),
+    ("spucke", "Und die Spucke?", "Und die Spucke?"),
+    ("spucke", "Auf dem Everest kocht Wasser schon bei rund siebzig Grad.", "Auf dem Everest kocht Wasser schon bei rund 70 Grad."),
+    ("spucke", "Im All reicht dafür deine Körperwärme.", "Im All reicht dafür deine Körperwärme."),
+    ("dick", "Dein Körper schwillt an, vielleicht aufs Doppelte.", "Dein Körper schwillt an, vielleicht aufs Doppelte."),
+    ("dick", "Doch du platzt nicht: Die Haut hält!", "Doch du platzt nicht: Die Haut hält!"),
+    ("kalt", "Puh! Aber ich erfriere sofort, oder?", "Puh! Aber ich erfriere sofort, oder?", "oxi"),
+    ("kalt", "Nein, nicht sofort.", "Nein, nicht sofort."),
+    ("kalt", "Das Vakuum isoliert dich wie eine Thermosflasche.", "Das Vakuum isoliert dich wie eine Thermosflasche."),
+    ("aus", "Dein größtes Problem: kein Sauerstoff.", "Dein grösstes Problem: kein Sauerstoff."),
+    ("aus", "Nach zehn bis fünfzehn Sekunden bist du bewusstlos.", "Nach 10 bis 15 Sekunden bist du bewusstlos."),
+    ("jim", "Neunzehnhundertsechsundsechzig, ein NASA-Test in einer fast luftleeren Kammer:", "1966, ein NASA-Test in einer fast luftleeren Kammer:"),
+    ("jim", "Bei Jim Löblank löst sich der Luftschlauch am Anzug.", "Bei Jim LeBlanc löst sich der Luftschlauch am Anzug."),
+    ("jim", "Das Letzte, was er spürt: Spucke blubbert auf seiner Zunge.", "Das Letzte, was er spürt: Spucke blubbert auf seiner Zunge."),
+    ("jim", "Iiih! Und was dann?", "Iiih! Und was dann?", "oxi"),
+    ("luftda", "Luft strömt zurück. Jim wacht auf.", "Luft strömt zurück. Jim wacht auf."),
+    ("luftda", "Er hat nur Ohrenschmerzen.", "Er hat nur Ohrenschmerzen."),
+    ("end", "Du kannst also überleben,", "Du kannst also überleben,"),
+    ("end", "wenn dich jemand in rund neunzig Sekunden reinholt.", "wenn dich jemand in rund 90 Sekunden reinholt."),
+    ("end", "Wer wäre das? Schreib den Namen!", "Wer wäre das? Schreib den Namen!"),
+]

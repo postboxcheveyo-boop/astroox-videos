@@ -48,3 +48,8 @@ Nächstes Mal besser:
 - Kurze Story-Shorts (< 45 s Sprache) nicht nur mit Pausen auf 60 s strecken, sondern 2–3 Erzählsätze ergänzen (`_add()` in lines.py). Oxi-Satz danach auf den neuen Inhalt abstimmen.
 - Oxi-Sätze kurz und klar halten: hohe Stimme verschluckt Wörter wie «Helm zu».
 - Fehlende Cache-Dateien (ring_m87.png, bhmap) baut die Pipeline jetzt selbst.
+
+## Fabrik-Short 2: ohne-raumanzug (16.12.2026)
+- Neu: `python words_el.py <name> helmut.mp3 --oxi oxi.mp3 --tempo 1.1` (nach word_times.py) übernimmt die exakten Wortzeiten von ElevenLabs. Untertitel und Grafik-Einsätze sitzen damit genauer als mit der Schätzung.
+- 158 Wörter ergeben mit `--tight` 75 s. Hook mit der Nahaufnahme beginnen (blubbernde Zunge), erst danach die ganze Figur zeigen.
+- Prüfer: «90 Sekunden = tödlich» war falsch, es ist das Rettungsfenster aus Tierversuchen. Bei Überlebenszeiten immer «kannst» und «rund» sagen. Doppeltes Volumen heisst nur 41 % dicker.
