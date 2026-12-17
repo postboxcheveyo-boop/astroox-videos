@@ -29,7 +29,7 @@ def sc_hook(S, tl):
             c.move_to(0, 540 + q * 800); c.line_to(0, e); c.curve_to(W * .3, e - q * 150 * (1 - b), W * .7, e - q * 150 * (1 - b), W, e); c.line_to(W, 540 + q * 800); c.close_path(); cv.src((.015, .012, .02)); c.fill()
         k = S.kio(S.l0(1) + .2, t2 - .2, .4); cv.circle(960, 350, 170, stroke=(.8, .85, 1), lw=4, a=.6 * k, dash=[14, 14]); cv.text("?", 960, 350, 170, "black", (.8, .85, 1), .7 * k)
     else:
-        u = S.lt - t2; off = S.w(2, "ruhig") + 1.2 - t2; g = 1 - eio((u - off) / .6); img = sp(S, 0); cv = Canvas(img)
+        u = S.lt - t2; off = S.w(2, "ruhig") + 0.45 - t2; g = 1 - eio((u - off) / .6); img = sp(S, 0); cv = Canvas(img)
         wob = (1 - g) * 13 * math.sin((u - off) * 2.0) if u > off else 0
         globe(cv, 800, 520, 235, "erde", 10 + S.t * 9, 23.5 + wob); axis(cv, 800, 520, 235, 23.5 + wob)
         for j in range(5): cv.circle(800, 520, 320 + j * 85 + 10 * math.sin(S.t * 2 - j), stroke=(.6, .75, 1), lw=3, a=.22 * g * S.k(t2, .6))

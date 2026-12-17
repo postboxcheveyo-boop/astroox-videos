@@ -72,3 +72,11 @@ Nächstes Mal besser:
 - setup.sh im Hintergrund starten (über 2 Min.) und mit vollem Pfad aufrufen, sonst zeigen die Links in /home/claude/fx ins Leere.
 
 - 2026-12-17 (Entscheid Nutzer): Neue Shorts enden kurz (Schlusskarte ~1,2 s statt 3–3,6 s, Loop zum ersten Bild). Grund: Venus-Short verlor in den letzten 7 s die meisten Zuschauer. Test an den nächsten 2–3 neuen Shorts; der Analyse-Agent vergleicht die Bindung am Schluss. Fertige und geplante Videos bleiben unverändert.
+
+## Fabrik, langes Video 1: mond-weg (17.12.2026)
+- Ein ganzer Durchlauf (Skript bis Abgabe) passte in einen Lauf: rund 1 1/2 Stunden, 3'572 Credits, 8:58 bei 1'151 Wörtern.
+- Wortzeiten: `scribe_words.py` überträgt die Scribe-Zeiten auf den Sprechtext, damit Zahlen («1,3») die Schnitte nicht verschieben.
+- `mond-weg/kit.py` hat wiederverwendbare Bausteine: echte Erdkugel mit Neigung (Natural Earth), Mond mit Phasen, Sternenhimmel. Titel-Pillen auf y 160, sonst stossen sie ans Kapitel-Schild.
+- Schluss-Verweis: Termin zuerst prüfen. Das empfohlene Video muss vor diesem online sein (hier: Schwarze Löcher, 3.1.2027).
+- Nur einen Teil neu rendern: scenes.py ändern, die übrigen seg_8_*.mp4 mit `touch` auffrischen, dann `render_long.py <name> --only 0`.
+- WebFetch auf Adressen, die nicht aus einer Suche stammen, wartet 5 Min. auf eine Freigabe: zuerst WebSearch, dann den Treffer laden.

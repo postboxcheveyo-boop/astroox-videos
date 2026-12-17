@@ -7,6 +7,14 @@ Was würdest du ohne Mond am meisten vermissen? Schreib es in die Kommentare!
 
 Kapitel:
 0:00 Einstieg
+0:43 Die erste Nacht
+1:33 Das Meer sackt zusammen
+2:42 Jäger im Dunkeln
+3:39 Nie mehr Sonnenfinsternis
+4:26 Als der Tag 6 Stunden hatte
+5:22 Die Erde kippt
+6:45 Die Wendung
+7:43 Fazit: Der Mond haut wirklich ab
 
 Quellen:
 Dunkle Nächte, Helligkeit: https://www.aip.org/inside-science/what-would-happen-if-there-were-no-moon
