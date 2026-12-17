@@ -1,0 +1,41 @@
+## Fakten und Rechnungen
+- **1,3 Sekunden:** 384'400 km / 299'792 km/s = 1,28 s (Distanz: Live Science).
+- **Vollmond rund 100-mal heller:** klarer Vollmond 0,25 Lux, klare mondlose Nacht 0,002 Lux (mit Eigenleuchten der Luft) = Faktor 125 (Wikipedia, Orders of magnitude: illuminance).
+- **Venus fast 2000-mal schwächer:** «nearly two thousand times brighter than Venus» (AIP Inside Science). Nachgerechnet 0,25 / 0,00014 = 1790. «Oft», weil die Venus nicht jede Nacht sichtbar ist.
+- **Ein Drittel der Flut:** Popular Science und AIP. Nachgerechnet: Gezeitenkraft Sonne/Mond = 0,46, Anteil der Sonne an der Springflut 0,46/1,46 = 31 %.
+- **Mont-Saint-Michel bis 15 m:** siehe Quellen. 15 × 0,31 = 4,7 m, darum «grob gerechnet 5» (örtliche Aufschaukelung bleibt unberücksichtigt). Haus: 5 Stockwerke zu 3 m.
+- **Muscheln, Krebse, Seesterne, Vögel:** Popular Science (Lebensräume zwischen Ebbe und Flut).
+- **Löwen:** Packer et al. 2011: 474 Opfer bei 450 Angriffen in Tansania (1988–2009), stündliche Angriffsrate abends 2- bis 4-mal so hoch in den ersten 10 Tagen nach Vollmond. Löwen fressen um Neumond am meisten.
+- **Korallen:** Lin et al. 2021 (PNAS, Dipsastraea speciosa): Dunkelheit zwischen Sonnenuntergang und Mondaufgang löst das Ablaichen aus, schon 1 Stunde genügt. Massenlaichen in wenigen Nächten nach Vollmond: eLife 2015.
+- **400-mal:** Sonne 1'392'000 km / Mond 3475 km = 401; 149,6 Mio. km / 384'400 km = 389. Erbse 7 mm in 70 cm Abstand = 0,57°, Mond rund 0,52°.
+- **Cádiz, 2.8.2027:** Totalität 2 min 56 s (Wikipedia).
+- **Einschlag, 6-Stunden-Tag:** Live Science («as short as 6 hours»); andere Arbeiten: 4–5 Stunden. Darum «vielleicht».
+- **Vor 70 Mio. Jahren 23,5 Stunden:** fossile Muscheln (Space.com, «The moon is getting slightly farther away»).
+- **Ohne Mond 6 bis 12 Stunden:** AIP; Scientific American: 7 bis 12.
+- **Achse heute 22,1 bis 24,5 Grad (Spanne 2,4), Einfluss auf Eiszeiten:** Milanković-Zyklen; Space.com («1 to 2 degrees … partly responsible for the Ice Ages»).
+- **0 bis 85 Grad:** Laskar et al. 1993 (Nature, Bureau des Longitudes in Paris). Mars 0 bis 60 Grad: Laskar & Robutel 1993, Nature.
+- **Zürich bei 85 Grad:** Die Sonne bleibt oben, wenn ihre Deklination über 90 − 47,4 = 42,6 Grad liegt: rund 96 Tage, also gut 3 Monate; im Winter gleich lang Nacht.
+- **10 bis 20 Grad in einer halben Milliarde Jahren:** Barnes, Lissauer, Chambers 2011 (Space.com); Computer-Simulation über sehr lange Zeiten (±2 Mrd. Jahre laut Li & Batygin 2014). Grosses Kippen bleibt möglich, aber nur über eine schwach chaotische «Brücke» (Li & Batygin 2014, «not catastrophic»).
+- **Göteborg (57,7° N) bei 33,5 Grad Schräglage:** Polarkreis läge bei 56,5° N, also rund 29 Tage Mitternachtssonne.
+- **3,8 cm pro Jahr, Laser, Spiegel:** Space.com, Live Science. Seit 1969: 58 × 3,8 cm = 2,2 m. Fingernägel 3,47 mm pro Monat = 4,2 cm pro Jahr (Bionumbers, Harvard).
+- **Mond und Erde bleiben zusammen, bis die Sonne zum Roten Riesen wird (rund 5 Mrd. Jahre):** Live Science.
+
+## Quellen
+- https://www.livescience.com/55477-what-if-the-moon-disappeared.html
+- https://www.popsci.com/what-would-happen-if-moon-suddenly-disappeared
+- https://www.aip.org/inside-science/what-would-happen-if-there-were-no-moon
+- https://en.wikipedia.org/wiki/Orders_of_magnitude_(illuminance)
+- https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html
+- https://esa.int/ESA_Multimedia/Images/2018/05/Mont_Saint-Michel_France
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC3140494
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC8403928
+- https://elifesciences.org/articles/09991
+- https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027
+- https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why
+- https://www.scientificamerican.com/blog/guest-blog/what-if-the-moon-didnt-exist-the-fun-of-counterfactuals-in-science/
+- https://www.nature.com/articles/361608a0
+- https://www.space.com/12574-moonless-earth-life-habitable-alien-planets.html
+- https://www.space.com/28472-earth-moon-life-oddity.html
+- https://arxiv.org/abs/1404.7505
+- https://www.livescience.com/space/the-moon/will-earth-ever-lose-its-moon
+- https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112380
