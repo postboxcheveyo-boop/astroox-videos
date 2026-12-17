@@ -3,6 +3,7 @@
 Sprache: Deutsch (Schweizer Schreibweise, «ss» statt «ß»). Marke: astroox. Maskottchen: Oxi.
 
 ## Harte Regeln
+0. **Keine KI-Bilder und keine KI-Videoclips** (creative_generate_image, creative_generate_video und ähnliche) für Videos oder Thumbnails erzeugen, solange der Nutzer das nicht ausdrücklich freigegeben hat (Entscheid 17.12.2026: «Schritt 2» frühestens Mitte Januar und nur mit seiner Einwilligung). Erlaubt sind Stimme, die Sound-Bibliothek in factory/assets und selbst gezeichnete Grafiken.
 1. Bereits geplante oder erstellte Videos (Studio-Sammlung «videos», alles bis 3.2.2027, alle Dateien im Repo-Hauptordner) **niemals** ändern, neu rendern, verschieben oder löschen.
 2. Keine API-Schlüssel oder Passwörter speichern, ausgeben oder in Webfelder eingeben.
 3. Nichts wird gepostet, bevor der Nutzer das fertige Video im Studio freigegeben hat (stage «geplant»).
