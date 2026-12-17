@@ -29,7 +29,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 
 ## Ablauf eines Shorts
 1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
-   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Frage an Zuschauer). Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
+   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Frage an Zuschauer). **Schluss kurz (seit 17.12.2026):** Die Kommentarfrage höchstens 8 Wörter, danach kein weiterer Satz. Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
 2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
 3. **Stimmen-Agent**: Helmut erzählt, Oxi ruft dazwischen (siehe docs/OXI.md). ElevenLabs-Connector `creative_generate_speech`, model `eleven_v4`, generations_count 1:
    - Helmut: voice_id `JiW03c2Gt43XNUQAumRP`, Text = alle Helmut-Zeilen, getrennt durch Leerzeilen.
@@ -42,9 +42,10 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
    **Aufnahmen fehlen trotzdem?** Nie neu aufnehmen, bevor du bei ElevenLabs gesucht hast: `creative_list_flows` (Zeitpunkt aus job.log) → `creative_get_flow` → `creative_get_flow_node` (zeigt den ganzen Text und die session_id) → `creative_get_flow_run_status` → `fetch_takes.py`. Kostet nichts.
    Danach `python word_times.py <name> && python mkdur.py <name>` (7-Fakten-Format: `--fakt`). Jedes Short dauert mindestens 60 Sekunden; reicht der Text nicht, Szenen oder Oxi-Zeilen ergänzen.
 4. **Video-Agent**: `series/vid_<name>.py` schreiben (Vorlagen: `vid_test_oxi.py` mit Oxi, `vid_test_oxi2.py` mit sprechendem Oxi, `vid_sonne_820.py`, `vid_venus_tag.py`, Bausteine in kit6.py/kit5.py/sunkit.py). Pro Szene eine Funktion mit klarer Grafik im Bereich y 560–1150; Untertitel liegen bei y 1250–1450. Oxi gemäss OXI.md fast die ganze Zeit im Bild: `def post(V, im, t, i): return oxi(im, V, t, x=..., y=..., s=...)`.
+   **Loop-Ende (seit 17.12.2026):** Nach dem letzten Wort steht die Schlusskarte nur noch ~1,2 s (mkdur.py schreibt end.txt). Das letzte Bild soll optisch ins erste übergehen (gleicher Hintergrund, gleiches Objekt bzw. gleiche Oxi-Position wie in der Szene `hook`), damit das Video beim Wiederholen nahtlos weiterläuft. Gibt mkdur.py eine WARNUNG wegen Leerlauf aus: Text ergänzen statt einen stummen Schluss stehen zu lassen.
    Vorschau: `python prev.py <name> auto` und die Bilder ansehen (Read). Fehler beheben, dann
    `python audio.py <name> && python render_new.py <name> "<name>" && python mixcheck_new.py <name>` (Ziel ≤ 6 % CER).
-5. **Qualitäts-Agent**: 6 Standbilder aus dem fertigen Video (`ffmpeg -ss T -i ... -frames:v 1`) ansehen: Text lesbar, nichts verdeckt, Oxi sichtbar, keine leeren Szenen. Lautheit -14 LUFS. Fakten nochmals gegen Quellen.
+5. **Qualitäts-Agent**: 6 Standbilder aus dem fertigen Video (`ffmpeg -ss T -i ... -frames:v 1`) ansehen: Text lesbar, nichts verdeckt, Oxi sichtbar, keine leeren Szenen. Lautheit -14 LUFS. Das Ende prüfen: höchstens ~1,5 s nach dem letzten Wort, kein abgeschnittener Ton. Fakten nochmals gegen Quellen.
 6. **Abgabe**: `cp series/<name>/<name>.mp4 ../<name>.mp4` (Repo-Hauptordner), Thumbnail-PNG ebenfalls, Skript als `factory/scripts/<name>.md`. Commit + push. job: videoUrl = `https://raw.githubusercontent.com/postboxcheveyo-boop/astroox-videos/main/<name>.mp4`, scriptUrl = GitHub-Link zur .md, stage «freigabe», status «Bereit zur Ansicht».
 7. Lerneintrag: 1–3 Zeilen in `factory/docs/LERNEN.md` (was gut lief, was nicht), mit committen.
 

@@ -165,7 +165,10 @@ class Video:
             if m["key"] not in keys: keys.append(m["key"])
         # spread spare time over the scene tails so the closing card stays ~3.6 s long
         need = sum(m["dur"] for m in self.meta) + LEAD0 + LEAD * (len(keys) - 1) + GAP * (len(self.meta) - len(keys)) + TAIL * (len(keys) - 1)
-        extra = clamp((DUR - (3.0 if STORY else 3.6) - need) / (len(keys) - 1), 0, 1.6)
+        # closing card: 3.0 s (story) / 3.6 s (7 Fakten); new shorts since 17.12.2026 get end.txt from mkdur.py (~1.2 s)
+        _EF = f"/home/claude/fx/series/{name}/end.txt"
+        hold = float(open(_EF).read()) if os.path.exists(_EF) else (3.0 if STORY else 3.6)
+        extra = clamp((DUR - hold - need) / (len(keys) - 1), 0, 1.6)
         self.scenes, t = [], 0.0
         for k in keys:
             lines = [m for m in self.meta if m["key"] == k]

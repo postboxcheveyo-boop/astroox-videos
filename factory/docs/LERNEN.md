@@ -70,3 +70,5 @@ Nächstes Mal besser:
 - Helmut-Takes über 60 s liefern keine Wortzeiten: `creative_transcribe_audio` mit dem Sprach-Knoten als connect_from (0 Credits) gibt sie zurück. Sätze danach in lines.py am Satzende teilen, so bleiben die Untertitel bei 2–3 Zeilen.
 - Donner unter dem ersten Wort einer Szene verdeckt es («Gewitter»): Effekte leiser oder vor den Satz setzen.
 - setup.sh im Hintergrund starten (über 2 Min.) und mit vollem Pfad aufrufen, sonst zeigen die Links in /home/claude/fx ins Leere.
+
+- 2026-12-17 (Entscheid Nutzer): Neue Shorts enden kurz (Schlusskarte ~1,2 s statt 3–3,6 s, Loop zum ersten Bild). Grund: Venus-Short verlor in den letzten 7 s die meisten Zuschauer. Test an den nächsten 2–3 neuen Shorts; der Analyse-Agent vergleicht die Bindung am Schluss. Fertige und geplante Videos bleiben unverändert.
