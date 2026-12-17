@@ -853,3 +853,25 @@ VIDEOS["ohne-raumanzug"] = [
     ("end", "wenn dich jemand in rund neunzig Sekunden reinholt.", "wenn dich jemand in rund 90 Sekunden reinholt."),
     ("end", "Wer wäre das? Schreib den Namen!", "Wer wäre das? Schreib den Namen!"),
 ]
+
+VIDEOS["sandwich-schmuggel"] = [
+    ("hook", "Wegen dieses Sandwichs bekam die NASA Ärger. Im US-Kongress!", "Wegen dieses Sandwichs bekam die NASA Ärger. Im US-Kongress!"),
+    ("hook", "Was ist an Brot so gefährlich?", "Was ist an Brot so gefährlich?"),
+    ("start", "Neunzehnhundertfünfundsechzig. John Young startet mit Gemini drei ins All.", "1965. John Young startet mit Gemini 3 ins All."),
+    ("start", "In seiner Anzugtasche: ein geschmuggeltes Sandwich mit Corned Beef.", "In seiner Anzugtasche: ein geschmuggeltes Sandwich mit Corned Beef."),
+    ("start", "Hihi! Ein blinder Passagier!", "Hihi! Ein blinder Passagier!", "oxi"),
+    ("biss", "Nach knapp zwei Stunden zieht er es heraus.", "Nach knapp 2 Stunden zieht er es heraus."),
+    ("biss", "Kommandant Gus Grissom beißt hinein. Und das Brot zerbröselt!", "Kommandant Gus Grissom beisst hinein. Und das Brot zerbröselt!"),
+    ("kruemel", "In deiner Küche fallen Krümel auf den Boden.", "In deiner Küche fallen Krümel auf den Boden."),
+    ("kruemel", "Im All schweben sie.", "Im All schweben sie."),
+    ("kruemel", "Sie können hinter die Instrumente geraten. Oder sogar in deine Lunge!", "Sie können hinter die Instrumente geraten. Oder sogar in deine Lunge!"),
+    ("kruemel", "Hilfe! Wo ist der Staubsauger?!", "Hilfe! Wo ist der Staubsauger?!", "oxi"),
+    ("weg", "Grissom steckt das Sandwich schnell ein. Nach nicht mal einer Minute ist alles vorbei.", "Grissom steckt das Sandwich schnell ein. Nach nicht mal 1 Minute ist alles vorbei."),
+    ("kongress", "Aber nicht in Washington! Ein Abgeordneter nennt die Aktion: dumm!", "Aber nicht in Washington! Ein Abgeordneter nennt die Aktion: dumm!"),
+    ("kongress", "Die NASA verspricht: Das passiert nie wieder.", "Die NASA verspricht: Das passiert nie wieder."),
+    ("tortilla", "Wegen der Krümel essen Astronauten auf der Raumstation heute Tortillas statt Brot.", "Wegen der Krümel essen Astronauten auf der Raumstation heute Tortillas statt Brot."),
+    ("shuttle", "Und John Young? Neunzehnhunderteinundachtzig ist er Kommandant beim allerersten Flug des Space Shuttle.", "Und John Young? 1981 ist er Kommandant beim allerersten Flug des Space Shuttle."),
+    ("shuttle", "Mit an Bord, diesmal ganz offiziell: Corned Beef!", "Mit an Bord, diesmal ganz offiziell: Corned Beef!"),
+    ("shuttle", "Haha! Er hat doch noch gewonnen!", "Haha! Er hat doch noch gewonnen!", "oxi"),
+    ("end", "Was würdest du ins All schmuggeln? Schreib es!", "Was würdest du ins All schmuggeln? Schreib es!"),
+]
