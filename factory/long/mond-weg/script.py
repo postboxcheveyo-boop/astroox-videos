@@ -103,7 +103,7 @@ LINES = [
     ("echt", "Seit der ersten Mondlandung sind schon über zwei Meter zusammengekommen.", "Seit der ersten Mondlandung sind schon über 2 Meter zusammengekommen."),
     ("echt", "Ganz verlieren werden wir ihn aber wohl nie. Vorher bläht sich die Sonne auf und verschluckt vielleicht beide.", None),
     ("frage", "Was würdest du ohne Mond am meisten vermissen? Schreib es in die Kommentare.", None),
-    ("ende", "Und was passiert, wenn nicht der Mond verschwindet, sondern die Sonne? Das siehst du in diesem Video.", None),
+    ("ende", "Und was passiert, wenn du in ein Schwarzes Loch fällst? Das siehst du in diesem Video.", None),
 ]
 
 PAUSES = {

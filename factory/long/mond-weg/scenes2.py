@@ -13,10 +13,10 @@ def sc_tiere(S, tl):
         A.savanna(cv, (.006, .008, .02)); A.lion(cv, 700 + 60 * S.lt if S.lt < t1 else 620 + 34 * (S.lt - t4), 832, 1.3, (.006, .008, .02), S.t)
         if S.lt >= t4: A.lion(cv, 1010 + 34 * (S.lt - t4), 838, 1.05, (.006, .008, .02), S.t + 1); pill(cv, "JEDER ABEND STOCKDUNKEL", S.k(t4 + .2, .3), WHITE)
     elif S.lt < t2:
-        img = grad((.10, .13, .20), (.05, .07, .12)); cv = Canvas(img); k = S.k(t1, .5); z = 10.6; c = cv.c; c.save(); c.rectangle(250, 110, 830, 740); c.clip()
-        def P(r): return [(250 + (x + 20) * z, 130 + (38 - y) * z * .95) for x, y in r]
+        img = grad((.10, .13, .20), (.05, .07, .12)); cv = Canvas(img); k = S.k(t1, .5); z = 9.0; cv.rrect(230, 120, 900, 830, 24, fill=(.07, .20, .32), a=k, stroke=(1, 1, 1, .35), lw=4); c = cv.c; c.save(); c.rectangle(232, 122, 666, 706); c.clip()
+        def P(r): return [(250 + (x + 20) * z, 150 + (38 - y) * z * .98) for x, y in r]
         poly(cv, P(KARTE["afrika"]), (.62, .52, .34), k); pu = .5 + .5 * math.sin(S.t * 5); poly(cv, P(KARTE["tansania"]), tuple(lerp(a, b, pu) for a, b in zip(RED, GOLD)), k); cv.line(P(KARTE["tansania"]), WHITE, 4, k); c.restore()
-        x, y = 250 + (35 + 20) * z, 130 + 44 * z * .95; cv.line([(x + 40, y), (1000, y)], WHITE, 4, k); cv.text("TANSANIA", 1020, y, 46, "black", WHITE, k, anchor="l"); box(cv, 1330, 360, "UNTERSUCHTE LÖWENANGRIFFE", f"{int(450 * eo((S.lt - t1 - .4) / 1.6))}", a=k, w=560, size=76); cv.text("1988 – 2009", 1330, 465, 30, "xb", DIM, k)
+        x, y = 250 + (35 + 20) * z, 150 + 44 * z * .98; cv.line([(x + 40, y), (1000, y)], WHITE, 4, k); cv.text("TANSANIA", 1020, y, 46, "black", WHITE, k, anchor="l"); box(cv, 1330, 360, "UNTERSUCHTE LÖWENANGRIFFE", f"{int(450 * eo((S.lt - t1 - .4) / 1.6))}", a=k, w=560, size=76); cv.text("1988 – 2009", 1330, 465, 30, "xb", DIM, k)
     elif S.lt < t3:
         img = grad((.05, .07, .14), (.03, .04, .09)); cv = Canvas(img); k = S.k(t2, .4); x0 = 330; dx = 62; b0 = 730
         for j in range(21):
@@ -41,7 +41,7 @@ def coral(cv, x, y, s, kind, col, a=1.0):
     elif kind == 1:
         cv.circle(x, y - 10 * s, 78 * s, fill=col, a=a); [cv.circle(x + q * 24 * s, y - (20 + p * 24) * s, 6 * s, fill=tuple(v * .65 for v in col), a=a) for q in range(-2, 3) for p in range(0, 2 + (abs(q) < 2))]
     else: cv.line([(x, y), (x, y - 70 * s)], col, 26 * s, a); cv.rrect(x - 110 * s, y - 100 * s, x + 110 * s, y - 70 * s, 14 * s, fill=col, a=a)
-REEF = [(160, 860, 1.1, 0, (.95, .45, .50)), (390, 850, 1.0, 1, (.75, .50, .85)), (620, 865, 1.2, 2, (.95, .65, .30)), (860, 855, 1.25, 0, (.95, .40, .65)), (1110, 860, 1.1, 1, (.90, .70, .35)), (1330, 862, 1.0, 2, (.45, .70, .85)), (1540, 856, 1.1, 0, (.98, .60, .35))]
+REEF = [(160, 785, 1.1, 0, (.95, .45, .50)), (390, 775, 1.0, 1, (.75, .50, .85)), (620, 790, 1.2, 2, (.95, .65, .30)), (860, 780, 1.25, 0, (.95, .40, .65)), (1110, 785, 1.1, 1, (.90, .70, .35)), (1330, 787, 1.0, 2, (.45, .70, .85)), (1540, 781, 1.1, 0, (.98, .60, .35))]
 def sc_korallen(S, tl):
     t1, t2, t3 = (S.l0(i) - .3 for i in (1, 2, 3))
     if S.lt >= t3:
@@ -49,7 +49,7 @@ def sc_korallen(S, tl):
         cv.circle(lerp(1500, 1120, eio((S.lt - t3) / 5)), lerp(250, 400, eio((S.lt - t3) / 5)), 128, stroke=WHITE, lw=6, a=.9, dash=[18, 16]); cv.text("?", lerp(1500, 1120, eio((S.lt - t3) / 5)), lerp(250, 400, eio((S.lt - t3) / 5)), 130, "black", WHITE, .95); pill(cv, "NUR WENIGE MINUTEN LANG", k, WHITE); cv.done(); return img
     off = eio((S.lt - t2) / .8); img = mix(grad((.05, .20, .38), (.02, .09, .20)), grad((.015, .05, .11), (.01, .03, .07)), off); cv = Canvas(img)
     for j in range(6): x = 420 + j * 60; poly(cv, [(x + 120, 0), (x + 170, 0), (x - 180 + j * 110, 900), (x - 300 + j * 110, 900)], (.7, .85, 1), .06 * (1 - off) * (1 + .4 * math.sin(S.t + j)))
-    moon(cv, 590, 120, 62, 1 - off, phase=.60, glow=1); cv.c.rectangle(0, 872, W, 220); cv.src((.10, .13, .17)); cv.c.fill()
+    moon(cv, 590, 120, 62, 1 - off, phase=.60, glow=1); cv.c.rectangle(0, 800, W, 300); cv.src((.10, .13, .17)); cv.c.fill()
     for (x, y, s, kd, col) in REEF: coral(cv, x, y + 20, s, kd, tuple(v * (1 - .35 * off) for v in col))
     if S.lt < t2:
         cv.text("?" if False else "", 0, 0, 10)
@@ -63,7 +63,7 @@ def sc_korallen(S, tl):
         pill(cv, "ALLE ZUSAMMEN", S.k(S.w(1, "alle") - .2, .3), (1, .62, .72), x=1150)
     else:
         for j, (x, y, s, kd, col) in enumerate(REEF):
-            d = (3, 19, 8, 27, 12, 1, 22)[j]; tt = t2 + 1.2 + (2, 5, 3, 6, 1, 0, 4)[j] * .55; k = S.k(tt, .3); cv.rrect(x - 55, 520, x + 55, 620, 12, fill=WHITE, a=k); cv.rrect(x - 55, 520, x + 55, 548, 8, fill=RED, a=k); cv.text(str(d), x, 586, 50, "black", INK, k, shadow=0); u = S.lt - tt
+            d = (3, 19, 8, 27, 12, 1, 22)[j]; tt = t2 + 1.2 + (2, 5, 3, 6, 1, 0, 4)[j] * .55; k = S.k(tt, .3); cv.rrect(x - 55, 420, x + 55, 520, 12, fill=WHITE, a=k); cv.rrect(x - 55, 420, x + 55, 448, 8, fill=RED, a=k); cv.text(str(d), x, 486, 50, "black", INK, k, shadow=0); u = S.lt - tt
             for q in range(6):
                 if u > 0: cv.circle(x + (q * 37) % 90 - 45, y - 120 - 60 * u - q * 14, 8, fill=(1, .62, .72), a=.8 * clamp(u * 3) * clamp(3.2 - u))
         pill(cv, "JEDE AN EINEM ANDEREN TAG?", S.k(S.w(2, "anderen") - .5, .3), RED)
@@ -155,10 +155,10 @@ def sc_muschel(S, tl):
         for q in (-1, 1): cv.rrect(cx + q * 236 - 24, cy - 62, cx + q * 236 + 24, cy + 62, 10, fill=RED, a=k); cv.arrow(cx + q * 330, cy, cx + q * 268, cy, RED, 8, 26, k)
         pill(cv, "FLUTBERGE BREMSEN DIE ERDE", S.k(.4, .3))
     elif S.lt < t2:
-        img = grad((.06, .16, .24), (.03, .08, .13)); cv = Canvas(img); g = eio((S.lt - S.w(1, "Ihre")) / 2.2); shell(cv, 620, 730, 1.35, .25 + .75 * g); k = S.k(S.w(1, "Linie") - .5, .4)
+        img = grad((.06, .16, .24), (.03, .08, .13)); cv = Canvas(img); g = eio((S.lt - S.w(1, "Ihre")) / 2.2); shell(cv, 620, 730, 1.35, .6 + .4 * g); k = S.k(S.w(1, "Linie") - .5, .4)
         cv.circle(1300, 470, 230, fill=(.82, .66, .50), a=k, stroke=WHITE, lw=8); c = cv.c; c.save(); c.new_path(); c.arc(1300, 470, 226, 0, 7); c.clip()
         for j in range(12): r = 330 + j * 40; arc_deg(cv, 1300, 950, r, -50, 50, (.42, .27, .20), 6, k)
-        for j, nm in enumerate(("MO", "DI", "MI", "DO", "FR")): cv.text(nm, 1300, 950 - (410 + j * 40) + 20 - 20 + 0, 24, "black", INK, S.k(S.w(1, "Linie") + j * .15, .2) , shadow=0)
+        for j, nm in enumerate(("MO", "DI", "MI", "DO", "FR")): cv.text(nm, 1300, 950 - (410 + j * 40) + 20 - 20 + 0, 30, "black", INK, S.k(S.w(1, "Linie") + j * .15, .2) , shadow=0)
         c.restore(); cv.line([(880, 480), (1070, 470)], WHITE, 5, k, dash=[12, 10]); pill(cv, "1 LINIE = 1 TAG", k)
     elif S.lt < t3:
         x0, x1, y = 300, 1600, 600; k = S.k(t2, .4); cv.line([(x0, y), (x1, y)], CREAM, 6, k)
@@ -173,7 +173,7 @@ def sc_muschel(S, tl):
             cv.text(nm, 440, y, 36, "black", WHITE, kk, anchor="r"); cv.rrect(X(0), y - 50, X(0) + (h1 * 40) * max(.01, kk), y + 50, 14, fill=col, a=(.4 if h0 != h1 else 1) * kk); cv.rrect(X(0), y - 50, X(0) + h0 * 40 * max(.01, kk), y + 50, 14, fill=col, a=kk); cv.text("24 STUNDEN" if h0 == h1 else "6 – 12 STUNDEN", X(h1) + 28 if h0 != h1 else X(12), y, 46, "black", WHITE if h0 != h1 else INK, kk, anchor="l" if h0 != h1 else "c", shadow=0)
         pill(cv, "SO LANG WÄRE DEIN TAG", S.k(t3 + .2, .3), WHITE)
     else:
-        tw = S.w(4, "Aber") - .2; d = eio((S.lt - tw) / 1.8); globe(cv, 900, 500, 240, "erde", S.t * 20, 23.5 + 18 * d * math.sin((S.lt - tw) * 2.4)); axis(cv, 900, 500, 240, 23.5 + 18 * d * math.sin((S.lt - tw) * 2.4), RED if d > .1 else GOLD); pill(cv, "ES BLEIBT BEI 24 STUNDEN", S.kio(t4 + .4, tw, .3), GREEN); pill(cv, "ACHTUNG, ACHSE!", S.k(tw + .3, .3), RED)
+        tw = S.w(4, "Aber") - .2; d = eio((S.lt - tw) / 1.8); globe(cv, 900, 500, 240, "erde", S.t * 20, 23.5 + 18 * d * math.sin((S.lt - tw) * 2.4)); axis(cv, 900, 500, 240, 23.5 + 18 * d * math.sin((S.lt - tw) * 2.4), RED if d > .1 else GOLD); pill(cv, "ES BLEIBT BEI 24 STUNDEN", S.kio(t4 + .4, tw, .3), GREEN, y=90); pill(cv, "ACHTUNG, ACHSE!", S.k(tw + .3, .3), RED, y=90)
         if d < .5: check(cv, 1420, 480, 130, a=S.kio(S.w(4, "Glück"), tw, .3))
     cv.done(); return img
 
@@ -216,7 +216,7 @@ def skala(cv, x, y, r, hi, k):
 def sc_kipp(S, tl):
     t1, t2, t3, t4 = (S.l0(i) - .3 for i in (1, 2, 3, 4)); x, y = 800, 560
     if S.lt < t1:
-        img = grad((.08, .14, .13), (.05, .09, .09)); cv = Canvas(img); k = S.k(.1, .4); cv.rrect(330, 190, 1590, 800, 26, fill=(.03, .07, .07), a=.95, stroke=(.4, .35, .25), lw=10); u = clamp((S.lt - .8) / 3.6); v = [(400 + j * 5.6, 740 - 420 * abs(math.sin(j * .021) * .55 + .35 * math.sin(j * .057 + 1) + .22 * math.sin(j * .13)) ** .9) for j in range(int(200 * u) + 2)]
+        img = grad((.08, .14, .13), (.05, .09, .09)); cv = Canvas(img); k = S.k(.1, .4); cv.rrect(330, 190, 1590, 800, 26, fill=(.03, .07, .07), a=.95, stroke=(.4, .35, .25), lw=10); u = clamp((S.lt - .8) / 3.6); v = [(400 + j * 5.6, 500 - 200 * (.62 * math.sin(j * .031) + .25 * math.sin(j * .083 + 1) + .13 * math.sin(j * .19)) * min(1, j / 30)) for j in range(int(200 * u) + 2)]
         cv.line([(400, 250), (400, 745), (1540, 745)], WHITE, 4, .7); cv.line(v, (1, .9, .6), 6, .95); cv.text("NEIGUNG DER ACHSE", 430, 275, 28, "xb", WHITE, .8, anchor="l"); cv.text("ZEIT", 1520, 775, 26, "xb", WHITE, .8, anchor="r"); cv.text("SCHEMA", 1520, 240, 24, "xb", DIM, .8, anchor="r"); pill(cv, "1993  ·  PARIS", k, WHITE, y=130); pill(cv, "EIN SCHOCK", S.k(S.w(0, "Schock") - .2, .25), RED, size=72, y=480)
     elif S.lt < t4:
         img = sp(S, 0, .6); cv = Canvas(img)
@@ -225,7 +225,7 @@ def sc_kipp(S, tl):
         else: g = 85 * eio((S.lt - t3) / 1.6)
         sun(cv, 1960, 560, 210, S.k(t2, .5)); globe(cv, x, y, 225, "erde", 15 + S.t * 14, g, light=(1, 0, .55)); axis(cv, x, y, 225, g); skala(cv, x, y, 345, 85, 1); cv.text(f"{g:.0f}°", 330, 300, 110, "black", GOLD)
         cv.text("MILLIONEN JAHRE SPÄTER", 330, 385, 26, "xb", DIM); pill(cv, "0° = KEINE JAHRESZEITEN", S.kio(t2 + .6, t3, .3), WHITE, y=110, x=1330); pill(cv, "85° = AUF DER SEITE", S.k(t3 + .8, .3), RED, y=110, x=1330)
-        if S.lt > t3: top(cv, 330, 740, .62, lerp(0, 82, eio((S.lt - S.w(3, "wie") + .3) / .9)), S.t * .4, S.k(S.w(3, "wie") - .6, .3))
+        if S.lt > t3: cv.line([(150, 745), (520, 745)], DIM, 5, S.k(S.w(3, "wie") - .6, .3)); top(cv, 330, 740, .8, lerp(0, 72, eio((S.lt - S.w(3, "wie") + .3) / .9)), S.t * .4, S.k(S.w(3, "wie") - .6, .3))
     else:
         img = grad((.06, .08, .16), (.03, .04, .09)); cv = Canvas(img); k = S.k(t4, .4); x0, x1, yb = 300, 1620, 470; mo = "JFMAMJJASOND"; pill(cv, "ZÜRICH BEI 85° NEIGUNG", k)
         for m in range(12):
@@ -251,7 +251,7 @@ _c = None
 def kurve():
     global _c
     if _c is None:
-        u = np.linspace(0, 1, 400); w = 7.0 * np.sin(u * 21 + .4) * (.5 + .5 * np.sin(u * 7)) + 4 * np.sin(u * 47) + 2.0 * np.sin(u * 93 + 1); w = w - w[0]; _c = 23.5 + np.clip(w, -10, 10) * np.minimum(1, u * 6)
+        u = np.linspace(0, 1, 400); w = 7.0 * np.sin(u * 21 + .4) * (.5 + .5 * np.sin(u * 7)) + 4 * np.sin(u * 47) + 2.0 * np.sin(u * 93 + 1); w = w - w[0]; _c = 23.5 + w / np.abs(w).max() * 10
     return _c
 def tanker(cv, x, y, s, a=1.0):
     poly(cv, [(x - 260 * s, y - 40 * s), (x + 280 * s, y - 40 * s), (x + 230 * s, y + 30 * s), (x - 240 * s, y + 30 * s)], (.60, .20, .16), a); cv.rrect(x - 250 * s, y - 52 * s, x + 285 * s, y - 36 * s, 3, fill=(.20, .24, .30), a=a); cv.rrect(x - 235 * s, y - 140 * s, x - 150 * s, y - 50 * s, 4, fill=(.92, .92, .90), a=a); cv.rrect(x - 225 * s, y - 125 * s, x - 160 * s, y - 108 * s, 2, fill=(.15, .25, .40), a=a); cv.rrect(x - 205 * s, y - 175 * s, x - 180 * s, y - 140 * s, 3, fill=(.85, .45, .15), a=a); [cv.rrect(x + (-110 + q * 95) * s, y - 72 * s, x + (-40 + q * 95) * s, y - 50 * s, 6, fill=(.70, .55, .35), a=a) for q in range(4)]
@@ -279,10 +279,9 @@ def sc_zehn(S, tl):
         dark = eio((S.lt - t1) / .8); tg = S.w(0, "10") - .2; img = sp(S, 3, .6); cv = Canvas(img); x, y, r = 640, 500, 330; pc = lerp(66.5, 56.5, eio((S.lt - tg) / 1.8)); globe(cv, x, y, r, "erde", 14, 0, 52, light=(.1, .5, .9), dark=.45 * dark, amb=.2)
         def P(la, lo): la, lo = math.radians(la), math.radians(lo - 14); X, Y0, Z = math.cos(la) * math.sin(lo), math.sin(la), math.cos(la) * math.cos(lo); p = math.radians(52); return x + r * X, y - r * (Y0 * math.cos(p) - Z * math.sin(p)), Y0 * math.sin(p) + Z * math.cos(p)
         ring = [P(pc, q) for q in range(0, 361, 6)]; poly(cv, [p[:2] for p in ring], (1, .85, .35) if dark < .5 else (.05, .05, .25), .38); cv.line([p[:2] for p in ring], GOLD, 5); gx, gy, _ = P(57.7, 12); cv.circle(gx, gy, 13, fill=RED, stroke=WHITE, lw=4); cv.text("GÖTEBORG", gx + 24, gy + 34, 32, "black", WHITE, S.k(S.w(0, "Göteborg") - .3, .3), anchor="l"); cv.text("POLARKREIS", x, y - r - 34, 28, "black", GOLD)
-        k = S.k(S.w(0, "Göteborg"), .5); a0, b0, a1, b1 = 1080, 290, 1650, 690; c = cv.c; c.save(); c.rectangle(a0, b0, a1 - a0, b1 - b0); c.clip(); g = cairo.LinearGradient(0, b0, 0, b1); top_, bt = ((.35, .45, .75), (1, .62, .30)) if dark < .5 else ((.01, .015, .04), (.07, .09, .18)); g.add_color_stop_rgba(0, *top_, k); g.add_color_stop_rgba(1, *bt, k); c.set_source(g); c.paint()
+        k = S.k(S.w(0, "Göteborg"), .5); a0, b0, a1, b1 = 1080, 290, 1650, 690; c = cv.c; c.save(); c.rectangle(a0, b0, a1 - a0, b1 - b0); c.clip(); g = cairo.LinearGradient(0, b0, 0, b1); top_, bt = ((.35, .45, .75), (1, .62, .30)) if dark < .5 else ((.10, .14, .28), (.55, .36, .32)); g.add_color_stop_rgba(0, *top_, k); g.add_color_stop_rgba(1, *bt, k); c.set_source(g); c.paint()
         if dark < .5: u = (S.lt * .22) % 1; sun(cv, lerp(a0, a1, u), 560 - 40 * math.sin(u * math.pi), 38, k)
-        else: [cv.circle(a0 + q[0] * 570, b0 + q[1] * 250, 2.2, fill=WHITE, a=.8) for q in np.random.default_rng(2).random((60, 2))]
-        cv.rrect(a0, 625, a1, b1, 0, fill=(.08, .12, .22) if dark < .5 else (.02, .03, .06), a=k); [house(cv, a0 + 30 + j * 66, 630, 52, 46 + (j * 17) % 30, col=((.55, .18, .15), (.75, .55, .25), (.35, .40, .50))[j % 3] if dark < .5 else (.06, .06, .10), lit=dark, a=k) for j in range(8)]; c.restore(); cv.rrect(a0, b0, a1, b1, 10, stroke=WHITE, lw=5, a=k); cv.text("SOMMER, 0 UHR" if dark < .5 else "WINTER, 12 UHR", (a0 + a1) / 2, 250, 38, "black", GOLD if dark < .5 else ICE, k); pill(cv, "10 GRAD MEHR NEIGUNG", S.k(tg, .3), WHITE, y=130)
+        cv.rrect(a0, 625, a1, b1, 0, fill=(.08, .12, .22) if dark < .5 else (.02, .03, .06), a=k); [house(cv, a0 + 30 + j * 66, 630, 52, 46 + (j * 17) % 30, col=((.55, .18, .15), (.75, .55, .25), (.35, .40, .50))[j % 3] if dark < .5 else (.06, .06, .10), lit=dark, a=k) for j in range(8)]; c.restore(); cv.rrect(a0, b0, a1, b1, 10, stroke=WHITE, lw=5, a=k); cv.text("SOMMER, 0 UHR" if dark < .5 else "WINTER, 12 UHR", (a0 + a1) / 2, 250, 38, "black", GOLD if dark < .5 else ICE, k); pill(cv, "10 GRAD MEHR NEIGUNG", S.k(tg, .3), WHITE, y=160, x=1365)
     elif S.lt < t3:
         img = sp(S, 3, .6); cv = Canvas(img); u = eio((S.lt - t2 - .2) / 2.2); g = 23.5 + 10 * u; globe(cv, 860, 500, 290, "erde", S.t * 15, g); axis(cv, 860, 500, 290, g, ext=1.2)
         for j, (s, col) in enumerate((("EIS", ICE), ("WÄLDER", GREEN), ("WÜSTEN", (.95, .78, .45)))): k = S.k(S.w(2, ("Eis", "Wälder", "Wüsten")[j]) - .1, .3); cv.pill(1440, 330 + j * 130, s, 44, col, INK, a=k); cv.arrow(1290, 300 + j * 130, 1290, 360 + j * 130, col, 8, 26, k)
@@ -294,7 +293,7 @@ def sc_zehn(S, tl):
 
 # ====================================================================== Fazit
 def sc_fazit(S, tl):
-    img = sp(S, 1, .6); cv = Canvas(img); t1 = S.l0(1) - .3; globe(cv, 700, 500, 270, "erde", S.t * 12, 25); tj = S.w(0, "Ja") - .1; k = S.k(tj, .35); check(cv, 1290, 430, 260 * back(k) if k > 0 else 1, a=k * (1 - S.k(t1, .3))); pill(cv, "JA!", S.kio(tj, t1, .25), GREEN, size=72, x=1290, y=660)
+    img = sp(S, 1, .6); cv = Canvas(img); t1 = S.l0(1) - .3; globe(cv, 700, 500, 270, "erde", S.t * 12, 25); tj = S.w(0, "Ja") - .1; cv.text("?", 1290, 480, 330, "black", GOLD, S.kio(.4, tj - .15, .25)); k = S.k(tj, .35); check(cv, 1290, 430, 260 * back(k) if k > 0 else 1, a=k * (1 - S.k(t1, .3))); pill(cv, "JA!", S.kio(tj, t1, .25), GREEN, size=72, x=1290, y=660)
     for j, (s, w) in enumerate((("DUNKLE NÄCHTE", "dunklen"), ("KLEINE FLUTEN", "kleinen"), ("ANDERE JAHRESZEITEN", "anderen"))): kk = S.k(S.w(1, w) - .1, .35); cv.pill(1370, 330 + j * 150, s, 44, (WHITE, CYAN, GOLD)[j], INK, a=kk, scale=lerp(.8, 1, kk))
     cv.done(); return img
 def sc_echt(S, tl):
@@ -304,7 +303,7 @@ def sc_echt(S, tl):
         img = grad((.10, .13, .22), (.05, .07, .12)); cv = Canvas(img); k = S.k(t1, .4); u = eio((S.lt - t1 - .4) / 2.0); x0 = 420; cm = 210; cv.rrect(x0 - 30, 560, x0 + 5 * cm + 40, 690, 10, fill=(.96, .82, .42), a=k)
         for j in range(51): L = 60 if j % 10 == 0 else 42 if j % 5 == 0 else 26; cv.line([(x0 + j * cm / 10, 560), (x0 + j * cm / 10, 560 + L)], INK, 4 if j % 10 == 0 else 2, k)
         [cv.text(str(j), x0 + j * cm, 655, 38, "black", INK, k, shadow=0) for j in range(6)]
-        kf = S.k(S.w(1, "Fingernägel") - 1.0, .5); sk = (.94, .74, .58); cv.line([(x0 - 260, 430), (x0 + 10, 430)], sk, 190, kf); nl = 95 + 3.8 * cm * u; cv.rrect(x0 - 95, 358, x0 + 3.8 * cm * u, 502, 60, fill=(.99, .86, .82), a=kf, stroke=(.85, .62, .58), lw=4); cv.line([(x0, 540), (x0 + 3.8 * cm * u, 540)], RED, 10, k); cv.text("3,8 cm PRO JAHR", x0 + 1.9 * cm, 280, 72, "black", RED, S.k(S.w(1, "3") - .2, .4)); cv.text("DEIN NAGEL NACH 1 JAHR (UNGESCHNITTEN)", x0 + 1.9 * cm, 740, 26, "xb", DIM, kf)
+        kf = S.k(S.w(1, "Fingernägel") - 1.0, .5); sk = (.94, .74, .58); cv.line([(-80, 450), (x0 - 10, 432)], sk, 200, kf); [arc_deg(cv, x0 - 190 - q * 26, 440, 60, 60, 120, (.80, .58, .44), 6, kf) for q in range(2)]; nl = 95 + 3.8 * cm * u; cv.rrect(x0 - 95, 358, x0 + 3.8 * cm * u, 502, 60, fill=(.99, .86, .82), a=kf, stroke=(.85, .62, .58), lw=4); cv.line([(x0, 540), (x0 + 3.8 * cm * u, 540)], RED, 10, k); cv.text("3,8 cm PRO JAHR", x0 + 1.9 * cm, 280, 72, "black", RED, S.k(S.w(1, "3") - .2, .4)); cv.text("DEIN NAGEL NACH 1 JAHR (UNGESCHNITTEN)", x0 + 1.9 * cm, 740, 26, "xb", DIM, kf)
     elif S.lt < t3:
         img = starnight(S.t, .8); cv = Canvas(img); hills(cv, 820, 30, NIGHT, .8); moon(cv, 1330, 300, 150, glow=.8); px, py = 1270, 330; cv.rrect(430, 690, 620, 830, 4, fill=(.30, .33, .40)); cv.circle(525, 690, 92, fill=(.62, .66, .72)); cv.line([(525, 690), (600, 640)], (.10, .11, .15), 44); u = ((S.lt - t2 - .4) / 1.6) % 2
         if S.lt > t2 + .4: f = min(u, 1); cv.line([(610, 634), (lerp(610, px, f), lerp(634, py, f))], (.3, 1, .45), 6, .95); cv.line([(610, 634), (lerp(610, px, f), lerp(634, py, f))], (.3, 1, .45), 20, .22); cv.glow(px, py, 50, (.4, 1, .5), 1 if u > 1 else 0)
