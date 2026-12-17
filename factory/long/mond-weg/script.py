@@ -17,11 +17,11 @@ LINES = [
     # ---------------------------------------------------------------- Einstieg
     ("hook", "Du schaust zum Vollmond. Du blinzelst. Und er ist weg.", None),
     ("hook", "Kein Knall. Keine Trümmer. Nur ein leerer Himmel.", None),
-    ("hook", "Klingt harmlos? Aber der Mond hält die Erde in ihrer Lage fest.", None),
+    ("hook", "Klingt harmlos? Aber er ist die Hand, die unsere Erde ruhig hält.", None),
     ("teaser", "Ohne ihn könnte unser ganzer Planet ins Kippen geraten.", None),
     ("teaser", "So weit, dass die Sonne fast senkrecht über dem Nordpol steht.", None),
     ("teaser", "Hat das Leben auf der Erde dann überhaupt noch eine Chance?", None),
-    ("teaser", "Die Antwort hat sogar Forscher überrascht. Und der Weg dorthin beginnt heute Nacht.", None),
+    ("teaser", "Um das herauszufinden, reisen wir Millionen Jahre in die Zukunft. Los geht es heute Nacht.", None),
     # ---------------------------------------------------------------- Kapitel 1
     ("nacht", "Es wird dunkel. Richtig dunkel.", None),
     ("nacht", "Mondlicht braucht nur eins Komma drei Sekunden bis zu uns. Fast im selben Moment ist es weg.", "Mondlicht braucht nur 1,3 Sekunden bis zu uns. Fast im selben Moment ist es weg."),
@@ -30,31 +30,29 @@ LINES = [
     ("sterne", "Aber schau nach oben! Tausende Sterne tauchen auf.", None),
     ("sterne", "Der Vollmond hat sie bisher überstrahlt, wie ein Scheinwerfer ein Glühwürmchen.", None),
     ("sterne", "Der hellste Punkt der Nacht ist jetzt oft die Venus. Und sie ist fast zweitausendmal schwächer als der Vollmond.", "Der hellste Punkt der Nacht ist jetzt oft die Venus. Und sie ist fast 2000-mal schwächer als der Vollmond."),
-    ("sterne", "Für Sternengucker ist das ein Traum. An den Küsten beginnt gerade ein Albtraum.", None),
+    ("sterne", "Für Sternengucker ist das ein Traum. Aber am Meer läuft gerade etwas gewaltig schief.", None),
     # ---------------------------------------------------------------- Kapitel 2
     ("meer", "Stell dir Ferien am Meer vor: Am Morgen ist das Wasser weit weg. Am Nachmittag leckt es an deinem Badetuch.", None),
     ("meer", "Das macht vor allem der Mond. Seine Schwerkraft zieht das Meer zu zwei flachen Wasserbergen.", None),
     ("meer", "Die Erde dreht sich unter ihnen hindurch. Darum gibt es meist zweimal am Tag Flut.", None),
     ("meer", "Ohne Mond sacken die Berge zusammen. Aber nicht ganz!", None),
-    ("meer", "Denn auch die Sonne zieht am Meer. Nur schwächer, weil sie so weit weg ist.", None),
-    ("meer", "Übrig bleibt rund ein Drittel der Flut.", None),
+    ("meer", "Denn auch die Sonne zieht am Meer. Darum bleibt rund ein Drittel der Flut.", None),
     ("michel", "Am Mont-Saint-Michel in Frankreich steigt das Meer um bis zu fünfzehn Meter. So hoch wie ein Haus mit fünf Stockwerken.", "Am Mont-Saint-Michel in Frankreich steigt das Meer um bis zu 15 Meter. So hoch wie ein Haus mit 5 Stockwerken."),
     ("michel", "Ohne Mond blieben davon, grob gerechnet, noch fünf.", "Ohne Mond blieben davon, grob gerechnet, noch 5."),
     ("watt", "Und genau zwischen Ebbe und Flut leben Muscheln, Krebse und Seesterne.", None),
     ("watt", "Für sie ist die Flut ein Lieferdienst: Sie bringt frisches Wasser und Futter.", None),
-    ("watt", "Schrumpft sie, schrumpft ihr Zuhause. Und viele Vögel finden dort nichts mehr zu fressen.", None),
+    ("watt", "Schrumpft sie, schrumpft ihr Zuhause. Und die Vögel finden dort deutlich weniger zu fressen.", None),
     ("watt", "An Land dagegen freut sich jemand über die Dunkelheit. Jemand mit sehr großen Zähnen.", "An Land dagegen freut sich jemand über die Dunkelheit. Jemand mit sehr grossen Zähnen."),
     # ---------------------------------------------------------------- Kapitel 3
     ("tiere", "Löwen jagen am besten, wenn es dunkel ist.", None),
     ("tiere", "Forscher haben in Tansania vierhundertfünfzig Löwenangriffe auf Menschen untersucht.", "Forscher haben in Tansania 450 Löwenangriffe auf Menschen untersucht."),
     ("tiere", "In den zehn Tagen nach Vollmond ist die Gefahr am Abend zwei- bis viermal so groß wie in den zehn Tagen davor.", "In den 10 Tagen nach Vollmond ist die Gefahr am Abend 2- bis 4-mal so gross wie in den 10 Tagen davor."),
-    ("tiere", "Denn dann geht der Mond erst nach der Sonne auf. Dazwischen ist es stockdunkel.", None),
-    ("tiere", "Ohne Mond wäre jeder Abend so.", None),
+    ("tiere", "Denn nach Vollmond geht der Mond jeden Abend später auf. Die Sonne ist weg, der Mond noch nicht da: stockdunkel.", None),
+    ("tiere", "Ohne Mond wäre jeder Abend so dunkel.", None),
     ("korallen", "Anderen Tieren fehlt der Mond als Wecker.", None),
     ("korallen", "Viele Korallen geben ihre Eier nur in wenigen Nächten im Jahr ab. Kurz nach Vollmond, alle zusammen.", None),
-    ("korallen", "Bei einer Art kennt man das Startsignal: die erste dunkle Stunde, bevor der Mond aufgeht.", None),
-    ("korallen", "Ist es immer dunkel, fehlt dieses Signal. Das ist wie eine Party, zu der jeder an einem anderen Tag kommt.", None),
-    ("korallen", "Und auch am Taghimmel fehlt jetzt etwas. Etwas, wofür Menschen um die halbe Welt reisen.", None),
+    ("korallen", "Ohne Mond könnten sie aus dem Takt geraten. Wie bei einer Party, zu der jeder an einem anderen Tag kommt.", None),
+    ("korallen", "Und dann fehlt noch etwas. Mitten am Tag. Es dauert nur Minuten, und Menschen reisen dafür um die halbe Welt.", None),
     # ---------------------------------------------------------------- Kapitel 4
     ("finsternis", "Die totale Sonnenfinsternis. Ohne Mond gibt es sie nie wieder.", None),
     ("finsternis", "Dabei ist sie ein unglaublicher Zufall.", None),
@@ -90,16 +88,16 @@ LINES = [
     ("wendung", "Zweitausendelf rechnet ein Team in den USA nochmals nach. Mit besseren Computern und über viel längere Zeit.", "2011 rechnet ein Team in den USA nochmals nach. Mit besseren Computern und über viel längere Zeit."),
     ("wendung", "Die Forscher nehmen der Erde den Mond weg und warten.", None),
     ("wendung", "Eine halbe Milliarde Jahre später ist die Achse gewandert. Aber sie ist nicht umgefallen!", None),
-    ("wendung", "Sie schwankt nur um etwa zehn bis zwanzig Grad.", "Sie schwankt nur um etwa 10 bis 20 Grad."),
-    ("wendung", "Ganz ausgeschlossen ist das große Kippen nicht. Aber es ginge viel langsamer als gedacht.", "Ganz ausgeschlossen ist das grosse Kippen nicht. Aber es ginge viel langsamer als gedacht."),
+    ("wendung", "In ihren Rechnungen schwankt sie nur um etwa zehn bis zwanzig Grad.", "In ihren Rechnungen schwankt sie nur um etwa 10 bis 20 Grad."),
+    ("wendung", "Ganz ausgeschlossen ist das große Kippen nicht. Aber es wäre eher wie bei einem Öltanker als bei einem Kreisel: Er dreht nur ganz langsam ab.", "Ganz ausgeschlossen ist das grosse Kippen nicht. Aber es wäre eher wie bei einem Öltanker als bei einem Kreisel: Er dreht nur ganz langsam ab."),
     ("zehn", "Harmlos ist das trotzdem nicht. Schon bei zehn Grad mehr hätte Göteborg in Schweden Mitternachtssonne.", "Harmlos ist das trotzdem nicht. Schon bei 10 Grad mehr hätte Göteborg in Schweden Mitternachtssonne."),
     ("zehn", "Und im Winter Tage, an denen die Sonne gar nicht aufgeht.", None),
     ("zehn", "Wälder, Wüsten und Eis würden wandern.", None),
-    ("zehn", "Aber sie hätten Millionen Jahre Zeit dafür. Und das Leben auch.", None),
+    ("zehn", "Aber sie hätten Millionen Jahre Zeit dafür. Nur: Ganz erfunden ist unsere Geschichte nicht.", None),
     # ---------------------------------------------------------------- Fazit
     ("fazit", "Hat das Leben ohne Mond also eine Chance? Ja! Sogar eine gute.", None),
-    ("fazit", "Es wäre nur ein anderes Leben. Mit dunklen Nächten, kleinen Fluten und wandernden Jahreszeiten.", None),
-    ("echt", "Und jetzt kommt das Verrückte: Der Mond haut wirklich ab.", None),
+    ("fazit", "Es wäre nur ein anderes Leben. Mit dunklen Nächten, kleinen Fluten und anderen Jahreszeiten.", None),
+    ("echt", "Und jetzt kommt das Verrückte: Der Mond haut wirklich ab. Genau jetzt, während du zuschaust.", None),
     ("echt", "Jedes Jahr um drei Komma acht Zentimeter. Etwa so schnell, wie deine Fingernägel wachsen.", "Jedes Jahr um 3,8 Zentimeter. Etwa so schnell, wie deine Fingernägel wachsen."),
     ("echt", "Das messen Forscher mit Lasern. Sie zielen auf Spiegel, die Astronauten dort aufgestellt haben.", None),
     ("echt", "Seit der ersten Mondlandung sind schon über zwei Meter zusammengekommen.", "Seit der ersten Mondlandung sind schon über 2 Meter zusammengekommen."),
@@ -119,7 +117,7 @@ _oxi("hook", "Hey! Wer hat den Mond geklaut?")
 _oxi("nacht", "Autsch! Wer stellt hier einen Baum hin?")
 _oxi("michel", "Endlich bleibt meine Sandburg stehen!")
 _oxi("tiere", "Ähm, ich bleib heute lieber drin!")
-_oxi("finsternis", "Die Sonne passt hinter eine Erbse? Verrückt!")
+_oxi("finsternis", "Der ganze Mond passt hinter eine Erbse? Verrückt!")
 _oxi("bremse", "Sechs Stunden? Das reicht nicht mal zum Ausschlafen!", "6 Stunden? Das reicht nicht mal zum Ausschlafen!")
 _oxi("achse", "Festhalten! Mir wird schwindlig!")
 _oxi("kipp", "Drei Monate Nacht? Gute Nacht!", "3 Monate Nacht? Gute Nacht!")

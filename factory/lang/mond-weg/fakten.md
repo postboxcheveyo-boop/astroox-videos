@@ -20,6 +20,9 @@
 - **3,8 cm pro Jahr, Laser, Spiegel:** Space.com, Live Science. Seit 1969: 58 × 3,8 cm = 2,2 m. Fingernägel 3,47 mm pro Monat = 4,2 cm pro Jahr (Bionumbers, Harvard).
 - **Mond und Erde bleiben zusammen, bis die Sonne zum Roten Riesen wird (rund 5 Mrd. Jahre):** Live Science.
 
+- **«Nach Vollmond geht der Mond jeden Abend später auf»:** rund 48 Minuten pro Tag (Lin et al. 2021).
+- **Öltanker-Vergleich:** Bild für den langsamen Übergang zwischen den zwei Chaos-Zonen (Li & Batygin 2014).
+
 ## Quellen
 - https://www.livescience.com/55477-what-if-the-moon-disappeared.html
 - https://www.popsci.com/what-would-happen-if-moon-suddenly-disappeared

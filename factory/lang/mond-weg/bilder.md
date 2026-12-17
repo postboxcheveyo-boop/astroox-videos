@@ -20,3 +20,10 @@
 - fazit: Erde ohne Mond, lebendig, Symbole dunkle Nacht, kleine Flut, Jahreszeiten.
 - echt: Laser zum Mond, Spiegel, Zähler 3,8 cm, Fingernagel, 2,2 m Messband.
 - frage/ende: Oxi schaut zum Mond; Endbild mit Platz für Video.
+
+## Korrekturen nach Prüfung (gelten vor dem Text oben)
+- teaser/kipp: Zähler «Millionen Jahre» einblenden; Achse zeigt übers Jahr in dieselbe Richtung; Zürich-Jahresband: 3 Monate Tag, 3 Monate normal, 3 Monate Nacht, 3 Monate normal.
+- meer: Restberge liegen auf der Linie zur Sonne (zugewandt und abgewandt). michel: Flut sinkt UND Ebbe steigt.
+- sterne: Venus tief am Dämmerungshimmel. tiere: Löwen als Silhouetten, abnehmender Mond; Augen nur im Lampenlicht.
+- finsternis: Erbse vor den VOLLMOND halten; Strahlengang «nicht massstabsgetreu».
+- wendung: Band um 23,5° (Schwankung), altes Risiko 0–85° als Hintergrund. muschel: Zeitleiste mit Jahreszahlen.

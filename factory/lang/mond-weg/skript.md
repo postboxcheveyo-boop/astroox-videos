@@ -1,6 +1,6 @@
 # Was wäre, wenn der Mond heute Nacht verschwindet?
 
-Langes Video · Projekt `factory/long/mond-weg`
+Langes Video · Projekt `factory/long/mond-weg` · Prüfer-Score: Runde 1 **7.9**, Runde 2 **8.3**
 
 
 ## Einstieg
@@ -9,12 +9,12 @@ Langes Video · Projekt `factory/long/mond-weg`
 |---|---|---|
 | hook | Helmut | Du schaust zum Vollmond. Du blinzelst. Und er ist weg. |
 | hook | Helmut | Kein Knall. Keine Trümmer. Nur ein leerer Himmel. |
-| hook | Helmut | Klingt harmlos? Aber der Mond hält die Erde in ihrer Lage fest. |
+| hook | Helmut | Klingt harmlos? Aber er ist die Hand, die unsere Erde ruhig hält. |
 | hook | Oxi | Hey! Wer hat den Mond geklaut? |
 | teaser | Helmut | Ohne ihn könnte unser ganzer Planet ins Kippen geraten. |
 | teaser | Helmut | So weit, dass die Sonne fast senkrecht über dem Nordpol steht. |
 | teaser | Helmut | Hat das Leben auf der Erde dann überhaupt noch eine Chance? |
-| teaser | Helmut | Die Antwort hat sogar Forscher überrascht. Und der Weg dorthin beginnt heute Nacht. |
+| teaser | Helmut | Um das herauszufinden, reisen wir Millionen Jahre in die Zukunft. Los geht es heute Nacht. |
 
 ## Die erste Nacht
 
@@ -28,7 +28,7 @@ Langes Video · Projekt `factory/long/mond-weg`
 | sterne | Helmut | Aber schau nach oben! Tausende Sterne tauchen auf. |
 | sterne | Helmut | Der Vollmond hat sie bisher überstrahlt, wie ein Scheinwerfer ein Glühwürmchen. |
 | sterne | Helmut | Der hellste Punkt der Nacht ist jetzt oft die Venus. Und sie ist fast 2000-mal schwächer als der Vollmond. |
-| sterne | Helmut | Für Sternengucker ist das ein Traum. An den Küsten beginnt gerade ein Albtraum. |
+| sterne | Helmut | Für Sternengucker ist das ein Traum. Aber am Meer läuft gerade etwas gewaltig schief. |
 
 ## Das Meer sackt zusammen
 
@@ -38,14 +38,13 @@ Langes Video · Projekt `factory/long/mond-weg`
 | meer | Helmut | Das macht vor allem der Mond. Seine Schwerkraft zieht das Meer zu zwei flachen Wasserbergen. |
 | meer | Helmut | Die Erde dreht sich unter ihnen hindurch. Darum gibt es meist zweimal am Tag Flut. |
 | meer | Helmut | Ohne Mond sacken die Berge zusammen. Aber nicht ganz! |
-| meer | Helmut | Denn auch die Sonne zieht am Meer. Nur schwächer, weil sie so weit weg ist. |
-| meer | Helmut | Übrig bleibt rund ein Drittel der Flut. |
+| meer | Helmut | Denn auch die Sonne zieht am Meer. Darum bleibt rund ein Drittel der Flut. |
 | michel | Helmut | Am Mont-Saint-Michel in Frankreich steigt das Meer um bis zu 15 Meter. So hoch wie ein Haus mit 5 Stockwerken. |
 | michel | Helmut | Ohne Mond blieben davon, grob gerechnet, noch 5. |
 | michel | Oxi | Endlich bleibt meine Sandburg stehen! |
 | watt | Helmut | Und genau zwischen Ebbe und Flut leben Muscheln, Krebse und Seesterne. |
 | watt | Helmut | Für sie ist die Flut ein Lieferdienst: Sie bringt frisches Wasser und Futter. |
-| watt | Helmut | Schrumpft sie, schrumpft ihr Zuhause. Und viele Vögel finden dort nichts mehr zu fressen. |
+| watt | Helmut | Schrumpft sie, schrumpft ihr Zuhause. Und die Vögel finden dort deutlich weniger zu fressen. |
 | watt | Helmut | An Land dagegen freut sich jemand über die Dunkelheit. Jemand mit sehr grossen Zähnen. |
 
 ## Jäger im Dunkeln
@@ -55,14 +54,13 @@ Langes Video · Projekt `factory/long/mond-weg`
 | tiere | Helmut | Löwen jagen am besten, wenn es dunkel ist. |
 | tiere | Helmut | Forscher haben in Tansania 450 Löwenangriffe auf Menschen untersucht. |
 | tiere | Helmut | In den 10 Tagen nach Vollmond ist die Gefahr am Abend 2- bis 4-mal so gross wie in den 10 Tagen davor. |
-| tiere | Helmut | Denn dann geht der Mond erst nach der Sonne auf. Dazwischen ist es stockdunkel. |
-| tiere | Helmut | Ohne Mond wäre jeder Abend so. |
+| tiere | Helmut | Denn nach Vollmond geht der Mond jeden Abend später auf. Die Sonne ist weg, der Mond noch nicht da: stockdunkel. |
+| tiere | Helmut | Ohne Mond wäre jeder Abend so dunkel. |
 | tiere | Oxi | Ähm, ich bleib heute lieber drin! |
 | korallen | Helmut | Anderen Tieren fehlt der Mond als Wecker. |
 | korallen | Helmut | Viele Korallen geben ihre Eier nur in wenigen Nächten im Jahr ab. Kurz nach Vollmond, alle zusammen. |
-| korallen | Helmut | Bei einer Art kennt man das Startsignal: die erste dunkle Stunde, bevor der Mond aufgeht. |
-| korallen | Helmut | Ist es immer dunkel, fehlt dieses Signal. Das ist wie eine Party, zu der jeder an einem anderen Tag kommt. |
-| korallen | Helmut | Und auch am Taghimmel fehlt jetzt etwas. Etwas, wofür Menschen um die halbe Welt reisen. |
+| korallen | Helmut | Ohne Mond könnten sie aus dem Takt geraten. Wie bei einer Party, zu der jeder an einem anderen Tag kommt. |
+| korallen | Helmut | Und dann fehlt noch etwas. Mitten am Tag. Es dauert nur Minuten, und Menschen reisen dafür um die halbe Welt. |
 
 ## Nie mehr Sonnenfinsternis
 
@@ -72,7 +70,7 @@ Langes Video · Projekt `factory/long/mond-weg`
 | finsternis | Helmut | Dabei ist sie ein unglaublicher Zufall. |
 | finsternis | Helmut | Die Sonne ist rund 400-mal so breit wie der Mond. Aber sie ist auch rund 400-mal so weit weg. |
 | finsternis | Helmut | Darum sehen beide am Himmel fast gleich gross aus. So gross wie eine Erbse an deinem ausgestreckten Arm. |
-| finsternis | Oxi | Die Sonne passt hinter eine Erbse? Verrückt! |
+| finsternis | Oxi | Der ganze Mond passt hinter eine Erbse? Verrückt! |
 | cadiz | Helmut | Am 2. August 2027 soll es in Cádiz in Spanien fast 3 Minuten lang dunkel werden. Am helllichten Tag. |
 | cadiz | Helmut | Verschwindet der Mond heute, fällt das aus. |
 | cadiz | Helmut | Aber er nimmt noch etwas viel Grösseres mit: die Bremse der Erde. |
@@ -118,21 +116,21 @@ Langes Video · Projekt `factory/long/mond-weg`
 | wendung | Helmut | 2011 rechnet ein Team in den USA nochmals nach. Mit besseren Computern und über viel längere Zeit. |
 | wendung | Helmut | Die Forscher nehmen der Erde den Mond weg und warten. |
 | wendung | Helmut | Eine halbe Milliarde Jahre später ist die Achse gewandert. Aber sie ist nicht umgefallen! |
-| wendung | Helmut | Sie schwankt nur um etwa 10 bis 20 Grad. |
-| wendung | Helmut | Ganz ausgeschlossen ist das grosse Kippen nicht. Aber es ginge viel langsamer als gedacht. |
+| wendung | Helmut | In ihren Rechnungen schwankt sie nur um etwa 10 bis 20 Grad. |
+| wendung | Helmut | Ganz ausgeschlossen ist das grosse Kippen nicht. Aber es wäre eher wie bei einem Öltanker als bei einem Kreisel: Er dreht nur ganz langsam ab. |
 | wendung | Oxi | Puh! Wir fallen doch nicht um! |
 | zehn | Helmut | Harmlos ist das trotzdem nicht. Schon bei 10 Grad mehr hätte Göteborg in Schweden Mitternachtssonne. |
 | zehn | Helmut | Und im Winter Tage, an denen die Sonne gar nicht aufgeht. |
 | zehn | Helmut | Wälder, Wüsten und Eis würden wandern. |
-| zehn | Helmut | Aber sie hätten Millionen Jahre Zeit dafür. Und das Leben auch. |
+| zehn | Helmut | Aber sie hätten Millionen Jahre Zeit dafür. Nur: Ganz erfunden ist unsere Geschichte nicht. |
 
 ## Fazit: Der Mond haut wirklich ab
 
 | Szene | Wer | Text |
 |---|---|---|
 | fazit | Helmut | Hat das Leben ohne Mond also eine Chance? Ja! Sogar eine gute. |
-| fazit | Helmut | Es wäre nur ein anderes Leben. Mit dunklen Nächten, kleinen Fluten und wandernden Jahreszeiten. |
-| echt | Helmut | Und jetzt kommt das Verrückte: Der Mond haut wirklich ab. |
+| fazit | Helmut | Es wäre nur ein anderes Leben. Mit dunklen Nächten, kleinen Fluten und anderen Jahreszeiten. |
+| echt | Helmut | Und jetzt kommt das Verrückte: Der Mond haut wirklich ab. Genau jetzt, während du zuschaust. |
 | echt | Helmut | Jedes Jahr um 3,8 Zentimeter. Etwa so schnell, wie deine Fingernägel wachsen. |
 | echt | Helmut | Das messen Forscher mit Lasern. Sie zielen auf Spiegel, die Astronauten dort aufgestellt haben. |
 | echt | Helmut | Seit der ersten Mondlandung sind schon über 2 Meter zusammengekommen. |
@@ -162,6 +160,9 @@ Langes Video · Projekt `factory/long/mond-weg`
 - **Göteborg (57,7° N) bei 33,5 Grad Schräglage:** Polarkreis läge bei 56,5° N, also rund 29 Tage Mitternachtssonne.
 - **3,8 cm pro Jahr, Laser, Spiegel:** Space.com, Live Science. Seit 1969: 58 × 3,8 cm = 2,2 m. Fingernägel 3,47 mm pro Monat = 4,2 cm pro Jahr (Bionumbers, Harvard).
 - **Mond und Erde bleiben zusammen, bis die Sonne zum Roten Riesen wird (rund 5 Mrd. Jahre):** Live Science.
+
+- **«Nach Vollmond geht der Mond jeden Abend später auf»:** rund 48 Minuten pro Tag (Lin et al. 2021).
+- **Öltanker-Vergleich:** Bild für den langsamen Übergang zwischen den zwei Chaos-Zonen (Li & Batygin 2014).
 
 ## Quellen
 - https://www.livescience.com/55477-what-if-the-moon-disappeared.html
