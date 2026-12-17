@@ -58,3 +58,8 @@ Nächstes Mal besser:
 - Gemessen: 1'200 Wörter = 9:40–9:58 (Helmut Tempo 1.1, Pausen, Karten, Endbild). Für 8–10 Min. also 1'100–1'250 Wörter planen.
 - YouTube-Upload über Windsor: höchstens 100 MB und 1 Upload pro Tag. Das lange Video braucht einen eigenen Upload-Tag.
 - Render ohne Schwarzes Loch rund 25 Bilder/s pro Kern, mit berechnetem Schwarzen Loch nur rund 4: solche Szenen gezielt einsetzen.
+
+## Fabrik-Short 3: sandwich-schmuggel (17.12.2026)
+- Der Lauf vom 16.12. brach am Nutzungslimit ab, nichts war gesichert. Text und Aufnahmen liessen sich ohne neue Credits aus ElevenLabs zurückholen. Seither: direkt nach der Aufnahme committen und pushen.
+- Sätze mit 4 Untertitelzeilen am Satzende in zwei Zeilen teilen; mit den Wortzeiten geht das auch nach der Aufnahme.
+- Startende Raketen klein halten und den Aufstieg begrenzen, sonst fliegen sie in die Überschrift.
