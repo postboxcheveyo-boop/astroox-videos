@@ -384,7 +384,7 @@ def sfx(V, fx):
     tb = W_("blitz", 0, "Radioblitze")
     for j in range(3): fx.beep(tb + j * 0.28, 1300, 0.1, 0.05)
     for j in range(5): fx.tick(V.lt("blitz", 1) + j * 0.26, 0.08)
-    fx.rise(V.lt("blitz", 3) - 0.1, 1.4, 400, 1200, 0.05); fx.crack(V.lt("hirsch") + 0.1, 0.35); fx.rumble(V.lt("hirsch"), 1.8, 0.4); fx.impact(W_("hirsch", 0, "Kein"), 0.5); fx.chime(V.lt("hirsch", 1) - 0.1)
+    fx.rise(V.lt("blitz", 3) - 0.1, 1.4, 400, 1200, 0.05); fx.crack(V.lt("hirsch") - 0.3, 0.2); fx.rumble(V.lt("hirsch"), 1.8, 0.16); fx.impact(W_("hirsch", 0, "Kein"), 0.5); fx.chime(V.lt("hirsch", 1) - 0.1)
     fx.ding(V.lt("uhr", 1), 1046, 0.16); fx.ding(V.lt("uhr", 1) + 0.35, 1046, 0.12); fx.impact(V.lt("jagd"), 0.45); fx.rise(W_("jagd", 1, "funkt"), 1.5, 250, 700, 0.05); fx.ding(V.lt("jagd", 2) - 0.1, 1568, 0.14)
     fx.drone(V.lt("test"), W_("test", 1, "piept") - V.lt("test"), 120, 0.05)
     for j in range(3): fx.beep(W_("test", 1, "piept") + j * 0.16, 1900, 0.09, 0.05)

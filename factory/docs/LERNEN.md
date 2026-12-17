@@ -63,3 +63,10 @@ Nächstes Mal besser:
 - Der Lauf vom 16.12. brach am Nutzungslimit ab, nichts war gesichert. Text und Aufnahmen liessen sich ohne neue Credits aus ElevenLabs zurückholen. Seither: direkt nach der Aufnahme committen und pushen.
 - Sätze mit 4 Untertitelzeilen am Satzende in zwei Zeilen teilen; mit den Wortzeiten geht das auch nach der Aufnahme.
 - Startende Raketen klein halten und den Aufstieg begrenzen, sonst fliegen sie in die Überschrift.
+
+## Fabrik-Short 4: mikrowellen-signal (17.12.2026)
+- Prüfer: Die Auflösung (Küche) stand schon im zweiten Satz. Im Hook nur das Rätsel und einen Hinweis geben, die Lösung erst nach der Hälfte; auch Thumbnail und YouTube-Titel nichts verraten lassen.
+- 166 Helmut-Wörter plus 3 Oxi-Sätze ergaben 91 s. Für rund 75 s höchstens 140 Helmut-Wörter planen.
+- Helmut-Takes über 60 s liefern keine Wortzeiten: `creative_transcribe_audio` mit dem Sprach-Knoten als connect_from (0 Credits) gibt sie zurück. Sätze danach in lines.py am Satzende teilen, so bleiben die Untertitel bei 2–3 Zeilen.
+- Donner unter dem ersten Wort einer Szene verdeckt es («Gewitter»): Effekte leiser oder vor den Satz setzen.
+- setup.sh im Hintergrund starten (über 2 Min.) und mit vollem Pfad aufrufen, sonst zeigen die Links in /home/claude/fx ins Leere.
