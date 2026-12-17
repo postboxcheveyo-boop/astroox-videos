@@ -11,5 +11,6 @@ if [ ! -f /usr/share/fonts/opentype/inter/InterDisplay-Black.otf ]; then
 fi
 command -v ffmpeg >/dev/null || (apt-get update -q && apt-get install -y -q ffmpeg)
 mkdir -p /tmp/sx
-[ -d /tmp/sx/sherpa-onnx-whisper-small ] || curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C /tmp/sx
+# check the file, not the folder: a setup that was cut off leaves a half-unpacked folder behind
+[ -f /tmp/sx/sherpa-onnx-whisper-small/small-tokens.txt ] && [ -f /tmp/sx/.whisper_ok ] || { rm -rf /tmp/sx/sherpa-onnx-whisper-small; curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C /tmp/sx && touch /tmp/sx/.whisper_ok; }
 python3 -c "import sys; sys.path.insert(0,'/home/claude/fx/series'); import common, oxi, asr; print('factory ready')"
