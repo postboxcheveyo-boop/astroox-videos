@@ -877,3 +877,27 @@ VIDEOS["sandwich-schmuggel"] = [
     ("shuttle", "Haha! Er hat doch noch gewonnen!", "Haha! Er hat doch noch gewonnen!", "oxi"),
     ("end", "Was würdest du ins All schmuggeln? Schreib es!", "Was würdest du ins All schmuggeln? Schreib es!"),
 ]
+
+# ---- Fabrik-Short 4: Das Rätselsignal aus der Küche (17.12.2026)
+VIDEOS["mikrowellen-signal"] = [
+    ("hook", "Siebzehn Jahre lang stört ein Rätselsignal dieses Teleskop.", "17 Jahre lang stört ein Rätselsignal dieses Teleskop."),
+    ("hook", "Der Täter sitzt nur hundert Meter daneben!", "Der Täter sitzt nur 100 Meter daneben!"),
+    ("schuessel", "Australien. Das Parks-Teleskop lauscht ins All.", "Australien. Das Parkes-Teleskop lauscht ins All."),
+    ("schuessel", "Seine Schüssel ist vierundsechzig Meter breit. Wie ein Jumbojet samt Flügeln!", "Seine Schüssel ist 64 Meter breit. Wie ein Jumbojet samt Flügeln!"),
+    ("blitz", "Ab neunzehnhundertachtundneunzig zeichnet es seltsame Radioblitze auf. Kürzer als eine Sekunde.", "Ab 1998 zeichnet es seltsame Radioblitze auf. Kürzer als 1 Sekunde."),
+    ("blitz", "Erst Jahre später fallen sie Forschern auf.", "Erst Jahre später fallen sie Forschern auf."),
+    ("blitz", "Aliens! Das sind bestimmt Aliens!", "Aliens! Das sind bestimmt Aliens!", "oxi"),
+    ("hirsch", "Sind es Gewitter? Kein Beweis!", "Sind es Gewitter? Kein Beweis!"),
+    ("hirsch", "Nun heißen sie Perütone. Wie ein Fabelwesen: ein Hirsch mit Flügeln.", "Nun heissen sie Perytone. Wie ein Fabelwesen: ein Hirsch mit Flügeln."),
+    ("uhr", "Seltsam: Sie kommen meist tagsüber. Besonders gern um die Mittagszeit.", "Seltsam: Sie kommen meist tagsüber. Besonders gern um die Mittagszeit."),
+    ("uhr", "Mittag? Da knurrt mir der Bauch!", "Mittag? Da knurrt mir der Bauch!", "oxi"),
+    ("jagd", "Zweitausendfünfzehn jagt Doktorandin Emily Petroff mit ihrem Team den Täter.", "2015 jagt Doktorandin Emily Petroff mit ihrem Team den Täter."),
+    ("jagd", "Ein Messgerät verrät: Da funkt etwas mit rund zweieinhalb Gigahertz. Wie eine Mikrowelle!", "Ein Messgerät verrät: Da funkt etwas mit rund 2,5 Gigahertz. Wie eine Mikrowelle!"),
+    ("test", "Sie testen die Küchen-Mikrowelle. Sie läuft, sie piept. Nichts!", "Sie testen die Küchen-Mikrowelle. Sie läuft, sie piept. Nichts!"),
+    ("test", "Dann reißt jemand die Tür zu früh auf. Boom! Das Signal!", "Dann reisst jemand die Tür zu früh auf. Boom! Das Signal!"),
+    ("welle", "Für einen winzigen Moment entwischen Radiowellen. Und die Schüssel hört sie!", "Für einen winzigen Moment entwischen Radiowellen. Und die Schüssel hört sie!"),
+    ("welle", "Ups! Ich wollte nur meine Suppe!", "Ups! Ich wollte nur meine Suppe!", "oxi"),
+    ("echt", "Aber ganz ähnliche Blitze sind echt. Sie kommen aus fernen Galaxien!", "Aber ganz ähnliche Blitze sind echt. Sie kommen aus fernen Galaxien!"),
+    ("echt", "Manche setzen in einer Tausendstelsekunde so viel Energie frei wie die Sonne in drei Tagen.", "Manche setzen in 1 Tausendstelsekunde so viel Energie frei wie die Sonne in 3 Tagen."),
+    ("end", "Reißt du die Mikrowelle auch zu früh auf? Schreib es!", "Reisst du die Mikrowelle auch zu früh auf? Schreib es!"),
+]
