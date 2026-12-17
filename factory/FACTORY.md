@@ -49,7 +49,12 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 7. Lerneintrag: 1–3 Zeilen in `factory/docs/LERNEN.md` (was gut lief, was nicht), mit committen.
 
 ## Nach der Freigabe eines Shorts (stage «geplant»)
-Nächstes freies Datum nach dem bestehenden Plan (ab 4.2.2027, Studio «videos» prüfen) wählen, Dokument `videos/<datum>_<name>` anlegen (kind «neu», ig/tt/yt false), job.plannedDate setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen. Der Posting-Agent postet es an diesem Tag.
+Seit 17.12.2026 gibt es **zwei Sendeplätze pro Tag**: **18:00** (Hauptplatz) und **12:00** (Zusatzplatz). Feld `time` im Studio-Dokument («18:00» oder «12:00»; fehlt es, gilt 18:00).
+1. **18:00 zuerst:** Gibt es nach dem bestehenden Plan (ab 4.2.2027) keinen 18:00-Platz mit einem Video in den nächsten 5 Tagen nach dem letzten geplanten 18:00-Video, nimm den nächsten freien 18:00-Platz.
+2. **12:00 nur mit Vorrat:** Einen 12:00-Platz an Tag X darfst du nur belegen, wenn alle 18:00-Plätze bis mindestens X+5 schon belegt sind (es gibt also genug Vorrat für den Hauptplatz). Dann den frühesten freien 12:00-Platz ab heute + 3 Tage wählen. Sonst 18:00 wie in 1.
+3. Pro Tag und Platz höchstens ein Video. Tage, an denen ein langes Video (17:00) erscheint, bekommen keinen 12:00-Short.
+4. Dokument `videos/<datum>_<name>` anlegen (kind «neu», time, ig/tt/yt false), job.plannedDate (und job.plannedTime) setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen.
+5. Wer postet: 18:00-Videos postet der Posting-Agent (Instagram, YouTube über Windsor). 12:00-Videos plant der Buffer-Agent auf allen drei Plattformen ein (Instagram, YouTube Shorts, TikTok), weil Windsor-YouTube nur 1 Upload pro Tag erlaubt. TikTok geht für alle Videos über Buffer.
 
 ## Ablauf eines langen Videos (8–10 Min., nur YouTube, seit 17.12.2026)
 Gilt für Jobs mit format «Langes Video». `<name>` nur aus a–z, 0–9 und «-»; der Projektordner heisst gleich: `factory/long/<name>/`.
