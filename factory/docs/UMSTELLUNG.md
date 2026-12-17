@@ -28,3 +28,11 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - TikTok: 17.12.–15.1. neue Versionen (Helmut + Oxi) je 18:00 eingeplant, alte gelöscht. TikTok erlaubt max. 30 geplante Beiträge und ~30 Tage im Voraus → ab 16.1. später nachplanen.
 - Lehre: Alte Duplikate NIE nach Dauer «01:00» erkennen (neue Videos können genau 60 s haben, alte waren teils kürzer). Immer gegen die erwartete Dauer der neuen Datei prüfen und einzeln löschen.
 - YouTube: Schwarzes Loch (3.1.), Grösste Sterne (17.1.), Sonne weg (31.1.) je 17:00 neu hochgeladen mit Thumbnail, Tags, Sprache, Untertiteln. Altes Schwarzes Loch (8:11) gelöscht. Endbildschirme noch nicht gesetzt.
+
+## 17.12.2026 Lange Videos automatisiert
+- Neuer Ablauf: FACTORY.md «Ablauf eines langen Videos». Neue Werkzeuge in factory/long: `render_long.py` (Teile parallel, Neustart möglich), `deliver_long.py` (prüft, verkleinert unter 90 MB, lädt auf den Branch `lang-<name>`, schreibt `studio.json`), `next_date.py` (nächster freier Sonntag nach Tempo), `selftest.py` (Test ohne Credits und ohne Upload). `make_vo_el.py` nimmt neu einzelne Ersatzzeilen (`el/line_<idx>.mp3`).
+- Texte und Thumbnails eines langen Videos: `factory/lang/<name>/` (Vorlage: `factory/lang/VORLAGE_youtube.md`).
+- Studio: Job-Karte mit Thumbnail-Wahl A/B, Handy-Vorschau und YouTube-Text; Posting-Plan kennt «lang-neu»; Schalter «alle 2 Wochen / jede Woche» unter «Produktion» (Feld `wochen` in `agents/lang`).
+- Entscheide: alle 2 Wochen ab 14.2.2027, Kategorie 27 (Bildung), 1'100–1'250 Wörter (gemessen, statt 1'300–1'600), Video auf eigenem Branch statt auf main.
+- Offen: Die Anweisungen der geplanten Tasks (Produktions-, Posting- und Ideen-Agent) konnte der automatische Lauf nicht ändern; das braucht die Zustimmung des Nutzers. Solange der Posting-Agent nicht erweitert ist, wird ein freigegebenes langes Video **nicht** auf YouTube hochgeladen.
+- Getestet mit den alten Aufnahmen von «Sonne weg» in einem Testordner (0 Credits): ganze Kette bis zur verkleinerten Datei, Datei mit 90 MB auf einen Test-Branch. Der Test-Branch `lang-test-upload` lässt sich von den Agenten nicht löschen und kann auf GitHub gelöscht werden.

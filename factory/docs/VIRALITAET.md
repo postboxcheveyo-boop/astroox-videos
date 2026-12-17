@@ -19,6 +19,17 @@ Danach geht es mit Score und den 3 wichtigsten Änderungen zur Freigabe an den N
 
 Gesamt-Score = gewichtete Summe. **Fakten-Sicherheit < 7 → automatisch durchgefallen**, egal wie hoch der Rest ist.
 
+## Lange Videos (8–10 Min.): so verschieben sich die Kriterien
+
+Gleiche Tabelle und Gewichte, aber strenger gelesen:
+- **Hook** = die ersten 30 Sekunden, nicht nur der erste Satz: verblüffende Behauptung, was auf dem Spiel steht, und eine Frage, deren Antwort erst am Schluss kommt. Kein «In diesem Video zeige ich dir».
+- **Neugier-Lücke** = Kapitelwechsel: Jedes Kapitel endet mit einer offenen Frage oder einem Versprechen. Für **jeden** Übergang angeben: «hält» oder «Ausstiegsgefahr».
+- **Tempo** = Zuschauerbindung: Alle 45–60 Sekunden etwas Neues (Wendung, Vergleich, Oxi, neues Bild). Die drei Stellen nennen, an denen Zuschauer am ehesten abspringen, mit Vorschlag zum Kürzen oder Umstellen.
+- **Steigerung**: Das stärkste Kapitel kommt im letzten Drittel, nicht am Anfang.
+- **Vergleich**: mindestens einer pro Kapitel.
+- **Ende**: Die Anfangsfrage ist beantwortet, dann Kommentarfrage, dann Verweis auf ein anderes langes Video.
+- Länge: 1'100–1'250 Wörter. Wiederholungen und Absätze ohne neue Information streichen lassen.
+
 ## Ausgabe des Prüfers
 
 1. Score pro Kriterium und Gesamt-Score

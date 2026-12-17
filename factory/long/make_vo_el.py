@@ -2,7 +2,8 @@
 Needs <proj>/el/chunks.json (prep_el.py) and helmut_N.mp3/.words.json + oxi.mp3/.words.json (fetch_takes.py).
 Cuts every take at the word timestamps, speeds Helmut up (default 1.1, like the Shorts), and writes
 vo/{idx}.wav (mastered), vo/raw_{idx}.wav (for caption timing) and vo/meta_0.json.
-Usage: make_vo_el.py <proj> [--tempo 1.1]"""
+One bad line: generate only that line again and save it as el/line_<idx>.mp3 (idx = number printed by CHECK);
+it replaces the line from the take. Usage: make_vo_el.py <proj> [--tempo 1.1]"""
 import sys, os, re, json, shutil, subprocess, importlib.util
 import numpy as np, soundfile as sf
 proj = sys.argv[1]; tempo = float(sys.argv[sys.argv.index("--tempo") + 1]) if "--tempo" in sys.argv else 1.1
@@ -71,6 +72,10 @@ def cut(take, idxs):
 segs = {}
 for c, idxs in enumerate(ch["helmut"]): segs.update(cut(f"helmut_{c + 1}", idxs))
 if ch["oxi"]: segs.update(cut("oxi", ch["oxi"]))
+for idx in range(len(L)):                         # single lines that were generated again
+    if os.path.exists(f"{EL}/line_{idx}.mp3"):
+        x = load(f"{EL}/line_{idx}.mp3"); nz = np.where(np.abs(x) > np.abs(x).max() * 0.03)[0]
+        segs[idx] = x[max(0, nz[0] - int(0.08 * SR)): nz[-1] + int(0.18 * SR)]; print(f"line {idx}: el/line_{idx}.mp3")
 meta = []
 for idx, l in enumerate(L):
     spk = l[3] if len(l) > 3 else "helmut"

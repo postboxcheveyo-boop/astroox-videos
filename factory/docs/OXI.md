@@ -15,7 +15,7 @@ Gilt nur für NEUE Videos. Bereits geplante oder erstellte Videos bleiben unver�
 - Oxi-Zeilen: kurz (2–8 Wörter), Reaktion oder Frage aus Zuschauersicht, z. B. «Waaas? Echt jetzt?!», «Ich will da hin!», «Moment… wie schwer?!». Nie Fakten erklären – das macht Helmut.
 - Shorts: 3 Oxi-Zeilen pro Video (Nutzerwunsch 16.12.), verteilt über das Video. Lange Videos: etwa alle 45–60 Sekunden eine.
 - Shorts dürfen länger sein, müssen aber mindestens 60 Sekunden dauern (Nutzerwunsch 16.12.).
-- Im Skript: `VIDEOS["name"] = [(key, gesprochen, angezeigt), (key, gesprochen, angezeigt, "oxi"), ...]`.
+- Im Skript (Shorts): `VIDEOS["name"] = [(key, gesprochen, angezeigt), (key, gesprochen, angezeigt, "oxi"), ...]`.
 - Untertitel von Oxi erscheinen automatisch in einer orangen Box mit dunkler Schrift; Oxi wechselt dabei automatisch in eine aufgeregte Pose mit sprechendem Mund. Beim Platzieren darauf achten, dass Oxi die orange Box nicht überdeckt.
 
 ## Oxi in den langen Videos (16:9)

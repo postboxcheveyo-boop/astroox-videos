@@ -53,3 +53,8 @@ Nächstes Mal besser:
 - Neu: `python words_el.py <name> helmut.mp3 --oxi oxi.mp3 --tempo 1.1` (nach word_times.py) übernimmt die exakten Wortzeiten von ElevenLabs. Untertitel und Grafik-Einsätze sitzen damit genauer als mit der Schätzung.
 - 158 Wörter ergeben mit `--tight` 75 s. Hook mit der Nahaufnahme beginnen (blubbernde Zunge), erst danach die ganze Figur zeigen.
 - Prüfer: «90 Sekunden = tödlich» war falsch, es ist das Rettungsfenster aus Tierversuchen. Bei Überlebenszeiten immer «kannst» und «rund» sagen. Doppeltes Volumen heisst nur 41 % dicker.
+
+## 17.12.2026 – Lange Videos automatisiert
+- Gemessen: 1'200 Wörter = 9:40–9:58 (Helmut Tempo 1.1, Pausen, Karten, Endbild). Für 8–10 Min. also 1'100–1'250 Wörter planen.
+- YouTube-Upload über Windsor: höchstens 100 MB und 1 Upload pro Tag. Das lange Video braucht einen eigenen Upload-Tag.
+- Render ohne Schwarzes Loch rund 25 Bilder/s pro Kern, mit berechnetem Schwarzen Loch nur rund 4: solche Szenen gezielt einsetzen.

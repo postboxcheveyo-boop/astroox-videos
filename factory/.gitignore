@@ -8,3 +8,8 @@ long/*/*.wav
 bh/*.png
 bh/bhmap
 bh/maps/
+long/_*/
+long/*/prev/
+long/*/vo_piper/
+long/*/*.log
+lang/selftest/
