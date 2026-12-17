@@ -34,5 +34,5 @@ Start: sobald der Nutzer meldet, dass das ElevenLabs-Creator-Abo läuft.
 - Texte und Thumbnails eines langen Videos: `factory/lang/<name>/` (Vorlage: `factory/lang/VORLAGE_youtube.md`).
 - Studio: Job-Karte mit Thumbnail-Wahl A/B, Handy-Vorschau und YouTube-Text; Posting-Plan kennt «lang-neu»; Schalter «alle 2 Wochen / jede Woche» unter «Produktion» (Feld `wochen` in `agents/lang`).
 - Entscheide: alle 2 Wochen ab 14.2.2027, Kategorie 27 (Bildung), 1'100–1'250 Wörter (gemessen, statt 1'300–1'600), Video auf eigenem Branch statt auf main.
-- Offen: Die Anweisungen der geplanten Tasks (Produktions-, Posting- und Ideen-Agent) konnte der automatische Lauf nicht ändern; das braucht die Zustimmung des Nutzers. Solange der Posting-Agent nicht erweitert ist, wird ein freigegebenes langes Video **nicht** auf YouTube hochgeladen.
+- Geplante Tasks: Produktions-, Posting- und Ideen-Agent am 17.12.2026 mit Zustimmung des Nutzers erweitert (lange Videos produzieren, `lang-neu` auf YouTube hochladen, 1–2 lange Ideen pro Woche).
 - Getestet mit den alten Aufnahmen von «Sonne weg» in einem Testordner (0 Credits): ganze Kette bis zur verkleinerten Datei, Datei mit 90 MB auf einen Test-Branch. Der Test-Branch `lang-test-upload` lässt sich von den Agenten nicht löschen und kann auf GitHub gelöscht werden.
