@@ -5,6 +5,7 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p /home/claude/fx
 ln -sfn "$REPO/factory/series" /home/claude/fx/series
 ln -sfn "$REPO/factory/long" /home/claude/fx/long
+ln -sfn "$REPO/factory/assets" /home/claude/fx/assets   # ElevenLabs sound library (17.12.2026)
 pip install --break-system-packages -q numpy pillow soundfile scipy num2words sherpa-onnx cairocffi opencv-python-headless >/dev/null
 if [ ! -f /usr/share/fonts/opentype/inter/InterDisplay-Black.otf ]; then
   mkdir -p /usr/share/fonts/opentype/inter && cp "$REPO"/factory/fonts/*.otf /usr/share/fonts/opentype/inter/ && fc-cache -f >/dev/null 2>&1 || true
