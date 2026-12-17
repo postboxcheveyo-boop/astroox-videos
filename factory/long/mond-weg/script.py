@@ -106,7 +106,26 @@ LINES = [
     ("ende", "Und was passiert, wenn nicht der Mond verschwindet, sondern die Sonne? Das siehst du in diesem Video.", None),
 ]
 
-PAUSES = {}
+PAUSES = {
+    "Du schaust zum Vollmond. Du blinzelst. Und er ist weg.": 1.2,
+    "Kein Knall. Keine Trümmer. Nur ein leerer Himmel.": 0.6,
+    "Hat das Leben auf der Erde dann überhaupt noch eine Chance?": 0.8,
+    "Es wird dunkel. Richtig dunkel.": 0.8,
+    "Aber schau nach oben! Tausende Sterne tauchen auf.": 0.8,
+    "Ohne Mond sacken die Berge zusammen. Aber nicht ganz!": 0.8,
+    "Ohne Mond blieben davon, grob gerechnet, noch 5.": 0.8,
+    "Ohne Mond wäre jeder Abend so dunkel.": 0.8,
+    "Dabei ist sie ein unglaublicher Zufall.": 0.4,
+    "Verschwindet der Mond heute, fällt das aus.": 0.6,
+    "Danach dreht sich die Erde wie verrückt. Ein Tag dauert vielleicht nur 6 Stunden.": 0.6,
+    "Die Erde steht schief. Um rund 23,5 Grad.": 0.6,
+    "Ohne Mond könnte die Achse irgendwo zwischen 0 und 85 Grad landen.": 1.0,
+    "Lange schien darum klar: ohne grossen Mond kein höheres Leben. War es das also mit uns?": 1.2,
+    "Die Forscher nehmen der Erde den Mond weg und warten.": 1.4,
+    "Eine halbe Milliarde Jahre später ist die Achse gewandert. Aber sie ist nicht umgefallen!": 0.8,
+    "Hat das Leben ohne Mond also eine Chance? Ja! Sogar eine gute.": 0.8,
+    "Was würdest du ohne Mond am meisten vermissen? Schreib es in die Kommentare.": 1.0,
+}
 
 
 def _oxi(scene, text, shown=None):

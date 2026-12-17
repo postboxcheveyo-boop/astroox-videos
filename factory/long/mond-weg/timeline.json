@@ -1,0 +1,13813 @@
+{
+ "segs": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "lines": [
+    {
+     "idx": 0,
+     "file": "/home/claude/fx/long/mond-weg/vo/0.wav",
+     "shown": "Du schaust zum Vollmond. Du blinzelst. Und er ist weg.",
+     "t0": 1.2,
+     "t1": 5.448253968253969,
+     "dur": 4.248253968253969,
+     "words": [
+      [
+       "Du",
+       0.04,
+       0.171
+      ],
+      [
+       "schaust",
+       0.171,
+       0.63
+      ],
+      [
+       "zum",
+       0.63,
+       0.826
+      ],
+      [
+       "Vollmond.",
+       0.826,
+       1.35
+      ],
+      [
+       "Du",
+       1.88,
+       2.005
+      ],
+      [
+       "blinzelst.",
+       2.005,
+       2.57
+      ],
+      [
+       "Und",
+       3.01,
+       3.294
+      ],
+      [
+       "er",
+       3.294,
+       3.483
+      ],
+      [
+       "ist",
+       3.483,
+       3.766
+      ],
+      [
+       "weg.",
+       3.766,
+       4.05
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 1,
+     "file": "/home/claude/fx/long/mond-weg/vo/1.wav",
+     "shown": "Kein Knall. Keine Trümmer. Nur ein leerer Himmel.",
+     "t0": 7.148253968253969,
+     "t1": 10.597709750566894,
+     "dur": 3.449455782312925,
+     "words": [
+      [
+       "Kein",
+       0.07,
+       0.35
+      ],
+      [
+       "Knall.",
+       0.35,
+       0.7
+      ],
+      [
+       "Keine",
+       0.94,
+       1.215
+      ],
+      [
+       "Trümmer.",
+       1.215,
+       1.6
+      ],
+      [
+       "Nur",
+       1.94,
+       2.147
+      ],
+      [
+       "ein",
+       2.147,
+       2.353
+      ],
+      [
+       "leerer",
+       2.353,
+       2.767
+      ],
+      [
+       "Himmel.",
+       2.767,
+       3.18
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 2,
+     "file": "/home/claude/fx/long/mond-weg/vo/2.wav",
+     "shown": "Klingt harmlos? Aber er ist die Hand, die unsere Erde ruhig hält.",
+     "t0": 11.697709750566894,
+     "t1": 16.094263038548753,
+     "dur": 4.39655328798186,
+     "words": [
+      [
+       "Klingt",
+       0.09,
+       0.468
+      ],
+      [
+       "harmlos?",
+       0.468,
+       0.91
+      ],
+      [
+       "Aber",
+       1.25,
+       1.948
+      ],
+      [
+       "er",
+       1.948,
+       2.296
+      ],
+      [
+       "ist",
+       2.296,
+       2.819
+      ],
+      [
+       "die",
+       2.819,
+       3.343
+      ],
+      [
+       "Hand,",
+       3.343,
+       4.04
+      ],
+      [
+       "die",
+       4.13,
+       4.141
+      ],
+      [
+       "unsere",
+       4.141,
+       4.163
+      ],
+      [
+       "Erde",
+       4.163,
+       4.177
+      ],
+      [
+       "ruhig",
+       4.177,
+       4.195
+      ],
+      [
+       "hält.",
+       4.195,
+       4.21
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 3,
+     "file": "/home/claude/fx/long/mond-weg/vo/3.wav",
+     "shown": "Hey! Wer hat den Mond geklaut?",
+     "t0": 16.594263038548753,
+     "t1": 19.134263038548752,
+     "dur": 2.54,
+     "words": [
+      [
+       "Hey!",
+       0.04,
+       0.48
+      ],
+      [
+       "Wer",
+       0.74,
+       0.974
+      ],
+      [
+       "hat",
+       0.974,
+       1.208
+      ],
+      [
+       "den",
+       1.208,
+       1.442
+      ],
+      [
+       "Mond",
+       1.442,
+       1.754
+      ],
+      [
+       "geklaut?",
+       1.754,
+       2.3
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 0,
+   "end": 19.634263038548752
+  },
+  {
+   "scene": "teaser",
+   "start": 19.634263038548752,
+   "lines": [
+    {
+     "idx": 4,
+     "file": "/home/claude/fx/long/mond-weg/vo/4.wav",
+     "shown": "Ohne ihn könnte unser ganzer Planet ins Kippen geraten.",
+     "t0": 19.984263038548754,
+     "t1": 23.048163265306123,
+     "dur": 3.0639002267573696,
+     "words": [
+      [
+       "Ohne",
+       0.07,
+       0.313
+      ],
+      [
+       "ihn",
+       0.313,
+       0.495
+      ],
+      [
+       "könnte",
+       0.495,
+       0.858
+      ],
+      [
+       "unser",
+       0.858,
+       1.162
+      ],
+      [
+       "ganzer",
+       1.162,
+       1.526
+      ],
+      [
+       "Planet",
+       1.526,
+       1.89
+      ],
+      [
+       "ins",
+       1.89,
+       2.072
+      ],
+      [
+       "Kippen",
+       2.072,
+       2.435
+      ],
+      [
+       "geraten.",
+       2.435,
+       2.86
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 5,
+     "file": "/home/claude/fx/long/mond-weg/vo/5.wav",
+     "shown": "So weit, dass die Sonne fast senkrecht über dem Nordpol steht.",
+     "t0": 23.548163265306123,
+     "t1": 27.22984126984127,
+     "dur": 3.6816780045351476,
+     "words": [
+      [
+       "So",
+       0.06,
+       0.943
+      ],
+      [
+       "weit,",
+       0.943,
+       2.71
+      ],
+      [
+       "dass",
+       2.79,
+       2.843
+      ],
+      [
+       "die",
+       2.843,
+       2.882
+      ],
+      [
+       "Sonne",
+       2.882,
+       2.948
+      ],
+      [
+       "fast",
+       2.948,
+       3.001
+      ],
+      [
+       "senkrecht",
+       3.001,
+       3.12
+      ],
+      [
+       "über",
+       3.12,
+       3.172
+      ],
+      [
+       "dem",
+       3.172,
+       3.212
+      ],
+      [
+       "Nordpol",
+       3.212,
+       3.304
+      ],
+      [
+       "steht.",
+       3.304,
+       3.37
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 6,
+     "file": "/home/claude/fx/long/mond-weg/vo/6.wav",
+     "shown": "Hat das Leben auf der Erde dann überhaupt noch eine Chance?",
+     "t0": 27.72984126984127,
+     "t1": 30.68092970521542,
+     "dur": 2.9510884353741496,
+     "words": [
+      [
+       "Hat",
+       0.13,
+       0.288
+      ],
+      [
+       "das",
+       0.288,
+       0.446
+      ],
+      [
+       "Leben",
+       0.446,
+       0.71
+      ],
+      [
+       "auf",
+       0.71,
+       0.868
+      ],
+      [
+       "der",
+       0.868,
+       1.026
+      ],
+      [
+       "Erde",
+       1.026,
+       1.237
+      ],
+      [
+       "dann",
+       1.237,
+       1.448
+      ],
+      [
+       "überhaupt",
+       1.448,
+       1.922
+      ],
+      [
+       "noch",
+       1.922,
+       2.133
+      ],
+      [
+       "eine",
+       2.133,
+       2.344
+      ],
+      [
+       "Chance?",
+       2.344,
+       2.66
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 7,
+     "file": "/home/claude/fx/long/mond-weg/vo/7.wav",
+     "shown": "Um das herauszufinden, reisen wir Millionen Jahre in die Zukunft. Los geht es heute Nacht.",
+     "t0": 31.98092970521542,
+     "t1": 37.921609977324266,
+     "dur": 5.940680272108843,
+     "words": [
+      [
+       "Um",
+       0.14,
+       0.283
+      ],
+      [
+       "das",
+       0.283,
+       0.497
+      ],
+      [
+       "herauszufinden,",
+       0.497,
+       1.496
+      ],
+      [
+       "reisen",
+       1.496,
+       1.924
+      ],
+      [
+       "wir",
+       1.924,
+       2.138
+      ],
+      [
+       "Millionen",
+       2.138,
+       2.781
+      ],
+      [
+       "Jahre",
+       2.781,
+       3.138
+      ],
+      [
+       "in",
+       3.138,
+       3.28
+      ],
+      [
+       "die",
+       3.28,
+       3.494
+      ],
+      [
+       "Zukunft.",
+       3.494,
+       3.994
+      ],
+      [
+       "Los",
+       3.994,
+       4.208
+      ],
+      [
+       "geht",
+       4.208,
+       4.494
+      ],
+      [
+       "es",
+       4.494,
+       4.636
+      ],
+      [
+       "heute",
+       4.636,
+       4.993
+      ],
+      [
+       "Nacht.",
+       4.993,
+       5.35
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 0,
+   "end": 38.52160997732427
+  },
+  {
+   "scene": "__title",
+   "start": 38.52160997732427,
+   "end": 43.12160997732427,
+   "lines": []
+  },
+  {
+   "scene": "__card",
+   "start": 43.12160997732427,
+   "end": 46.72160997732427,
+   "lines": [],
+   "chapter": 1,
+   "title": "Die erste Nacht"
+  },
+  {
+   "scene": "nacht",
+   "start": 46.72160997732427,
+   "lines": [
+    {
+     "idx": 8,
+     "file": "/home/claude/fx/long/mond-weg/vo/8.wav",
+     "shown": "Es wird dunkel. Richtig dunkel.",
+     "t0": 47.07160997732427,
+     "t1": 49.533015873015884,
+     "dur": 2.46140589569161,
+     "words": [
+      [
+       "Es",
+       0.02,
+       0.133
+      ],
+      [
+       "wird",
+       0.133,
+       0.36
+      ],
+      [
+       "dunkel.",
+       0.36,
+       0.7
+      ],
+      [
+       "Richtig",
+       1.15,
+       1.64
+      ],
+      [
+       "dunkel.",
+       1.64,
+       2.06
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 9,
+     "file": "/home/claude/fx/long/mond-weg/vo/9.wav",
+     "shown": "Mondlicht braucht nur 1,3 Sekunden bis zu uns. Fast im selben Moment ist es weg.",
+     "t0": 50.83301587301588,
+     "t1": 56.31784580498867,
+     "dur": 5.484829931972789,
+     "words": [
+      [
+       "Mondlicht",
+       0.05,
+       0.699
+      ],
+      [
+       "braucht",
+       0.699,
+       1.203
+      ],
+      [
+       "nur",
+       1.203,
+       1.42
+      ],
+      [
+       "1,3",
+       1.42,
+       1.997
+      ],
+      [
+       "Sekunden",
+       1.997,
+       2.573
+      ],
+      [
+       "bis",
+       2.573,
+       2.79
+      ],
+      [
+       "zu",
+       2.79,
+       2.934
+      ],
+      [
+       "uns.",
+       2.934,
+       3.15
+      ],
+      [
+       "Fast",
+       3.47,
+       3.75
+      ],
+      [
+       "im",
+       3.75,
+       3.89
+      ],
+      [
+       "selben",
+       3.89,
+       4.31
+      ],
+      [
+       "Moment",
+       4.31,
+       4.73
+      ],
+      [
+       "ist",
+       4.73,
+       4.94
+      ],
+      [
+       "es",
+       4.94,
+       5.08
+      ],
+      [
+       "weg.",
+       5.08,
+       5.29
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 10,
+     "file": "/home/claude/fx/long/mond-weg/vo/10.wav",
+     "shown": "Eine klare Vollmondnacht ist rund 100-mal heller als eine Nacht ohne Mond.",
+     "t0": 56.81784580498867,
+     "t1": 61.3055328798186,
+     "dur": 4.487687074829932,
+     "words": [
+      [
+       "Eine",
+       0.13,
+       0.362
+      ],
+      [
+       "klare",
+       0.362,
+       0.651
+      ],
+      [
+       "Vollmondnacht",
+       0.651,
+       1.405
+      ],
+      [
+       "ist",
+       1.405,
+       1.579
+      ],
+      [
+       "rund",
+       1.579,
+       1.81
+      ],
+      [
+       "100-mal",
+       1.81,
+       2.564
+      ],
+      [
+       "heller",
+       2.564,
+       2.911
+      ],
+      [
+       "als",
+       2.911,
+       3.085
+      ],
+      [
+       "eine",
+       3.085,
+       3.317
+      ],
+      [
+       "Nacht",
+       3.317,
+       3.606
+      ],
+      [
+       "ohne",
+       3.606,
+       3.838
+      ],
+      [
+       "Mond.",
+       3.838,
+       4.07
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 11,
+     "file": "/home/claude/fx/long/mond-weg/vo/11.wav",
+     "shown": "Eben hattest du auf dem Feldweg noch einen Schatten. Jetzt siehst du kaum den Weg.",
+     "t0": 61.8055328798186,
+     "t1": 66.10115646258504,
+     "dur": 4.2956235827664395,
+     "words": [
+      [
+       "Eben",
+       0.01,
+       0.207
+      ],
+      [
+       "hattest",
+       0.207,
+       0.552
+      ],
+      [
+       "du",
+       0.552,
+       0.651
+      ],
+      [
+       "auf",
+       0.651,
+       0.799
+      ],
+      [
+       "dem",
+       0.799,
+       0.947
+      ],
+      [
+       "Feldweg",
+       0.947,
+       1.292
+      ],
+      [
+       "noch",
+       1.292,
+       1.489
+      ],
+      [
+       "einen",
+       1.489,
+       1.736
+      ],
+      [
+       "Schatten.",
+       1.736,
+       2.13
+      ],
+      [
+       "Jetzt",
+       2.49,
+       2.816
+      ],
+      [
+       "siehst",
+       2.816,
+       3.207
+      ],
+      [
+       "du",
+       3.207,
+       3.338
+      ],
+      [
+       "kaum",
+       3.338,
+       3.599
+      ],
+      [
+       "den",
+       3.599,
+       3.794
+      ],
+      [
+       "Weg.",
+       3.794,
+       3.99
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 12,
+     "file": "/home/claude/fx/long/mond-weg/vo/12.wav",
+     "shown": "Autsch! Wer stellt hier einen Baum hin?",
+     "t0": 66.60115646258504,
+     "t1": 69.80115646258504,
+     "dur": 3.2,
+     "words": [
+      [
+       "Autsch!",
+       0.08,
+       0.71
+      ],
+      [
+       "Wer",
+       1.01,
+       1.273
+      ],
+      [
+       "stellt",
+       1.273,
+       1.798
+      ],
+      [
+       "hier",
+       1.798,
+       2.149
+      ],
+      [
+       "einen",
+       2.149,
+       2.587
+      ],
+      [
+       "Baum",
+       2.587,
+       2.937
+      ],
+      [
+       "hin?",
+       2.937,
+       3.2
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 1,
+   "end": 70.30115646258504
+  },
+  {
+   "scene": "sterne",
+   "start": 70.30115646258504,
+   "lines": [
+    {
+     "idx": 13,
+     "file": "/home/claude/fx/long/mond-weg/vo/13.wav",
+     "shown": "Aber schau nach oben! Tausende Sterne tauchen auf.",
+     "t0": 70.65115646258504,
+     "t1": 74.15476190476191,
+     "dur": 3.5036054421768705,
+     "words": [
+      [
+       "Aber",
+       0.07,
+       0.329
+      ],
+      [
+       "schau",
+       0.329,
+       0.652
+      ],
+      [
+       "nach",
+       0.652,
+       0.911
+      ],
+      [
+       "oben!",
+       0.911,
+       1.17
+      ],
+      [
+       "Tausende",
+       1.53,
+       2.117
+      ],
+      [
+       "Sterne",
+       2.117,
+       2.557
+      ],
+      [
+       "tauchen",
+       2.557,
+       3.07
+      ],
+      [
+       "auf.",
+       3.07,
+       3.29
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 14,
+     "file": "/home/claude/fx/long/mond-weg/vo/14.wav",
+     "shown": "Der Vollmond hat sie bisher überstrahlt, wie ein Scheinwerfer ein Glühwürmchen.",
+     "t0": 75.45476190476191,
+     "t1": 79.81124716553289,
+     "dur": 4.356485260770975,
+     "words": [
+      [
+       "Der",
+       0.14,
+       0.314
+      ],
+      [
+       "Vollmond",
+       0.314,
+       0.777
+      ],
+      [
+       "hat",
+       0.777,
+       0.951
+      ],
+      [
+       "sie",
+       0.951,
+       1.125
+      ],
+      [
+       "bisher",
+       1.125,
+       1.473
+      ],
+      [
+       "überstrahlt,",
+       1.473,
+       2.11
+      ],
+      [
+       "wie",
+       2.22,
+       2.386
+      ],
+      [
+       "ein",
+       2.386,
+       2.553
+      ],
+      [
+       "Scheinwerfer",
+       2.553,
+       3.218
+      ],
+      [
+       "ein",
+       3.218,
+       3.385
+      ],
+      [
+       "Glühwürmchen.",
+       3.385,
+       4.05
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 15,
+     "file": "/home/claude/fx/long/mond-weg/vo/15.wav",
+     "shown": "Der hellste Punkt der Nacht ist jetzt oft die Venus. Und sie ist fast 2000-mal schwächer als der Vollmond.",
+     "t0": 80.31124716553289,
+     "t1": 86.35256235827666,
+     "dur": 6.041315192743764,
+     "words": [
+      [
+       "Der",
+       0.14,
+       0.326
+      ],
+      [
+       "hellste",
+       0.326,
+       0.761
+      ],
+      [
+       "Punkt",
+       0.761,
+       1.072
+      ],
+      [
+       "der",
+       1.072,
+       1.259
+      ],
+      [
+       "Nacht",
+       1.259,
+       1.569
+      ],
+      [
+       "ist",
+       1.569,
+       1.756
+      ],
+      [
+       "jetzt",
+       1.756,
+       2.066
+      ],
+      [
+       "oft",
+       2.066,
+       2.253
+      ],
+      [
+       "die",
+       2.253,
+       2.439
+      ],
+      [
+       "Venus.",
+       2.439,
+       2.75
+      ],
+      [
+       "Und",
+       2.92,
+       3.097
+      ],
+      [
+       "sie",
+       3.097,
+       3.274
+      ],
+      [
+       "ist",
+       3.274,
+       3.451
+      ],
+      [
+       "fast",
+       3.451,
+       3.687
+      ],
+      [
+       "2000-mal",
+       3.687,
+       4.513
+      ],
+      [
+       "schwächer",
+       4.513,
+       5.044
+      ],
+      [
+       "als",
+       5.044,
+       5.221
+      ],
+      [
+       "der",
+       5.221,
+       5.398
+      ],
+      [
+       "Vollmond.",
+       5.398,
+       5.87
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 16,
+     "file": "/home/claude/fx/long/mond-weg/vo/16.wav",
+     "shown": "Für Sternengucker ist das ein Traum. Aber am Meer läuft gerade etwas gewaltig schief.",
+     "t0": 86.85256235827666,
+     "t1": 92.91925170068029,
+     "dur": 6.066689342403628,
+     "words": [
+      [
+       "Für",
+       0.11,
+       0.33
+      ],
+      [
+       "Sternengucker",
+       0.33,
+       1.283
+      ],
+      [
+       "ist",
+       1.283,
+       1.503
+      ],
+      [
+       "das",
+       1.503,
+       1.723
+      ],
+      [
+       "ein",
+       1.723,
+       1.943
+      ],
+      [
+       "Traum.",
+       1.943,
+       2.31
+      ],
+      [
+       "Aber",
+       2.75,
+       3.062
+      ],
+      [
+       "am",
+       3.062,
+       3.218
+      ],
+      [
+       "Meer",
+       3.218,
+       3.53
+      ],
+      [
+       "läuft",
+       3.53,
+       3.92
+      ],
+      [
+       "gerade",
+       3.92,
+       4.388
+      ],
+      [
+       "etwas",
+       4.388,
+       4.778
+      ],
+      [
+       "gewaltig",
+       4.778,
+       5.402
+      ],
+      [
+       "schief.",
+       5.402,
+       5.87
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 1,
+   "end": 93.51925170068029
+  },
+  {
+   "scene": "__card",
+   "start": 93.51925170068029,
+   "end": 97.11925170068028,
+   "lines": [],
+   "chapter": 2,
+   "title": "Das Meer sackt zusammen"
+  },
+  {
+   "scene": "meer",
+   "start": 97.11925170068028,
+   "lines": [
+    {
+     "idx": 17,
+     "file": "/home/claude/fx/long/mond-weg/vo/17.wav",
+     "shown": "Stell dir Ferien am Meer vor: Am Morgen ist das Wasser weit weg. Am Nachmittag leckt es an deinem Badetuch.",
+     "t0": 97.46925170068027,
+     "t1": 104.20730158730159,
+     "dur": 6.738049886621315,
+     "words": [
+      [
+       "Stell",
+       0.03,
+       0.373
+      ],
+      [
+       "dir",
+       0.373,
+       0.58
+      ],
+      [
+       "Ferien",
+       0.58,
+       0.992
+      ],
+      [
+       "am",
+       0.992,
+       1.129
+      ],
+      [
+       "Meer",
+       1.129,
+       1.404
+      ],
+      [
+       "vor:",
+       1.404,
+       1.61
+      ],
+      [
+       "Am",
+       2.0,
+       2.132
+      ],
+      [
+       "Morgen",
+       2.132,
+       2.527
+      ],
+      [
+       "ist",
+       2.527,
+       2.725
+      ],
+      [
+       "das",
+       2.725,
+       2.923
+      ],
+      [
+       "Wasser",
+       2.923,
+       3.319
+      ],
+      [
+       "weit",
+       3.319,
+       3.582
+      ],
+      [
+       "weg.",
+       3.582,
+       3.78
+      ],
+      [
+       "Am",
+       4.12,
+       4.27
+      ],
+      [
+       "Nachmittag",
+       4.27,
+       5.018
+      ],
+      [
+       "leckt",
+       5.018,
+       5.393
+      ],
+      [
+       "es",
+       5.393,
+       5.542
+      ],
+      [
+       "an",
+       5.542,
+       5.692
+      ],
+      [
+       "deinem",
+       5.692,
+       6.141
+      ],
+      [
+       "Badetuch.",
+       6.141,
+       6.74
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 18,
+     "file": "/home/claude/fx/long/mond-weg/vo/18.wav",
+     "shown": "Das macht vor allem der Mond. Seine Schwerkraft zieht das Meer zu zwei flachen Wasserbergen.",
+     "t0": 104.70730158730159,
+     "t1": 110.04340136054422,
+     "dur": 5.336099773242631,
+     "words": [
+      [
+       "Das",
+       0.0,
+       0.193
+      ],
+      [
+       "macht",
+       0.193,
+       0.515
+      ],
+      [
+       "vor",
+       0.515,
+       0.708
+      ],
+      [
+       "allem",
+       0.708,
+       1.03
+      ],
+      [
+       "der",
+       1.03,
+       1.223
+      ],
+      [
+       "Mond.",
+       1.223,
+       1.48
+      ],
+      [
+       "Seine",
+       1.81,
+       2.12
+      ],
+      [
+       "Schwerkraft",
+       2.12,
+       2.803
+      ],
+      [
+       "zieht",
+       2.803,
+       3.114
+      ],
+      [
+       "das",
+       3.114,
+       3.3
+      ],
+      [
+       "Meer",
+       3.3,
+       3.548
+      ],
+      [
+       "zu",
+       3.548,
+       3.672
+      ],
+      [
+       "zwei",
+       3.672,
+       3.921
+      ],
+      [
+       "flachen",
+       3.921,
+       4.355
+      ],
+      [
+       "Wasserbergen.",
+       4.355,
+       5.1
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 19,
+     "file": "/home/claude/fx/long/mond-weg/vo/19.wav",
+     "shown": "Die Erde dreht sich unter ihnen hindurch. Darum gibt es meist zweimal am Tag Flut.",
+     "t0": 110.54340136054422,
+     "t1": 115.83167800453515,
+     "dur": 5.28827664399093,
+     "words": [
+      [
+       "Die",
+       0.14,
+       0.322
+      ],
+      [
+       "Erde",
+       0.322,
+       0.564
+      ],
+      [
+       "dreht",
+       0.564,
+       0.867
+      ],
+      [
+       "sich",
+       0.867,
+       1.109
+      ],
+      [
+       "unter",
+       1.109,
+       1.412
+      ],
+      [
+       "ihnen",
+       1.412,
+       1.715
+      ],
+      [
+       "hindurch.",
+       1.715,
+       2.2
+      ],
+      [
+       "Darum",
+       2.49,
+       2.859
+      ],
+      [
+       "gibt",
+       2.859,
+       3.154
+      ],
+      [
+       "es",
+       3.154,
+       3.301
+      ],
+      [
+       "meist",
+       3.301,
+       3.67
+      ],
+      [
+       "zweimal",
+       3.67,
+       4.186
+      ],
+      [
+       "am",
+       4.186,
+       4.334
+      ],
+      [
+       "Tag",
+       4.334,
+       4.555
+      ],
+      [
+       "Flut.",
+       4.555,
+       4.85
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 20,
+     "file": "/home/claude/fx/long/mond-weg/vo/20.wav",
+     "shown": "Ohne Mond sacken die Berge zusammen. Aber nicht ganz!",
+     "t0": 116.33167800453515,
+     "t1": 119.82428571428572,
+     "dur": 3.492607709750567,
+     "words": [
+      [
+       "Ohne",
+       0.01,
+       0.27
+      ],
+      [
+       "Mond",
+       0.27,
+       0.53
+      ],
+      [
+       "sacken",
+       0.53,
+       0.92
+      ],
+      [
+       "die",
+       0.92,
+       1.115
+      ],
+      [
+       "Berge",
+       1.115,
+       1.44
+      ],
+      [
+       "zusammen.",
+       1.44,
+       1.96
+      ],
+      [
+       "Aber",
+       2.36,
+       2.674
+      ],
+      [
+       "nicht",
+       2.674,
+       3.066
+      ],
+      [
+       "ganz!",
+       3.066,
+       3.38
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 21,
+     "file": "/home/claude/fx/long/mond-weg/vo/21.wav",
+     "shown": "Denn auch die Sonne zieht am Meer. Darum bleibt rund ein Drittel der Flut.",
+     "t0": 121.12428571428572,
+     "t1": 125.51242630385488,
+     "dur": 4.388140589569161,
+     "words": [
+      [
+       "Denn",
+       0.14,
+       0.379
+      ],
+      [
+       "auch",
+       0.379,
+       0.617
+      ],
+      [
+       "die",
+       0.617,
+       0.796
+      ],
+      [
+       "Sonne",
+       0.796,
+       1.094
+      ],
+      [
+       "zieht",
+       1.094,
+       1.392
+      ],
+      [
+       "am",
+       1.392,
+       1.511
+      ],
+      [
+       "Meer.",
+       1.511,
+       1.75
+      ],
+      [
+       "Darum",
+       2.05,
+       2.416
+      ],
+      [
+       "bleibt",
+       2.416,
+       2.854
+      ],
+      [
+       "rund",
+       2.854,
+       3.147
+      ],
+      [
+       "ein",
+       3.147,
+       3.366
+      ],
+      [
+       "Drittel",
+       3.366,
+       3.878
+      ],
+      [
+       "der",
+       3.878,
+       4.098
+      ],
+      [
+       "Flut.",
+       4.098,
+       4.39
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 2,
+   "end": 126.01242630385488
+  },
+  {
+   "scene": "michel",
+   "start": 126.01242630385488,
+   "lines": [
+    {
+     "idx": 22,
+     "file": "/home/claude/fx/long/mond-weg/vo/22.wav",
+     "shown": "Am Mont-Saint-Michel in Frankreich steigt das Meer um bis zu 15 Meter. So hoch wie ein Haus mit 5 Stockwerken.",
+     "t0": 126.36242630385487,
+     "t1": 132.97385487528345,
+     "dur": 6.611428571428571,
+     "words": [
+      [
+       "Am",
+       0.0,
+       0.127
+      ],
+      [
+       "Mont-Saint-Michel",
+       0.127,
+       1.08
+      ],
+      [
+       "in",
+       1.08,
+       1.207
+      ],
+      [
+       "Frankreich",
+       1.207,
+       1.843
+      ],
+      [
+       "steigt",
+       1.843,
+       2.224
+      ],
+      [
+       "das",
+       2.224,
+       2.415
+      ],
+      [
+       "Meer",
+       2.415,
+       2.669
+      ],
+      [
+       "um",
+       2.669,
+       2.796
+      ],
+      [
+       "bis",
+       2.796,
+       2.987
+      ],
+      [
+       "zu",
+       2.987,
+       3.114
+      ],
+      [
+       "15",
+       3.114,
+       3.622
+      ],
+      [
+       "Meter.",
+       3.622,
+       3.94
+      ],
+      [
+       "So",
+       4.25,
+       4.375
+      ],
+      [
+       "hoch",
+       4.375,
+       4.626
+      ],
+      [
+       "wie",
+       4.626,
+       4.814
+      ],
+      [
+       "ein",
+       4.814,
+       5.002
+      ],
+      [
+       "Haus",
+       5.002,
+       5.252
+      ],
+      [
+       "mit",
+       5.252,
+       5.44
+      ],
+      [
+       "5",
+       5.44,
+       5.691
+      ],
+      [
+       "Stockwerken.",
+       5.691,
+       6.38
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 23,
+     "file": "/home/claude/fx/long/mond-weg/vo/23.wav",
+     "shown": "Ohne Mond blieben davon, grob gerechnet, noch 5.",
+     "t0": 133.47385487528345,
+     "t1": 136.78879818594103,
+     "dur": 3.3149433106575965,
+     "words": [
+      [
+       "Ohne",
+       0.04,
+       0.326
+      ],
+      [
+       "Mond",
+       0.326,
+       0.612
+      ],
+      [
+       "blieben",
+       0.612,
+       1.112
+      ],
+      [
+       "davon,",
+       1.112,
+       1.47
+      ],
+      [
+       "grob",
+       1.57,
+       1.795
+      ],
+      [
+       "gerechnet,",
+       1.795,
+       2.3
+      ],
+      [
+       "noch",
+       2.41,
+       2.7
+      ],
+      [
+       "5.",
+       2.7,
+       2.99
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 24,
+     "file": "/home/claude/fx/long/mond-weg/vo/24.wav",
+     "shown": "Endlich bleibt meine Sandburg stehen!",
+     "t0": 138.08879818594104,
+     "t1": 140.24879818594104,
+     "dur": 2.16,
+     "words": [
+      [
+       "Endlich",
+       0.0,
+       0.435
+      ],
+      [
+       "bleibt",
+       0.435,
+       0.808
+      ],
+      [
+       "meine",
+       0.808,
+       1.119
+      ],
+      [
+       "Sandburg",
+       1.119,
+       1.617
+      ],
+      [
+       "stehen!",
+       1.617,
+       1.99
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 2,
+   "end": 140.74879818594104
+  },
+  {
+   "scene": "watt",
+   "start": 140.74879818594104,
+   "lines": [
+    {
+     "idx": 25,
+     "file": "/home/claude/fx/long/mond-weg/vo/25.wav",
+     "shown": "Und genau zwischen Ebbe und Flut leben Muscheln, Krebse und Seesterne.",
+     "t0": 141.09879818594104,
+     "t1": 145.52362811791383,
+     "dur": 4.4248299319727895,
+     "words": [
+      [
+       "Und",
+       0.04,
+       0.251
+      ],
+      [
+       "genau",
+       0.251,
+       0.601
+      ],
+      [
+       "zwischen",
+       0.601,
+       1.163
+      ],
+      [
+       "Ebbe",
+       1.163,
+       1.443
+      ],
+      [
+       "und",
+       1.443,
+       1.654
+      ],
+      [
+       "Flut",
+       1.654,
+       1.935
+      ],
+      [
+       "leben",
+       1.935,
+       2.286
+      ],
+      [
+       "Muscheln,",
+       2.286,
+       2.847
+      ],
+      [
+       "Krebse",
+       2.847,
+       3.268
+      ],
+      [
+       "und",
+       3.268,
+       3.478
+      ],
+      [
+       "Seesterne.",
+       3.478,
+       4.11
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 26,
+     "file": "/home/claude/fx/long/mond-weg/vo/26.wav",
+     "shown": "Für sie ist die Flut ein Lieferdienst: Sie bringt frisches Wasser und Futter.",
+     "t0": 146.02362811791383,
+     "t1": 150.2783446712018,
+     "dur": 4.254716553287982,
+     "words": [
+      [
+       "Für",
+       0.04,
+       0.233
+      ],
+      [
+       "sie",
+       0.233,
+       0.425
+      ],
+      [
+       "ist",
+       0.425,
+       0.618
+      ],
+      [
+       "die",
+       0.618,
+       0.81
+      ],
+      [
+       "Flut",
+       0.81,
+       1.067
+      ],
+      [
+       "ein",
+       1.067,
+       1.26
+      ],
+      [
+       "Lieferdienst:",
+       1.26,
+       2.03
+      ],
+      [
+       "Sie",
+       2.26,
+       2.43
+      ],
+      [
+       "bringt",
+       2.43,
+       2.769
+      ],
+      [
+       "frisches",
+       2.769,
+       3.222
+      ],
+      [
+       "Wasser",
+       3.222,
+       3.561
+      ],
+      [
+       "und",
+       3.561,
+       3.731
+      ],
+      [
+       "Futter.",
+       3.731,
+       4.07
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 27,
+     "file": "/home/claude/fx/long/mond-weg/vo/27.wav",
+     "shown": "Schrumpft sie, schrumpft ihr Zuhause. Und die Vögel finden dort deutlich weniger zu fressen.",
+     "t0": 150.7783446712018,
+     "t1": 155.8207029478458,
+     "dur": 5.0423582766439905,
+     "words": [
+      [
+       "Schrumpft",
+       0.03,
+       0.54
+      ],
+      [
+       "sie,",
+       0.54,
+       0.71
+      ],
+      [
+       "schrumpft",
+       0.87,
+       1.339
+      ],
+      [
+       "ihr",
+       1.339,
+       1.495
+      ],
+      [
+       "Zuhause.",
+       1.495,
+       1.86
+      ],
+      [
+       "Und",
+       2.16,
+       2.325
+      ],
+      [
+       "die",
+       2.325,
+       2.491
+      ],
+      [
+       "Vögel",
+       2.491,
+       2.766
+      ],
+      [
+       "finden",
+       2.766,
+       3.097
+      ],
+      [
+       "dort",
+       3.097,
+       3.317
+      ],
+      [
+       "deutlich",
+       3.317,
+       3.758
+      ],
+      [
+       "weniger",
+       3.758,
+       4.144
+      ],
+      [
+       "zu",
+       4.144,
+       4.254
+      ],
+      [
+       "fressen.",
+       4.254,
+       4.64
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 28,
+     "file": "/home/claude/fx/long/mond-weg/vo/28.wav",
+     "shown": "An Land dagegen freut sich jemand über die Dunkelheit. Jemand mit sehr grossen Zähnen.",
+     "t0": 156.3207029478458,
+     "t1": 161.6609297052154,
+     "dur": 5.3402267573696145,
+     "words": [
+      [
+       "An",
+       0.11,
+       0.23
+      ],
+      [
+       "Land",
+       0.23,
+       0.469
+      ],
+      [
+       "dagegen",
+       0.469,
+       0.887
+      ],
+      [
+       "freut",
+       0.887,
+       1.186
+      ],
+      [
+       "sich",
+       1.186,
+       1.425
+      ],
+      [
+       "jemand",
+       1.425,
+       1.784
+      ],
+      [
+       "über",
+       1.784,
+       2.023
+      ],
+      [
+       "die",
+       2.023,
+       2.202
+      ],
+      [
+       "Dunkelheit.",
+       2.202,
+       2.8
+      ],
+      [
+       "Jemand",
+       3.06,
+       3.528
+      ],
+      [
+       "mit",
+       3.528,
+       3.763
+      ],
+      [
+       "sehr",
+       3.763,
+       4.075
+      ],
+      [
+       "grossen",
+       4.075,
+       4.622
+      ],
+      [
+       "Zähnen.",
+       4.622,
+       5.09
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 2,
+   "end": 162.2609297052154
+  },
+  {
+   "scene": "__card",
+   "start": 162.2609297052154,
+   "end": 165.8609297052154,
+   "lines": [],
+   "chapter": 3,
+   "title": "Jäger im Dunkeln"
+  },
+  {
+   "scene": "tiere",
+   "start": 165.8609297052154,
+   "lines": [
+    {
+     "idx": 29,
+     "file": "/home/claude/fx/long/mond-weg/vo/29.wav",
+     "shown": "Löwen jagen am besten, wenn es dunkel ist.",
+     "t0": 166.2109297052154,
+     "t1": 168.8207482993197,
+     "dur": 2.6098185941043086,
+     "words": [
+      [
+       "Löwen",
+       0.03,
+       0.382
+      ],
+      [
+       "jagen",
+       0.382,
+       0.733
+      ],
+      [
+       "am",
+       0.733,
+       0.874
+      ],
+      [
+       "besten,",
+       0.874,
+       1.295
+      ],
+      [
+       "wenn",
+       1.295,
+       1.577
+      ],
+      [
+       "es",
+       1.577,
+       1.717
+      ],
+      [
+       "dunkel",
+       1.717,
+       2.139
+      ],
+      [
+       "ist.",
+       2.139,
+       2.35
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 30,
+     "file": "/home/claude/fx/long/mond-weg/vo/30.wav",
+     "shown": "Forscher haben in Tansania 450 Löwenangriffe auf Menschen untersucht.",
+     "t0": 169.3207482993197,
+     "t1": 174.17512471655326,
+     "dur": 4.85437641723356,
+     "words": [
+      [
+       "Forscher",
+       0.06,
+       0.537
+      ],
+      [
+       "haben",
+       0.537,
+       0.835
+      ],
+      [
+       "in",
+       0.835,
+       0.954
+      ],
+      [
+       "Tansania",
+       0.954,
+       1.431
+      ],
+      [
+       "450",
+       1.431,
+       2.504
+      ],
+      [
+       "Löwenangriffe",
+       2.504,
+       3.278
+      ],
+      [
+       "auf",
+       3.278,
+       3.457
+      ],
+      [
+       "Menschen",
+       3.457,
+       3.934
+      ],
+      [
+       "untersucht.",
+       3.934,
+       4.53
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 31,
+     "file": "/home/claude/fx/long/mond-weg/vo/31.wav",
+     "shown": "In den 10 Tagen nach Vollmond ist die Gefahr am Abend 2- bis 4-mal so gross wie in den 10 Tagen davor.",
+     "t0": 174.67512471655326,
+     "t1": 180.9972108843537,
+     "dur": 6.322086167800453,
+     "words": [
+      [
+       "In",
+       0.02,
+       0.155
+      ],
+      [
+       "den",
+       0.155,
+       0.359
+      ],
+      [
+       "10",
+       0.359,
+       0.63
+      ],
+      [
+       "Tagen",
+       0.63,
+       0.968
+      ],
+      [
+       "nach",
+       0.968,
+       1.239
+      ],
+      [
+       "Vollmond",
+       1.239,
+       1.781
+      ],
+      [
+       "ist",
+       1.781,
+       1.984
+      ],
+      [
+       "die",
+       1.984,
+       2.187
+      ],
+      [
+       "Gefahr",
+       2.187,
+       2.594
+      ],
+      [
+       "am",
+       2.594,
+       2.729
+      ],
+      [
+       "Abend",
+       2.729,
+       3.068
+      ],
+      [
+       "2-",
+       3.068,
+       3.339
+      ],
+      [
+       "bis",
+       3.339,
+       3.542
+      ],
+      [
+       "4-mal",
+       3.542,
+       4.016
+      ],
+      [
+       "so",
+       4.016,
+       4.151
+      ],
+      [
+       "gross",
+       4.151,
+       4.49
+      ],
+      [
+       "wie",
+       4.49,
+       4.693
+      ],
+      [
+       "in",
+       4.693,
+       4.829
+      ],
+      [
+       "den",
+       4.829,
+       5.032
+      ],
+      [
+       "10",
+       5.032,
+       5.303
+      ],
+      [
+       "Tagen",
+       5.303,
+       5.641
+      ],
+      [
+       "davor.",
+       5.641,
+       5.98
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 32,
+     "file": "/home/claude/fx/long/mond-weg/vo/32.wav",
+     "shown": "Denn nach Vollmond geht der Mond jeden Abend später auf. Die Sonne ist weg, der Mond noch nicht da: stockdunkel.",
+     "t0": 181.4972108843537,
+     "t1": 188.63269841269837,
+     "dur": 7.1354875283446715,
+     "words": [
+      [
+       "Denn",
+       0.04,
+       0.31
+      ],
+      [
+       "nach",
+       0.31,
+       0.581
+      ],
+      [
+       "Vollmond",
+       0.581,
+       1.122
+      ],
+      [
+       "geht",
+       1.122,
+       1.392
+      ],
+      [
+       "der",
+       1.392,
+       1.595
+      ],
+      [
+       "Mond",
+       1.595,
+       1.865
+      ],
+      [
+       "jeden",
+       1.865,
+       2.203
+      ],
+      [
+       "Abend",
+       2.203,
+       2.542
+      ],
+      [
+       "später",
+       2.542,
+       2.947
+      ],
+      [
+       "auf.",
+       2.947,
+       3.15
+      ],
+      [
+       "Die",
+       3.49,
+       3.666
+      ],
+      [
+       "Sonne",
+       3.666,
+       3.959
+      ],
+      [
+       "ist",
+       3.959,
+       4.134
+      ],
+      [
+       "weg,",
+       4.134,
+       4.31
+      ],
+      [
+       "der",
+       4.53,
+       4.698
+      ],
+      [
+       "Mond",
+       4.698,
+       4.923
+      ],
+      [
+       "noch",
+       4.923,
+       5.147
+      ],
+      [
+       "nicht",
+       5.147,
+       5.428
+      ],
+      [
+       "da:",
+       5.428,
+       5.54
+      ],
+      [
+       "stockdunkel.",
+       5.77,
+       7.14
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 33,
+     "file": "/home/claude/fx/long/mond-weg/vo/33.wav",
+     "shown": "Ohne Mond wäre jeder Abend so dunkel.",
+     "t0": 189.13269841269837,
+     "t1": 191.501156462585,
+     "dur": 2.3684580498866215,
+     "words": [
+      [
+       "Ohne",
+       0.0,
+       0.292
+      ],
+      [
+       "Mond",
+       0.292,
+       0.584
+      ],
+      [
+       "wäre",
+       0.584,
+       0.876
+      ],
+      [
+       "jeder",
+       0.876,
+       1.241
+      ],
+      [
+       "Abend",
+       1.241,
+       1.606
+      ],
+      [
+       "so",
+       1.606,
+       1.752
+      ],
+      [
+       "dunkel.",
+       1.752,
+       2.19
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 34,
+     "file": "/home/claude/fx/long/mond-weg/vo/34.wav",
+     "shown": "Ähm, ich bleib heute lieber drin!",
+     "t0": 192.801156462585,
+     "t1": 195.641156462585,
+     "dur": 2.84,
+     "words": [
+      [
+       "Ähm,",
+       0.1,
+       0.63
+      ],
+      [
+       "ich",
+       0.95,
+       1.157
+      ],
+      [
+       "bleib",
+       1.157,
+       1.503
+      ],
+      [
+       "heute",
+       1.503,
+       1.849
+      ],
+      [
+       "lieber",
+       1.849,
+       2.263
+      ],
+      [
+       "drin!",
+       2.263,
+       2.54
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 3,
+   "end": 196.141156462585
+  },
+  {
+   "scene": "korallen",
+   "start": 196.141156462585,
+   "lines": [
+    {
+     "idx": 35,
+     "file": "/home/claude/fx/long/mond-weg/vo/35.wav",
+     "shown": "Anderen Tieren fehlt der Mond als Wecker.",
+     "t0": 196.491156462585,
+     "t1": 199.06587301587297,
+     "dur": 2.5747165532879817,
+     "words": [
+      [
+       "Anderen",
+       0.02,
+       0.465
+      ],
+      [
+       "Tieren",
+       0.465,
+       0.846
+      ],
+      [
+       "fehlt",
+       0.846,
+       1.164
+      ],
+      [
+       "der",
+       1.164,
+       1.354
+      ],
+      [
+       "Mond",
+       1.354,
+       1.608
+      ],
+      [
+       "als",
+       1.608,
+       1.799
+      ],
+      [
+       "Wecker.",
+       1.799,
+       2.18
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 36,
+     "file": "/home/claude/fx/long/mond-weg/vo/36.wav",
+     "shown": "Viele Korallen geben ihre Eier nur in wenigen Nächten im Jahr ab. Kurz nach Vollmond, alle zusammen.",
+     "t0": 199.56587301587297,
+     "t1": 205.65045351473918,
+     "dur": 6.084580498866213,
+     "words": [
+      [
+       "Viele",
+       0.03,
+       0.33
+      ],
+      [
+       "Korallen",
+       0.33,
+       0.81
+      ],
+      [
+       "geben",
+       0.81,
+       1.11
+      ],
+      [
+       "ihre",
+       1.11,
+       1.35
+      ],
+      [
+       "Eier",
+       1.35,
+       1.59
+      ],
+      [
+       "nur",
+       1.59,
+       1.77
+      ],
+      [
+       "in",
+       1.77,
+       1.89
+      ],
+      [
+       "wenigen",
+       1.89,
+       2.31
+      ],
+      [
+       "Nächten",
+       2.31,
+       2.73
+      ],
+      [
+       "im",
+       2.73,
+       2.85
+      ],
+      [
+       "Jahr",
+       2.85,
+       3.09
+      ],
+      [
+       "ab.",
+       3.09,
+       3.21
+      ],
+      [
+       "Kurz",
+       3.61,
+       3.877
+      ],
+      [
+       "nach",
+       3.877,
+       4.145
+      ],
+      [
+       "Vollmond,",
+       4.145,
+       4.68
+      ],
+      [
+       "alle",
+       4.99,
+       5.24
+      ],
+      [
+       "zusammen.",
+       5.24,
+       5.74
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 37,
+     "file": "/home/claude/fx/long/mond-weg/vo/37.wav",
+     "shown": "Ohne Mond könnten sie aus dem Takt geraten. Wie bei einer Party, zu der jeder an einem anderen Tag kommt.",
+     "t0": 206.15045351473918,
+     "t1": 211.7580272108843,
+     "dur": 5.607573696145125,
+     "words": [
+      [
+       "Ohne",
+       0.09,
+       0.257
+      ],
+      [
+       "Mond",
+       0.257,
+       0.424
+      ],
+      [
+       "könnten",
+       0.424,
+       0.716
+      ],
+      [
+       "sie",
+       0.716,
+       0.841
+      ],
+      [
+       "aus",
+       0.841,
+       0.966
+      ],
+      [
+       "dem",
+       0.966,
+       1.091
+      ],
+      [
+       "Takt",
+       1.091,
+       1.258
+      ],
+      [
+       "geraten.",
+       1.258,
+       1.55
+      ],
+      [
+       "Wie",
+       1.65,
+       1.731
+      ],
+      [
+       "bei",
+       1.731,
+       1.811
+      ],
+      [
+       "einer",
+       1.811,
+       1.946
+      ],
+      [
+       "Party,",
+       1.946,
+       2.08
+      ],
+      [
+       "zu",
+       2.46,
+       2.629
+      ],
+      [
+       "der",
+       2.629,
+       2.883
+      ],
+      [
+       "jeder",
+       2.883,
+       3.307
+      ],
+      [
+       "an",
+       3.307,
+       3.476
+      ],
+      [
+       "einem",
+       3.476,
+       3.9
+      ],
+      [
+       "anderen",
+       3.9,
+       4.492
+      ],
+      [
+       "Tag",
+       4.492,
+       4.747
+      ],
+      [
+       "kommt.",
+       4.747,
+       5.17
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 38,
+     "file": "/home/claude/fx/long/mond-weg/vo/38.wav",
+     "shown": "Und dann fehlt noch etwas. Mitten am Tag. Es dauert nur Minuten, und Menschen reisen dafür um die halbe Welt.",
+     "t0": 212.2580272108843,
+     "t1": 219.23183673469384,
+     "dur": 6.973809523809524,
+     "words": [
+      [
+       "Und",
+       0.07,
+       0.28
+      ],
+      [
+       "dann",
+       0.28,
+       0.56
+      ],
+      [
+       "fehlt",
+       0.56,
+       0.91
+      ],
+      [
+       "noch",
+       0.91,
+       1.19
+      ],
+      [
+       "etwas.",
+       1.19,
+       1.54
+      ],
+      [
+       "Mitten",
+       1.83,
+       2.359
+      ],
+      [
+       "am",
+       2.359,
+       2.535
+      ],
+      [
+       "Tag.",
+       2.535,
+       2.8
+      ],
+      [
+       "Es",
+       3.26,
+       3.38
+      ],
+      [
+       "dauert",
+       3.38,
+       3.74
+      ],
+      [
+       "nur",
+       3.74,
+       3.92
+      ],
+      [
+       "Minuten,",
+       3.92,
+       4.34
+      ],
+      [
+       "und",
+       4.52,
+       4.703
+      ],
+      [
+       "Menschen",
+       4.703,
+       5.189
+      ],
+      [
+       "reisen",
+       5.189,
+       5.554
+      ],
+      [
+       "dafür",
+       5.554,
+       5.858
+      ],
+      [
+       "um",
+       5.858,
+       5.98
+      ],
+      [
+       "die",
+       5.98,
+       6.163
+      ],
+      [
+       "halbe",
+       6.163,
+       6.467
+      ],
+      [
+       "Welt.",
+       6.467,
+       6.71
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 3,
+   "end": 219.83183673469384
+  },
+  {
+   "scene": "__card",
+   "start": 219.83183673469384,
+   "end": 223.43183673469383,
+   "lines": [],
+   "chapter": 4,
+   "title": "Nie mehr Sonnenfinsternis"
+  },
+  {
+   "scene": "finsternis",
+   "start": 223.43183673469383,
+   "lines": [
+    {
+     "idx": 39,
+     "file": "/home/claude/fx/long/mond-weg/vo/39.wav",
+     "shown": "Die totale Sonnenfinsternis. Ohne Mond gibt es sie nie wieder.",
+     "t0": 223.78183673469383,
+     "t1": 228.19149659863942,
+     "dur": 4.409659863945579,
+     "words": [
+      [
+       "Die",
+       0.13,
+       0.348
+      ],
+      [
+       "totale",
+       0.348,
+       0.785
+      ],
+      [
+       "Sonnenfinsternis.",
+       0.785,
+       1.95
+      ],
+      [
+       "Ohne",
+       2.33,
+       2.602
+      ],
+      [
+       "Mond",
+       2.602,
+       2.875
+      ],
+      [
+       "gibt",
+       2.875,
+       3.147
+      ],
+      [
+       "es",
+       3.147,
+       3.283
+      ],
+      [
+       "sie",
+       3.283,
+       3.487
+      ],
+      [
+       "nie",
+       3.487,
+       3.692
+      ],
+      [
+       "wieder.",
+       3.692,
+       4.1
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 40,
+     "file": "/home/claude/fx/long/mond-weg/vo/40.wav",
+     "shown": "Dabei ist sie ein unglaublicher Zufall.",
+     "t0": 228.69149659863942,
+     "t1": 231.06138321995462,
+     "dur": 2.369886621315193,
+     "words": [
+      [
+       "Dabei",
+       0.07,
+       0.362
+      ],
+      [
+       "ist",
+       0.362,
+       0.538
+      ],
+      [
+       "sie",
+       0.538,
+       0.713
+      ],
+      [
+       "ein",
+       0.713,
+       0.889
+      ],
+      [
+       "unglaublicher",
+       0.889,
+       1.649
+      ],
+      [
+       "Zufall.",
+       1.649,
+       2.0
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 41,
+     "file": "/home/claude/fx/long/mond-weg/vo/41.wav",
+     "shown": "Die Sonne ist rund 400-mal so breit wie der Mond. Aber sie ist auch rund 400-mal so weit weg.",
+     "t0": 231.9613832199546,
+     "t1": 237.63111111111107,
+     "dur": 5.669727891156462,
+     "words": [
+      [
+       "Die",
+       0.07,
+       0.242
+      ],
+      [
+       "Sonne",
+       0.242,
+       0.529
+      ],
+      [
+       "ist",
+       0.529,
+       0.701
+      ],
+      [
+       "rund",
+       0.701,
+       0.931
+      ],
+      [
+       "400-mal",
+       0.931,
+       1.734
+      ],
+      [
+       "so",
+       1.734,
+       1.849
+      ],
+      [
+       "breit",
+       1.849,
+       2.136
+      ],
+      [
+       "wie",
+       2.136,
+       2.308
+      ],
+      [
+       "der",
+       2.308,
+       2.48
+      ],
+      [
+       "Mond.",
+       2.48,
+       2.71
+      ],
+      [
+       "Aber",
+       3.01,
+       3.242
+      ],
+      [
+       "sie",
+       3.242,
+       3.416
+      ],
+      [
+       "ist",
+       3.416,
+       3.59
+      ],
+      [
+       "auch",
+       3.59,
+       3.823
+      ],
+      [
+       "rund",
+       3.823,
+       4.055
+      ],
+      [
+       "400-mal",
+       4.055,
+       4.868
+      ],
+      [
+       "so",
+       4.868,
+       4.984
+      ],
+      [
+       "weit",
+       4.984,
+       5.216
+      ],
+      [
+       "weg.",
+       5.216,
+       5.39
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 42,
+     "file": "/home/claude/fx/long/mond-weg/vo/42.wav",
+     "shown": "Darum sehen beide am Himmel fast gleich gross aus. So gross wie eine Erbse an deinem ausgestreckten Arm.",
+     "t0": 238.13111111111107,
+     "t1": 244.12519274376413,
+     "dur": 5.994081632653061,
+     "words": [
+      [
+       "Darum",
+       0.12,
+       0.444
+      ],
+      [
+       "sehen",
+       0.444,
+       0.769
+      ],
+      [
+       "beide",
+       0.769,
+       1.093
+      ],
+      [
+       "am",
+       1.093,
+       1.223
+      ],
+      [
+       "Himmel",
+       1.223,
+       1.612
+      ],
+      [
+       "fast",
+       1.612,
+       1.872
+      ],
+      [
+       "gleich",
+       1.872,
+       2.261
+      ],
+      [
+       "gross",
+       2.261,
+       2.585
+      ],
+      [
+       "aus.",
+       2.585,
+       2.78
+      ],
+      [
+       "So",
+       3.11,
+       3.23
+      ],
+      [
+       "gross",
+       3.23,
+       3.528
+      ],
+      [
+       "wie",
+       3.528,
+       3.708
+      ],
+      [
+       "eine",
+       3.708,
+       3.947
+      ],
+      [
+       "Erbse",
+       3.947,
+       4.246
+      ],
+      [
+       "an",
+       4.246,
+       4.365
+      ],
+      [
+       "deinem",
+       4.365,
+       4.724
+      ],
+      [
+       "ausgestreckten",
+       4.724,
+       5.561
+      ],
+      [
+       "Arm.",
+       5.561,
+       5.74
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 43,
+     "file": "/home/claude/fx/long/mond-weg/vo/43.wav",
+     "shown": "Der ganze Mond passt hinter eine Erbse? Verrückt!",
+     "t0": 244.62519274376413,
+     "t1": 248.72519274376413,
+     "dur": 4.1,
+     "words": [
+      [
+       "Der",
+       0.15,
+       0.394
+      ],
+      [
+       "ganze",
+       0.394,
+       0.8
+      ],
+      [
+       "Mond",
+       0.8,
+       1.125
+      ],
+      [
+       "passt",
+       1.125,
+       1.531
+      ],
+      [
+       "hinter",
+       1.531,
+       2.019
+      ],
+      [
+       "eine",
+       2.019,
+       2.344
+      ],
+      [
+       "Erbse?",
+       2.344,
+       2.75
+      ],
+      [
+       "Verrückt!",
+       3.09,
+       3.92
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 4,
+   "end": 249.22519274376413
+  },
+  {
+   "scene": "cadiz",
+   "start": 249.22519274376413,
+   "lines": [
+    {
+     "idx": 44,
+     "file": "/home/claude/fx/long/mond-weg/vo/44.wav",
+     "shown": "Am 2. August 2027 soll es in Cádiz in Spanien fast 3 Minuten lang dunkel werden. Am helllichten Tag.",
+     "t0": 249.57519274376412,
+     "t1": 257.2498866213151,
+     "dur": 7.674693877551021,
+     "words": [
+      [
+       "Am",
+       0.06,
+       1.447
+      ],
+      [
+       "2.",
+       1.447,
+       4.22
+      ],
+      [
+       "August",
+       4.32,
+       4.429
+      ],
+      [
+       "2027",
+       4.429,
+       4.922
+      ],
+      [
+       "soll",
+       4.922,
+       4.995
+      ],
+      [
+       "es",
+       4.995,
+       5.031
+      ],
+      [
+       "in",
+       5.031,
+       5.068
+      ],
+      [
+       "Cádiz",
+       5.068,
+       5.141
+      ],
+      [
+       "in",
+       5.141,
+       5.177
+      ],
+      [
+       "Spanien",
+       5.177,
+       5.305
+      ],
+      [
+       "fast",
+       5.305,
+       5.378
+      ],
+      [
+       "3",
+       5.378,
+       5.451
+      ],
+      [
+       "Minuten",
+       5.451,
+       5.578
+      ],
+      [
+       "lang",
+       5.578,
+       5.651
+      ],
+      [
+       "dunkel",
+       5.651,
+       5.761
+      ],
+      [
+       "werden.",
+       5.761,
+       5.87
+      ],
+      [
+       "Am",
+       6.25,
+       6.379
+      ],
+      [
+       "helllichten",
+       6.379,
+       7.087
+      ],
+      [
+       "Tag.",
+       7.087,
+       7.28
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 45,
+     "file": "/home/claude/fx/long/mond-weg/vo/45.wav",
+     "shown": "Verschwindet der Mond heute, fällt das aus.",
+     "t0": 257.7498866213151,
+     "t1": 260.36333333333323,
+     "dur": 2.6134467120181406,
+     "words": [
+      [
+       "Verschwindet",
+       0.1,
+       0.745
+      ],
+      [
+       "der",
+       0.745,
+       0.906
+      ],
+      [
+       "Mond",
+       0.906,
+       1.121
+      ],
+      [
+       "heute,",
+       1.121,
+       1.39
+      ],
+      [
+       "fällt",
+       1.53,
+       1.894
+      ],
+      [
+       "das",
+       1.894,
+       2.112
+      ],
+      [
+       "aus.",
+       2.112,
+       2.33
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 46,
+     "file": "/home/claude/fx/long/mond-weg/vo/46.wav",
+     "shown": "Aber er nimmt noch etwas viel Grösseres mit: die Bremse der Erde.",
+     "t0": 261.46333333333325,
+     "t1": 265.62462585034007,
+     "dur": 4.161292517006803,
+     "words": [
+      [
+       "Aber",
+       0.03,
+       0.272
+      ],
+      [
+       "er",
+       0.272,
+       0.393
+      ],
+      [
+       "nimmt",
+       0.393,
+       0.696
+      ],
+      [
+       "noch",
+       0.696,
+       0.938
+      ],
+      [
+       "etwas",
+       0.938,
+       1.241
+      ],
+      [
+       "viel",
+       1.241,
+       1.483
+      ],
+      [
+       "Grösseres",
+       1.483,
+       2.028
+      ],
+      [
+       "mit:",
+       2.028,
+       2.21
+      ],
+      [
+       "die",
+       2.6,
+       2.851
+      ],
+      [
+       "Bremse",
+       2.851,
+       3.354
+      ],
+      [
+       "der",
+       3.354,
+       3.605
+      ],
+      [
+       "Erde.",
+       3.605,
+       3.94
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 4,
+   "end": 266.2246258503401
+  },
+  {
+   "scene": "__card",
+   "start": 266.2246258503401,
+   "end": 269.8246258503401,
+   "lines": [],
+   "chapter": 5,
+   "title": "Als der Tag 6 Stunden hatte"
+  },
+  {
+   "scene": "bremse",
+   "start": 269.8246258503401,
+   "lines": [
+    {
+     "idx": 47,
+     "file": "/home/claude/fx/long/mond-weg/vo/47.wav",
+     "shown": "Spulen wir zurück. Rund 4,5 Milliarden Jahre.",
+     "t0": 270.17462585034014,
+     "t1": 273.708231292517,
+     "dur": 3.533605442176871,
+     "words": [
+      [
+       "Spulen",
+       0.07,
+       0.43
+      ],
+      [
+       "wir",
+       0.43,
+       0.61
+      ],
+      [
+       "zurück.",
+       0.61,
+       0.97
+      ],
+      [
+       "Rund",
+       1.29,
+       1.574
+      ],
+      [
+       "4,5",
+       1.574,
+       2.143
+      ],
+      [
+       "Milliarden",
+       2.143,
+       2.854
+      ],
+      [
+       "Jahre.",
+       2.854,
+       3.21
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 48,
+     "file": "/home/claude/fx/long/mond-weg/vo/48.wav",
+     "shown": "Ein Brocken, etwa so gross wie der Mars, kracht in die junge Erde. Aus den Trümmern entsteht wohl der Mond.",
+     "t0": 274.208231292517,
+     "t1": 280.06088435374147,
+     "dur": 5.85265306122449,
+     "words": [
+      [
+       "Ein",
+       0.06,
+       0.273
+      ],
+      [
+       "Brocken,",
+       0.273,
+       0.77
+      ],
+      [
+       "etwa",
+       0.83,
+       1.316
+      ],
+      [
+       "so",
+       1.316,
+       1.559
+      ],
+      [
+       "gross",
+       1.559,
+       2.166
+      ],
+      [
+       "wie",
+       2.166,
+       2.53
+      ],
+      [
+       "der",
+       2.53,
+       2.894
+      ],
+      [
+       "Mars,",
+       2.894,
+       3.38
+      ],
+      [
+       "kracht",
+       3.76,
+       4.285
+      ],
+      [
+       "in",
+       4.285,
+       4.46
+      ],
+      [
+       "die",
+       4.46,
+       4.723
+      ],
+      [
+       "junge",
+       4.723,
+       5.16
+      ],
+      [
+       "Erde.",
+       5.16,
+       5.51
+      ],
+      [
+       "Aus",
+       5.58,
+       5.585
+      ],
+      [
+       "den",
+       5.585,
+       5.591
+      ],
+      [
+       "Trümmern",
+       5.591,
+       5.605
+      ],
+      [
+       "entsteht",
+       5.605,
+       5.62
+      ],
+      [
+       "wohl",
+       5.62,
+       5.627
+      ],
+      [
+       "der",
+       5.627,
+       5.633
+      ],
+      [
+       "Mond.",
+       5.633,
+       5.64
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 49,
+     "file": "/home/claude/fx/long/mond-weg/vo/49.wav",
+     "shown": "Danach dreht sich die Erde wie verrückt. Ein Tag dauert vielleicht nur 6 Stunden.",
+     "t0": 280.56088435374147,
+     "t1": 285.2426530612245,
+     "dur": 4.681768707482993,
+     "words": [
+      [
+       "Danach",
+       0.07,
+       0.454
+      ],
+      [
+       "dreht",
+       0.454,
+       0.773
+      ],
+      [
+       "sich",
+       0.773,
+       1.029
+      ],
+      [
+       "die",
+       1.029,
+       1.221
+      ],
+      [
+       "Erde",
+       1.221,
+       1.477
+      ],
+      [
+       "wie",
+       1.477,
+       1.668
+      ],
+      [
+       "verrückt.",
+       1.668,
+       2.18
+      ],
+      [
+       "Ein",
+       2.48,
+       2.639
+      ],
+      [
+       "Tag",
+       2.639,
+       2.798
+      ],
+      [
+       "dauert",
+       2.798,
+       3.116
+      ],
+      [
+       "vielleicht",
+       3.116,
+       3.645
+      ],
+      [
+       "nur",
+       3.645,
+       3.804
+      ],
+      [
+       "6",
+       3.804,
+       4.069
+      ],
+      [
+       "Stunden.",
+       4.069,
+       4.44
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 50,
+     "file": "/home/claude/fx/long/mond-weg/vo/50.wav",
+     "shown": "6 Stunden? Das reicht nicht mal zum Ausschlafen!",
+     "t0": 286.34265306122444,
+     "t1": 290.06265306122447,
+     "dur": 3.72,
+     "words": [
+      [
+       "6",
+       0.02,
+       0.503
+      ],
+      [
+       "Stunden?",
+       0.503,
+       1.18
+      ],
+      [
+       "Das",
+       1.45,
+       1.64
+      ],
+      [
+       "reicht",
+       1.64,
+       2.019
+      ],
+      [
+       "nicht",
+       2.019,
+       2.335
+      ],
+      [
+       "mal",
+       2.335,
+       2.525
+      ],
+      [
+       "zum",
+       2.525,
+       2.715
+      ],
+      [
+       "Ausschlafen!",
+       2.715,
+       3.41
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 5,
+   "end": 290.56265306122447
+  },
+  {
+   "scene": "muschel",
+   "start": 290.56265306122447,
+   "lines": [
+    {
+     "idx": 51,
+     "file": "/home/claude/fx/long/mond-weg/vo/51.wav",
+     "shown": "Dann beginnt der Mond zu bremsen. Die Flutberge wirken wie Bremsklötze an einem Rad.",
+     "t0": 290.9126530612245,
+     "t1": 296.0725850340136,
+     "dur": 5.159931972789115,
+     "words": [
+      [
+       "Dann",
+       0.07,
+       0.317
+      ],
+      [
+       "beginnt",
+       0.317,
+       0.75
+      ],
+      [
+       "der",
+       0.75,
+       0.936
+      ],
+      [
+       "Mond",
+       0.936,
+       1.183
+      ],
+      [
+       "zu",
+       1.183,
+       1.307
+      ],
+      [
+       "bremsen.",
+       1.307,
+       1.74
+      ],
+      [
+       "Die",
+       2.11,
+       2.308
+      ],
+      [
+       "Flutberge",
+       2.308,
+       2.901
+      ],
+      [
+       "wirken",
+       2.901,
+       3.297
+      ],
+      [
+       "wie",
+       3.297,
+       3.495
+      ],
+      [
+       "Bremsklötze",
+       3.495,
+       4.22
+      ],
+      [
+       "an",
+       4.22,
+       4.352
+      ],
+      [
+       "einem",
+       4.352,
+       4.682
+      ],
+      [
+       "Rad.",
+       4.682,
+       4.88
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 52,
+     "file": "/home/claude/fx/long/mond-weg/vo/52.wav",
+     "shown": "Der Beweis steckt in uralten Muscheln. Ihre Schale wuchs jeden Tag um eine feine Linie, wie ein Tagebuch.",
+     "t0": 296.5725850340136,
+     "t1": 303.25428571428574,
+     "dur": 6.681700680272109,
+     "words": [
+      [
+       "Der",
+       0.14,
+       0.323
+      ],
+      [
+       "Beweis",
+       0.323,
+       0.688
+      ],
+      [
+       "steckt",
+       0.688,
+       1.054
+      ],
+      [
+       "in",
+       1.054,
+       1.176
+      ],
+      [
+       "uralten",
+       1.176,
+       1.602
+      ],
+      [
+       "Muscheln.",
+       1.602,
+       2.09
+      ],
+      [
+       "Ihre",
+       2.46,
+       2.742
+      ],
+      [
+       "Schale",
+       2.742,
+       3.165
+      ],
+      [
+       "wuchs",
+       3.165,
+       3.518
+      ],
+      [
+       "jeden",
+       3.518,
+       3.87
+      ],
+      [
+       "Tag",
+       3.87,
+       4.082
+      ],
+      [
+       "um",
+       4.082,
+       4.223
+      ],
+      [
+       "eine",
+       4.223,
+       4.505
+      ],
+      [
+       "feine",
+       4.505,
+       4.857
+      ],
+      [
+       "Linie,",
+       4.857,
+       5.21
+      ],
+      [
+       "wie",
+       5.52,
+       5.676
+      ],
+      [
+       "ein",
+       5.676,
+       5.833
+      ],
+      [
+       "Tagebuch.",
+       5.833,
+       6.25
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 53,
+     "file": "/home/claude/fx/long/mond-weg/vo/53.wav",
+     "shown": "Sie verraten: Vor 70 Millionen Jahren, bei den Dinosauriern, war der Tag eine halbe Stunde kürzer.",
+     "t0": 303.75428571428574,
+     "t1": 309.67335600907035,
+     "dur": 5.91907029478458,
+     "words": [
+      [
+       "Sie",
+       0.08,
+       0.271
+      ],
+      [
+       "verraten:",
+       0.271,
+       0.78
+      ],
+      [
+       "Vor",
+       0.97,
+       1.014
+      ],
+      [
+       "70",
+       1.014,
+       1.118
+      ],
+      [
+       "Millionen",
+       1.118,
+       1.251
+      ],
+      [
+       "Jahren,",
+       1.251,
+       1.34
+      ],
+      [
+       "bei",
+       1.42,
+       1.6
+      ],
+      [
+       "den",
+       1.6,
+       1.78
+      ],
+      [
+       "Dinosauriern,",
+       1.78,
+       2.5
+      ],
+      [
+       "war",
+       2.64,
+       2.948
+      ],
+      [
+       "der",
+       2.948,
+       3.256
+      ],
+      [
+       "Tag",
+       3.256,
+       3.564
+      ],
+      [
+       "eine",
+       3.564,
+       3.975
+      ],
+      [
+       "halbe",
+       3.975,
+       4.488
+      ],
+      [
+       "Stunde",
+       4.488,
+       5.104
+      ],
+      [
+       "kürzer.",
+       5.104,
+       5.72
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 54,
+     "file": "/home/claude/fx/long/mond-weg/vo/54.wav",
+     "shown": "Hätte es den Mond nie gegeben, wäre dein Tag heute wohl nur 6 bis 12 Stunden lang.",
+     "t0": 310.17335600907035,
+     "t1": 315.0366213151928,
+     "dur": 4.863265306122449,
+     "words": [
+      [
+       "Hätte",
+       0.06,
+       0.389
+      ],
+      [
+       "es",
+       0.389,
+       0.521
+      ],
+      [
+       "den",
+       0.521,
+       0.718
+      ],
+      [
+       "Mond",
+       0.718,
+       0.982
+      ],
+      [
+       "nie",
+       0.982,
+       1.179
+      ],
+      [
+       "gegeben,",
+       1.179,
+       1.64
+      ],
+      [
+       "wäre",
+       1.81,
+       2.044
+      ],
+      [
+       "dein",
+       2.044,
+       2.278
+      ],
+      [
+       "Tag",
+       2.278,
+       2.454
+      ],
+      [
+       "heute",
+       2.454,
+       2.746
+      ],
+      [
+       "wohl",
+       2.746,
+       2.98
+      ],
+      [
+       "nur",
+       2.98,
+       3.156
+      ],
+      [
+       "6",
+       3.156,
+       3.448
+      ],
+      [
+       "bis",
+       3.448,
+       3.624
+      ],
+      [
+       "12",
+       3.624,
+       3.916
+      ],
+      [
+       "Stunden",
+       3.916,
+       4.326
+      ],
+      [
+       "lang.",
+       4.326,
+       4.56
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 55,
+     "file": "/home/claude/fx/long/mond-weg/vo/55.wav",
+     "shown": "Verschwindet er erst jetzt, bleibt es bei 24. Glück gehabt! Aber jetzt wird es wirklich gefährlich.",
+     "t0": 315.5366213151928,
+     "t1": 321.9521088435375,
+     "dur": 6.415487528344671,
+     "words": [
+      [
+       "Verschwindet",
+       0.06,
+       0.754
+      ],
+      [
+       "er",
+       0.754,
+       0.87
+      ],
+      [
+       "erst",
+       0.87,
+       1.101
+      ],
+      [
+       "jetzt,",
+       1.101,
+       1.39
+      ],
+      [
+       "bleibt",
+       1.58,
+       1.906
+      ],
+      [
+       "es",
+       1.906,
+       2.015
+      ],
+      [
+       "bei",
+       2.015,
+       2.178
+      ],
+      [
+       "24.",
+       2.178,
+       2.94
+      ],
+      [
+       "Glück",
+       3.27,
+       3.534
+      ],
+      [
+       "gehabt!",
+       3.534,
+       3.85
+      ],
+      [
+       "Aber",
+       4.34,
+       4.573
+      ],
+      [
+       "jetzt",
+       4.573,
+       4.864
+      ],
+      [
+       "wird",
+       4.864,
+       5.096
+      ],
+      [
+       "es",
+       5.096,
+       5.213
+      ],
+      [
+       "wirklich",
+       5.213,
+       5.678
+      ],
+      [
+       "gefährlich.",
+       5.678,
+       6.26
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 5,
+   "end": 322.5521088435375
+  },
+  {
+   "scene": "__card",
+   "start": 322.5521088435375,
+   "end": 326.1521088435375,
+   "lines": [],
+   "chapter": 6,
+   "title": "Die Erde kippt"
+  },
+  {
+   "scene": "achse",
+   "start": 326.1521088435375,
+   "lines": [
+    {
+     "idx": 56,
+     "file": "/home/claude/fx/long/mond-weg/vo/56.wav",
+     "shown": "Die Erde steht schief. Um rund 23,5 Grad.",
+     "t0": 326.50210884353754,
+     "t1": 330.5260997732428,
+     "dur": 4.023990929705215,
+     "words": [
+      [
+       "Die",
+       0.12,
+       0.365
+      ],
+      [
+       "Erde",
+       0.365,
+       0.692
+      ],
+      [
+       "steht",
+       0.692,
+       1.1
+      ],
+      [
+       "schief.",
+       1.1,
+       1.59
+      ],
+      [
+       "Um",
+       1.9,
+       2.036
+      ],
+      [
+       "rund",
+       2.036,
+       2.309
+      ],
+      [
+       "23,5",
+       2.309,
+       3.537
+      ],
+      [
+       "Grad.",
+       3.537,
+       3.81
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 57,
+     "file": "/home/claude/fx/long/mond-weg/vo/57.wav",
+     "shown": "Das macht unsere Jahreszeiten. Im Sommer neigen wir uns zur Sonne, im Winter von ihr weg.",
+     "t0": 331.62609977324274,
+     "t1": 336.88687074829943,
+     "dur": 5.26077097505669,
+     "words": [
+      [
+       "Das",
+       0.07,
+       0.245
+      ],
+      [
+       "macht",
+       0.245,
+       0.538
+      ],
+      [
+       "unsere",
+       0.538,
+       0.888
+      ],
+      [
+       "Jahreszeiten.",
+       0.888,
+       1.59
+      ],
+      [
+       "Im",
+       1.95,
+       2.08
+      ],
+      [
+       "Sommer",
+       2.08,
+       2.47
+      ],
+      [
+       "neigen",
+       2.47,
+       2.86
+      ],
+      [
+       "wir",
+       2.86,
+       3.055
+      ],
+      [
+       "uns",
+       3.055,
+       3.25
+      ],
+      [
+       "zur",
+       3.25,
+       3.445
+      ],
+      [
+       "Sonne,",
+       3.445,
+       3.77
+      ],
+      [
+       "im",
+       3.97,
+       4.097
+      ],
+      [
+       "Winter",
+       4.097,
+       4.478
+      ],
+      [
+       "von",
+       4.478,
+       4.669
+      ],
+      [
+       "ihr",
+       4.669,
+       4.859
+      ],
+      [
+       "weg.",
+       4.859,
+       5.05
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 58,
+     "file": "/home/claude/fx/long/mond-weg/vo/58.wav",
+     "shown": "Heute schwankt die Achse nur um gut 2 Grad. Und schon dieses kleine Wackeln hilft mit, Eiszeiten zu starten.",
+     "t0": 337.38687074829943,
+     "t1": 343.8095918367348,
+     "dur": 6.422721088435374,
+     "words": [
+      [
+       "Heute",
+       0.08,
+       0.403
+      ],
+      [
+       "schwankt",
+       0.403,
+       0.92
+      ],
+      [
+       "die",
+       0.92,
+       1.114
+      ],
+      [
+       "Achse",
+       1.114,
+       1.436
+      ],
+      [
+       "nur",
+       1.436,
+       1.63
+      ],
+      [
+       "um",
+       1.63,
+       1.759
+      ],
+      [
+       "gut",
+       1.759,
+       1.953
+      ],
+      [
+       "2",
+       1.953,
+       2.212
+      ],
+      [
+       "Grad.",
+       2.212,
+       2.47
+      ],
+      [
+       "Und",
+       2.81,
+       2.987
+      ],
+      [
+       "schon",
+       2.987,
+       3.281
+      ],
+      [
+       "dieses",
+       3.281,
+       3.634
+      ],
+      [
+       "kleine",
+       3.634,
+       3.987
+      ],
+      [
+       "Wackeln",
+       3.987,
+       4.399
+      ],
+      [
+       "hilft",
+       4.399,
+       4.693
+      ],
+      [
+       "mit,",
+       4.693,
+       4.87
+      ],
+      [
+       "Eiszeiten",
+       5.06,
+       5.625
+      ],
+      [
+       "zu",
+       5.625,
+       5.751
+      ],
+      [
+       "starten.",
+       5.751,
+       6.19
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 59,
+     "file": "/home/claude/fx/long/mond-weg/vo/59.wav",
+     "shown": "Der Mond hält sie stabil, wie eine Hand, die einen Kreisel führt.",
+     "t0": 344.3095918367348,
+     "t1": 348.01351473922915,
+     "dur": 3.703922902494331,
+     "words": [
+      [
+       "Der",
+       0.07,
+       0.266
+      ],
+      [
+       "Mond",
+       0.266,
+       0.527
+      ],
+      [
+       "hält",
+       0.527,
+       0.788
+      ],
+      [
+       "sie",
+       0.788,
+       0.984
+      ],
+      [
+       "stabil,",
+       0.984,
+       1.376
+      ],
+      [
+       "wie",
+       1.376,
+       1.572
+      ],
+      [
+       "eine",
+       1.572,
+       1.833
+      ],
+      [
+       "Hand,",
+       1.833,
+       2.094
+      ],
+      [
+       "die",
+       2.094,
+       2.29
+      ],
+      [
+       "einen",
+       2.29,
+       2.616
+      ],
+      [
+       "Kreisel",
+       2.616,
+       3.074
+      ],
+      [
+       "führt.",
+       3.074,
+       3.4
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 60,
+     "file": "/home/claude/fx/long/mond-weg/vo/60.wav",
+     "shown": "Fehlt diese Hand, bringen Jupiter und die anderen Planeten die Achse ins Wandern.",
+     "t0": 348.51351473922915,
+     "t1": 352.66061224489806,
+     "dur": 4.147097505668934,
+     "words": [
+      [
+       "Fehlt",
+       0.03,
+       0.366
+      ],
+      [
+       "diese",
+       0.366,
+       0.701
+      ],
+      [
+       "Hand,",
+       0.701,
+       0.97
+      ],
+      [
+       "bringen",
+       1.04,
+       1.426
+      ],
+      [
+       "Jupiter",
+       1.426,
+       1.811
+      ],
+      [
+       "und",
+       1.811,
+       1.977
+      ],
+      [
+       "die",
+       1.977,
+       2.142
+      ],
+      [
+       "anderen",
+       2.142,
+       2.528
+      ],
+      [
+       "Planeten",
+       2.528,
+       2.968
+      ],
+      [
+       "die",
+       2.968,
+       3.134
+      ],
+      [
+       "Achse",
+       3.134,
+       3.409
+      ],
+      [
+       "ins",
+       3.409,
+       3.574
+      ],
+      [
+       "Wandern.",
+       3.574,
+       3.96
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 61,
+     "file": "/home/claude/fx/long/mond-weg/vo/61.wav",
+     "shown": "Festhalten! Mir wird schwindlig!",
+     "t0": 353.16061224489806,
+     "t1": 355.68061224489804,
+     "dur": 2.52,
+     "words": [
+      [
+       "Festhalten!",
+       0.08,
+       1.04
+      ],
+      [
+       "Mir",
+       1.18,
+       1.36
+      ],
+      [
+       "wird",
+       1.36,
+       1.6
+      ],
+      [
+       "schwindlig!",
+       1.6,
+       2.2
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 6,
+   "end": 356.18061224489804
+  },
+  {
+   "scene": "kipp",
+   "start": 356.18061224489804,
+   "lines": [
+    {
+     "idx": 62,
+     "file": "/home/claude/fx/long/mond-weg/vo/62.wav",
+     "shown": "1993 rechnen Forscher in Paris das durch. Das Ergebnis ist ein Schock.",
+     "t0": 356.53061224489807,
+     "t1": 362.30215419501144,
+     "dur": 5.771541950113379,
+     "words": [
+      [
+       "1993",
+       0.01,
+       1.83
+      ],
+      [
+       "rechnen",
+       1.83,
+       2.194
+      ],
+      [
+       "Forscher",
+       2.194,
+       2.61
+      ],
+      [
+       "in",
+       2.61,
+       2.714
+      ],
+      [
+       "Paris",
+       2.714,
+       2.974
+      ],
+      [
+       "das",
+       2.974,
+       3.13
+      ],
+      [
+       "durch.",
+       3.13,
+       3.39
+      ],
+      [
+       "Das",
+       3.77,
+       3.983
+      ],
+      [
+       "Ergebnis",
+       3.983,
+       4.55
+      ],
+      [
+       "ist",
+       4.55,
+       4.762
+      ],
+      [
+       "ein",
+       4.762,
+       4.975
+      ],
+      [
+       "Schock.",
+       4.975,
+       5.4
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 63,
+     "file": "/home/claude/fx/long/mond-weg/vo/63.wav",
+     "shown": "Ohne Mond könnte die Achse irgendwo zwischen 0 und 85 Grad landen.",
+     "t0": 362.80215419501144,
+     "t1": 367.59575963718834,
+     "dur": 4.793605442176871,
+     "words": [
+      [
+       "Ohne",
+       0.05,
+       0.307
+      ],
+      [
+       "Mond",
+       0.307,
+       0.565
+      ],
+      [
+       "könnte",
+       0.565,
+       0.951
+      ],
+      [
+       "die",
+       0.951,
+       1.144
+      ],
+      [
+       "Achse",
+       1.144,
+       1.466
+      ],
+      [
+       "irgendwo",
+       1.466,
+       1.98
+      ],
+      [
+       "zwischen",
+       1.98,
+       2.495
+      ],
+      [
+       "0",
+       2.495,
+       2.753
+      ],
+      [
+       "und",
+       2.753,
+       2.946
+      ],
+      [
+       "85",
+       2.946,
+       3.847
+      ],
+      [
+       "Grad",
+       3.847,
+       4.104
+      ],
+      [
+       "landen.",
+       4.104,
+       4.49
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 64,
+     "file": "/home/claude/fx/long/mond-weg/vo/64.wav",
+     "shown": "Bei 0 Grad gäbe es keine Jahreszeiten mehr.",
+     "t0": 369.09575963718834,
+     "t1": 371.9986621315194,
+     "dur": 2.902902494331066,
+     "words": [
+      [
+       "Bei",
+       0.12,
+       0.317
+      ],
+      [
+       "0",
+       0.317,
+       0.581
+      ],
+      [
+       "Grad",
+       0.581,
+       0.844
+      ],
+      [
+       "gäbe",
+       0.844,
+       1.107
+      ],
+      [
+       "es",
+       1.107,
+       1.238
+      ],
+      [
+       "keine",
+       1.238,
+       1.567
+      ],
+      [
+       "Jahreszeiten",
+       1.567,
+       2.357
+      ],
+      [
+       "mehr.",
+       2.357,
+       2.62
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 65,
+     "file": "/home/claude/fx/long/mond-weg/vo/65.wav",
+     "shown": "Bei 85 Grad läge die Erde auf der Seite, wie ein umgefallener Kreisel.",
+     "t0": 372.4986621315194,
+     "t1": 377.44362811791393,
+     "dur": 4.944965986394558,
+     "words": [
+      [
+       "Bei",
+       0.12,
+       0.317
+      ],
+      [
+       "85",
+       0.317,
+       1.235
+      ],
+      [
+       "Grad",
+       1.235,
+       1.497
+      ],
+      [
+       "läge",
+       1.497,
+       1.76
+      ],
+      [
+       "die",
+       1.76,
+       1.956
+      ],
+      [
+       "Erde",
+       1.956,
+       2.219
+      ],
+      [
+       "auf",
+       2.219,
+       2.415
+      ],
+      [
+       "der",
+       2.415,
+       2.612
+      ],
+      [
+       "Seite,",
+       2.612,
+       2.94
+      ],
+      [
+       "wie",
+       3.16,
+       3.334
+      ],
+      [
+       "ein",
+       3.334,
+       3.508
+      ],
+      [
+       "umgefallener",
+       3.508,
+       4.204
+      ],
+      [
+       "Kreisel.",
+       4.204,
+       4.61
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 66,
+     "file": "/home/claude/fx/long/mond-weg/vo/66.wav",
+     "shown": "In Zürich wäre es dann im Sommer 3 Monate lang Tag. Und im Winter 3 Monate lang Nacht.",
+     "t0": 377.94362811791393,
+     "t1": 383.93324263038556,
+     "dur": 5.989614512471656,
+     "words": [
+      [
+       "In",
+       0.12,
+       0.263
+      ],
+      [
+       "Zürich",
+       0.263,
+       0.693
+      ],
+      [
+       "wäre",
+       0.693,
+       0.98
+      ],
+      [
+       "es",
+       0.98,
+       1.123
+      ],
+      [
+       "dann",
+       1.123,
+       1.409
+      ],
+      [
+       "im",
+       1.409,
+       1.553
+      ],
+      [
+       "Sommer",
+       1.553,
+       1.982
+      ],
+      [
+       "3",
+       1.982,
+       2.269
+      ],
+      [
+       "Monate",
+       2.269,
+       2.699
+      ],
+      [
+       "lang",
+       2.699,
+       2.985
+      ],
+      [
+       "Tag.",
+       2.985,
+       3.2
+      ],
+      [
+       "Und",
+       3.53,
+       3.737
+      ],
+      [
+       "im",
+       3.737,
+       3.875
+      ],
+      [
+       "Winter",
+       3.875,
+       4.289
+      ],
+      [
+       "3",
+       4.289,
+       4.565
+      ],
+      [
+       "Monate",
+       4.565,
+       4.979
+      ],
+      [
+       "lang",
+       4.979,
+       5.255
+      ],
+      [
+       "Nacht.",
+       5.255,
+       5.6
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 67,
+     "file": "/home/claude/fx/long/mond-weg/vo/67.wav",
+     "shown": "3 Monate Nacht? Gute Nacht!",
+     "t0": 384.43324263038556,
+     "t1": 387.5932426303856,
+     "dur": 3.16,
+     "words": [
+      [
+       "3",
+       0.07,
+       0.497
+      ],
+      [
+       "Monate",
+       0.497,
+       1.137
+      ],
+      [
+       "Nacht?",
+       1.137,
+       1.67
+      ],
+      [
+       "Gute",
+       2.03,
+       2.394
+      ],
+      [
+       "Nacht!",
+       2.394,
+       2.85
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 6,
+   "end": 388.0932426303856
+  },
+  {
+   "scene": "mars",
+   "start": 388.0932426303856,
+   "lines": [
+    {
+     "idx": 68,
+     "file": "/home/claude/fx/long/mond-weg/vo/68.wav",
+     "shown": "Dass Planeten so taumeln können, zeigt der Mars. Er hat nur 2 winzige Monde.",
+     "t0": 388.4432426303856,
+     "t1": 393.49555555555565,
+     "dur": 5.052312925170068,
+     "words": [
+      [
+       "Dass",
+       0.09,
+       0.22
+      ],
+      [
+       "Planeten",
+       0.22,
+       0.481
+      ],
+      [
+       "so",
+       0.481,
+       0.546
+      ],
+      [
+       "taumeln",
+       0.546,
+       0.774
+      ],
+      [
+       "können,",
+       0.774,
+       0.97
+      ],
+      [
+       "zeigt",
+       1.04,
+       1.752
+      ],
+      [
+       "der",
+       1.752,
+       2.18
+      ],
+      [
+       "Mars.",
+       2.18,
+       2.75
+      ],
+      [
+       "Er",
+       3.07,
+       3.216
+      ],
+      [
+       "hat",
+       3.216,
+       3.435
+      ],
+      [
+       "nur",
+       3.435,
+       3.653
+      ],
+      [
+       "2",
+       3.653,
+       3.945
+      ],
+      [
+       "winzige",
+       3.945,
+       4.455
+      ],
+      [
+       "Monde.",
+       4.455,
+       4.82
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 69,
+     "file": "/home/claude/fx/long/mond-weg/vo/69.wav",
+     "shown": "Seine Achse kann zwischen 0 und 60 Grad schwanken.",
+     "t0": 393.99555555555565,
+     "t1": 397.29430839002276,
+     "dur": 3.29875283446712,
+     "words": [
+      [
+       "Seine",
+       0.03,
+       0.323
+      ],
+      [
+       "Achse",
+       0.323,
+       0.616
+      ],
+      [
+       "kann",
+       0.616,
+       0.85
+      ],
+      [
+       "zwischen",
+       0.85,
+       1.319
+      ],
+      [
+       "0",
+       1.319,
+       1.553
+      ],
+      [
+       "und",
+       1.553,
+       1.729
+      ],
+      [
+       "60",
+       1.729,
+       2.139
+      ],
+      [
+       "Grad",
+       2.139,
+       2.373
+      ],
+      [
+       "schwanken.",
+       2.373,
+       2.9
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 70,
+     "file": "/home/claude/fx/long/mond-weg/vo/70.wav",
+     "shown": "Lange schien darum klar: ohne grossen Mond kein höheres Leben. War es das also mit uns?",
+     "t0": 397.79430839002276,
+     "t1": 403.56784580498874,
+     "dur": 5.773537414965986,
+     "words": [
+      [
+       "Lange",
+       0.04,
+       0.348
+      ],
+      [
+       "schien",
+       0.348,
+       0.716
+      ],
+      [
+       "darum",
+       0.716,
+       1.024
+      ],
+      [
+       "klar:",
+       1.024,
+       1.27
+      ],
+      [
+       "ohne",
+       1.65,
+       1.942
+      ],
+      [
+       "grossen",
+       1.942,
+       2.452
+      ],
+      [
+       "Mond",
+       2.452,
+       2.744
+      ],
+      [
+       "kein",
+       2.744,
+       3.035
+      ],
+      [
+       "höheres",
+       3.035,
+       3.545
+      ],
+      [
+       "Leben.",
+       3.545,
+       3.91
+      ],
+      [
+       "War",
+       4.41,
+       4.603
+      ],
+      [
+       "es",
+       4.603,
+       4.732
+      ],
+      [
+       "das",
+       4.732,
+       4.926
+      ],
+      [
+       "also",
+       4.926,
+       5.183
+      ],
+      [
+       "mit",
+       5.183,
+       5.377
+      ],
+      [
+       "uns?",
+       5.377,
+       5.57
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 6,
+   "end": 405.36784580498875
+  },
+  {
+   "scene": "__card",
+   "start": 405.36784580498875,
+   "end": 408.96784580498877,
+   "lines": [],
+   "chapter": 7,
+   "title": "Die Wendung"
+  },
+  {
+   "scene": "wendung",
+   "start": 408.96784580498877,
+   "lines": [
+    {
+     "idx": 71,
+     "file": "/home/claude/fx/long/mond-weg/vo/71.wav",
+     "shown": "2011 rechnet ein Team in den USA nochmals nach. Mit besseren Computern und über viel längere Zeit.",
+     "t0": 409.3178458049888,
+     "t1": 415.8210884353743,
+     "dur": 6.503242630385487,
+     "words": [
+      [
+       "2011",
+       0.06,
+       0.979
+      ],
+      [
+       "rechnet",
+       0.979,
+       1.438
+      ],
+      [
+       "ein",
+       1.438,
+       1.635
+      ],
+      [
+       "Team",
+       1.635,
+       1.898
+      ],
+      [
+       "in",
+       1.898,
+       2.029
+      ],
+      [
+       "den",
+       2.029,
+       2.226
+      ],
+      [
+       "USA",
+       2.226,
+       2.422
+      ],
+      [
+       "nochmals",
+       2.422,
+       2.948
+      ],
+      [
+       "nach.",
+       2.948,
+       3.21
+      ],
+      [
+       "Mit",
+       3.49,
+       3.691
+      ],
+      [
+       "besseren",
+       3.691,
+       4.229
+      ],
+      [
+       "Computern",
+       4.229,
+       4.833
+      ],
+      [
+       "und",
+       4.833,
+       5.034
+      ],
+      [
+       "über",
+       5.034,
+       5.303
+      ],
+      [
+       "viel",
+       5.303,
+       5.571
+      ],
+      [
+       "längere",
+       5.571,
+       6.041
+      ],
+      [
+       "Zeit.",
+       6.041,
+       6.31
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 72,
+     "file": "/home/claude/fx/long/mond-weg/vo/72.wav",
+     "shown": "Die Forscher nehmen der Erde den Mond weg und warten.",
+     "t0": 416.3210884353743,
+     "t1": 419.61852607709767,
+     "dur": 3.297437641723356,
+     "words": [
+      [
+       "Die",
+       0.12,
+       0.313
+      ],
+      [
+       "Forscher",
+       0.313,
+       0.829
+      ],
+      [
+       "nehmen",
+       0.829,
+       1.215
+      ],
+      [
+       "der",
+       1.215,
+       1.408
+      ],
+      [
+       "Erde",
+       1.408,
+       1.666
+      ],
+      [
+       "den",
+       1.666,
+       1.859
+      ],
+      [
+       "Mond",
+       1.859,
+       2.117
+      ],
+      [
+       "weg",
+       2.117,
+       2.31
+      ],
+      [
+       "und",
+       2.31,
+       2.503
+      ],
+      [
+       "warten.",
+       2.503,
+       2.89
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 73,
+     "file": "/home/claude/fx/long/mond-weg/vo/73.wav",
+     "shown": "Eine halbe Milliarde Jahre später ist die Achse gewandert. Aber sie ist nicht umgefallen!",
+     "t0": 421.51852607709765,
+     "t1": 426.9195464852609,
+     "dur": 5.401020408163265,
+     "words": [
+      [
+       "Eine",
+       0.05,
+       0.31
+      ],
+      [
+       "halbe",
+       0.31,
+       0.636
+      ],
+      [
+       "Milliarde",
+       0.636,
+       1.222
+      ],
+      [
+       "Jahre",
+       1.222,
+       1.547
+      ],
+      [
+       "später",
+       1.547,
+       1.938
+      ],
+      [
+       "ist",
+       1.938,
+       2.133
+      ],
+      [
+       "die",
+       2.133,
+       2.329
+      ],
+      [
+       "Achse",
+       2.329,
+       2.654
+      ],
+      [
+       "gewandert.",
+       2.654,
+       3.24
+      ],
+      [
+       "Aber",
+       3.65,
+       3.888
+      ],
+      [
+       "sie",
+       3.888,
+       4.067
+      ],
+      [
+       "ist",
+       4.067,
+       4.246
+      ],
+      [
+       "nicht",
+       4.246,
+       4.544
+      ],
+      [
+       "umgefallen!",
+       4.544,
+       5.14
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 74,
+     "file": "/home/claude/fx/long/mond-weg/vo/74.wav",
+     "shown": "In ihren Rechnungen schwankt sie nur um etwa 10 bis 20 Grad.",
+     "t0": 428.21954648526093,
+     "t1": 431.91612244897976,
+     "dur": 3.696575963718821,
+     "words": [
+      [
+       "In",
+       0.08,
+       0.202
+      ],
+      [
+       "ihren",
+       0.202,
+       0.508
+      ],
+      [
+       "Rechnungen",
+       0.508,
+       1.119
+      ],
+      [
+       "schwankt",
+       1.119,
+       1.607
+      ],
+      [
+       "sie",
+       1.607,
+       1.791
+      ],
+      [
+       "nur",
+       1.791,
+       1.974
+      ],
+      [
+       "um",
+       1.974,
+       2.096
+      ],
+      [
+       "etwa",
+       2.096,
+       2.34
+      ],
+      [
+       "10",
+       2.34,
+       2.585
+      ],
+      [
+       "bis",
+       2.585,
+       2.768
+      ],
+      [
+       "20",
+       2.768,
+       3.196
+      ],
+      [
+       "Grad.",
+       3.196,
+       3.44
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 75,
+     "file": "/home/claude/fx/long/mond-weg/vo/75.wav",
+     "shown": "Ganz ausgeschlossen ist das grosse Kippen nicht. Aber es wäre eher wie bei einem Öltanker als bei einem Kreisel: Er dreht nur ganz langsam ab.",
+     "t0": 432.41612244897976,
+     "t1": 440.68360544217705,
+     "dur": 8.267482993197278,
+     "words": [
+      [
+       "Ganz",
+       0.11,
+       0.347
+      ],
+      [
+       "ausgeschlossen",
+       0.347,
+       1.177
+      ],
+      [
+       "ist",
+       1.177,
+       1.355
+      ],
+      [
+       "das",
+       1.355,
+       1.532
+      ],
+      [
+       "grosse",
+       1.532,
+       1.888
+      ],
+      [
+       "Kippen",
+       1.888,
+       2.244
+      ],
+      [
+       "nicht.",
+       2.244,
+       2.54
+      ],
+      [
+       "Aber",
+       2.84,
+       3.079
+      ],
+      [
+       "es",
+       3.079,
+       3.199
+      ],
+      [
+       "wäre",
+       3.199,
+       3.438
+      ],
+      [
+       "eher",
+       3.438,
+       3.677
+      ],
+      [
+       "wie",
+       3.677,
+       3.857
+      ],
+      [
+       "bei",
+       3.857,
+       4.036
+      ],
+      [
+       "einem",
+       4.036,
+       4.335
+      ],
+      [
+       "Öltanker",
+       4.335,
+       4.814
+      ],
+      [
+       "als",
+       4.814,
+       4.993
+      ],
+      [
+       "bei",
+       4.993,
+       5.172
+      ],
+      [
+       "einem",
+       5.172,
+       5.471
+      ],
+      [
+       "Kreisel:",
+       5.471,
+       5.89
+      ],
+      [
+       "Er",
+       6.2,
+       6.349
+      ],
+      [
+       "dreht",
+       6.349,
+       6.72
+      ],
+      [
+       "nur",
+       6.72,
+       6.943
+      ],
+      [
+       "ganz",
+       6.943,
+       7.241
+      ],
+      [
+       "langsam",
+       7.241,
+       7.761
+      ],
+      [
+       "ab.",
+       7.761,
+       7.91
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 76,
+     "file": "/home/claude/fx/long/mond-weg/vo/76.wav",
+     "shown": "Puh! Wir fallen doch nicht um!",
+     "t0": 441.18360544217705,
+     "t1": 443.56360544217705,
+     "dur": 2.38,
+     "words": [
+      [
+       "Puh!",
+       0.09,
+       0.63
+      ],
+      [
+       "Wir",
+       0.97,
+       1.147
+      ],
+      [
+       "fallen",
+       1.147,
+       1.501
+      ],
+      [
+       "doch",
+       1.501,
+       1.737
+      ],
+      [
+       "nicht",
+       1.737,
+       2.032
+      ],
+      [
+       "um!",
+       2.032,
+       2.15
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 7,
+   "end": 444.06360544217705
+  },
+  {
+   "scene": "zehn",
+   "start": 444.06360544217705,
+   "lines": [
+    {
+     "idx": 77,
+     "file": "/home/claude/fx/long/mond-weg/vo/77.wav",
+     "shown": "Harmlos ist das trotzdem nicht. Schon bei 10 Grad mehr hätte Göteborg in Schweden Mitternachtssonne.",
+     "t0": 444.4136054421771,
+     "t1": 450.15065759637207,
+     "dur": 5.737052154195012,
+     "words": [
+      [
+       "Harmlos",
+       0.07,
+       0.485
+      ],
+      [
+       "ist",
+       0.485,
+       0.662
+      ],
+      [
+       "das",
+       0.662,
+       0.84
+      ],
+      [
+       "trotzdem",
+       0.84,
+       1.314
+      ],
+      [
+       "nicht.",
+       1.314,
+       1.61
+      ],
+      [
+       "Schon",
+       1.92,
+       2.214
+      ],
+      [
+       "bei",
+       2.214,
+       2.391
+      ],
+      [
+       "10",
+       2.391,
+       2.626
+      ],
+      [
+       "Grad",
+       2.626,
+       2.861
+      ],
+      [
+       "mehr",
+       2.861,
+       3.097
+      ],
+      [
+       "hätte",
+       3.097,
+       3.391
+      ],
+      [
+       "Göteborg",
+       3.391,
+       3.861
+      ],
+      [
+       "in",
+       3.861,
+       3.979
+      ],
+      [
+       "Schweden",
+       3.979,
+       4.45
+      ],
+      [
+       "Mitternachtssonne.",
+       4.45,
+       5.45
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 78,
+     "file": "/home/claude/fx/long/mond-weg/vo/78.wav",
+     "shown": "Und im Winter Tage, an denen die Sonne gar nicht aufgeht.",
+     "t0": 450.65065759637207,
+     "t1": 453.8784807256238,
+     "dur": 3.227823129251701,
+     "words": [
+      [
+       "Und",
+       0.08,
+       0.226
+      ],
+      [
+       "im",
+       0.226,
+       0.323
+      ],
+      [
+       "Winter",
+       0.323,
+       0.615
+      ],
+      [
+       "Tage,",
+       0.615,
+       0.81
+      ],
+      [
+       "an",
+       0.87,
+       1.014
+      ],
+      [
+       "denen",
+       1.014,
+       1.374
+      ],
+      [
+       "die",
+       1.374,
+       1.59
+      ],
+      [
+       "Sonne",
+       1.59,
+       1.95
+      ],
+      [
+       "gar",
+       1.95,
+       2.166
+      ],
+      [
+       "nicht",
+       2.166,
+       2.526
+      ],
+      [
+       "aufgeht.",
+       2.526,
+       3.03
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 79,
+     "file": "/home/claude/fx/long/mond-weg/vo/79.wav",
+     "shown": "Wälder, Wüsten und Eis würden wandern.",
+     "t0": 454.3784807256238,
+     "t1": 457.0807709750569,
+     "dur": 2.7022902494331067,
+     "words": [
+      [
+       "Wälder,",
+       0.03,
+       0.502
+      ],
+      [
+       "Wüsten",
+       0.502,
+       0.975
+      ],
+      [
+       "und",
+       0.975,
+       1.211
+      ],
+      [
+       "Eis",
+       1.211,
+       1.447
+      ],
+      [
+       "würden",
+       1.447,
+       1.919
+      ],
+      [
+       "wandern.",
+       1.919,
+       2.47
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 80,
+     "file": "/home/claude/fx/long/mond-weg/vo/80.wav",
+     "shown": "Aber sie hätten Millionen Jahre Zeit dafür. Nur: Ganz erfunden ist unsere Geschichte nicht.",
+     "t0": 457.5807709750569,
+     "t1": 463.1353061224492,
+     "dur": 5.55453514739229,
+     "words": [
+      [
+       "Aber",
+       0.04,
+       0.287
+      ],
+      [
+       "sie",
+       0.287,
+       0.472
+      ],
+      [
+       "hätten",
+       0.472,
+       0.842
+      ],
+      [
+       "Millionen",
+       0.842,
+       1.397
+      ],
+      [
+       "Jahre",
+       1.397,
+       1.705
+      ],
+      [
+       "Zeit",
+       1.705,
+       1.952
+      ],
+      [
+       "dafür.",
+       1.952,
+       2.26
+      ],
+      [
+       "Nur:",
+       2.64,
+       3.02
+      ],
+      [
+       "Ganz",
+       3.2,
+       3.439
+      ],
+      [
+       "erfunden",
+       3.439,
+       3.917
+      ],
+      [
+       "ist",
+       3.917,
+       4.096
+      ],
+      [
+       "unsere",
+       4.096,
+       4.454
+      ],
+      [
+       "Geschichte",
+       4.454,
+       5.051
+      ],
+      [
+       "nicht.",
+       5.051,
+       5.35
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 7,
+   "end": 463.73530612244923
+  },
+  {
+   "scene": "fazit",
+   "start": 463.73530612244923,
+   "lines": [
+    {
+     "idx": 81,
+     "file": "/home/claude/fx/long/mond-weg/vo/81.wav",
+     "shown": "Hat das Leben ohne Mond also eine Chance? Ja! Sogar eine gute.",
+     "t0": 464.08530612244925,
+     "t1": 468.5334240362815,
+     "dur": 4.448117913832199,
+     "words": [
+      [
+       "Hat",
+       0.09,
+       0.29
+      ],
+      [
+       "das",
+       0.29,
+       0.49
+      ],
+      [
+       "Leben",
+       0.49,
+       0.823
+      ],
+      [
+       "ohne",
+       0.823,
+       1.09
+      ],
+      [
+       "Mond",
+       1.09,
+       1.357
+      ],
+      [
+       "also",
+       1.357,
+       1.623
+      ],
+      [
+       "eine",
+       1.623,
+       1.89
+      ],
+      [
+       "Chance?",
+       1.89,
+       2.29
+      ],
+      [
+       "Ja!",
+       2.65,
+       3.05
+      ],
+      [
+       "Sogar",
+       3.33,
+       3.684
+      ],
+      [
+       "eine",
+       3.684,
+       3.967
+      ],
+      [
+       "gute.",
+       3.967,
+       4.25
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 82,
+     "file": "/home/claude/fx/long/mond-weg/vo/82.wav",
+     "shown": "Es wäre nur ein anderes Leben. Mit dunklen Nächten, kleinen Fluten und anderen Jahreszeiten.",
+     "t0": 469.83342403628143,
+     "t1": 475.89800453514766,
+     "dur": 6.0645804988662135,
+     "words": [
+      [
+       "Es",
+       0.12,
+       0.26
+      ],
+      [
+       "wäre",
+       0.26,
+       0.54
+      ],
+      [
+       "nur",
+       0.54,
+       0.75
+      ],
+      [
+       "ein",
+       0.75,
+       0.96
+      ],
+      [
+       "anderes",
+       0.96,
+       1.45
+      ],
+      [
+       "Leben.",
+       1.45,
+       1.8
+      ],
+      [
+       "Mit",
+       2.13,
+       2.524
+      ],
+      [
+       "dunklen",
+       2.524,
+       3.442
+      ],
+      [
+       "Nächten,",
+       3.442,
+       4.36
+      ],
+      [
+       "kleinen",
+       4.48,
+       4.752
+      ],
+      [
+       "Fluten",
+       4.752,
+       4.985
+      ],
+      [
+       "und",
+       4.985,
+       5.102
+      ],
+      [
+       "anderen",
+       5.102,
+       5.374
+      ],
+      [
+       "Jahreszeiten.",
+       5.374,
+       5.84
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 8,
+   "end": 476.39800453514766
+  },
+  {
+   "scene": "echt",
+   "start": 476.39800453514766,
+   "lines": [
+    {
+     "idx": 83,
+     "file": "/home/claude/fx/long/mond-weg/vo/83.wav",
+     "shown": "Und jetzt kommt das Verrückte: Der Mond haut wirklich ab. Genau jetzt, während du zuschaust.",
+     "t0": 476.7480045351477,
+     "t1": 482.7771201814062,
+     "dur": 6.029115646258504,
+     "words": [
+      [
+       "Und",
+       0.05,
+       0.21
+      ],
+      [
+       "jetzt",
+       0.21,
+       0.476
+      ],
+      [
+       "kommt",
+       0.476,
+       0.742
+      ],
+      [
+       "das",
+       0.742,
+       0.901
+      ],
+      [
+       "Verrückte:",
+       0.901,
+       1.38
+      ],
+      [
+       "Der",
+       1.79,
+       2.021
+      ],
+      [
+       "Mond",
+       2.021,
+       2.33
+      ],
+      [
+       "haut",
+       2.33,
+       2.639
+      ],
+      [
+       "wirklich",
+       2.639,
+       3.256
+      ],
+      [
+       "ab.",
+       3.256,
+       3.41
+      ],
+      [
+       "Genau",
+       3.73,
+       4.12
+      ],
+      [
+       "jetzt,",
+       4.12,
+       4.51
+      ],
+      [
+       "während",
+       4.67,
+       5.086
+      ],
+      [
+       "du",
+       5.086,
+       5.205
+      ],
+      [
+       "zuschaust.",
+       5.205,
+       5.74
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 84,
+     "file": "/home/claude/fx/long/mond-weg/vo/84.wav",
+     "shown": "Jedes Jahr um 3,8 Zentimeter. Etwa so schnell, wie deine Fingernägel wachsen.",
+     "t0": 483.2771201814062,
+     "t1": 488.2114512471658,
+     "dur": 4.934331065759637,
+     "words": [
+      [
+       "Jedes",
+       0.01,
+       0.35
+      ],
+      [
+       "Jahr",
+       0.35,
+       0.621
+      ],
+      [
+       "um",
+       0.621,
+       0.757
+      ],
+      [
+       "3,8",
+       0.757,
+       1.301
+      ],
+      [
+       "Zentimeter.",
+       1.301,
+       1.98
+      ],
+      [
+       "Etwa",
+       1.98,
+       2.252
+      ],
+      [
+       "so",
+       2.252,
+       2.388
+      ],
+      [
+       "schnell,",
+       2.388,
+       2.864
+      ],
+      [
+       "wie",
+       2.864,
+       3.067
+      ],
+      [
+       "deine",
+       3.067,
+       3.407
+      ],
+      [
+       "Fingernägel",
+       3.407,
+       4.154
+      ],
+      [
+       "wachsen.",
+       4.154,
+       4.63
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 85,
+     "file": "/home/claude/fx/long/mond-weg/vo/85.wav",
+     "shown": "Das messen Forscher mit Lasern. Sie zielen auf Spiegel, die Astronauten dort aufgestellt haben.",
+     "t0": 488.7114512471658,
+     "t1": 493.99489795918396,
+     "dur": 5.283446712018141,
+     "words": [
+      [
+       "Das",
+       0.09,
+       0.274
+      ],
+      [
+       "messen",
+       0.274,
+       0.641
+      ],
+      [
+       "Forscher",
+       0.641,
+       1.132
+      ],
+      [
+       "mit",
+       1.132,
+       1.315
+      ],
+      [
+       "Lasern.",
+       1.315,
+       1.683
+      ],
+      [
+       "Sie",
+       1.683,
+       1.867
+      ],
+      [
+       "zielen",
+       1.867,
+       2.234
+      ],
+      [
+       "auf",
+       2.234,
+       2.418
+      ],
+      [
+       "Spiegel,",
+       2.418,
+       2.847
+      ],
+      [
+       "die",
+       2.847,
+       3.031
+      ],
+      [
+       "Astronauten",
+       3.031,
+       3.705
+      ],
+      [
+       "dort",
+       3.705,
+       3.95
+      ],
+      [
+       "aufgestellt",
+       3.95,
+       4.624
+      ],
+      [
+       "haben.",
+       4.624,
+       4.93
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 86,
+     "file": "/home/claude/fx/long/mond-weg/vo/86.wav",
+     "shown": "Seit der ersten Mondlandung sind schon über 2 Meter zusammengekommen.",
+     "t0": 494.49489795918396,
+     "t1": 498.2326303854878,
+     "dur": 3.7377324263038547,
+     "words": [
+      [
+       "Seit",
+       0.04,
+       0.265
+      ],
+      [
+       "der",
+       0.265,
+       0.434
+      ],
+      [
+       "ersten",
+       0.434,
+       0.772
+      ],
+      [
+       "Mondlandung",
+       0.772,
+       1.391
+      ],
+      [
+       "sind",
+       1.391,
+       1.616
+      ],
+      [
+       "schon",
+       1.616,
+       1.898
+      ],
+      [
+       "über",
+       1.898,
+       2.123
+      ],
+      [
+       "2",
+       2.123,
+       2.348
+      ],
+      [
+       "Meter",
+       2.348,
+       2.629
+      ],
+      [
+       "zusammengekommen.",
+       2.629,
+       3.53
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 87,
+     "file": "/home/claude/fx/long/mond-weg/vo/87.wav",
+     "shown": "Ganz verlieren werden wir ihn aber wohl nie. Vorher bläht sich die Sonne auf und verschluckt vielleicht beide.",
+     "t0": 498.7326303854878,
+     "t1": 504.7041043083903,
+     "dur": 5.9714739229024945,
+     "words": [
+      [
+       "Ganz",
+       0.05,
+       0.277
+      ],
+      [
+       "verlieren",
+       0.277,
+       0.787
+      ],
+      [
+       "werden",
+       0.787,
+       1.127
+      ],
+      [
+       "wir",
+       1.127,
+       1.297
+      ],
+      [
+       "ihn",
+       1.297,
+       1.467
+      ],
+      [
+       "aber",
+       1.467,
+       1.693
+      ],
+      [
+       "wohl",
+       1.693,
+       1.92
+      ],
+      [
+       "nie.",
+       1.92,
+       2.09
+      ],
+      [
+       "Vorher",
+       2.45,
+       2.785
+      ],
+      [
+       "bläht",
+       2.785,
+       3.064
+      ],
+      [
+       "sich",
+       3.064,
+       3.287
+      ],
+      [
+       "die",
+       3.287,
+       3.455
+      ],
+      [
+       "Sonne",
+       3.455,
+       3.734
+      ],
+      [
+       "auf",
+       3.734,
+       3.901
+      ],
+      [
+       "und",
+       3.901,
+       4.069
+      ],
+      [
+       "verschluckt",
+       4.069,
+       4.683
+      ],
+      [
+       "vielleicht",
+       4.683,
+       5.241
+      ],
+      [
+       "beide.",
+       5.241,
+       5.52
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 88,
+     "file": "/home/claude/fx/long/mond-weg/vo/88.wav",
+     "shown": "Bleib da, Mond! Ich mag dich!",
+     "t0": 505.2041043083903,
+     "t1": 507.6041043083903,
+     "dur": 2.4,
+     "words": [
+      [
+       "Bleib",
+       0.12,
+       0.249
+      ],
+      [
+       "da,",
+       0.249,
+       0.3
+      ],
+      [
+       "Mond!",
+       0.43,
+       1.06
+      ],
+      [
+       "Ich",
+       1.33,
+       1.615
+      ],
+      [
+       "mag",
+       1.615,
+       1.9
+      ],
+      [
+       "dich!",
+       1.9,
+       2.28
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 8,
+   "end": 508.1041043083903
+  },
+  {
+   "scene": "frage",
+   "start": 508.1041043083903,
+   "lines": [
+    {
+     "idx": 89,
+     "file": "/home/claude/fx/long/mond-weg/vo/89.wav",
+     "shown": "Was würdest du ohne Mond am meisten vermissen? Schreib es in die Kommentare.",
+     "t0": 508.4541043083903,
+     "t1": 512.670181405896,
+     "dur": 4.216077097505669,
+     "words": [
+      [
+       "Was",
+       0.03,
+       0.219
+      ],
+      [
+       "würdest",
+       0.219,
+       0.662
+      ],
+      [
+       "du",
+       0.662,
+       0.788
+      ],
+      [
+       "ohne",
+       0.788,
+       1.041
+      ],
+      [
+       "Mond",
+       1.041,
+       1.293
+      ],
+      [
+       "am",
+       1.293,
+       1.419
+      ],
+      [
+       "meisten",
+       1.419,
+       1.862
+      ],
+      [
+       "vermissen?",
+       1.862,
+       2.43
+      ],
+      [
+       "Schreib",
+       2.77,
+       3.105
+      ],
+      [
+       "es",
+       3.105,
+       3.201
+      ],
+      [
+       "in",
+       3.201,
+       3.297
+      ],
+      [
+       "die",
+       3.297,
+       3.441
+      ],
+      [
+       "Kommentare.",
+       3.441,
+       3.92
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 8,
+   "end": 514.170181405896
+  },
+  {
+   "scene": "ende",
+   "start": 514.170181405896,
+   "lines": [
+    {
+     "idx": 90,
+     "file": "/home/claude/fx/long/mond-weg/vo/90.wav",
+     "shown": "Und was passiert, wenn nicht der Mond verschwindet, sondern die Sonne? Das siehst du in diesem Video.",
+     "t0": 514.520181405896,
+     "t1": 519.978412698413,
+     "dur": 5.458231292517007,
+     "words": [
+      [
+       "Und",
+       0.03,
+       0.092
+      ],
+      [
+       "was",
+       0.092,
+       0.154
+      ],
+      [
+       "passiert,",
+       0.154,
+       0.32
+      ],
+      [
+       "wenn",
+       0.4,
+       0.696
+      ],
+      [
+       "nicht",
+       0.696,
+       1.065
+      ],
+      [
+       "der",
+       1.065,
+       1.287
+      ],
+      [
+       "Mond",
+       1.287,
+       1.583
+      ],
+      [
+       "verschwindet,",
+       1.583,
+       2.47
+      ],
+      [
+       "sondern",
+       2.59,
+       2.94
+      ],
+      [
+       "die",
+       2.94,
+       3.09
+      ],
+      [
+       "Sonne?",
+       3.09,
+       3.34
+      ],
+      [
+       "Das",
+       3.74,
+       3.925
+      ],
+      [
+       "siehst",
+       3.925,
+       4.295
+      ],
+      [
+       "du",
+       4.295,
+       4.418
+      ],
+      [
+       "in",
+       4.418,
+       4.542
+      ],
+      [
+       "diesem",
+       4.542,
+       4.912
+      ],
+      [
+       "Video.",
+       4.912,
+       5.22
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 8,
+   "end": 538.978412698413
+  }
+ ],
+ "lines": [
+  {
+   "idx": 0,
+   "file": "/home/claude/fx/long/mond-weg/vo/0.wav",
+   "shown": "Du schaust zum Vollmond. Du blinzelst. Und er ist weg.",
+   "t0": 1.2,
+   "t1": 5.448253968253969,
+   "dur": 4.248253968253969,
+   "words": [
+    [
+     "Du",
+     0.04,
+     0.171
+    ],
+    [
+     "schaust",
+     0.171,
+     0.63
+    ],
+    [
+     "zum",
+     0.63,
+     0.826
+    ],
+    [
+     "Vollmond.",
+     0.826,
+     1.35
+    ],
+    [
+     "Du",
+     1.88,
+     2.005
+    ],
+    [
+     "blinzelst.",
+     2.005,
+     2.57
+    ],
+    [
+     "Und",
+     3.01,
+     3.294
+    ],
+    [
+     "er",
+     3.294,
+     3.483
+    ],
+    [
+     "ist",
+     3.483,
+     3.766
+    ],
+    [
+     "weg.",
+     3.766,
+     4.05
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 1,
+   "file": "/home/claude/fx/long/mond-weg/vo/1.wav",
+   "shown": "Kein Knall. Keine Trümmer. Nur ein leerer Himmel.",
+   "t0": 7.148253968253969,
+   "t1": 10.597709750566894,
+   "dur": 3.449455782312925,
+   "words": [
+    [
+     "Kein",
+     0.07,
+     0.35
+    ],
+    [
+     "Knall.",
+     0.35,
+     0.7
+    ],
+    [
+     "Keine",
+     0.94,
+     1.215
+    ],
+    [
+     "Trümmer.",
+     1.215,
+     1.6
+    ],
+    [
+     "Nur",
+     1.94,
+     2.147
+    ],
+    [
+     "ein",
+     2.147,
+     2.353
+    ],
+    [
+     "leerer",
+     2.353,
+     2.767
+    ],
+    [
+     "Himmel.",
+     2.767,
+     3.18
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 2,
+   "file": "/home/claude/fx/long/mond-weg/vo/2.wav",
+   "shown": "Klingt harmlos? Aber er ist die Hand, die unsere Erde ruhig hält.",
+   "t0": 11.697709750566894,
+   "t1": 16.094263038548753,
+   "dur": 4.39655328798186,
+   "words": [
+    [
+     "Klingt",
+     0.09,
+     0.468
+    ],
+    [
+     "harmlos?",
+     0.468,
+     0.91
+    ],
+    [
+     "Aber",
+     1.25,
+     1.948
+    ],
+    [
+     "er",
+     1.948,
+     2.296
+    ],
+    [
+     "ist",
+     2.296,
+     2.819
+    ],
+    [
+     "die",
+     2.819,
+     3.343
+    ],
+    [
+     "Hand,",
+     3.343,
+     4.04
+    ],
+    [
+     "die",
+     4.13,
+     4.141
+    ],
+    [
+     "unsere",
+     4.141,
+     4.163
+    ],
+    [
+     "Erde",
+     4.163,
+     4.177
+    ],
+    [
+     "ruhig",
+     4.177,
+     4.195
+    ],
+    [
+     "hält.",
+     4.195,
+     4.21
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 3,
+   "file": "/home/claude/fx/long/mond-weg/vo/3.wav",
+   "shown": "Hey! Wer hat den Mond geklaut?",
+   "t0": 16.594263038548753,
+   "t1": 19.134263038548752,
+   "dur": 2.54,
+   "words": [
+    [
+     "Hey!",
+     0.04,
+     0.48
+    ],
+    [
+     "Wer",
+     0.74,
+     0.974
+    ],
+    [
+     "hat",
+     0.974,
+     1.208
+    ],
+    [
+     "den",
+     1.208,
+     1.442
+    ],
+    [
+     "Mond",
+     1.442,
+     1.754
+    ],
+    [
+     "geklaut?",
+     1.754,
+     2.3
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 4,
+   "file": "/home/claude/fx/long/mond-weg/vo/4.wav",
+   "shown": "Ohne ihn könnte unser ganzer Planet ins Kippen geraten.",
+   "t0": 19.984263038548754,
+   "t1": 23.048163265306123,
+   "dur": 3.0639002267573696,
+   "words": [
+    [
+     "Ohne",
+     0.07,
+     0.313
+    ],
+    [
+     "ihn",
+     0.313,
+     0.495
+    ],
+    [
+     "könnte",
+     0.495,
+     0.858
+    ],
+    [
+     "unser",
+     0.858,
+     1.162
+    ],
+    [
+     "ganzer",
+     1.162,
+     1.526
+    ],
+    [
+     "Planet",
+     1.526,
+     1.89
+    ],
+    [
+     "ins",
+     1.89,
+     2.072
+    ],
+    [
+     "Kippen",
+     2.072,
+     2.435
+    ],
+    [
+     "geraten.",
+     2.435,
+     2.86
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 5,
+   "file": "/home/claude/fx/long/mond-weg/vo/5.wav",
+   "shown": "So weit, dass die Sonne fast senkrecht über dem Nordpol steht.",
+   "t0": 23.548163265306123,
+   "t1": 27.22984126984127,
+   "dur": 3.6816780045351476,
+   "words": [
+    [
+     "So",
+     0.06,
+     0.943
+    ],
+    [
+     "weit,",
+     0.943,
+     2.71
+    ],
+    [
+     "dass",
+     2.79,
+     2.843
+    ],
+    [
+     "die",
+     2.843,
+     2.882
+    ],
+    [
+     "Sonne",
+     2.882,
+     2.948
+    ],
+    [
+     "fast",
+     2.948,
+     3.001
+    ],
+    [
+     "senkrecht",
+     3.001,
+     3.12
+    ],
+    [
+     "über",
+     3.12,
+     3.172
+    ],
+    [
+     "dem",
+     3.172,
+     3.212
+    ],
+    [
+     "Nordpol",
+     3.212,
+     3.304
+    ],
+    [
+     "steht.",
+     3.304,
+     3.37
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 6,
+   "file": "/home/claude/fx/long/mond-weg/vo/6.wav",
+   "shown": "Hat das Leben auf der Erde dann überhaupt noch eine Chance?",
+   "t0": 27.72984126984127,
+   "t1": 30.68092970521542,
+   "dur": 2.9510884353741496,
+   "words": [
+    [
+     "Hat",
+     0.13,
+     0.288
+    ],
+    [
+     "das",
+     0.288,
+     0.446
+    ],
+    [
+     "Leben",
+     0.446,
+     0.71
+    ],
+    [
+     "auf",
+     0.71,
+     0.868
+    ],
+    [
+     "der",
+     0.868,
+     1.026
+    ],
+    [
+     "Erde",
+     1.026,
+     1.237
+    ],
+    [
+     "dann",
+     1.237,
+     1.448
+    ],
+    [
+     "überhaupt",
+     1.448,
+     1.922
+    ],
+    [
+     "noch",
+     1.922,
+     2.133
+    ],
+    [
+     "eine",
+     2.133,
+     2.344
+    ],
+    [
+     "Chance?",
+     2.344,
+     2.66
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 7,
+   "file": "/home/claude/fx/long/mond-weg/vo/7.wav",
+   "shown": "Um das herauszufinden, reisen wir Millionen Jahre in die Zukunft. Los geht es heute Nacht.",
+   "t0": 31.98092970521542,
+   "t1": 37.921609977324266,
+   "dur": 5.940680272108843,
+   "words": [
+    [
+     "Um",
+     0.14,
+     0.283
+    ],
+    [
+     "das",
+     0.283,
+     0.497
+    ],
+    [
+     "herauszufinden,",
+     0.497,
+     1.496
+    ],
+    [
+     "reisen",
+     1.496,
+     1.924
+    ],
+    [
+     "wir",
+     1.924,
+     2.138
+    ],
+    [
+     "Millionen",
+     2.138,
+     2.781
+    ],
+    [
+     "Jahre",
+     2.781,
+     3.138
+    ],
+    [
+     "in",
+     3.138,
+     3.28
+    ],
+    [
+     "die",
+     3.28,
+     3.494
+    ],
+    [
+     "Zukunft.",
+     3.494,
+     3.994
+    ],
+    [
+     "Los",
+     3.994,
+     4.208
+    ],
+    [
+     "geht",
+     4.208,
+     4.494
+    ],
+    [
+     "es",
+     4.494,
+     4.636
+    ],
+    [
+     "heute",
+     4.636,
+     4.993
+    ],
+    [
+     "Nacht.",
+     4.993,
+     5.35
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 8,
+   "file": "/home/claude/fx/long/mond-weg/vo/8.wav",
+   "shown": "Es wird dunkel. Richtig dunkel.",
+   "t0": 47.07160997732427,
+   "t1": 49.533015873015884,
+   "dur": 2.46140589569161,
+   "words": [
+    [
+     "Es",
+     0.02,
+     0.133
+    ],
+    [
+     "wird",
+     0.133,
+     0.36
+    ],
+    [
+     "dunkel.",
+     0.36,
+     0.7
+    ],
+    [
+     "Richtig",
+     1.15,
+     1.64
+    ],
+    [
+     "dunkel.",
+     1.64,
+     2.06
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 9,
+   "file": "/home/claude/fx/long/mond-weg/vo/9.wav",
+   "shown": "Mondlicht braucht nur 1,3 Sekunden bis zu uns. Fast im selben Moment ist es weg.",
+   "t0": 50.83301587301588,
+   "t1": 56.31784580498867,
+   "dur": 5.484829931972789,
+   "words": [
+    [
+     "Mondlicht",
+     0.05,
+     0.699
+    ],
+    [
+     "braucht",
+     0.699,
+     1.203
+    ],
+    [
+     "nur",
+     1.203,
+     1.42
+    ],
+    [
+     "1,3",
+     1.42,
+     1.997
+    ],
+    [
+     "Sekunden",
+     1.997,
+     2.573
+    ],
+    [
+     "bis",
+     2.573,
+     2.79
+    ],
+    [
+     "zu",
+     2.79,
+     2.934
+    ],
+    [
+     "uns.",
+     2.934,
+     3.15
+    ],
+    [
+     "Fast",
+     3.47,
+     3.75
+    ],
+    [
+     "im",
+     3.75,
+     3.89
+    ],
+    [
+     "selben",
+     3.89,
+     4.31
+    ],
+    [
+     "Moment",
+     4.31,
+     4.73
+    ],
+    [
+     "ist",
+     4.73,
+     4.94
+    ],
+    [
+     "es",
+     4.94,
+     5.08
+    ],
+    [
+     "weg.",
+     5.08,
+     5.29
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 10,
+   "file": "/home/claude/fx/long/mond-weg/vo/10.wav",
+   "shown": "Eine klare Vollmondnacht ist rund 100-mal heller als eine Nacht ohne Mond.",
+   "t0": 56.81784580498867,
+   "t1": 61.3055328798186,
+   "dur": 4.487687074829932,
+   "words": [
+    [
+     "Eine",
+     0.13,
+     0.362
+    ],
+    [
+     "klare",
+     0.362,
+     0.651
+    ],
+    [
+     "Vollmondnacht",
+     0.651,
+     1.405
+    ],
+    [
+     "ist",
+     1.405,
+     1.579
+    ],
+    [
+     "rund",
+     1.579,
+     1.81
+    ],
+    [
+     "100-mal",
+     1.81,
+     2.564
+    ],
+    [
+     "heller",
+     2.564,
+     2.911
+    ],
+    [
+     "als",
+     2.911,
+     3.085
+    ],
+    [
+     "eine",
+     3.085,
+     3.317
+    ],
+    [
+     "Nacht",
+     3.317,
+     3.606
+    ],
+    [
+     "ohne",
+     3.606,
+     3.838
+    ],
+    [
+     "Mond.",
+     3.838,
+     4.07
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 11,
+   "file": "/home/claude/fx/long/mond-weg/vo/11.wav",
+   "shown": "Eben hattest du auf dem Feldweg noch einen Schatten. Jetzt siehst du kaum den Weg.",
+   "t0": 61.8055328798186,
+   "t1": 66.10115646258504,
+   "dur": 4.2956235827664395,
+   "words": [
+    [
+     "Eben",
+     0.01,
+     0.207
+    ],
+    [
+     "hattest",
+     0.207,
+     0.552
+    ],
+    [
+     "du",
+     0.552,
+     0.651
+    ],
+    [
+     "auf",
+     0.651,
+     0.799
+    ],
+    [
+     "dem",
+     0.799,
+     0.947
+    ],
+    [
+     "Feldweg",
+     0.947,
+     1.292
+    ],
+    [
+     "noch",
+     1.292,
+     1.489
+    ],
+    [
+     "einen",
+     1.489,
+     1.736
+    ],
+    [
+     "Schatten.",
+     1.736,
+     2.13
+    ],
+    [
+     "Jetzt",
+     2.49,
+     2.816
+    ],
+    [
+     "siehst",
+     2.816,
+     3.207
+    ],
+    [
+     "du",
+     3.207,
+     3.338
+    ],
+    [
+     "kaum",
+     3.338,
+     3.599
+    ],
+    [
+     "den",
+     3.599,
+     3.794
+    ],
+    [
+     "Weg.",
+     3.794,
+     3.99
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 12,
+   "file": "/home/claude/fx/long/mond-weg/vo/12.wav",
+   "shown": "Autsch! Wer stellt hier einen Baum hin?",
+   "t0": 66.60115646258504,
+   "t1": 69.80115646258504,
+   "dur": 3.2,
+   "words": [
+    [
+     "Autsch!",
+     0.08,
+     0.71
+    ],
+    [
+     "Wer",
+     1.01,
+     1.273
+    ],
+    [
+     "stellt",
+     1.273,
+     1.798
+    ],
+    [
+     "hier",
+     1.798,
+     2.149
+    ],
+    [
+     "einen",
+     2.149,
+     2.587
+    ],
+    [
+     "Baum",
+     2.587,
+     2.937
+    ],
+    [
+     "hin?",
+     2.937,
+     3.2
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 13,
+   "file": "/home/claude/fx/long/mond-weg/vo/13.wav",
+   "shown": "Aber schau nach oben! Tausende Sterne tauchen auf.",
+   "t0": 70.65115646258504,
+   "t1": 74.15476190476191,
+   "dur": 3.5036054421768705,
+   "words": [
+    [
+     "Aber",
+     0.07,
+     0.329
+    ],
+    [
+     "schau",
+     0.329,
+     0.652
+    ],
+    [
+     "nach",
+     0.652,
+     0.911
+    ],
+    [
+     "oben!",
+     0.911,
+     1.17
+    ],
+    [
+     "Tausende",
+     1.53,
+     2.117
+    ],
+    [
+     "Sterne",
+     2.117,
+     2.557
+    ],
+    [
+     "tauchen",
+     2.557,
+     3.07
+    ],
+    [
+     "auf.",
+     3.07,
+     3.29
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 14,
+   "file": "/home/claude/fx/long/mond-weg/vo/14.wav",
+   "shown": "Der Vollmond hat sie bisher überstrahlt, wie ein Scheinwerfer ein Glühwürmchen.",
+   "t0": 75.45476190476191,
+   "t1": 79.81124716553289,
+   "dur": 4.356485260770975,
+   "words": [
+    [
+     "Der",
+     0.14,
+     0.314
+    ],
+    [
+     "Vollmond",
+     0.314,
+     0.777
+    ],
+    [
+     "hat",
+     0.777,
+     0.951
+    ],
+    [
+     "sie",
+     0.951,
+     1.125
+    ],
+    [
+     "bisher",
+     1.125,
+     1.473
+    ],
+    [
+     "überstrahlt,",
+     1.473,
+     2.11
+    ],
+    [
+     "wie",
+     2.22,
+     2.386
+    ],
+    [
+     "ein",
+     2.386,
+     2.553
+    ],
+    [
+     "Scheinwerfer",
+     2.553,
+     3.218
+    ],
+    [
+     "ein",
+     3.218,
+     3.385
+    ],
+    [
+     "Glühwürmchen.",
+     3.385,
+     4.05
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 15,
+   "file": "/home/claude/fx/long/mond-weg/vo/15.wav",
+   "shown": "Der hellste Punkt der Nacht ist jetzt oft die Venus. Und sie ist fast 2000-mal schwächer als der Vollmond.",
+   "t0": 80.31124716553289,
+   "t1": 86.35256235827666,
+   "dur": 6.041315192743764,
+   "words": [
+    [
+     "Der",
+     0.14,
+     0.326
+    ],
+    [
+     "hellste",
+     0.326,
+     0.761
+    ],
+    [
+     "Punkt",
+     0.761,
+     1.072
+    ],
+    [
+     "der",
+     1.072,
+     1.259
+    ],
+    [
+     "Nacht",
+     1.259,
+     1.569
+    ],
+    [
+     "ist",
+     1.569,
+     1.756
+    ],
+    [
+     "jetzt",
+     1.756,
+     2.066
+    ],
+    [
+     "oft",
+     2.066,
+     2.253
+    ],
+    [
+     "die",
+     2.253,
+     2.439
+    ],
+    [
+     "Venus.",
+     2.439,
+     2.75
+    ],
+    [
+     "Und",
+     2.92,
+     3.097
+    ],
+    [
+     "sie",
+     3.097,
+     3.274
+    ],
+    [
+     "ist",
+     3.274,
+     3.451
+    ],
+    [
+     "fast",
+     3.451,
+     3.687
+    ],
+    [
+     "2000-mal",
+     3.687,
+     4.513
+    ],
+    [
+     "schwächer",
+     4.513,
+     5.044
+    ],
+    [
+     "als",
+     5.044,
+     5.221
+    ],
+    [
+     "der",
+     5.221,
+     5.398
+    ],
+    [
+     "Vollmond.",
+     5.398,
+     5.87
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 16,
+   "file": "/home/claude/fx/long/mond-weg/vo/16.wav",
+   "shown": "Für Sternengucker ist das ein Traum. Aber am Meer läuft gerade etwas gewaltig schief.",
+   "t0": 86.85256235827666,
+   "t1": 92.91925170068029,
+   "dur": 6.066689342403628,
+   "words": [
+    [
+     "Für",
+     0.11,
+     0.33
+    ],
+    [
+     "Sternengucker",
+     0.33,
+     1.283
+    ],
+    [
+     "ist",
+     1.283,
+     1.503
+    ],
+    [
+     "das",
+     1.503,
+     1.723
+    ],
+    [
+     "ein",
+     1.723,
+     1.943
+    ],
+    [
+     "Traum.",
+     1.943,
+     2.31
+    ],
+    [
+     "Aber",
+     2.75,
+     3.062
+    ],
+    [
+     "am",
+     3.062,
+     3.218
+    ],
+    [
+     "Meer",
+     3.218,
+     3.53
+    ],
+    [
+     "läuft",
+     3.53,
+     3.92
+    ],
+    [
+     "gerade",
+     3.92,
+     4.388
+    ],
+    [
+     "etwas",
+     4.388,
+     4.778
+    ],
+    [
+     "gewaltig",
+     4.778,
+     5.402
+    ],
+    [
+     "schief.",
+     5.402,
+     5.87
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 17,
+   "file": "/home/claude/fx/long/mond-weg/vo/17.wav",
+   "shown": "Stell dir Ferien am Meer vor: Am Morgen ist das Wasser weit weg. Am Nachmittag leckt es an deinem Badetuch.",
+   "t0": 97.46925170068027,
+   "t1": 104.20730158730159,
+   "dur": 6.738049886621315,
+   "words": [
+    [
+     "Stell",
+     0.03,
+     0.373
+    ],
+    [
+     "dir",
+     0.373,
+     0.58
+    ],
+    [
+     "Ferien",
+     0.58,
+     0.992
+    ],
+    [
+     "am",
+     0.992,
+     1.129
+    ],
+    [
+     "Meer",
+     1.129,
+     1.404
+    ],
+    [
+     "vor:",
+     1.404,
+     1.61
+    ],
+    [
+     "Am",
+     2.0,
+     2.132
+    ],
+    [
+     "Morgen",
+     2.132,
+     2.527
+    ],
+    [
+     "ist",
+     2.527,
+     2.725
+    ],
+    [
+     "das",
+     2.725,
+     2.923
+    ],
+    [
+     "Wasser",
+     2.923,
+     3.319
+    ],
+    [
+     "weit",
+     3.319,
+     3.582
+    ],
+    [
+     "weg.",
+     3.582,
+     3.78
+    ],
+    [
+     "Am",
+     4.12,
+     4.27
+    ],
+    [
+     "Nachmittag",
+     4.27,
+     5.018
+    ],
+    [
+     "leckt",
+     5.018,
+     5.393
+    ],
+    [
+     "es",
+     5.393,
+     5.542
+    ],
+    [
+     "an",
+     5.542,
+     5.692
+    ],
+    [
+     "deinem",
+     5.692,
+     6.141
+    ],
+    [
+     "Badetuch.",
+     6.141,
+     6.74
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 18,
+   "file": "/home/claude/fx/long/mond-weg/vo/18.wav",
+   "shown": "Das macht vor allem der Mond. Seine Schwerkraft zieht das Meer zu zwei flachen Wasserbergen.",
+   "t0": 104.70730158730159,
+   "t1": 110.04340136054422,
+   "dur": 5.336099773242631,
+   "words": [
+    [
+     "Das",
+     0.0,
+     0.193
+    ],
+    [
+     "macht",
+     0.193,
+     0.515
+    ],
+    [
+     "vor",
+     0.515,
+     0.708
+    ],
+    [
+     "allem",
+     0.708,
+     1.03
+    ],
+    [
+     "der",
+     1.03,
+     1.223
+    ],
+    [
+     "Mond.",
+     1.223,
+     1.48
+    ],
+    [
+     "Seine",
+     1.81,
+     2.12
+    ],
+    [
+     "Schwerkraft",
+     2.12,
+     2.803
+    ],
+    [
+     "zieht",
+     2.803,
+     3.114
+    ],
+    [
+     "das",
+     3.114,
+     3.3
+    ],
+    [
+     "Meer",
+     3.3,
+     3.548
+    ],
+    [
+     "zu",
+     3.548,
+     3.672
+    ],
+    [
+     "zwei",
+     3.672,
+     3.921
+    ],
+    [
+     "flachen",
+     3.921,
+     4.355
+    ],
+    [
+     "Wasserbergen.",
+     4.355,
+     5.1
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 19,
+   "file": "/home/claude/fx/long/mond-weg/vo/19.wav",
+   "shown": "Die Erde dreht sich unter ihnen hindurch. Darum gibt es meist zweimal am Tag Flut.",
+   "t0": 110.54340136054422,
+   "t1": 115.83167800453515,
+   "dur": 5.28827664399093,
+   "words": [
+    [
+     "Die",
+     0.14,
+     0.322
+    ],
+    [
+     "Erde",
+     0.322,
+     0.564
+    ],
+    [
+     "dreht",
+     0.564,
+     0.867
+    ],
+    [
+     "sich",
+     0.867,
+     1.109
+    ],
+    [
+     "unter",
+     1.109,
+     1.412
+    ],
+    [
+     "ihnen",
+     1.412,
+     1.715
+    ],
+    [
+     "hindurch.",
+     1.715,
+     2.2
+    ],
+    [
+     "Darum",
+     2.49,
+     2.859
+    ],
+    [
+     "gibt",
+     2.859,
+     3.154
+    ],
+    [
+     "es",
+     3.154,
+     3.301
+    ],
+    [
+     "meist",
+     3.301,
+     3.67
+    ],
+    [
+     "zweimal",
+     3.67,
+     4.186
+    ],
+    [
+     "am",
+     4.186,
+     4.334
+    ],
+    [
+     "Tag",
+     4.334,
+     4.555
+    ],
+    [
+     "Flut.",
+     4.555,
+     4.85
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 20,
+   "file": "/home/claude/fx/long/mond-weg/vo/20.wav",
+   "shown": "Ohne Mond sacken die Berge zusammen. Aber nicht ganz!",
+   "t0": 116.33167800453515,
+   "t1": 119.82428571428572,
+   "dur": 3.492607709750567,
+   "words": [
+    [
+     "Ohne",
+     0.01,
+     0.27
+    ],
+    [
+     "Mond",
+     0.27,
+     0.53
+    ],
+    [
+     "sacken",
+     0.53,
+     0.92
+    ],
+    [
+     "die",
+     0.92,
+     1.115
+    ],
+    [
+     "Berge",
+     1.115,
+     1.44
+    ],
+    [
+     "zusammen.",
+     1.44,
+     1.96
+    ],
+    [
+     "Aber",
+     2.36,
+     2.674
+    ],
+    [
+     "nicht",
+     2.674,
+     3.066
+    ],
+    [
+     "ganz!",
+     3.066,
+     3.38
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 21,
+   "file": "/home/claude/fx/long/mond-weg/vo/21.wav",
+   "shown": "Denn auch die Sonne zieht am Meer. Darum bleibt rund ein Drittel der Flut.",
+   "t0": 121.12428571428572,
+   "t1": 125.51242630385488,
+   "dur": 4.388140589569161,
+   "words": [
+    [
+     "Denn",
+     0.14,
+     0.379
+    ],
+    [
+     "auch",
+     0.379,
+     0.617
+    ],
+    [
+     "die",
+     0.617,
+     0.796
+    ],
+    [
+     "Sonne",
+     0.796,
+     1.094
+    ],
+    [
+     "zieht",
+     1.094,
+     1.392
+    ],
+    [
+     "am",
+     1.392,
+     1.511
+    ],
+    [
+     "Meer.",
+     1.511,
+     1.75
+    ],
+    [
+     "Darum",
+     2.05,
+     2.416
+    ],
+    [
+     "bleibt",
+     2.416,
+     2.854
+    ],
+    [
+     "rund",
+     2.854,
+     3.147
+    ],
+    [
+     "ein",
+     3.147,
+     3.366
+    ],
+    [
+     "Drittel",
+     3.366,
+     3.878
+    ],
+    [
+     "der",
+     3.878,
+     4.098
+    ],
+    [
+     "Flut.",
+     4.098,
+     4.39
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 22,
+   "file": "/home/claude/fx/long/mond-weg/vo/22.wav",
+   "shown": "Am Mont-Saint-Michel in Frankreich steigt das Meer um bis zu 15 Meter. So hoch wie ein Haus mit 5 Stockwerken.",
+   "t0": 126.36242630385487,
+   "t1": 132.97385487528345,
+   "dur": 6.611428571428571,
+   "words": [
+    [
+     "Am",
+     0.0,
+     0.127
+    ],
+    [
+     "Mont-Saint-Michel",
+     0.127,
+     1.08
+    ],
+    [
+     "in",
+     1.08,
+     1.207
+    ],
+    [
+     "Frankreich",
+     1.207,
+     1.843
+    ],
+    [
+     "steigt",
+     1.843,
+     2.224
+    ],
+    [
+     "das",
+     2.224,
+     2.415
+    ],
+    [
+     "Meer",
+     2.415,
+     2.669
+    ],
+    [
+     "um",
+     2.669,
+     2.796
+    ],
+    [
+     "bis",
+     2.796,
+     2.987
+    ],
+    [
+     "zu",
+     2.987,
+     3.114
+    ],
+    [
+     "15",
+     3.114,
+     3.622
+    ],
+    [
+     "Meter.",
+     3.622,
+     3.94
+    ],
+    [
+     "So",
+     4.25,
+     4.375
+    ],
+    [
+     "hoch",
+     4.375,
+     4.626
+    ],
+    [
+     "wie",
+     4.626,
+     4.814
+    ],
+    [
+     "ein",
+     4.814,
+     5.002
+    ],
+    [
+     "Haus",
+     5.002,
+     5.252
+    ],
+    [
+     "mit",
+     5.252,
+     5.44
+    ],
+    [
+     "5",
+     5.44,
+     5.691
+    ],
+    [
+     "Stockwerken.",
+     5.691,
+     6.38
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 23,
+   "file": "/home/claude/fx/long/mond-weg/vo/23.wav",
+   "shown": "Ohne Mond blieben davon, grob gerechnet, noch 5.",
+   "t0": 133.47385487528345,
+   "t1": 136.78879818594103,
+   "dur": 3.3149433106575965,
+   "words": [
+    [
+     "Ohne",
+     0.04,
+     0.326
+    ],
+    [
+     "Mond",
+     0.326,
+     0.612
+    ],
+    [
+     "blieben",
+     0.612,
+     1.112
+    ],
+    [
+     "davon,",
+     1.112,
+     1.47
+    ],
+    [
+     "grob",
+     1.57,
+     1.795
+    ],
+    [
+     "gerechnet,",
+     1.795,
+     2.3
+    ],
+    [
+     "noch",
+     2.41,
+     2.7
+    ],
+    [
+     "5.",
+     2.7,
+     2.99
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 24,
+   "file": "/home/claude/fx/long/mond-weg/vo/24.wav",
+   "shown": "Endlich bleibt meine Sandburg stehen!",
+   "t0": 138.08879818594104,
+   "t1": 140.24879818594104,
+   "dur": 2.16,
+   "words": [
+    [
+     "Endlich",
+     0.0,
+     0.435
+    ],
+    [
+     "bleibt",
+     0.435,
+     0.808
+    ],
+    [
+     "meine",
+     0.808,
+     1.119
+    ],
+    [
+     "Sandburg",
+     1.119,
+     1.617
+    ],
+    [
+     "stehen!",
+     1.617,
+     1.99
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 25,
+   "file": "/home/claude/fx/long/mond-weg/vo/25.wav",
+   "shown": "Und genau zwischen Ebbe und Flut leben Muscheln, Krebse und Seesterne.",
+   "t0": 141.09879818594104,
+   "t1": 145.52362811791383,
+   "dur": 4.4248299319727895,
+   "words": [
+    [
+     "Und",
+     0.04,
+     0.251
+    ],
+    [
+     "genau",
+     0.251,
+     0.601
+    ],
+    [
+     "zwischen",
+     0.601,
+     1.163
+    ],
+    [
+     "Ebbe",
+     1.163,
+     1.443
+    ],
+    [
+     "und",
+     1.443,
+     1.654
+    ],
+    [
+     "Flut",
+     1.654,
+     1.935
+    ],
+    [
+     "leben",
+     1.935,
+     2.286
+    ],
+    [
+     "Muscheln,",
+     2.286,
+     2.847
+    ],
+    [
+     "Krebse",
+     2.847,
+     3.268
+    ],
+    [
+     "und",
+     3.268,
+     3.478
+    ],
+    [
+     "Seesterne.",
+     3.478,
+     4.11
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 26,
+   "file": "/home/claude/fx/long/mond-weg/vo/26.wav",
+   "shown": "Für sie ist die Flut ein Lieferdienst: Sie bringt frisches Wasser und Futter.",
+   "t0": 146.02362811791383,
+   "t1": 150.2783446712018,
+   "dur": 4.254716553287982,
+   "words": [
+    [
+     "Für",
+     0.04,
+     0.233
+    ],
+    [
+     "sie",
+     0.233,
+     0.425
+    ],
+    [
+     "ist",
+     0.425,
+     0.618
+    ],
+    [
+     "die",
+     0.618,
+     0.81
+    ],
+    [
+     "Flut",
+     0.81,
+     1.067
+    ],
+    [
+     "ein",
+     1.067,
+     1.26
+    ],
+    [
+     "Lieferdienst:",
+     1.26,
+     2.03
+    ],
+    [
+     "Sie",
+     2.26,
+     2.43
+    ],
+    [
+     "bringt",
+     2.43,
+     2.769
+    ],
+    [
+     "frisches",
+     2.769,
+     3.222
+    ],
+    [
+     "Wasser",
+     3.222,
+     3.561
+    ],
+    [
+     "und",
+     3.561,
+     3.731
+    ],
+    [
+     "Futter.",
+     3.731,
+     4.07
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 27,
+   "file": "/home/claude/fx/long/mond-weg/vo/27.wav",
+   "shown": "Schrumpft sie, schrumpft ihr Zuhause. Und die Vögel finden dort deutlich weniger zu fressen.",
+   "t0": 150.7783446712018,
+   "t1": 155.8207029478458,
+   "dur": 5.0423582766439905,
+   "words": [
+    [
+     "Schrumpft",
+     0.03,
+     0.54
+    ],
+    [
+     "sie,",
+     0.54,
+     0.71
+    ],
+    [
+     "schrumpft",
+     0.87,
+     1.339
+    ],
+    [
+     "ihr",
+     1.339,
+     1.495
+    ],
+    [
+     "Zuhause.",
+     1.495,
+     1.86
+    ],
+    [
+     "Und",
+     2.16,
+     2.325
+    ],
+    [
+     "die",
+     2.325,
+     2.491
+    ],
+    [
+     "Vögel",
+     2.491,
+     2.766
+    ],
+    [
+     "finden",
+     2.766,
+     3.097
+    ],
+    [
+     "dort",
+     3.097,
+     3.317
+    ],
+    [
+     "deutlich",
+     3.317,
+     3.758
+    ],
+    [
+     "weniger",
+     3.758,
+     4.144
+    ],
+    [
+     "zu",
+     4.144,
+     4.254
+    ],
+    [
+     "fressen.",
+     4.254,
+     4.64
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 28,
+   "file": "/home/claude/fx/long/mond-weg/vo/28.wav",
+   "shown": "An Land dagegen freut sich jemand über die Dunkelheit. Jemand mit sehr grossen Zähnen.",
+   "t0": 156.3207029478458,
+   "t1": 161.6609297052154,
+   "dur": 5.3402267573696145,
+   "words": [
+    [
+     "An",
+     0.11,
+     0.23
+    ],
+    [
+     "Land",
+     0.23,
+     0.469
+    ],
+    [
+     "dagegen",
+     0.469,
+     0.887
+    ],
+    [
+     "freut",
+     0.887,
+     1.186
+    ],
+    [
+     "sich",
+     1.186,
+     1.425
+    ],
+    [
+     "jemand",
+     1.425,
+     1.784
+    ],
+    [
+     "über",
+     1.784,
+     2.023
+    ],
+    [
+     "die",
+     2.023,
+     2.202
+    ],
+    [
+     "Dunkelheit.",
+     2.202,
+     2.8
+    ],
+    [
+     "Jemand",
+     3.06,
+     3.528
+    ],
+    [
+     "mit",
+     3.528,
+     3.763
+    ],
+    [
+     "sehr",
+     3.763,
+     4.075
+    ],
+    [
+     "grossen",
+     4.075,
+     4.622
+    ],
+    [
+     "Zähnen.",
+     4.622,
+     5.09
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 29,
+   "file": "/home/claude/fx/long/mond-weg/vo/29.wav",
+   "shown": "Löwen jagen am besten, wenn es dunkel ist.",
+   "t0": 166.2109297052154,
+   "t1": 168.8207482993197,
+   "dur": 2.6098185941043086,
+   "words": [
+    [
+     "Löwen",
+     0.03,
+     0.382
+    ],
+    [
+     "jagen",
+     0.382,
+     0.733
+    ],
+    [
+     "am",
+     0.733,
+     0.874
+    ],
+    [
+     "besten,",
+     0.874,
+     1.295
+    ],
+    [
+     "wenn",
+     1.295,
+     1.577
+    ],
+    [
+     "es",
+     1.577,
+     1.717
+    ],
+    [
+     "dunkel",
+     1.717,
+     2.139
+    ],
+    [
+     "ist.",
+     2.139,
+     2.35
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 30,
+   "file": "/home/claude/fx/long/mond-weg/vo/30.wav",
+   "shown": "Forscher haben in Tansania 450 Löwenangriffe auf Menschen untersucht.",
+   "t0": 169.3207482993197,
+   "t1": 174.17512471655326,
+   "dur": 4.85437641723356,
+   "words": [
+    [
+     "Forscher",
+     0.06,
+     0.537
+    ],
+    [
+     "haben",
+     0.537,
+     0.835
+    ],
+    [
+     "in",
+     0.835,
+     0.954
+    ],
+    [
+     "Tansania",
+     0.954,
+     1.431
+    ],
+    [
+     "450",
+     1.431,
+     2.504
+    ],
+    [
+     "Löwenangriffe",
+     2.504,
+     3.278
+    ],
+    [
+     "auf",
+     3.278,
+     3.457
+    ],
+    [
+     "Menschen",
+     3.457,
+     3.934
+    ],
+    [
+     "untersucht.",
+     3.934,
+     4.53
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 31,
+   "file": "/home/claude/fx/long/mond-weg/vo/31.wav",
+   "shown": "In den 10 Tagen nach Vollmond ist die Gefahr am Abend 2- bis 4-mal so gross wie in den 10 Tagen davor.",
+   "t0": 174.67512471655326,
+   "t1": 180.9972108843537,
+   "dur": 6.322086167800453,
+   "words": [
+    [
+     "In",
+     0.02,
+     0.155
+    ],
+    [
+     "den",
+     0.155,
+     0.359
+    ],
+    [
+     "10",
+     0.359,
+     0.63
+    ],
+    [
+     "Tagen",
+     0.63,
+     0.968
+    ],
+    [
+     "nach",
+     0.968,
+     1.239
+    ],
+    [
+     "Vollmond",
+     1.239,
+     1.781
+    ],
+    [
+     "ist",
+     1.781,
+     1.984
+    ],
+    [
+     "die",
+     1.984,
+     2.187
+    ],
+    [
+     "Gefahr",
+     2.187,
+     2.594
+    ],
+    [
+     "am",
+     2.594,
+     2.729
+    ],
+    [
+     "Abend",
+     2.729,
+     3.068
+    ],
+    [
+     "2-",
+     3.068,
+     3.339
+    ],
+    [
+     "bis",
+     3.339,
+     3.542
+    ],
+    [
+     "4-mal",
+     3.542,
+     4.016
+    ],
+    [
+     "so",
+     4.016,
+     4.151
+    ],
+    [
+     "gross",
+     4.151,
+     4.49
+    ],
+    [
+     "wie",
+     4.49,
+     4.693
+    ],
+    [
+     "in",
+     4.693,
+     4.829
+    ],
+    [
+     "den",
+     4.829,
+     5.032
+    ],
+    [
+     "10",
+     5.032,
+     5.303
+    ],
+    [
+     "Tagen",
+     5.303,
+     5.641
+    ],
+    [
+     "davor.",
+     5.641,
+     5.98
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 32,
+   "file": "/home/claude/fx/long/mond-weg/vo/32.wav",
+   "shown": "Denn nach Vollmond geht der Mond jeden Abend später auf. Die Sonne ist weg, der Mond noch nicht da: stockdunkel.",
+   "t0": 181.4972108843537,
+   "t1": 188.63269841269837,
+   "dur": 7.1354875283446715,
+   "words": [
+    [
+     "Denn",
+     0.04,
+     0.31
+    ],
+    [
+     "nach",
+     0.31,
+     0.581
+    ],
+    [
+     "Vollmond",
+     0.581,
+     1.122
+    ],
+    [
+     "geht",
+     1.122,
+     1.392
+    ],
+    [
+     "der",
+     1.392,
+     1.595
+    ],
+    [
+     "Mond",
+     1.595,
+     1.865
+    ],
+    [
+     "jeden",
+     1.865,
+     2.203
+    ],
+    [
+     "Abend",
+     2.203,
+     2.542
+    ],
+    [
+     "später",
+     2.542,
+     2.947
+    ],
+    [
+     "auf.",
+     2.947,
+     3.15
+    ],
+    [
+     "Die",
+     3.49,
+     3.666
+    ],
+    [
+     "Sonne",
+     3.666,
+     3.959
+    ],
+    [
+     "ist",
+     3.959,
+     4.134
+    ],
+    [
+     "weg,",
+     4.134,
+     4.31
+    ],
+    [
+     "der",
+     4.53,
+     4.698
+    ],
+    [
+     "Mond",
+     4.698,
+     4.923
+    ],
+    [
+     "noch",
+     4.923,
+     5.147
+    ],
+    [
+     "nicht",
+     5.147,
+     5.428
+    ],
+    [
+     "da:",
+     5.428,
+     5.54
+    ],
+    [
+     "stockdunkel.",
+     5.77,
+     7.14
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 33,
+   "file": "/home/claude/fx/long/mond-weg/vo/33.wav",
+   "shown": "Ohne Mond wäre jeder Abend so dunkel.",
+   "t0": 189.13269841269837,
+   "t1": 191.501156462585,
+   "dur": 2.3684580498866215,
+   "words": [
+    [
+     "Ohne",
+     0.0,
+     0.292
+    ],
+    [
+     "Mond",
+     0.292,
+     0.584
+    ],
+    [
+     "wäre",
+     0.584,
+     0.876
+    ],
+    [
+     "jeder",
+     0.876,
+     1.241
+    ],
+    [
+     "Abend",
+     1.241,
+     1.606
+    ],
+    [
+     "so",
+     1.606,
+     1.752
+    ],
+    [
+     "dunkel.",
+     1.752,
+     2.19
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 34,
+   "file": "/home/claude/fx/long/mond-weg/vo/34.wav",
+   "shown": "Ähm, ich bleib heute lieber drin!",
+   "t0": 192.801156462585,
+   "t1": 195.641156462585,
+   "dur": 2.84,
+   "words": [
+    [
+     "Ähm,",
+     0.1,
+     0.63
+    ],
+    [
+     "ich",
+     0.95,
+     1.157
+    ],
+    [
+     "bleib",
+     1.157,
+     1.503
+    ],
+    [
+     "heute",
+     1.503,
+     1.849
+    ],
+    [
+     "lieber",
+     1.849,
+     2.263
+    ],
+    [
+     "drin!",
+     2.263,
+     2.54
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 35,
+   "file": "/home/claude/fx/long/mond-weg/vo/35.wav",
+   "shown": "Anderen Tieren fehlt der Mond als Wecker.",
+   "t0": 196.491156462585,
+   "t1": 199.06587301587297,
+   "dur": 2.5747165532879817,
+   "words": [
+    [
+     "Anderen",
+     0.02,
+     0.465
+    ],
+    [
+     "Tieren",
+     0.465,
+     0.846
+    ],
+    [
+     "fehlt",
+     0.846,
+     1.164
+    ],
+    [
+     "der",
+     1.164,
+     1.354
+    ],
+    [
+     "Mond",
+     1.354,
+     1.608
+    ],
+    [
+     "als",
+     1.608,
+     1.799
+    ],
+    [
+     "Wecker.",
+     1.799,
+     2.18
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 36,
+   "file": "/home/claude/fx/long/mond-weg/vo/36.wav",
+   "shown": "Viele Korallen geben ihre Eier nur in wenigen Nächten im Jahr ab. Kurz nach Vollmond, alle zusammen.",
+   "t0": 199.56587301587297,
+   "t1": 205.65045351473918,
+   "dur": 6.084580498866213,
+   "words": [
+    [
+     "Viele",
+     0.03,
+     0.33
+    ],
+    [
+     "Korallen",
+     0.33,
+     0.81
+    ],
+    [
+     "geben",
+     0.81,
+     1.11
+    ],
+    [
+     "ihre",
+     1.11,
+     1.35
+    ],
+    [
+     "Eier",
+     1.35,
+     1.59
+    ],
+    [
+     "nur",
+     1.59,
+     1.77
+    ],
+    [
+     "in",
+     1.77,
+     1.89
+    ],
+    [
+     "wenigen",
+     1.89,
+     2.31
+    ],
+    [
+     "Nächten",
+     2.31,
+     2.73
+    ],
+    [
+     "im",
+     2.73,
+     2.85
+    ],
+    [
+     "Jahr",
+     2.85,
+     3.09
+    ],
+    [
+     "ab.",
+     3.09,
+     3.21
+    ],
+    [
+     "Kurz",
+     3.61,
+     3.877
+    ],
+    [
+     "nach",
+     3.877,
+     4.145
+    ],
+    [
+     "Vollmond,",
+     4.145,
+     4.68
+    ],
+    [
+     "alle",
+     4.99,
+     5.24
+    ],
+    [
+     "zusammen.",
+     5.24,
+     5.74
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 37,
+   "file": "/home/claude/fx/long/mond-weg/vo/37.wav",
+   "shown": "Ohne Mond könnten sie aus dem Takt geraten. Wie bei einer Party, zu der jeder an einem anderen Tag kommt.",
+   "t0": 206.15045351473918,
+   "t1": 211.7580272108843,
+   "dur": 5.607573696145125,
+   "words": [
+    [
+     "Ohne",
+     0.09,
+     0.257
+    ],
+    [
+     "Mond",
+     0.257,
+     0.424
+    ],
+    [
+     "könnten",
+     0.424,
+     0.716
+    ],
+    [
+     "sie",
+     0.716,
+     0.841
+    ],
+    [
+     "aus",
+     0.841,
+     0.966
+    ],
+    [
+     "dem",
+     0.966,
+     1.091
+    ],
+    [
+     "Takt",
+     1.091,
+     1.258
+    ],
+    [
+     "geraten.",
+     1.258,
+     1.55
+    ],
+    [
+     "Wie",
+     1.65,
+     1.731
+    ],
+    [
+     "bei",
+     1.731,
+     1.811
+    ],
+    [
+     "einer",
+     1.811,
+     1.946
+    ],
+    [
+     "Party,",
+     1.946,
+     2.08
+    ],
+    [
+     "zu",
+     2.46,
+     2.629
+    ],
+    [
+     "der",
+     2.629,
+     2.883
+    ],
+    [
+     "jeder",
+     2.883,
+     3.307
+    ],
+    [
+     "an",
+     3.307,
+     3.476
+    ],
+    [
+     "einem",
+     3.476,
+     3.9
+    ],
+    [
+     "anderen",
+     3.9,
+     4.492
+    ],
+    [
+     "Tag",
+     4.492,
+     4.747
+    ],
+    [
+     "kommt.",
+     4.747,
+     5.17
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 38,
+   "file": "/home/claude/fx/long/mond-weg/vo/38.wav",
+   "shown": "Und dann fehlt noch etwas. Mitten am Tag. Es dauert nur Minuten, und Menschen reisen dafür um die halbe Welt.",
+   "t0": 212.2580272108843,
+   "t1": 219.23183673469384,
+   "dur": 6.973809523809524,
+   "words": [
+    [
+     "Und",
+     0.07,
+     0.28
+    ],
+    [
+     "dann",
+     0.28,
+     0.56
+    ],
+    [
+     "fehlt",
+     0.56,
+     0.91
+    ],
+    [
+     "noch",
+     0.91,
+     1.19
+    ],
+    [
+     "etwas.",
+     1.19,
+     1.54
+    ],
+    [
+     "Mitten",
+     1.83,
+     2.359
+    ],
+    [
+     "am",
+     2.359,
+     2.535
+    ],
+    [
+     "Tag.",
+     2.535,
+     2.8
+    ],
+    [
+     "Es",
+     3.26,
+     3.38
+    ],
+    [
+     "dauert",
+     3.38,
+     3.74
+    ],
+    [
+     "nur",
+     3.74,
+     3.92
+    ],
+    [
+     "Minuten,",
+     3.92,
+     4.34
+    ],
+    [
+     "und",
+     4.52,
+     4.703
+    ],
+    [
+     "Menschen",
+     4.703,
+     5.189
+    ],
+    [
+     "reisen",
+     5.189,
+     5.554
+    ],
+    [
+     "dafür",
+     5.554,
+     5.858
+    ],
+    [
+     "um",
+     5.858,
+     5.98
+    ],
+    [
+     "die",
+     5.98,
+     6.163
+    ],
+    [
+     "halbe",
+     6.163,
+     6.467
+    ],
+    [
+     "Welt.",
+     6.467,
+     6.71
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 39,
+   "file": "/home/claude/fx/long/mond-weg/vo/39.wav",
+   "shown": "Die totale Sonnenfinsternis. Ohne Mond gibt es sie nie wieder.",
+   "t0": 223.78183673469383,
+   "t1": 228.19149659863942,
+   "dur": 4.409659863945579,
+   "words": [
+    [
+     "Die",
+     0.13,
+     0.348
+    ],
+    [
+     "totale",
+     0.348,
+     0.785
+    ],
+    [
+     "Sonnenfinsternis.",
+     0.785,
+     1.95
+    ],
+    [
+     "Ohne",
+     2.33,
+     2.602
+    ],
+    [
+     "Mond",
+     2.602,
+     2.875
+    ],
+    [
+     "gibt",
+     2.875,
+     3.147
+    ],
+    [
+     "es",
+     3.147,
+     3.283
+    ],
+    [
+     "sie",
+     3.283,
+     3.487
+    ],
+    [
+     "nie",
+     3.487,
+     3.692
+    ],
+    [
+     "wieder.",
+     3.692,
+     4.1
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 40,
+   "file": "/home/claude/fx/long/mond-weg/vo/40.wav",
+   "shown": "Dabei ist sie ein unglaublicher Zufall.",
+   "t0": 228.69149659863942,
+   "t1": 231.06138321995462,
+   "dur": 2.369886621315193,
+   "words": [
+    [
+     "Dabei",
+     0.07,
+     0.362
+    ],
+    [
+     "ist",
+     0.362,
+     0.538
+    ],
+    [
+     "sie",
+     0.538,
+     0.713
+    ],
+    [
+     "ein",
+     0.713,
+     0.889
+    ],
+    [
+     "unglaublicher",
+     0.889,
+     1.649
+    ],
+    [
+     "Zufall.",
+     1.649,
+     2.0
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 41,
+   "file": "/home/claude/fx/long/mond-weg/vo/41.wav",
+   "shown": "Die Sonne ist rund 400-mal so breit wie der Mond. Aber sie ist auch rund 400-mal so weit weg.",
+   "t0": 231.9613832199546,
+   "t1": 237.63111111111107,
+   "dur": 5.669727891156462,
+   "words": [
+    [
+     "Die",
+     0.07,
+     0.242
+    ],
+    [
+     "Sonne",
+     0.242,
+     0.529
+    ],
+    [
+     "ist",
+     0.529,
+     0.701
+    ],
+    [
+     "rund",
+     0.701,
+     0.931
+    ],
+    [
+     "400-mal",
+     0.931,
+     1.734
+    ],
+    [
+     "so",
+     1.734,
+     1.849
+    ],
+    [
+     "breit",
+     1.849,
+     2.136
+    ],
+    [
+     "wie",
+     2.136,
+     2.308
+    ],
+    [
+     "der",
+     2.308,
+     2.48
+    ],
+    [
+     "Mond.",
+     2.48,
+     2.71
+    ],
+    [
+     "Aber",
+     3.01,
+     3.242
+    ],
+    [
+     "sie",
+     3.242,
+     3.416
+    ],
+    [
+     "ist",
+     3.416,
+     3.59
+    ],
+    [
+     "auch",
+     3.59,
+     3.823
+    ],
+    [
+     "rund",
+     3.823,
+     4.055
+    ],
+    [
+     "400-mal",
+     4.055,
+     4.868
+    ],
+    [
+     "so",
+     4.868,
+     4.984
+    ],
+    [
+     "weit",
+     4.984,
+     5.216
+    ],
+    [
+     "weg.",
+     5.216,
+     5.39
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 42,
+   "file": "/home/claude/fx/long/mond-weg/vo/42.wav",
+   "shown": "Darum sehen beide am Himmel fast gleich gross aus. So gross wie eine Erbse an deinem ausgestreckten Arm.",
+   "t0": 238.13111111111107,
+   "t1": 244.12519274376413,
+   "dur": 5.994081632653061,
+   "words": [
+    [
+     "Darum",
+     0.12,
+     0.444
+    ],
+    [
+     "sehen",
+     0.444,
+     0.769
+    ],
+    [
+     "beide",
+     0.769,
+     1.093
+    ],
+    [
+     "am",
+     1.093,
+     1.223
+    ],
+    [
+     "Himmel",
+     1.223,
+     1.612
+    ],
+    [
+     "fast",
+     1.612,
+     1.872
+    ],
+    [
+     "gleich",
+     1.872,
+     2.261
+    ],
+    [
+     "gross",
+     2.261,
+     2.585
+    ],
+    [
+     "aus.",
+     2.585,
+     2.78
+    ],
+    [
+     "So",
+     3.11,
+     3.23
+    ],
+    [
+     "gross",
+     3.23,
+     3.528
+    ],
+    [
+     "wie",
+     3.528,
+     3.708
+    ],
+    [
+     "eine",
+     3.708,
+     3.947
+    ],
+    [
+     "Erbse",
+     3.947,
+     4.246
+    ],
+    [
+     "an",
+     4.246,
+     4.365
+    ],
+    [
+     "deinem",
+     4.365,
+     4.724
+    ],
+    [
+     "ausgestreckten",
+     4.724,
+     5.561
+    ],
+    [
+     "Arm.",
+     5.561,
+     5.74
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 43,
+   "file": "/home/claude/fx/long/mond-weg/vo/43.wav",
+   "shown": "Der ganze Mond passt hinter eine Erbse? Verrückt!",
+   "t0": 244.62519274376413,
+   "t1": 248.72519274376413,
+   "dur": 4.1,
+   "words": [
+    [
+     "Der",
+     0.15,
+     0.394
+    ],
+    [
+     "ganze",
+     0.394,
+     0.8
+    ],
+    [
+     "Mond",
+     0.8,
+     1.125
+    ],
+    [
+     "passt",
+     1.125,
+     1.531
+    ],
+    [
+     "hinter",
+     1.531,
+     2.019
+    ],
+    [
+     "eine",
+     2.019,
+     2.344
+    ],
+    [
+     "Erbse?",
+     2.344,
+     2.75
+    ],
+    [
+     "Verrückt!",
+     3.09,
+     3.92
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 44,
+   "file": "/home/claude/fx/long/mond-weg/vo/44.wav",
+   "shown": "Am 2. August 2027 soll es in Cádiz in Spanien fast 3 Minuten lang dunkel werden. Am helllichten Tag.",
+   "t0": 249.57519274376412,
+   "t1": 257.2498866213151,
+   "dur": 7.674693877551021,
+   "words": [
+    [
+     "Am",
+     0.06,
+     1.447
+    ],
+    [
+     "2.",
+     1.447,
+     4.22
+    ],
+    [
+     "August",
+     4.32,
+     4.429
+    ],
+    [
+     "2027",
+     4.429,
+     4.922
+    ],
+    [
+     "soll",
+     4.922,
+     4.995
+    ],
+    [
+     "es",
+     4.995,
+     5.031
+    ],
+    [
+     "in",
+     5.031,
+     5.068
+    ],
+    [
+     "Cádiz",
+     5.068,
+     5.141
+    ],
+    [
+     "in",
+     5.141,
+     5.177
+    ],
+    [
+     "Spanien",
+     5.177,
+     5.305
+    ],
+    [
+     "fast",
+     5.305,
+     5.378
+    ],
+    [
+     "3",
+     5.378,
+     5.451
+    ],
+    [
+     "Minuten",
+     5.451,
+     5.578
+    ],
+    [
+     "lang",
+     5.578,
+     5.651
+    ],
+    [
+     "dunkel",
+     5.651,
+     5.761
+    ],
+    [
+     "werden.",
+     5.761,
+     5.87
+    ],
+    [
+     "Am",
+     6.25,
+     6.379
+    ],
+    [
+     "helllichten",
+     6.379,
+     7.087
+    ],
+    [
+     "Tag.",
+     7.087,
+     7.28
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 45,
+   "file": "/home/claude/fx/long/mond-weg/vo/45.wav",
+   "shown": "Verschwindet der Mond heute, fällt das aus.",
+   "t0": 257.7498866213151,
+   "t1": 260.36333333333323,
+   "dur": 2.6134467120181406,
+   "words": [
+    [
+     "Verschwindet",
+     0.1,
+     0.745
+    ],
+    [
+     "der",
+     0.745,
+     0.906
+    ],
+    [
+     "Mond",
+     0.906,
+     1.121
+    ],
+    [
+     "heute,",
+     1.121,
+     1.39
+    ],
+    [
+     "fällt",
+     1.53,
+     1.894
+    ],
+    [
+     "das",
+     1.894,
+     2.112
+    ],
+    [
+     "aus.",
+     2.112,
+     2.33
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 46,
+   "file": "/home/claude/fx/long/mond-weg/vo/46.wav",
+   "shown": "Aber er nimmt noch etwas viel Grösseres mit: die Bremse der Erde.",
+   "t0": 261.46333333333325,
+   "t1": 265.62462585034007,
+   "dur": 4.161292517006803,
+   "words": [
+    [
+     "Aber",
+     0.03,
+     0.272
+    ],
+    [
+     "er",
+     0.272,
+     0.393
+    ],
+    [
+     "nimmt",
+     0.393,
+     0.696
+    ],
+    [
+     "noch",
+     0.696,
+     0.938
+    ],
+    [
+     "etwas",
+     0.938,
+     1.241
+    ],
+    [
+     "viel",
+     1.241,
+     1.483
+    ],
+    [
+     "Grösseres",
+     1.483,
+     2.028
+    ],
+    [
+     "mit:",
+     2.028,
+     2.21
+    ],
+    [
+     "die",
+     2.6,
+     2.851
+    ],
+    [
+     "Bremse",
+     2.851,
+     3.354
+    ],
+    [
+     "der",
+     3.354,
+     3.605
+    ],
+    [
+     "Erde.",
+     3.605,
+     3.94
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 47,
+   "file": "/home/claude/fx/long/mond-weg/vo/47.wav",
+   "shown": "Spulen wir zurück. Rund 4,5 Milliarden Jahre.",
+   "t0": 270.17462585034014,
+   "t1": 273.708231292517,
+   "dur": 3.533605442176871,
+   "words": [
+    [
+     "Spulen",
+     0.07,
+     0.43
+    ],
+    [
+     "wir",
+     0.43,
+     0.61
+    ],
+    [
+     "zurück.",
+     0.61,
+     0.97
+    ],
+    [
+     "Rund",
+     1.29,
+     1.574
+    ],
+    [
+     "4,5",
+     1.574,
+     2.143
+    ],
+    [
+     "Milliarden",
+     2.143,
+     2.854
+    ],
+    [
+     "Jahre.",
+     2.854,
+     3.21
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 48,
+   "file": "/home/claude/fx/long/mond-weg/vo/48.wav",
+   "shown": "Ein Brocken, etwa so gross wie der Mars, kracht in die junge Erde. Aus den Trümmern entsteht wohl der Mond.",
+   "t0": 274.208231292517,
+   "t1": 280.06088435374147,
+   "dur": 5.85265306122449,
+   "words": [
+    [
+     "Ein",
+     0.06,
+     0.273
+    ],
+    [
+     "Brocken,",
+     0.273,
+     0.77
+    ],
+    [
+     "etwa",
+     0.83,
+     1.316
+    ],
+    [
+     "so",
+     1.316,
+     1.559
+    ],
+    [
+     "gross",
+     1.559,
+     2.166
+    ],
+    [
+     "wie",
+     2.166,
+     2.53
+    ],
+    [
+     "der",
+     2.53,
+     2.894
+    ],
+    [
+     "Mars,",
+     2.894,
+     3.38
+    ],
+    [
+     "kracht",
+     3.76,
+     4.285
+    ],
+    [
+     "in",
+     4.285,
+     4.46
+    ],
+    [
+     "die",
+     4.46,
+     4.723
+    ],
+    [
+     "junge",
+     4.723,
+     5.16
+    ],
+    [
+     "Erde.",
+     5.16,
+     5.51
+    ],
+    [
+     "Aus",
+     5.58,
+     5.585
+    ],
+    [
+     "den",
+     5.585,
+     5.591
+    ],
+    [
+     "Trümmern",
+     5.591,
+     5.605
+    ],
+    [
+     "entsteht",
+     5.605,
+     5.62
+    ],
+    [
+     "wohl",
+     5.62,
+     5.627
+    ],
+    [
+     "der",
+     5.627,
+     5.633
+    ],
+    [
+     "Mond.",
+     5.633,
+     5.64
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 49,
+   "file": "/home/claude/fx/long/mond-weg/vo/49.wav",
+   "shown": "Danach dreht sich die Erde wie verrückt. Ein Tag dauert vielleicht nur 6 Stunden.",
+   "t0": 280.56088435374147,
+   "t1": 285.2426530612245,
+   "dur": 4.681768707482993,
+   "words": [
+    [
+     "Danach",
+     0.07,
+     0.454
+    ],
+    [
+     "dreht",
+     0.454,
+     0.773
+    ],
+    [
+     "sich",
+     0.773,
+     1.029
+    ],
+    [
+     "die",
+     1.029,
+     1.221
+    ],
+    [
+     "Erde",
+     1.221,
+     1.477
+    ],
+    [
+     "wie",
+     1.477,
+     1.668
+    ],
+    [
+     "verrückt.",
+     1.668,
+     2.18
+    ],
+    [
+     "Ein",
+     2.48,
+     2.639
+    ],
+    [
+     "Tag",
+     2.639,
+     2.798
+    ],
+    [
+     "dauert",
+     2.798,
+     3.116
+    ],
+    [
+     "vielleicht",
+     3.116,
+     3.645
+    ],
+    [
+     "nur",
+     3.645,
+     3.804
+    ],
+    [
+     "6",
+     3.804,
+     4.069
+    ],
+    [
+     "Stunden.",
+     4.069,
+     4.44
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 50,
+   "file": "/home/claude/fx/long/mond-weg/vo/50.wav",
+   "shown": "6 Stunden? Das reicht nicht mal zum Ausschlafen!",
+   "t0": 286.34265306122444,
+   "t1": 290.06265306122447,
+   "dur": 3.72,
+   "words": [
+    [
+     "6",
+     0.02,
+     0.503
+    ],
+    [
+     "Stunden?",
+     0.503,
+     1.18
+    ],
+    [
+     "Das",
+     1.45,
+     1.64
+    ],
+    [
+     "reicht",
+     1.64,
+     2.019
+    ],
+    [
+     "nicht",
+     2.019,
+     2.335
+    ],
+    [
+     "mal",
+     2.335,
+     2.525
+    ],
+    [
+     "zum",
+     2.525,
+     2.715
+    ],
+    [
+     "Ausschlafen!",
+     2.715,
+     3.41
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 51,
+   "file": "/home/claude/fx/long/mond-weg/vo/51.wav",
+   "shown": "Dann beginnt der Mond zu bremsen. Die Flutberge wirken wie Bremsklötze an einem Rad.",
+   "t0": 290.9126530612245,
+   "t1": 296.0725850340136,
+   "dur": 5.159931972789115,
+   "words": [
+    [
+     "Dann",
+     0.07,
+     0.317
+    ],
+    [
+     "beginnt",
+     0.317,
+     0.75
+    ],
+    [
+     "der",
+     0.75,
+     0.936
+    ],
+    [
+     "Mond",
+     0.936,
+     1.183
+    ],
+    [
+     "zu",
+     1.183,
+     1.307
+    ],
+    [
+     "bremsen.",
+     1.307,
+     1.74
+    ],
+    [
+     "Die",
+     2.11,
+     2.308
+    ],
+    [
+     "Flutberge",
+     2.308,
+     2.901
+    ],
+    [
+     "wirken",
+     2.901,
+     3.297
+    ],
+    [
+     "wie",
+     3.297,
+     3.495
+    ],
+    [
+     "Bremsklötze",
+     3.495,
+     4.22
+    ],
+    [
+     "an",
+     4.22,
+     4.352
+    ],
+    [
+     "einem",
+     4.352,
+     4.682
+    ],
+    [
+     "Rad.",
+     4.682,
+     4.88
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 52,
+   "file": "/home/claude/fx/long/mond-weg/vo/52.wav",
+   "shown": "Der Beweis steckt in uralten Muscheln. Ihre Schale wuchs jeden Tag um eine feine Linie, wie ein Tagebuch.",
+   "t0": 296.5725850340136,
+   "t1": 303.25428571428574,
+   "dur": 6.681700680272109,
+   "words": [
+    [
+     "Der",
+     0.14,
+     0.323
+    ],
+    [
+     "Beweis",
+     0.323,
+     0.688
+    ],
+    [
+     "steckt",
+     0.688,
+     1.054
+    ],
+    [
+     "in",
+     1.054,
+     1.176
+    ],
+    [
+     "uralten",
+     1.176,
+     1.602
+    ],
+    [
+     "Muscheln.",
+     1.602,
+     2.09
+    ],
+    [
+     "Ihre",
+     2.46,
+     2.742
+    ],
+    [
+     "Schale",
+     2.742,
+     3.165
+    ],
+    [
+     "wuchs",
+     3.165,
+     3.518
+    ],
+    [
+     "jeden",
+     3.518,
+     3.87
+    ],
+    [
+     "Tag",
+     3.87,
+     4.082
+    ],
+    [
+     "um",
+     4.082,
+     4.223
+    ],
+    [
+     "eine",
+     4.223,
+     4.505
+    ],
+    [
+     "feine",
+     4.505,
+     4.857
+    ],
+    [
+     "Linie,",
+     4.857,
+     5.21
+    ],
+    [
+     "wie",
+     5.52,
+     5.676
+    ],
+    [
+     "ein",
+     5.676,
+     5.833
+    ],
+    [
+     "Tagebuch.",
+     5.833,
+     6.25
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 53,
+   "file": "/home/claude/fx/long/mond-weg/vo/53.wav",
+   "shown": "Sie verraten: Vor 70 Millionen Jahren, bei den Dinosauriern, war der Tag eine halbe Stunde kürzer.",
+   "t0": 303.75428571428574,
+   "t1": 309.67335600907035,
+   "dur": 5.91907029478458,
+   "words": [
+    [
+     "Sie",
+     0.08,
+     0.271
+    ],
+    [
+     "verraten:",
+     0.271,
+     0.78
+    ],
+    [
+     "Vor",
+     0.97,
+     1.014
+    ],
+    [
+     "70",
+     1.014,
+     1.118
+    ],
+    [
+     "Millionen",
+     1.118,
+     1.251
+    ],
+    [
+     "Jahren,",
+     1.251,
+     1.34
+    ],
+    [
+     "bei",
+     1.42,
+     1.6
+    ],
+    [
+     "den",
+     1.6,
+     1.78
+    ],
+    [
+     "Dinosauriern,",
+     1.78,
+     2.5
+    ],
+    [
+     "war",
+     2.64,
+     2.948
+    ],
+    [
+     "der",
+     2.948,
+     3.256
+    ],
+    [
+     "Tag",
+     3.256,
+     3.564
+    ],
+    [
+     "eine",
+     3.564,
+     3.975
+    ],
+    [
+     "halbe",
+     3.975,
+     4.488
+    ],
+    [
+     "Stunde",
+     4.488,
+     5.104
+    ],
+    [
+     "kürzer.",
+     5.104,
+     5.72
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 54,
+   "file": "/home/claude/fx/long/mond-weg/vo/54.wav",
+   "shown": "Hätte es den Mond nie gegeben, wäre dein Tag heute wohl nur 6 bis 12 Stunden lang.",
+   "t0": 310.17335600907035,
+   "t1": 315.0366213151928,
+   "dur": 4.863265306122449,
+   "words": [
+    [
+     "Hätte",
+     0.06,
+     0.389
+    ],
+    [
+     "es",
+     0.389,
+     0.521
+    ],
+    [
+     "den",
+     0.521,
+     0.718
+    ],
+    [
+     "Mond",
+     0.718,
+     0.982
+    ],
+    [
+     "nie",
+     0.982,
+     1.179
+    ],
+    [
+     "gegeben,",
+     1.179,
+     1.64
+    ],
+    [
+     "wäre",
+     1.81,
+     2.044
+    ],
+    [
+     "dein",
+     2.044,
+     2.278
+    ],
+    [
+     "Tag",
+     2.278,
+     2.454
+    ],
+    [
+     "heute",
+     2.454,
+     2.746
+    ],
+    [
+     "wohl",
+     2.746,
+     2.98
+    ],
+    [
+     "nur",
+     2.98,
+     3.156
+    ],
+    [
+     "6",
+     3.156,
+     3.448
+    ],
+    [
+     "bis",
+     3.448,
+     3.624
+    ],
+    [
+     "12",
+     3.624,
+     3.916
+    ],
+    [
+     "Stunden",
+     3.916,
+     4.326
+    ],
+    [
+     "lang.",
+     4.326,
+     4.56
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 55,
+   "file": "/home/claude/fx/long/mond-weg/vo/55.wav",
+   "shown": "Verschwindet er erst jetzt, bleibt es bei 24. Glück gehabt! Aber jetzt wird es wirklich gefährlich.",
+   "t0": 315.5366213151928,
+   "t1": 321.9521088435375,
+   "dur": 6.415487528344671,
+   "words": [
+    [
+     "Verschwindet",
+     0.06,
+     0.754
+    ],
+    [
+     "er",
+     0.754,
+     0.87
+    ],
+    [
+     "erst",
+     0.87,
+     1.101
+    ],
+    [
+     "jetzt,",
+     1.101,
+     1.39
+    ],
+    [
+     "bleibt",
+     1.58,
+     1.906
+    ],
+    [
+     "es",
+     1.906,
+     2.015
+    ],
+    [
+     "bei",
+     2.015,
+     2.178
+    ],
+    [
+     "24.",
+     2.178,
+     2.94
+    ],
+    [
+     "Glück",
+     3.27,
+     3.534
+    ],
+    [
+     "gehabt!",
+     3.534,
+     3.85
+    ],
+    [
+     "Aber",
+     4.34,
+     4.573
+    ],
+    [
+     "jetzt",
+     4.573,
+     4.864
+    ],
+    [
+     "wird",
+     4.864,
+     5.096
+    ],
+    [
+     "es",
+     5.096,
+     5.213
+    ],
+    [
+     "wirklich",
+     5.213,
+     5.678
+    ],
+    [
+     "gefährlich.",
+     5.678,
+     6.26
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 56,
+   "file": "/home/claude/fx/long/mond-weg/vo/56.wav",
+   "shown": "Die Erde steht schief. Um rund 23,5 Grad.",
+   "t0": 326.50210884353754,
+   "t1": 330.5260997732428,
+   "dur": 4.023990929705215,
+   "words": [
+    [
+     "Die",
+     0.12,
+     0.365
+    ],
+    [
+     "Erde",
+     0.365,
+     0.692
+    ],
+    [
+     "steht",
+     0.692,
+     1.1
+    ],
+    [
+     "schief.",
+     1.1,
+     1.59
+    ],
+    [
+     "Um",
+     1.9,
+     2.036
+    ],
+    [
+     "rund",
+     2.036,
+     2.309
+    ],
+    [
+     "23,5",
+     2.309,
+     3.537
+    ],
+    [
+     "Grad.",
+     3.537,
+     3.81
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 57,
+   "file": "/home/claude/fx/long/mond-weg/vo/57.wav",
+   "shown": "Das macht unsere Jahreszeiten. Im Sommer neigen wir uns zur Sonne, im Winter von ihr weg.",
+   "t0": 331.62609977324274,
+   "t1": 336.88687074829943,
+   "dur": 5.26077097505669,
+   "words": [
+    [
+     "Das",
+     0.07,
+     0.245
+    ],
+    [
+     "macht",
+     0.245,
+     0.538
+    ],
+    [
+     "unsere",
+     0.538,
+     0.888
+    ],
+    [
+     "Jahreszeiten.",
+     0.888,
+     1.59
+    ],
+    [
+     "Im",
+     1.95,
+     2.08
+    ],
+    [
+     "Sommer",
+     2.08,
+     2.47
+    ],
+    [
+     "neigen",
+     2.47,
+     2.86
+    ],
+    [
+     "wir",
+     2.86,
+     3.055
+    ],
+    [
+     "uns",
+     3.055,
+     3.25
+    ],
+    [
+     "zur",
+     3.25,
+     3.445
+    ],
+    [
+     "Sonne,",
+     3.445,
+     3.77
+    ],
+    [
+     "im",
+     3.97,
+     4.097
+    ],
+    [
+     "Winter",
+     4.097,
+     4.478
+    ],
+    [
+     "von",
+     4.478,
+     4.669
+    ],
+    [
+     "ihr",
+     4.669,
+     4.859
+    ],
+    [
+     "weg.",
+     4.859,
+     5.05
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 58,
+   "file": "/home/claude/fx/long/mond-weg/vo/58.wav",
+   "shown": "Heute schwankt die Achse nur um gut 2 Grad. Und schon dieses kleine Wackeln hilft mit, Eiszeiten zu starten.",
+   "t0": 337.38687074829943,
+   "t1": 343.8095918367348,
+   "dur": 6.422721088435374,
+   "words": [
+    [
+     "Heute",
+     0.08,
+     0.403
+    ],
+    [
+     "schwankt",
+     0.403,
+     0.92
+    ],
+    [
+     "die",
+     0.92,
+     1.114
+    ],
+    [
+     "Achse",
+     1.114,
+     1.436
+    ],
+    [
+     "nur",
+     1.436,
+     1.63
+    ],
+    [
+     "um",
+     1.63,
+     1.759
+    ],
+    [
+     "gut",
+     1.759,
+     1.953
+    ],
+    [
+     "2",
+     1.953,
+     2.212
+    ],
+    [
+     "Grad.",
+     2.212,
+     2.47
+    ],
+    [
+     "Und",
+     2.81,
+     2.987
+    ],
+    [
+     "schon",
+     2.987,
+     3.281
+    ],
+    [
+     "dieses",
+     3.281,
+     3.634
+    ],
+    [
+     "kleine",
+     3.634,
+     3.987
+    ],
+    [
+     "Wackeln",
+     3.987,
+     4.399
+    ],
+    [
+     "hilft",
+     4.399,
+     4.693
+    ],
+    [
+     "mit,",
+     4.693,
+     4.87
+    ],
+    [
+     "Eiszeiten",
+     5.06,
+     5.625
+    ],
+    [
+     "zu",
+     5.625,
+     5.751
+    ],
+    [
+     "starten.",
+     5.751,
+     6.19
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 59,
+   "file": "/home/claude/fx/long/mond-weg/vo/59.wav",
+   "shown": "Der Mond hält sie stabil, wie eine Hand, die einen Kreisel führt.",
+   "t0": 344.3095918367348,
+   "t1": 348.01351473922915,
+   "dur": 3.703922902494331,
+   "words": [
+    [
+     "Der",
+     0.07,
+     0.266
+    ],
+    [
+     "Mond",
+     0.266,
+     0.527
+    ],
+    [
+     "hält",
+     0.527,
+     0.788
+    ],
+    [
+     "sie",
+     0.788,
+     0.984
+    ],
+    [
+     "stabil,",
+     0.984,
+     1.376
+    ],
+    [
+     "wie",
+     1.376,
+     1.572
+    ],
+    [
+     "eine",
+     1.572,
+     1.833
+    ],
+    [
+     "Hand,",
+     1.833,
+     2.094
+    ],
+    [
+     "die",
+     2.094,
+     2.29
+    ],
+    [
+     "einen",
+     2.29,
+     2.616
+    ],
+    [
+     "Kreisel",
+     2.616,
+     3.074
+    ],
+    [
+     "führt.",
+     3.074,
+     3.4
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 60,
+   "file": "/home/claude/fx/long/mond-weg/vo/60.wav",
+   "shown": "Fehlt diese Hand, bringen Jupiter und die anderen Planeten die Achse ins Wandern.",
+   "t0": 348.51351473922915,
+   "t1": 352.66061224489806,
+   "dur": 4.147097505668934,
+   "words": [
+    [
+     "Fehlt",
+     0.03,
+     0.366
+    ],
+    [
+     "diese",
+     0.366,
+     0.701
+    ],
+    [
+     "Hand,",
+     0.701,
+     0.97
+    ],
+    [
+     "bringen",
+     1.04,
+     1.426
+    ],
+    [
+     "Jupiter",
+     1.426,
+     1.811
+    ],
+    [
+     "und",
+     1.811,
+     1.977
+    ],
+    [
+     "die",
+     1.977,
+     2.142
+    ],
+    [
+     "anderen",
+     2.142,
+     2.528
+    ],
+    [
+     "Planeten",
+     2.528,
+     2.968
+    ],
+    [
+     "die",
+     2.968,
+     3.134
+    ],
+    [
+     "Achse",
+     3.134,
+     3.409
+    ],
+    [
+     "ins",
+     3.409,
+     3.574
+    ],
+    [
+     "Wandern.",
+     3.574,
+     3.96
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 61,
+   "file": "/home/claude/fx/long/mond-weg/vo/61.wav",
+   "shown": "Festhalten! Mir wird schwindlig!",
+   "t0": 353.16061224489806,
+   "t1": 355.68061224489804,
+   "dur": 2.52,
+   "words": [
+    [
+     "Festhalten!",
+     0.08,
+     1.04
+    ],
+    [
+     "Mir",
+     1.18,
+     1.36
+    ],
+    [
+     "wird",
+     1.36,
+     1.6
+    ],
+    [
+     "schwindlig!",
+     1.6,
+     2.2
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 62,
+   "file": "/home/claude/fx/long/mond-weg/vo/62.wav",
+   "shown": "1993 rechnen Forscher in Paris das durch. Das Ergebnis ist ein Schock.",
+   "t0": 356.53061224489807,
+   "t1": 362.30215419501144,
+   "dur": 5.771541950113379,
+   "words": [
+    [
+     "1993",
+     0.01,
+     1.83
+    ],
+    [
+     "rechnen",
+     1.83,
+     2.194
+    ],
+    [
+     "Forscher",
+     2.194,
+     2.61
+    ],
+    [
+     "in",
+     2.61,
+     2.714
+    ],
+    [
+     "Paris",
+     2.714,
+     2.974
+    ],
+    [
+     "das",
+     2.974,
+     3.13
+    ],
+    [
+     "durch.",
+     3.13,
+     3.39
+    ],
+    [
+     "Das",
+     3.77,
+     3.983
+    ],
+    [
+     "Ergebnis",
+     3.983,
+     4.55
+    ],
+    [
+     "ist",
+     4.55,
+     4.762
+    ],
+    [
+     "ein",
+     4.762,
+     4.975
+    ],
+    [
+     "Schock.",
+     4.975,
+     5.4
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 63,
+   "file": "/home/claude/fx/long/mond-weg/vo/63.wav",
+   "shown": "Ohne Mond könnte die Achse irgendwo zwischen 0 und 85 Grad landen.",
+   "t0": 362.80215419501144,
+   "t1": 367.59575963718834,
+   "dur": 4.793605442176871,
+   "words": [
+    [
+     "Ohne",
+     0.05,
+     0.307
+    ],
+    [
+     "Mond",
+     0.307,
+     0.565
+    ],
+    [
+     "könnte",
+     0.565,
+     0.951
+    ],
+    [
+     "die",
+     0.951,
+     1.144
+    ],
+    [
+     "Achse",
+     1.144,
+     1.466
+    ],
+    [
+     "irgendwo",
+     1.466,
+     1.98
+    ],
+    [
+     "zwischen",
+     1.98,
+     2.495
+    ],
+    [
+     "0",
+     2.495,
+     2.753
+    ],
+    [
+     "und",
+     2.753,
+     2.946
+    ],
+    [
+     "85",
+     2.946,
+     3.847
+    ],
+    [
+     "Grad",
+     3.847,
+     4.104
+    ],
+    [
+     "landen.",
+     4.104,
+     4.49
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 64,
+   "file": "/home/claude/fx/long/mond-weg/vo/64.wav",
+   "shown": "Bei 0 Grad gäbe es keine Jahreszeiten mehr.",
+   "t0": 369.09575963718834,
+   "t1": 371.9986621315194,
+   "dur": 2.902902494331066,
+   "words": [
+    [
+     "Bei",
+     0.12,
+     0.317
+    ],
+    [
+     "0",
+     0.317,
+     0.581
+    ],
+    [
+     "Grad",
+     0.581,
+     0.844
+    ],
+    [
+     "gäbe",
+     0.844,
+     1.107
+    ],
+    [
+     "es",
+     1.107,
+     1.238
+    ],
+    [
+     "keine",
+     1.238,
+     1.567
+    ],
+    [
+     "Jahreszeiten",
+     1.567,
+     2.357
+    ],
+    [
+     "mehr.",
+     2.357,
+     2.62
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 65,
+   "file": "/home/claude/fx/long/mond-weg/vo/65.wav",
+   "shown": "Bei 85 Grad läge die Erde auf der Seite, wie ein umgefallener Kreisel.",
+   "t0": 372.4986621315194,
+   "t1": 377.44362811791393,
+   "dur": 4.944965986394558,
+   "words": [
+    [
+     "Bei",
+     0.12,
+     0.317
+    ],
+    [
+     "85",
+     0.317,
+     1.235
+    ],
+    [
+     "Grad",
+     1.235,
+     1.497
+    ],
+    [
+     "läge",
+     1.497,
+     1.76
+    ],
+    [
+     "die",
+     1.76,
+     1.956
+    ],
+    [
+     "Erde",
+     1.956,
+     2.219
+    ],
+    [
+     "auf",
+     2.219,
+     2.415
+    ],
+    [
+     "der",
+     2.415,
+     2.612
+    ],
+    [
+     "Seite,",
+     2.612,
+     2.94
+    ],
+    [
+     "wie",
+     3.16,
+     3.334
+    ],
+    [
+     "ein",
+     3.334,
+     3.508
+    ],
+    [
+     "umgefallener",
+     3.508,
+     4.204
+    ],
+    [
+     "Kreisel.",
+     4.204,
+     4.61
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 66,
+   "file": "/home/claude/fx/long/mond-weg/vo/66.wav",
+   "shown": "In Zürich wäre es dann im Sommer 3 Monate lang Tag. Und im Winter 3 Monate lang Nacht.",
+   "t0": 377.94362811791393,
+   "t1": 383.93324263038556,
+   "dur": 5.989614512471656,
+   "words": [
+    [
+     "In",
+     0.12,
+     0.263
+    ],
+    [
+     "Zürich",
+     0.263,
+     0.693
+    ],
+    [
+     "wäre",
+     0.693,
+     0.98
+    ],
+    [
+     "es",
+     0.98,
+     1.123
+    ],
+    [
+     "dann",
+     1.123,
+     1.409
+    ],
+    [
+     "im",
+     1.409,
+     1.553
+    ],
+    [
+     "Sommer",
+     1.553,
+     1.982
+    ],
+    [
+     "3",
+     1.982,
+     2.269
+    ],
+    [
+     "Monate",
+     2.269,
+     2.699
+    ],
+    [
+     "lang",
+     2.699,
+     2.985
+    ],
+    [
+     "Tag.",
+     2.985,
+     3.2
+    ],
+    [
+     "Und",
+     3.53,
+     3.737
+    ],
+    [
+     "im",
+     3.737,
+     3.875
+    ],
+    [
+     "Winter",
+     3.875,
+     4.289
+    ],
+    [
+     "3",
+     4.289,
+     4.565
+    ],
+    [
+     "Monate",
+     4.565,
+     4.979
+    ],
+    [
+     "lang",
+     4.979,
+     5.255
+    ],
+    [
+     "Nacht.",
+     5.255,
+     5.6
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 67,
+   "file": "/home/claude/fx/long/mond-weg/vo/67.wav",
+   "shown": "3 Monate Nacht? Gute Nacht!",
+   "t0": 384.43324263038556,
+   "t1": 387.5932426303856,
+   "dur": 3.16,
+   "words": [
+    [
+     "3",
+     0.07,
+     0.497
+    ],
+    [
+     "Monate",
+     0.497,
+     1.137
+    ],
+    [
+     "Nacht?",
+     1.137,
+     1.67
+    ],
+    [
+     "Gute",
+     2.03,
+     2.394
+    ],
+    [
+     "Nacht!",
+     2.394,
+     2.85
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 68,
+   "file": "/home/claude/fx/long/mond-weg/vo/68.wav",
+   "shown": "Dass Planeten so taumeln können, zeigt der Mars. Er hat nur 2 winzige Monde.",
+   "t0": 388.4432426303856,
+   "t1": 393.49555555555565,
+   "dur": 5.052312925170068,
+   "words": [
+    [
+     "Dass",
+     0.09,
+     0.22
+    ],
+    [
+     "Planeten",
+     0.22,
+     0.481
+    ],
+    [
+     "so",
+     0.481,
+     0.546
+    ],
+    [
+     "taumeln",
+     0.546,
+     0.774
+    ],
+    [
+     "können,",
+     0.774,
+     0.97
+    ],
+    [
+     "zeigt",
+     1.04,
+     1.752
+    ],
+    [
+     "der",
+     1.752,
+     2.18
+    ],
+    [
+     "Mars.",
+     2.18,
+     2.75
+    ],
+    [
+     "Er",
+     3.07,
+     3.216
+    ],
+    [
+     "hat",
+     3.216,
+     3.435
+    ],
+    [
+     "nur",
+     3.435,
+     3.653
+    ],
+    [
+     "2",
+     3.653,
+     3.945
+    ],
+    [
+     "winzige",
+     3.945,
+     4.455
+    ],
+    [
+     "Monde.",
+     4.455,
+     4.82
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 69,
+   "file": "/home/claude/fx/long/mond-weg/vo/69.wav",
+   "shown": "Seine Achse kann zwischen 0 und 60 Grad schwanken.",
+   "t0": 393.99555555555565,
+   "t1": 397.29430839002276,
+   "dur": 3.29875283446712,
+   "words": [
+    [
+     "Seine",
+     0.03,
+     0.323
+    ],
+    [
+     "Achse",
+     0.323,
+     0.616
+    ],
+    [
+     "kann",
+     0.616,
+     0.85
+    ],
+    [
+     "zwischen",
+     0.85,
+     1.319
+    ],
+    [
+     "0",
+     1.319,
+     1.553
+    ],
+    [
+     "und",
+     1.553,
+     1.729
+    ],
+    [
+     "60",
+     1.729,
+     2.139
+    ],
+    [
+     "Grad",
+     2.139,
+     2.373
+    ],
+    [
+     "schwanken.",
+     2.373,
+     2.9
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 70,
+   "file": "/home/claude/fx/long/mond-weg/vo/70.wav",
+   "shown": "Lange schien darum klar: ohne grossen Mond kein höheres Leben. War es das also mit uns?",
+   "t0": 397.79430839002276,
+   "t1": 403.56784580498874,
+   "dur": 5.773537414965986,
+   "words": [
+    [
+     "Lange",
+     0.04,
+     0.348
+    ],
+    [
+     "schien",
+     0.348,
+     0.716
+    ],
+    [
+     "darum",
+     0.716,
+     1.024
+    ],
+    [
+     "klar:",
+     1.024,
+     1.27
+    ],
+    [
+     "ohne",
+     1.65,
+     1.942
+    ],
+    [
+     "grossen",
+     1.942,
+     2.452
+    ],
+    [
+     "Mond",
+     2.452,
+     2.744
+    ],
+    [
+     "kein",
+     2.744,
+     3.035
+    ],
+    [
+     "höheres",
+     3.035,
+     3.545
+    ],
+    [
+     "Leben.",
+     3.545,
+     3.91
+    ],
+    [
+     "War",
+     4.41,
+     4.603
+    ],
+    [
+     "es",
+     4.603,
+     4.732
+    ],
+    [
+     "das",
+     4.732,
+     4.926
+    ],
+    [
+     "also",
+     4.926,
+     5.183
+    ],
+    [
+     "mit",
+     5.183,
+     5.377
+    ],
+    [
+     "uns?",
+     5.377,
+     5.57
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 71,
+   "file": "/home/claude/fx/long/mond-weg/vo/71.wav",
+   "shown": "2011 rechnet ein Team in den USA nochmals nach. Mit besseren Computern und über viel längere Zeit.",
+   "t0": 409.3178458049888,
+   "t1": 415.8210884353743,
+   "dur": 6.503242630385487,
+   "words": [
+    [
+     "2011",
+     0.06,
+     0.979
+    ],
+    [
+     "rechnet",
+     0.979,
+     1.438
+    ],
+    [
+     "ein",
+     1.438,
+     1.635
+    ],
+    [
+     "Team",
+     1.635,
+     1.898
+    ],
+    [
+     "in",
+     1.898,
+     2.029
+    ],
+    [
+     "den",
+     2.029,
+     2.226
+    ],
+    [
+     "USA",
+     2.226,
+     2.422
+    ],
+    [
+     "nochmals",
+     2.422,
+     2.948
+    ],
+    [
+     "nach.",
+     2.948,
+     3.21
+    ],
+    [
+     "Mit",
+     3.49,
+     3.691
+    ],
+    [
+     "besseren",
+     3.691,
+     4.229
+    ],
+    [
+     "Computern",
+     4.229,
+     4.833
+    ],
+    [
+     "und",
+     4.833,
+     5.034
+    ],
+    [
+     "über",
+     5.034,
+     5.303
+    ],
+    [
+     "viel",
+     5.303,
+     5.571
+    ],
+    [
+     "längere",
+     5.571,
+     6.041
+    ],
+    [
+     "Zeit.",
+     6.041,
+     6.31
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 72,
+   "file": "/home/claude/fx/long/mond-weg/vo/72.wav",
+   "shown": "Die Forscher nehmen der Erde den Mond weg und warten.",
+   "t0": 416.3210884353743,
+   "t1": 419.61852607709767,
+   "dur": 3.297437641723356,
+   "words": [
+    [
+     "Die",
+     0.12,
+     0.313
+    ],
+    [
+     "Forscher",
+     0.313,
+     0.829
+    ],
+    [
+     "nehmen",
+     0.829,
+     1.215
+    ],
+    [
+     "der",
+     1.215,
+     1.408
+    ],
+    [
+     "Erde",
+     1.408,
+     1.666
+    ],
+    [
+     "den",
+     1.666,
+     1.859
+    ],
+    [
+     "Mond",
+     1.859,
+     2.117
+    ],
+    [
+     "weg",
+     2.117,
+     2.31
+    ],
+    [
+     "und",
+     2.31,
+     2.503
+    ],
+    [
+     "warten.",
+     2.503,
+     2.89
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 73,
+   "file": "/home/claude/fx/long/mond-weg/vo/73.wav",
+   "shown": "Eine halbe Milliarde Jahre später ist die Achse gewandert. Aber sie ist nicht umgefallen!",
+   "t0": 421.51852607709765,
+   "t1": 426.9195464852609,
+   "dur": 5.401020408163265,
+   "words": [
+    [
+     "Eine",
+     0.05,
+     0.31
+    ],
+    [
+     "halbe",
+     0.31,
+     0.636
+    ],
+    [
+     "Milliarde",
+     0.636,
+     1.222
+    ],
+    [
+     "Jahre",
+     1.222,
+     1.547
+    ],
+    [
+     "später",
+     1.547,
+     1.938
+    ],
+    [
+     "ist",
+     1.938,
+     2.133
+    ],
+    [
+     "die",
+     2.133,
+     2.329
+    ],
+    [
+     "Achse",
+     2.329,
+     2.654
+    ],
+    [
+     "gewandert.",
+     2.654,
+     3.24
+    ],
+    [
+     "Aber",
+     3.65,
+     3.888
+    ],
+    [
+     "sie",
+     3.888,
+     4.067
+    ],
+    [
+     "ist",
+     4.067,
+     4.246
+    ],
+    [
+     "nicht",
+     4.246,
+     4.544
+    ],
+    [
+     "umgefallen!",
+     4.544,
+     5.14
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 74,
+   "file": "/home/claude/fx/long/mond-weg/vo/74.wav",
+   "shown": "In ihren Rechnungen schwankt sie nur um etwa 10 bis 20 Grad.",
+   "t0": 428.21954648526093,
+   "t1": 431.91612244897976,
+   "dur": 3.696575963718821,
+   "words": [
+    [
+     "In",
+     0.08,
+     0.202
+    ],
+    [
+     "ihren",
+     0.202,
+     0.508
+    ],
+    [
+     "Rechnungen",
+     0.508,
+     1.119
+    ],
+    [
+     "schwankt",
+     1.119,
+     1.607
+    ],
+    [
+     "sie",
+     1.607,
+     1.791
+    ],
+    [
+     "nur",
+     1.791,
+     1.974
+    ],
+    [
+     "um",
+     1.974,
+     2.096
+    ],
+    [
+     "etwa",
+     2.096,
+     2.34
+    ],
+    [
+     "10",
+     2.34,
+     2.585
+    ],
+    [
+     "bis",
+     2.585,
+     2.768
+    ],
+    [
+     "20",
+     2.768,
+     3.196
+    ],
+    [
+     "Grad.",
+     3.196,
+     3.44
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 75,
+   "file": "/home/claude/fx/long/mond-weg/vo/75.wav",
+   "shown": "Ganz ausgeschlossen ist das grosse Kippen nicht. Aber es wäre eher wie bei einem Öltanker als bei einem Kreisel: Er dreht nur ganz langsam ab.",
+   "t0": 432.41612244897976,
+   "t1": 440.68360544217705,
+   "dur": 8.267482993197278,
+   "words": [
+    [
+     "Ganz",
+     0.11,
+     0.347
+    ],
+    [
+     "ausgeschlossen",
+     0.347,
+     1.177
+    ],
+    [
+     "ist",
+     1.177,
+     1.355
+    ],
+    [
+     "das",
+     1.355,
+     1.532
+    ],
+    [
+     "grosse",
+     1.532,
+     1.888
+    ],
+    [
+     "Kippen",
+     1.888,
+     2.244
+    ],
+    [
+     "nicht.",
+     2.244,
+     2.54
+    ],
+    [
+     "Aber",
+     2.84,
+     3.079
+    ],
+    [
+     "es",
+     3.079,
+     3.199
+    ],
+    [
+     "wäre",
+     3.199,
+     3.438
+    ],
+    [
+     "eher",
+     3.438,
+     3.677
+    ],
+    [
+     "wie",
+     3.677,
+     3.857
+    ],
+    [
+     "bei",
+     3.857,
+     4.036
+    ],
+    [
+     "einem",
+     4.036,
+     4.335
+    ],
+    [
+     "Öltanker",
+     4.335,
+     4.814
+    ],
+    [
+     "als",
+     4.814,
+     4.993
+    ],
+    [
+     "bei",
+     4.993,
+     5.172
+    ],
+    [
+     "einem",
+     5.172,
+     5.471
+    ],
+    [
+     "Kreisel:",
+     5.471,
+     5.89
+    ],
+    [
+     "Er",
+     6.2,
+     6.349
+    ],
+    [
+     "dreht",
+     6.349,
+     6.72
+    ],
+    [
+     "nur",
+     6.72,
+     6.943
+    ],
+    [
+     "ganz",
+     6.943,
+     7.241
+    ],
+    [
+     "langsam",
+     7.241,
+     7.761
+    ],
+    [
+     "ab.",
+     7.761,
+     7.91
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 76,
+   "file": "/home/claude/fx/long/mond-weg/vo/76.wav",
+   "shown": "Puh! Wir fallen doch nicht um!",
+   "t0": 441.18360544217705,
+   "t1": 443.56360544217705,
+   "dur": 2.38,
+   "words": [
+    [
+     "Puh!",
+     0.09,
+     0.63
+    ],
+    [
+     "Wir",
+     0.97,
+     1.147
+    ],
+    [
+     "fallen",
+     1.147,
+     1.501
+    ],
+    [
+     "doch",
+     1.501,
+     1.737
+    ],
+    [
+     "nicht",
+     1.737,
+     2.032
+    ],
+    [
+     "um!",
+     2.032,
+     2.15
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 77,
+   "file": "/home/claude/fx/long/mond-weg/vo/77.wav",
+   "shown": "Harmlos ist das trotzdem nicht. Schon bei 10 Grad mehr hätte Göteborg in Schweden Mitternachtssonne.",
+   "t0": 444.4136054421771,
+   "t1": 450.15065759637207,
+   "dur": 5.737052154195012,
+   "words": [
+    [
+     "Harmlos",
+     0.07,
+     0.485
+    ],
+    [
+     "ist",
+     0.485,
+     0.662
+    ],
+    [
+     "das",
+     0.662,
+     0.84
+    ],
+    [
+     "trotzdem",
+     0.84,
+     1.314
+    ],
+    [
+     "nicht.",
+     1.314,
+     1.61
+    ],
+    [
+     "Schon",
+     1.92,
+     2.214
+    ],
+    [
+     "bei",
+     2.214,
+     2.391
+    ],
+    [
+     "10",
+     2.391,
+     2.626
+    ],
+    [
+     "Grad",
+     2.626,
+     2.861
+    ],
+    [
+     "mehr",
+     2.861,
+     3.097
+    ],
+    [
+     "hätte",
+     3.097,
+     3.391
+    ],
+    [
+     "Göteborg",
+     3.391,
+     3.861
+    ],
+    [
+     "in",
+     3.861,
+     3.979
+    ],
+    [
+     "Schweden",
+     3.979,
+     4.45
+    ],
+    [
+     "Mitternachtssonne.",
+     4.45,
+     5.45
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 78,
+   "file": "/home/claude/fx/long/mond-weg/vo/78.wav",
+   "shown": "Und im Winter Tage, an denen die Sonne gar nicht aufgeht.",
+   "t0": 450.65065759637207,
+   "t1": 453.8784807256238,
+   "dur": 3.227823129251701,
+   "words": [
+    [
+     "Und",
+     0.08,
+     0.226
+    ],
+    [
+     "im",
+     0.226,
+     0.323
+    ],
+    [
+     "Winter",
+     0.323,
+     0.615
+    ],
+    [
+     "Tage,",
+     0.615,
+     0.81
+    ],
+    [
+     "an",
+     0.87,
+     1.014
+    ],
+    [
+     "denen",
+     1.014,
+     1.374
+    ],
+    [
+     "die",
+     1.374,
+     1.59
+    ],
+    [
+     "Sonne",
+     1.59,
+     1.95
+    ],
+    [
+     "gar",
+     1.95,
+     2.166
+    ],
+    [
+     "nicht",
+     2.166,
+     2.526
+    ],
+    [
+     "aufgeht.",
+     2.526,
+     3.03
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 79,
+   "file": "/home/claude/fx/long/mond-weg/vo/79.wav",
+   "shown": "Wälder, Wüsten und Eis würden wandern.",
+   "t0": 454.3784807256238,
+   "t1": 457.0807709750569,
+   "dur": 2.7022902494331067,
+   "words": [
+    [
+     "Wälder,",
+     0.03,
+     0.502
+    ],
+    [
+     "Wüsten",
+     0.502,
+     0.975
+    ],
+    [
+     "und",
+     0.975,
+     1.211
+    ],
+    [
+     "Eis",
+     1.211,
+     1.447
+    ],
+    [
+     "würden",
+     1.447,
+     1.919
+    ],
+    [
+     "wandern.",
+     1.919,
+     2.47
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 80,
+   "file": "/home/claude/fx/long/mond-weg/vo/80.wav",
+   "shown": "Aber sie hätten Millionen Jahre Zeit dafür. Nur: Ganz erfunden ist unsere Geschichte nicht.",
+   "t0": 457.5807709750569,
+   "t1": 463.1353061224492,
+   "dur": 5.55453514739229,
+   "words": [
+    [
+     "Aber",
+     0.04,
+     0.287
+    ],
+    [
+     "sie",
+     0.287,
+     0.472
+    ],
+    [
+     "hätten",
+     0.472,
+     0.842
+    ],
+    [
+     "Millionen",
+     0.842,
+     1.397
+    ],
+    [
+     "Jahre",
+     1.397,
+     1.705
+    ],
+    [
+     "Zeit",
+     1.705,
+     1.952
+    ],
+    [
+     "dafür.",
+     1.952,
+     2.26
+    ],
+    [
+     "Nur:",
+     2.64,
+     3.02
+    ],
+    [
+     "Ganz",
+     3.2,
+     3.439
+    ],
+    [
+     "erfunden",
+     3.439,
+     3.917
+    ],
+    [
+     "ist",
+     3.917,
+     4.096
+    ],
+    [
+     "unsere",
+     4.096,
+     4.454
+    ],
+    [
+     "Geschichte",
+     4.454,
+     5.051
+    ],
+    [
+     "nicht.",
+     5.051,
+     5.35
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 81,
+   "file": "/home/claude/fx/long/mond-weg/vo/81.wav",
+   "shown": "Hat das Leben ohne Mond also eine Chance? Ja! Sogar eine gute.",
+   "t0": 464.08530612244925,
+   "t1": 468.5334240362815,
+   "dur": 4.448117913832199,
+   "words": [
+    [
+     "Hat",
+     0.09,
+     0.29
+    ],
+    [
+     "das",
+     0.29,
+     0.49
+    ],
+    [
+     "Leben",
+     0.49,
+     0.823
+    ],
+    [
+     "ohne",
+     0.823,
+     1.09
+    ],
+    [
+     "Mond",
+     1.09,
+     1.357
+    ],
+    [
+     "also",
+     1.357,
+     1.623
+    ],
+    [
+     "eine",
+     1.623,
+     1.89
+    ],
+    [
+     "Chance?",
+     1.89,
+     2.29
+    ],
+    [
+     "Ja!",
+     2.65,
+     3.05
+    ],
+    [
+     "Sogar",
+     3.33,
+     3.684
+    ],
+    [
+     "eine",
+     3.684,
+     3.967
+    ],
+    [
+     "gute.",
+     3.967,
+     4.25
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 82,
+   "file": "/home/claude/fx/long/mond-weg/vo/82.wav",
+   "shown": "Es wäre nur ein anderes Leben. Mit dunklen Nächten, kleinen Fluten und anderen Jahreszeiten.",
+   "t0": 469.83342403628143,
+   "t1": 475.89800453514766,
+   "dur": 6.0645804988662135,
+   "words": [
+    [
+     "Es",
+     0.12,
+     0.26
+    ],
+    [
+     "wäre",
+     0.26,
+     0.54
+    ],
+    [
+     "nur",
+     0.54,
+     0.75
+    ],
+    [
+     "ein",
+     0.75,
+     0.96
+    ],
+    [
+     "anderes",
+     0.96,
+     1.45
+    ],
+    [
+     "Leben.",
+     1.45,
+     1.8
+    ],
+    [
+     "Mit",
+     2.13,
+     2.524
+    ],
+    [
+     "dunklen",
+     2.524,
+     3.442
+    ],
+    [
+     "Nächten,",
+     3.442,
+     4.36
+    ],
+    [
+     "kleinen",
+     4.48,
+     4.752
+    ],
+    [
+     "Fluten",
+     4.752,
+     4.985
+    ],
+    [
+     "und",
+     4.985,
+     5.102
+    ],
+    [
+     "anderen",
+     5.102,
+     5.374
+    ],
+    [
+     "Jahreszeiten.",
+     5.374,
+     5.84
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 83,
+   "file": "/home/claude/fx/long/mond-weg/vo/83.wav",
+   "shown": "Und jetzt kommt das Verrückte: Der Mond haut wirklich ab. Genau jetzt, während du zuschaust.",
+   "t0": 476.7480045351477,
+   "t1": 482.7771201814062,
+   "dur": 6.029115646258504,
+   "words": [
+    [
+     "Und",
+     0.05,
+     0.21
+    ],
+    [
+     "jetzt",
+     0.21,
+     0.476
+    ],
+    [
+     "kommt",
+     0.476,
+     0.742
+    ],
+    [
+     "das",
+     0.742,
+     0.901
+    ],
+    [
+     "Verrückte:",
+     0.901,
+     1.38
+    ],
+    [
+     "Der",
+     1.79,
+     2.021
+    ],
+    [
+     "Mond",
+     2.021,
+     2.33
+    ],
+    [
+     "haut",
+     2.33,
+     2.639
+    ],
+    [
+     "wirklich",
+     2.639,
+     3.256
+    ],
+    [
+     "ab.",
+     3.256,
+     3.41
+    ],
+    [
+     "Genau",
+     3.73,
+     4.12
+    ],
+    [
+     "jetzt,",
+     4.12,
+     4.51
+    ],
+    [
+     "während",
+     4.67,
+     5.086
+    ],
+    [
+     "du",
+     5.086,
+     5.205
+    ],
+    [
+     "zuschaust.",
+     5.205,
+     5.74
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 84,
+   "file": "/home/claude/fx/long/mond-weg/vo/84.wav",
+   "shown": "Jedes Jahr um 3,8 Zentimeter. Etwa so schnell, wie deine Fingernägel wachsen.",
+   "t0": 483.2771201814062,
+   "t1": 488.2114512471658,
+   "dur": 4.934331065759637,
+   "words": [
+    [
+     "Jedes",
+     0.01,
+     0.35
+    ],
+    [
+     "Jahr",
+     0.35,
+     0.621
+    ],
+    [
+     "um",
+     0.621,
+     0.757
+    ],
+    [
+     "3,8",
+     0.757,
+     1.301
+    ],
+    [
+     "Zentimeter.",
+     1.301,
+     1.98
+    ],
+    [
+     "Etwa",
+     1.98,
+     2.252
+    ],
+    [
+     "so",
+     2.252,
+     2.388
+    ],
+    [
+     "schnell,",
+     2.388,
+     2.864
+    ],
+    [
+     "wie",
+     2.864,
+     3.067
+    ],
+    [
+     "deine",
+     3.067,
+     3.407
+    ],
+    [
+     "Fingernägel",
+     3.407,
+     4.154
+    ],
+    [
+     "wachsen.",
+     4.154,
+     4.63
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 85,
+   "file": "/home/claude/fx/long/mond-weg/vo/85.wav",
+   "shown": "Das messen Forscher mit Lasern. Sie zielen auf Spiegel, die Astronauten dort aufgestellt haben.",
+   "t0": 488.7114512471658,
+   "t1": 493.99489795918396,
+   "dur": 5.283446712018141,
+   "words": [
+    [
+     "Das",
+     0.09,
+     0.274
+    ],
+    [
+     "messen",
+     0.274,
+     0.641
+    ],
+    [
+     "Forscher",
+     0.641,
+     1.132
+    ],
+    [
+     "mit",
+     1.132,
+     1.315
+    ],
+    [
+     "Lasern.",
+     1.315,
+     1.683
+    ],
+    [
+     "Sie",
+     1.683,
+     1.867
+    ],
+    [
+     "zielen",
+     1.867,
+     2.234
+    ],
+    [
+     "auf",
+     2.234,
+     2.418
+    ],
+    [
+     "Spiegel,",
+     2.418,
+     2.847
+    ],
+    [
+     "die",
+     2.847,
+     3.031
+    ],
+    [
+     "Astronauten",
+     3.031,
+     3.705
+    ],
+    [
+     "dort",
+     3.705,
+     3.95
+    ],
+    [
+     "aufgestellt",
+     3.95,
+     4.624
+    ],
+    [
+     "haben.",
+     4.624,
+     4.93
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 86,
+   "file": "/home/claude/fx/long/mond-weg/vo/86.wav",
+   "shown": "Seit der ersten Mondlandung sind schon über 2 Meter zusammengekommen.",
+   "t0": 494.49489795918396,
+   "t1": 498.2326303854878,
+   "dur": 3.7377324263038547,
+   "words": [
+    [
+     "Seit",
+     0.04,
+     0.265
+    ],
+    [
+     "der",
+     0.265,
+     0.434
+    ],
+    [
+     "ersten",
+     0.434,
+     0.772
+    ],
+    [
+     "Mondlandung",
+     0.772,
+     1.391
+    ],
+    [
+     "sind",
+     1.391,
+     1.616
+    ],
+    [
+     "schon",
+     1.616,
+     1.898
+    ],
+    [
+     "über",
+     1.898,
+     2.123
+    ],
+    [
+     "2",
+     2.123,
+     2.348
+    ],
+    [
+     "Meter",
+     2.348,
+     2.629
+    ],
+    [
+     "zusammengekommen.",
+     2.629,
+     3.53
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 87,
+   "file": "/home/claude/fx/long/mond-weg/vo/87.wav",
+   "shown": "Ganz verlieren werden wir ihn aber wohl nie. Vorher bläht sich die Sonne auf und verschluckt vielleicht beide.",
+   "t0": 498.7326303854878,
+   "t1": 504.7041043083903,
+   "dur": 5.9714739229024945,
+   "words": [
+    [
+     "Ganz",
+     0.05,
+     0.277
+    ],
+    [
+     "verlieren",
+     0.277,
+     0.787
+    ],
+    [
+     "werden",
+     0.787,
+     1.127
+    ],
+    [
+     "wir",
+     1.127,
+     1.297
+    ],
+    [
+     "ihn",
+     1.297,
+     1.467
+    ],
+    [
+     "aber",
+     1.467,
+     1.693
+    ],
+    [
+     "wohl",
+     1.693,
+     1.92
+    ],
+    [
+     "nie.",
+     1.92,
+     2.09
+    ],
+    [
+     "Vorher",
+     2.45,
+     2.785
+    ],
+    [
+     "bläht",
+     2.785,
+     3.064
+    ],
+    [
+     "sich",
+     3.064,
+     3.287
+    ],
+    [
+     "die",
+     3.287,
+     3.455
+    ],
+    [
+     "Sonne",
+     3.455,
+     3.734
+    ],
+    [
+     "auf",
+     3.734,
+     3.901
+    ],
+    [
+     "und",
+     3.901,
+     4.069
+    ],
+    [
+     "verschluckt",
+     4.069,
+     4.683
+    ],
+    [
+     "vielleicht",
+     4.683,
+     5.241
+    ],
+    [
+     "beide.",
+     5.241,
+     5.52
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 88,
+   "file": "/home/claude/fx/long/mond-weg/vo/88.wav",
+   "shown": "Bleib da, Mond! Ich mag dich!",
+   "t0": 505.2041043083903,
+   "t1": 507.6041043083903,
+   "dur": 2.4,
+   "words": [
+    [
+     "Bleib",
+     0.12,
+     0.249
+    ],
+    [
+     "da,",
+     0.249,
+     0.3
+    ],
+    [
+     "Mond!",
+     0.43,
+     1.06
+    ],
+    [
+     "Ich",
+     1.33,
+     1.615
+    ],
+    [
+     "mag",
+     1.615,
+     1.9
+    ],
+    [
+     "dich!",
+     1.9,
+     2.28
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 89,
+   "file": "/home/claude/fx/long/mond-weg/vo/89.wav",
+   "shown": "Was würdest du ohne Mond am meisten vermissen? Schreib es in die Kommentare.",
+   "t0": 508.4541043083903,
+   "t1": 512.670181405896,
+   "dur": 4.216077097505669,
+   "words": [
+    [
+     "Was",
+     0.03,
+     0.219
+    ],
+    [
+     "würdest",
+     0.219,
+     0.662
+    ],
+    [
+     "du",
+     0.662,
+     0.788
+    ],
+    [
+     "ohne",
+     0.788,
+     1.041
+    ],
+    [
+     "Mond",
+     1.041,
+     1.293
+    ],
+    [
+     "am",
+     1.293,
+     1.419
+    ],
+    [
+     "meisten",
+     1.419,
+     1.862
+    ],
+    [
+     "vermissen?",
+     1.862,
+     2.43
+    ],
+    [
+     "Schreib",
+     2.77,
+     3.105
+    ],
+    [
+     "es",
+     3.105,
+     3.201
+    ],
+    [
+     "in",
+     3.201,
+     3.297
+    ],
+    [
+     "die",
+     3.297,
+     3.441
+    ],
+    [
+     "Kommentare.",
+     3.441,
+     3.92
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 90,
+   "file": "/home/claude/fx/long/mond-weg/vo/90.wav",
+   "shown": "Und was passiert, wenn nicht der Mond verschwindet, sondern die Sonne? Das siehst du in diesem Video.",
+   "t0": 514.520181405896,
+   "t1": 519.978412698413,
+   "dur": 5.458231292517007,
+   "words": [
+    [
+     "Und",
+     0.03,
+     0.092
+    ],
+    [
+     "was",
+     0.092,
+     0.154
+    ],
+    [
+     "passiert,",
+     0.154,
+     0.32
+    ],
+    [
+     "wenn",
+     0.4,
+     0.696
+    ],
+    [
+     "nicht",
+     0.696,
+     1.065
+    ],
+    [
+     "der",
+     1.065,
+     1.287
+    ],
+    [
+     "Mond",
+     1.287,
+     1.583
+    ],
+    [
+     "verschwindet,",
+     1.583,
+     2.47
+    ],
+    [
+     "sondern",
+     2.59,
+     2.94
+    ],
+    [
+     "die",
+     2.94,
+     3.09
+    ],
+    [
+     "Sonne?",
+     3.09,
+     3.34
+    ],
+    [
+     "Das",
+     3.74,
+     3.925
+    ],
+    [
+     "siehst",
+     3.925,
+     4.295
+    ],
+    [
+     "du",
+     4.295,
+     4.418
+    ],
+    [
+     "in",
+     4.418,
+     4.542
+    ],
+    [
+     "diesem",
+     4.542,
+     4.912
+    ],
+    [
+     "Video.",
+     4.912,
+     5.22
+    ]
+   ],
+   "speaker": "helmut"
+  }
+ ],
+ "total": 538.978412698413,
+ "chapters": [
+  {
+   "k": 0,
+   "label": "Einstieg",
+   "title": null,
+   "start": 0.0
+  },
+  {
+   "k": 1,
+   "label": "Die erste Nacht",
+   "title": "Die erste Nacht",
+   "start": 43.12160997732427
+  },
+  {
+   "k": 2,
+   "label": "Das Meer sackt zusammen",
+   "title": "Das Meer sackt zusammen",
+   "start": 93.51925170068029
+  },
+  {
+   "k": 3,
+   "label": "Jäger im Dunkeln",
+   "title": "Jäger im Dunkeln",
+   "start": 162.2609297052154
+  },
+  {
+   "k": 4,
+   "label": "Nie mehr Sonnenfinsternis",
+   "title": "Nie mehr Sonnenfinsternis",
+   "start": 219.83183673469384
+  },
+  {
+   "k": 5,
+   "label": "Als der Tag 6 Stunden hatte",
+   "title": "Als der Tag 6 Stunden hatte",
+   "start": 266.2246258503401
+  },
+  {
+   "k": 6,
+   "label": "Die Erde kippt",
+   "title": "Die Erde kippt",
+   "start": 322.5521088435375
+  },
+  {
+   "k": 7,
+   "label": "Die Wendung",
+   "title": "Die Wendung",
+   "start": 405.36784580498875
+  },
+  {
+   "k": 8,
+   "label": "Fazit: Der Mond haut wirklich ab",
+   "title": null,
+   "start": 463.73530612244923
+  }
+ ]
+}
