@@ -15,6 +15,7 @@ if FAKT:
     json.dump([LEAD0, LEAD, GAP, TAIL], open(f"/home/claude/fx/series/{name}/pace.json", "w"))
 END = 1.2   # closing card after the last word (user decision 17.12.2026: short end, no long silent card); written to end.txt for common.py
 open(f"/home/claude/fx/series/{name}/end.txt", "w").write(str(END))
+open(f"/home/claude/fx/series/{name}/pro.txt", "w").write("ElevenLabs sound library (17.12.2026)")   # audio.py: real SFX + music beds
 need = sum(m["dur"] for m in meta) + LEAD0 + LEAD * (len(keys) - 1) + GAP * (len(meta) - len(keys)) + TAIL * (len(keys) - 1)
 dur = round(need + END + (0 if TIGHT else 0.35 * (len(keys) - 1)), 1)
 if FAKT:

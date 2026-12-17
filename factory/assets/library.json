@@ -1,0 +1,246 @@
+{
+ "sfx": {
+  "boing": [
+   {
+    "file": "sfx/boing_1.flac",
+    "dur": 0.68
+   }
+  ],
+  "correct": [
+   {
+    "file": "sfx/correct_1.flac",
+    "dur": 1.0
+   }
+  ],
+  "crack": [
+   {
+    "file": "sfx/crack_1.flac",
+    "dur": 1.17
+   }
+  ],
+  "ding": [
+   {
+    "file": "sfx/ding_1.flac",
+    "dur": 1.0
+   }
+  ],
+  "drumroll": [
+   {
+    "file": "sfx/drumroll_1.flac",
+    "dur": 2.48
+   }
+  ],
+  "explosion": [
+   {
+    "file": "sfx/explosion_1.flac",
+    "dur": 3.0
+   }
+  ],
+  "glitch": [
+   {
+    "file": "sfx/glitch_1.flac",
+    "dur": 0.8
+   }
+  ],
+  "heartbeat": [
+   {
+    "file": "sfx/heartbeat_1.flac",
+    "dur": 2.0
+   }
+  ],
+  "hit": [
+   {
+    "file": "sfx/hit_1.flac",
+    "dur": 0.68
+   },
+   {
+    "file": "sfx/hit_2.flac",
+    "dur": 0.68
+   }
+  ],
+  "impact": [
+   {
+    "file": "sfx/impact_1.flac",
+    "dur": 2.48
+   },
+   {
+    "file": "sfx/impact_2.flac",
+    "dur": 2.0
+   },
+   {
+    "file": "sfx/impact_3.flac",
+    "dur": 2.0
+   }
+  ],
+  "oxi_blip": [
+   {
+    "file": "sfx/oxi_blip_1.flac",
+    "dur": 0.8
+   }
+  ],
+  "oxi_jump": [
+   {
+    "file": "sfx/oxi_jump_1.flac",
+    "dur": 0.59
+   }
+  ],
+  "pop": [
+   {
+    "file": "sfx/pop_1.flac",
+    "dur": 0.48
+   },
+   {
+    "file": "sfx/pop_2.flac",
+    "dur": 0.48
+   },
+   {
+    "file": "sfx/pop_3.flac",
+    "dur": 0.48
+   }
+  ],
+  "radio": [
+   {
+    "file": "sfx/radio_1.flac",
+    "dur": 2.0
+   }
+  ],
+  "riser": [
+   {
+    "file": "sfx/riser_1.flac",
+    "dur": 2.18
+   },
+   {
+    "file": "sfx/riser_2.flac",
+    "dur": 1.98
+   }
+  ],
+  "rocket": [
+   {
+    "file": "sfx/rocket_1.flac",
+    "dur": 5.0
+   }
+  ],
+  "rumble": [
+   {
+    "file": "sfx/rumble_1.flac",
+    "dur": 2.94
+   },
+   {
+    "file": "sfx/rumble_2.flac",
+    "dur": 2.85
+   }
+  ],
+  "shutter": [
+   {
+    "file": "sfx/shutter_1.flac",
+    "dur": 0.58
+   }
+  ],
+  "space_ambience_loop": [
+   {
+    "file": "sfx/space_ambience_loop.flac",
+    "dur": 12.0
+   }
+  ],
+  "sparkle": [
+   {
+    "file": "sfx/sparkle_1.flac",
+    "dur": 1.48
+   },
+   {
+    "file": "sfx/sparkle_2.flac",
+    "dur": 1.48
+   },
+   {
+    "file": "sfx/sparkle_3.flac",
+    "dur": 1.2
+   }
+  ],
+  "sting": [
+   {
+    "file": "sfx/sting_1.flac",
+    "dur": 2.0
+   }
+  ],
+  "tick_loop": [
+   {
+    "file": "sfx/tick_loop.flac",
+    "dur": 4.0
+   }
+  ],
+  "whoosh": [
+   {
+    "file": "sfx/whoosh_1.flac",
+    "dur": 0.96
+   },
+   {
+    "file": "sfx/whoosh_2.flac",
+    "dur": 1.18
+   },
+   {
+    "file": "sfx/whoosh_3.flac",
+    "dur": 0.68
+   },
+   {
+    "file": "sfx/whoosh_4.flac",
+    "dur": 0.81
+   }
+  ],
+  "wrong": [
+   {
+    "file": "sfx/wrong_1.flac",
+    "dur": 1.0
+   }
+  ]
+ },
+ "music": {
+  "epic": {
+   "file": "music/epic.ogg",
+   "dur": 75.0,
+   "loop": [
+    2.0,
+    66.0
+   ]
+  },
+  "mysterious": {
+   "file": "music/mysterious.ogg",
+   "dur": 75.04,
+   "loop": [
+    0.0,
+    72.0
+   ]
+  },
+  "playful": {
+   "file": "music/playful.ogg",
+   "dur": 75.0,
+   "loop": [
+    0.0,
+    74.0
+   ]
+  },
+  "suspense": {
+   "file": "music/suspense.ogg",
+   "dur": 75.0,
+   "loop": [
+    0.0,
+    74.0
+   ]
+  },
+  "upbeat": {
+   "file": "music/upbeat.ogg",
+   "dur": 75.0,
+   "loop": [
+    0.0,
+    72.0
+   ]
+  },
+  "warm": {
+   "file": "music/warm.ogg",
+   "dur": 75.0,
+   "loop": [
+    0.0,
+    74.0
+   ]
+  }
+ }
+}

@@ -1,8 +1,10 @@
 """Music, sound-effect library and mix for one video of the series."""
-import sys, importlib
+import sys, importlib, os
 import numpy as np, soundfile as sf
 sys.path.insert(0, "/home/claude/fx/series")
 from common import Video, DUR
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "assets"))
+import soundlib as SL   # ElevenLabs sound library (17.12.2026), used only by NEW shorts (pro.txt), see ProFX
 
 SR = 44100; N = int(SR * DUR)
 def T(d): return np.arange(int(d * SR)) / SR
@@ -74,6 +76,34 @@ class FX:
     def crack(self, t0, g=0.5):
         s = T(0.5); self.at((self.noise(len(s)) * np.exp(-s * 12) * 0.6 + np.sin(2 * np.pi * 80 * s) * np.exp(-s * 8)) * g, t0)
 
+# ------------------------------------------------------------------ ElevenLabs library (new shorts since 17.12.2026)
+# Same method names and gains as FX, so every vid_<name>.py works unchanged; the synth is only replaced
+# where a real recording exists. K = level match against the old synth (geometric mean of RMS and peak ratio).
+K = {"whoosh": 8.0, "pop": 2.0, "impact": 2.5, "ding": 2.9, "rumble": 2.6, "heartbeat": 1.4, "shutter": 6.0,
+     "boing": 2.0, "crack": 5.7, "riser": 3.1, "wrong": 3.7, "sparkle": 2.9}
+class ProFX(FX):
+    def _s(self, cat, t0, g, i=None):
+        self.at(SL.sfx(cat, i=i, mono=True), t0, g * K.get(cat, 2.5))
+    def whoosh(self, t0, d=0.6, g=0.5, rev=False): self._s("whoosh", t0 + max(0.0, d - 0.9) / 2, g)
+    def pop(self, t0, f=700, g=0.35): self._s("pop", t0, g)
+    def impact(self, t0, g=0.8): self._s("impact", t0, g)
+    def ding(self, t0, f=1320, g=0.25, d=1.0): self._s("ding", t0, g)
+    def chime(self, t0, freqs=(1568, 2093, 2637, 3136), step=0.07, g=0.1): self._s("sparkle", t0, g * 2.2)
+    def buzzer(self, t0, g=0.1): self._s("wrong", t0, g)
+    def rise(self, t0, d=1.2, f0=300, f1=800, g=0.06): self._s("riser", t0 + d - 2.0, g)
+    def rumble(self, t0, d=2.0, g=0.4): self._s("rumble", t0, g)
+    def heartbeat(self, t0, g=0.5): self._s("heartbeat", t0, g)
+    def shutter(self, t0, g=0.3): self._s("shutter", t0, g)
+    def boing(self, t0, g=0.15, up=True): self._s("boing", t0, g)
+    def crack(self, t0, g=0.5): self._s("crack", t0, g)
+    # extra sounds for new videos (only available here): sparkle, sting, glitch, rocket, explosion, radio, oxi ...
+    def lib(self, cat, t0, g=0.3, i=None): self.at(SL.sfx(cat, i=i, mono=True), t0, g)
+
+def pro_music(V, mood):
+    """ElevenLabs music bed: natural intro, steady part looped, ducked under the voice like the synth score"""
+    bed = SL.music_bed(mood, DUR, fade_out=1.5).mean(1)
+    return bed[:N] if len(bed) >= N else np.pad(bed, (0, N - len(bed)))
+
 def music(V, root=57, bpm=96, seed=5, minor=True, riser_gain=1.0):
     rng = np.random.default_rng(seed)
     beat = 60 / bpm; bar = 4 * beat
@@ -120,12 +150,21 @@ def music(V, root=57, bpm=96, seed=5, minor=True, riser_gain=1.0):
 def build(name):
     mod = importlib.import_module(f"vid_{name.replace('-', '_')}")
     V = Video(name)
-    mus = music(V, **getattr(mod, "MUSIC", {}))
-    vo = np.zeros(N); fx = FX(7)
+    pro = getattr(mod, "PRO", os.path.exists(f"/home/claude/fx/series/{name}/pro.txt"))
+    vo = np.zeros(N); fx = ProFX(7) if pro else FX(7)
+    if pro: SL.seed(sum(map(ord, name)))
     for sc in V.scenes:
         for L in sc["lines"]:
             v, sr = sf.read(L["file"]); assert sr == SR
             fx.at(v / (np.abs(v).max() + 1e-9) * 0.85, L["t0"], buf=vo)
+    if pro:
+        # mood: MUSIC = {"mood": "..."} in vid_<name>.py; default upbeat (7 Fakten) or mysterious (story shorts)
+        from common import STORY
+        mood = getattr(mod, "MUSIC", {}).get("mood") or ("mysterious" if STORY else "upbeat")
+        mus = pro_music(V, mood)
+        mus *= 0.75 * SL.rms(vo) / SL.rms(mus, active=False)     # calibrated 17.12.2026: ~15 dB under the voice while speaking, ~3 dB in pauses (like the old synth score)
+    else:
+        mus = music(V, **{k: v for k, v in getattr(mod, "MUSIC", {}).items() if k != "mood"})
     # shared effects: whoosh + pop into every scene (whoosh at scene changes quieter: user's wish 16.12.2026), impact on the first fact, outro sparkle
     for sc in V.scenes[1:]:
         fx.whoosh(sc["start"] - 0.35, 0.55, SCENE_WHOOSH); fx.pop(sc["start"] + 0.05, 800, 0.3)
