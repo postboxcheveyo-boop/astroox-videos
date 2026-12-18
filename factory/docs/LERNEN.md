@@ -80,3 +80,8 @@ Nächstes Mal besser:
 - Schluss-Verweis: Termin zuerst prüfen. Das empfohlene Video muss vor diesem online sein (hier: Schwarze Löcher, 3.1.2027).
 - Nur einen Teil neu rendern: scenes.py ändern, die übrigen seg_8_*.mp4 mit `touch` auffrischen, dann `render_long.py <name> --only 0`.
 - WebFetch auf Adressen, die nicht aus einer Suche stammen, wartet 5 Min. auf eine Freigabe: zuerst WebSearch, dann den Treffer laden.
+
+## Fabrik-Short 5: skylab-strafzettel (18.12.2026)
+- Ein Short in einem Lauf (Skript bis Abgabe rund 1 1/2 Std., 619 Credits). 157 Helmut-Wörter ergaben 85 s; Scribe-Wortzeiten des Takes trafen alle 157 Wörter.
+- Loop: Der Hook zeigt ab dem ersten Bild schon Station und Strafzettel, das Ende dasselbe Bild. So passt der Übergang ohne Zusatzaufwand.
+- Thumbnail-Skript liegt jetzt mit im Repo (series/thumb_skylab_strafzettel.py), als Vorlage für die nächsten.

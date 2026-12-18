@@ -1,6 +1,6 @@
 # Der Strafzettel für die NASA
 
-Short · Datei `skylab-strafzettel.mp4` · Thumbnail `skylab-strafzettel.png` · Prüfer-Score: Runde 1 **8.1** (danach Ende gekürzt, Füllsätze gestrichen, Grund fürs Sinken ergänzt)
+Short, 85 s · Datei `skylab-strafzettel.mp4` · Thumbnail `skylab-strafzettel.png` · Prüfer-Score: Runde 1 **8.1** (danach Ende gekürzt, Füllsätze gestrichen, Grund fürs Sinken ergänzt)
 
 | Szene | Wer | Text |
 |---|---|---|
@@ -43,3 +43,7 @@ Short · Datei `skylab-strafzettel.mp4` · Thumbnail `skylab-strafzettel.png` ·
 - https://www.guinnessworldrecords.com/world-records/114725-first-fine-for-littering-from-space
 - https://www.mentalfloss.com/science/space/nasas-unpaid-400-littering-ticket-skylab-debris-australia
 - https://airandspace.si.edu/stories/editorial/skylab-falling
+
+## Posting (Vorschlag)
+- **YouTube-Titel:** Die NASA bekam einen Strafzettel 🚀🧾
+- Caption und Hashtags folgen beim Einplanen.
