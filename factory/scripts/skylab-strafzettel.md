@@ -44,6 +44,7 @@ Short, 85 s · Datei `skylab-strafzettel.mp4` · Thumbnail `skylab-strafzettel.p
 - https://www.mentalfloss.com/science/space/nasas-unpaid-400-littering-ticket-skylab-debris-australia
 - https://airandspace.si.edu/stories/editorial/skylab-falling
 
-## Posting (Vorschlag)
+## Posting
+- **Termin:** Di 22.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
 - **YouTube-Titel:** Die NASA bekam einen Strafzettel 🚀🧾
-- Caption und Hashtags folgen beim Einplanen.
+- **Caption:** Eine Raumstation stürzt auf Australien und die NASA bekommt eine Busse 🧾🚀 Hätte die NASA zahlen müssen? #nasa #skylab #raumstation #weltall #space #fakten #wissen #fy #fürdich
