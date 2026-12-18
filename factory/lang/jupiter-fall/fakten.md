@@ -1,0 +1,44 @@
+## Fakten und Rechnungen
+- **Kein Boden:** «As a gas giant, Jupiter doesn't have a true surface» (NASA Jupiter Facts); Übergänge Gas → Flüssigkeit fliessend, ohne Grenze (Space.com, EarthSky).
+- **Fast 60 km/s:** Fluchtgeschwindigkeit 59,5 km/s (NASA Fact Sheet) = Geschwindigkeit, mit der ein Körper aus weiter Ferne (aus der Ruhe) an der Wolkenobergrenze ankommt. Zürich–Genf Luftlinie rund 224 km: 224 / 59,5 = 3,8 s → «knapp 4 Sekunden».
+- **Über 1000 Erden:** NASA Jupiter Facts («1,000 Earths could fit inside»); Volumenverhältnis 1321 (NASA Fact Sheet).
+- **Galileo-Sonde:** Eintritt 7.12.1995 mit 170'590 km/h = 47,4 km/s (relativ zur mitdrehenden Atmosphäre; darum langsamer als 59,5); Hitze vor dem Schild 16'000 °C; höchste Abbremsung 228 g; Masse 337 kg; Daten 58 Minuten lang; bei Funkende rund 180 km unter dem Eintrittspunkt, 22,7 Atmosphären (NASA, Galileo Probe).
+- **Fast 3-mal so heiss wie die Sonnenoberfläche:** 16'000 / 5'500 °C = 2,9.
+- **3 Elefanten:** 70 kg × 228 = 15,96 t; Afrikanischer Elefantenbulle 5–6 t → knapp 3.
+- **4 Erwachsene:** 337 / 4 = 84 kg pro Person.
+- **220 m Meerestiefe:** 22,7 atm − 1 atm Luft = 21,7 atm Wasserdruck; 1 atm ≈ 10,1 m Meerwasser → 219 m.
+- **Sonde schmilzt und verdampft:** gilt als wahrscheinlich (Wikipedia, Galileo Probe: «believed to have melted and vaporized»); Funk fiel wegen Hitze aus (NASA).
+- **Wolkenschichten:** oben vermutlich Ammoniakeis, Mitte Ammoniumhydrogensulfid, unten Wasser(eis) (NASA Jupiter Facts, «probably», «likely» → im Skript «wohl»). Ammoniumhydrogensulfid wird in Stinkbomben verwendet (Wikipedia, Ammonium hydrosulfide). Ammoniak in Putzmitteln: Haushaltsreiniger mit Salmiakgeist.
+- **-108 Grad:** Temperatur bei 1 bar 165 K = -108 °C (NASA Fact Sheet).
+- **540 km/h:** Wind bis 150 m/s (NASA Fact Sheet) × 3,6 = 540 km/h. Formel-1-Höchstgeschwindigkeit rund 370 km/h.
+- **Grosser Roter Fleck grösser als die Erde:** NASA Jupiter Facts («a giant storm bigger than Earth»).
+- **Mehr als doppelt so stark:** Schwerebeschleunigung bei 1 bar 23,1 (Äquator) bis 25,9 m/s² (Mittel) / 9,81 = 2,4–2,6. Rucksack 10 kg → 24–26 kg → «über 20».
+- **Gewittertürme über 100 km, Erde meist rund 10 km (tropisch bis 15–18 km, darum «meist»); Blitze über 100-mal stärker:** Juno-Mikrowellenradiometer, UC Berkeley 2026 («more than 100 times more powerful»; Gewitter «more than 100 kilometers tall, compared with about 10 kilometers on Earth»). Everest 8,85 km: 100 / 8,85 = 11,3.
+- **Knapp 700 km, 1000-facher Druck, über 1000 Grad:** «about 1,000 bars and just over 1,000 °C» bei weniger als 1 % des Radius (Juno-Mission, SwRI); 1 % von 69'911 km = 699 km.
+- **Marianengraben:** am Grund rund 1086 bar (NOAA Ocean Exploration: über 8 Tonnen pro Quadratzoll). Pizzaofen rund 400 °C.
+- **Flüssiger Wasserstoff weit über 1000 km tief:** Space.com («about 1,000 miles» ≈ 1600 km), Übergang fliessend.
+- **2 Millionen Mal, 8000–10'000 Grad, Wasserstoff wird metallisch:** Juno-Mission (SwRI): «about two million bars», «8,000 to 10,000 °C».
+- **2000 Tonnen pro cm²:** 2 Mbar = 2·10¹¹ Pa = 2·10⁷ N/cm² / 9,81 = 2,04·10⁶ kg ≈ 2000 t. Elefant rund 6 t → rund 340 → «Hunderte»; Daumennagel rund 1 cm².
+- **Unter 10 Stunden, Dynamo, 16- bis 54-mal:** Tag 9,9 h; flüssiger metallischer Wasserstoff wirkt «like a dynamo»; Magnetfeld «16 to 54 times as powerful as that of the Earth» (NASA Jupiter Facts).
+- **Titan-Tresor:** Juno schützt die Elektronik vor der Strahlung in einem Kasten aus Titan, Wände rund 1 cm (NASA JPL, «Juno armored up»).
+- **Fester Kern als frühere Vorstellung, «vielleicht grösser als die Erde»:** NASA Space Place («a solid… bigger than Earth» oder «thick, boiling-hot soup»).
+- **Juno ab 2016:** Ankunft 4.7.2016 (NASA Space Place). Kern «partially dissolved, with no clear separation from the metallic hydrogen» (NASA Jupiter Facts). Reicht bis etwa zur Hälfte des Radius (Eos; Wahl et al. 2017).
+- **20'000 Grad:** Juno-Mission (SwRI), Space.com; NASA Space Place nennt 24'000 °C → «wohl rund». 20'000 / 5'500 = 3,6 → «mehr als 3-mal».
+- **40'000-mal Pazifikgrund:** Kern rund 650 Mio. psi, Pazifikgrund rund 16'000 psi (NASA Space Place): 650'000'000 / 16'000 = 40'600.
+- **Riesiger Einschlag als mögliche Erklärung:** Liu et al. 2019, Nature (Hypothese, darum «vielleicht»).
+- **Galileo-Mutterschiff 2003:** am 21.9.2003 absichtlich in Jupiter gelenkt, um einen Absturz auf Europa auszuschliessen, wo Galileo Hinweise auf einen Ozean unter dem Eis fand (NASA Galileo); Grund: Schutz vor Verunreinigung mit Mikroben von der Erde (Wikipedia, Galileo).
+
+## Quellen
+- https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe
+- https://science.nasa.gov/galileo/
+- https://science.nasa.gov/jupiter/facts/
+- https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html
+- https://spaceplace.nasa.gov/jupiter/en
+- https://www.missionjuno.swri.edu/jupiter/the-interior/
+- https://www.space.com/the-universe/jupiter/how-can-jupiter-have-no-surface-a-dive-into-a-planet-so-big-it-could-swallow-1-000-earths
+- https://earthsky.org/space/jupiter-doesnt-have-a-surface-how
+- https://news.berkeley.edu/2026/03/23/lightning-bolts-on-jupiter-pack-more-than-100-times-the-power-of-earths-flashes/
+- https://eos.org/editor-highlights/gas-giants-with-fuzzy-cores
+- https://www.jpl.nasa.gov/news/juno-armored-up-to-go-to-jupiter/
+- https://en.wikipedia.org/wiki/Ammonium_hydrosulfide
+- https://en.wikipedia.org/wiki/Galileo_project
