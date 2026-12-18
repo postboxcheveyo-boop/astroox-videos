@@ -1,6 +1,6 @@
 # Der kälteste bekannte Ort im Universum
 
-Short · Datei `kaeltester-ort.mp4` · Thumbnail `kaeltester-ort.png` · Prüfer-Score: Runde 1 **8.1** (danach Schluss ohne Zusatzsatz, Bumerang-Form in die Nebel-Szene gezogen, «Fallturm» statt «Labor»)
+Short, 75 s · Datei `kaeltester-ort.mp4` · Thumbnail `kaeltester-ort.png` · Prüfer-Score: Runde 1 **8.1** (danach Schluss ohne Zusatzsatz, Bumerang-Form in die Nebel-Szene gezogen, «Fallturm» statt «Labor»)
 
 | Szene | Wer | Text |
 |---|---|---|
@@ -45,3 +45,7 @@ Short · Datei `kaeltester-ort.mp4` · Thumbnail `kaeltester-ort.png` · Prüfer
 - https://en.wikipedia.org/wiki/Boomerang_Nebula
 - https://www.space.com/coldest-temperature-ever
 - https://phys.org/news/2021-10-coldest-temperature38-picokelvins.html
+
+## Posting (Vorschlag)
+- **YouTube-Titel:** Dieser Ort ist kälter als das Weltall 🥶🌌
+- Caption und Hashtags folgen beim Einplanen.

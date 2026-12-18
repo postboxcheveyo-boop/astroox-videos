@@ -177,7 +177,7 @@ def stern(V, im, d, t, sc):
             for j in range(8):
                 a = j * math.pi / 4 + 0.3; arrow(d, cx + 150 * math.cos(a), cy + 120 * math.sin(a), cx + 330 * math.cos(a), cy + 264 * math.sin(a), A(WHITE, kk), 8, 28)
             ks = kw(V, t, "stern", 1, "160")
-            if ks > 0: pill_k(d, 540, 1160, "160 km pro Sekunde", F("black", 56), A(INK, ks), A(GOLD, ks))
+            if ks > 0: pill_k(d, 540, 610, "160 km pro Sekunde", F("black", 56), A(INK, ks), A(GOLD, ks))
             head(im, d, kk, "160 KM/S", "bläst seine Gashülle ins All", subk=kw(V, t, "stern", 1, "bläst"), subcol=GOLD)
         else:
             head(im, d, k, "EIN STERN STIRBT", "alter Riesenstern in der Mitte", subk=kw(V, t, "stern", 0, "Riesenstern"), subcol=ORANGE)
@@ -251,7 +251,7 @@ def labor(V, im, d, t, sc):
         cy = tower(d, 300, kk, ((u * 0.5) % 1.0))
         for j in range(10):                                   # atom cloud in the capsule, almost frozen
             a = j * 0.63; d.ellipse([300 + 14 * math.cos(a) - 4, cy + 14 * math.sin(a) - 4, 300 + 14 * math.cos(a) + 4, cy + 14 * math.sin(a) + 4], fill=A(ICE, kk))
-        pill_k(d, 300, 1180, "Fallturm Bremen", F("black", 40), A(WHITE, kk), (20, 20, 40, int(220 * kk)))
+        pill_k(d, 560, 1080, "Fallturm Bremen", F("black", 40), A(WHITE, kk), (20, 20, 40, int(220 * kk)))
         if t > t2:
             kn = clamp((t - t2) / 0.35)
             txt(d, (760, 720), "0,000 000 000 038", font=F("black", 46), fill=A(ICE, kn), anchor="mm")

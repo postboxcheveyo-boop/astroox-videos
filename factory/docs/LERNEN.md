@@ -85,3 +85,8 @@ Nächstes Mal besser:
 - Ein Short in einem Lauf (Skript bis Abgabe rund 1 1/2 Std., 619 Credits). 157 Helmut-Wörter ergaben 85 s; Scribe-Wortzeiten des Takes trafen alle 157 Wörter.
 - Loop: Der Hook zeigt ab dem ersten Bild schon Station und Strafzettel, das Ende dasselbe Bild. So passt der Übergang ohne Zusatzaufwand.
 - Thumbnail-Skript liegt jetzt mit im Repo (series/thumb_skylab_strafzettel.py), als Vorlage für die nächsten.
+
+## Fabrik-Short 6: kaeltester-ort (18.12.2026)
+- 151 Helmut-Wörter ergaben 75 s (543 Credits); Scribe-Wortzeiten trafen alle 151 Wörter. In vid_*.py Wortmarken immer als angezeigte Ziffern schreiben («272», «5», «4»), nicht als gesprochene Zahlwörter, sonst StopIteration.
+- Untertitel mit 3 Zeilen reichen bis etwa y 1180: Pillen und Beschriftungen höchstens bis y 1100 setzen.
+- Prüfer-Tipp: Bei Laborrekorden den Ort konkret nennen (Fallturm Bremen statt «Labor»), das gibt ein Bild und ist genauer.
