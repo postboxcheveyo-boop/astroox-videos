@@ -46,6 +46,7 @@ Short, 75 s · Datei `kaeltester-ort.mp4` · Thumbnail `kaeltester-ort.png` · P
 - https://www.space.com/coldest-temperature-ever
 - https://phys.org/news/2021-10-coldest-temperature38-picokelvins.html
 
-## Posting (Vorschlag)
+## Posting
+- **Termin:** Mi 23.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
 - **YouTube-Titel:** Dieser Ort ist kälter als das Weltall 🥶🌌
-- Caption und Hashtags folgen beim Einplanen.
+- **Caption:** Dieser Ort ist kälter als das leere Weltall 🥶 Der Bumerangnebel hat nur rund -272 Grad. Hättest du das gedacht? #weltall #space #bumerangnebel #astronomie #fakten #wissen #universum #fy #fürdich
