@@ -109,7 +109,8 @@ def section(cv, x, y, r, a=1.0, show_core=0.0, fuzzy=0.0, cut_label=True):
         f = j / 60; col = deep_col(1 - f); cv.circle(x, y, r * f, fill=col, a=a)
     if show_core > 0:
         if fuzzy < .5: cv.circle(x, y, r * .18, fill=(.45, .35, .30), a=show_core * a * (1 - fuzzy * 2), stroke=WHITE, lw=4)
-        for j in range(30): cv.circle(x, y, r * .5 * (j + 1) / 30, fill=(.55, .42, .35), a=.05 * show_core * a * fuzzy)
+        for j in range(30, 0, -1): cv.circle(x, y, r * .5 * j / 30, fill=(.42, .32, .28), a=.10 * show_core * a * fuzzy)
+        cv.circle(x, y, r * .5, stroke=(1, 1, 1), lw=3, a=.5 * show_core * a * fuzzy, dash=[10, 10])
     cv.circle(x, y, r, stroke=(1, .95, .85), lw=4, a=.8 * a)
 
 # ====================================================================== Einstieg
@@ -121,7 +122,7 @@ def sc_hook(S, tl):
         u = eio((S.lt - t1) / 1.2); section(cv, 960, 520, 360); jup(cv, 960, 520, 360, -S.t * 6 - 40, a=1 - u)
         k = S.k(t1 + .8, .4)
         for j, (s, w) in enumerate((("FELS", "Fels"), ("STRAND", "Strand"), ("BODEN", "Stelle"))):
-            kk = S.k(S.w(1, w) - .1, .3); X = 400 + j * 560 if j < 2 else 960; Y = 230 if j < 2 else 860
+            kk = S.k(S.w(1, w) - .1, .3); X = 430 + j * 1060 if j < 2 else 960; Y = 300 if j < 2 else 860
             if j < 2: cv.pill(X, Y, s, 40, WHITE, INK, a=kk * k); cross(cv, X + 120, Y, 50, a=kk * k)
         ka = S.k(t2, .4); cv.arrow(960, 140, 960, 470, GOLD, 10, 34, ka); cv.text("BODEN?", 1140, 300, 64, "black", GOLD, ka)
         capsule(cv, 960, lerp(-80, 120, eio((S.lt - S.w(1, "springst")) / 1.4)), .5, a=S.k(S.w(1, "springst") - .2, .3))
@@ -174,11 +175,11 @@ def sc_eintritt(S, tl):
         cv.text("ZÜRICH", zx, zy - 46, 36, "black", WHITE, k); cv.text("GENF", gx, gy + 50, 36, "black", WHITE, k); cv.line([(zx, zy), (lerp(zx, gx, u), lerp(zy, gy, u))], GOLD, 8, k)
         capsule(cv, lerp(zx, gx, u), lerp(zy, gy, u), .25, rot=1.2, a=k); box(cv, 1300, 600, "ZEIT", f"{3.8 * u:.1f} s".replace(".", ","), a=k, w=320)
     else:
-        img = sp(S, 1); cv = Canvas(img); k = S.k(t3, .5); jup(cv, 800, 500, 330, -S.t * 5, a=.35 + .65 * (1 - S.k(S.w(3, "tausend") - .4, .6)))
-        n = int(1000 * clamp((S.lt - S.w(3, "tausend") + .3) / 2.0)); rng = np.random.default_rng(3)
+        img = sp(S, 1); cv = Canvas(img); k = S.k(t3, .5); jup(cv, 800, 500, 330, -S.t * 5, a=.35 + .65 * (1 - S.k(S.w(3, "1000") - .4, .6)))
+        n = int(1000 * clamp((S.lt - S.w(3, "1000") + .3) / 2.0)); rng = np.random.default_rng(3)
         pts = [(800 + 310 * math.sqrt(q) * math.cos(p), 500 + 310 * math.sqrt(q) * math.sin(p)) for q, p in zip(rng.random(1000), rng.random(1000) * 6.283)]
         for x, y in pts[:n]: cv.circle(x, y, 7, fill=(.35, .6, 1), a=.85)
-        globe(cv, 1450, 500, 21, "erde", S.t * 20, 23.5); cv.text("1 ERDE", 1450, 570, 30, "black", WHITE, k); pill(cv, "ÜBER 1000 ERDEN PASSEN HINEIN", S.k(S.w(3, "tausend") - .1, .3))
+        globe(cv, 1450, 500, 21, "erde", S.t * 20, 23.5); cv.text("1 ERDE", 1450, 570, 30, "black", WHITE, k); pill(cv, "ÜBER 1000 ERDEN PASSEN HINEIN", S.k(S.w(3, "1000") - .1, .3))
     cv.done(); return img
 def sc_feuer(S, tl):
     t1, t2, t3, t4 = (S.l0(i) - .3 for i in (1, 2, 3, 4)); img, cv = deep(S, 0)
@@ -274,7 +275,7 @@ def sc_blitze(S, tl):
         cv.rrect(900, 300, 1600, 700, 24, fill=(0, 0, 0), a=.6 * k); cv.rrect(950, 600, 980, 640, 4, fill=WHITE, a=k); cv.text("ERDE", 965, 670, 24, "xb", WHITE, k)
         cv.rrect(1050, 640 - 300 * eio((S.lt - S.w(2, "100")) / 1.2), 1500, 640, 8, fill=GOLD, a=k); cv.text("ÜBER 100-MAL STÄRKER", 1275, 350, 40, "black", GOLD, k); pill(cv, "GEMESSEN VON JUNO", S.k(S.w(2, "Juno") - .2, .3), WHITE)
     else:
-        u = clamp((S.lt - t3) / 4); probe(cv, 960, lerp(200, 520, u), .8, a=.5 * S.k(S.w(3, "hindurchgefallen") - .5, .5)); pill(cv, "HIER WAR SCHON EINMAL JEMAND", S.k(S.w(3, "Denn") - .2, .3))
+        u = clamp((S.lt - t3) / 4); probe(cv, 960, lerp(260, 520, u), .8, a=S.k(t3 + .2, .5)); pill(cv, "HIER WAR SCHON EINMAL JEMAND", S.k(t3 + .4, .3))
     gauge(cv, .16, S.k(.2, .5), upto=.16); cv.done(); return img
 
 # ====================================================================== 4 58 Minuten
@@ -283,7 +284,7 @@ def sc_galileo(S, tl):
     if S.lt < t1: probe(cv, 960, 520 + 20 * math.sin(S.t), 1.0); pill(cv, "7. DEZEMBER 1995", S.k(.3, .3), WHITE)
     elif S.lt < t2:
         k = S.k(t1, .3); probe(cv, 520, 560, .8, a=k); cv.text("337 KG", 520, 700, 50, "black", GOLD, k); cv.text("=", 860, 560, 110, "black", WHITE, k)
-        for j in range(4): person(cv, 1060 + j * 150, 740, 1.3, CREAM, S.k(S.w(1, "vier") - .2 + .15 * j, .3))
+        for j in range(4): person(cv, 1060 + j * 150, 740, 1.3, CREAM, S.k(S.w(1, "4") - .2 + .15 * j, .3))
     elif S.lt < t3:
         probe(cv, 760, 520, .9); k = S.k(t2, .3)
         for j, (s, w) in enumerate((("WIND", "Wind"), ("WÄRME", "Wärme"), ("DRUCK", "Druck"))): kk = S.k(S.w(2, w) - .1, .3); cv.pill(1350, 330 + j * 120, s, 44, (CYAN, GOLD, WHITE)[j], INK, a=kk)
@@ -441,7 +442,7 @@ def sc_fazit(S, tl):
     if S.lt < t1: cv.text("?", 960, 470, 380, "black", GOLD, S.k(.2, .3)); capsule(cv, 960, 230, .4)
     elif S.lt < t2:
         k = S.k(t1, .3); cv.text("KEIN UNTEN", 960, 330, 110, "black", WHITE, k)
-        for j, (s, w) in enumerate((("HEISSER", "heißer"), ("DICHTER", "dichter"), ("ENGER", "enger"))): cv.pill(560 + j * 400, 560, s, 50, (LAVA, METAL, GOLD)[j], INK, a=S.k(S.w(1, w) - .2, .3))
+        for j, (s, w) in enumerate((("HEISSER", "heisser"), ("DICHTER", "dichter"), ("ENGER", "enger"))): cv.pill(560 + j * 400, 560, s, 50, (LAVA, METAL, GOLD)[j], INK, a=S.k(S.w(1, w) - .2, .3))
     elif S.lt < t3:
         u = clamp((S.lt - t2) / (t3 - t2)); capsule(cv, 960, 480, .9, crush=eio(u * 1.4), heat=eio(u), a=1 - eio((u - .75) / .25))
         for j, s in enumerate(("ZERDRÜCKT", "GESCHMOLZEN", "VERDAMPFT")): cv.pill(560 + j * 400, 760, s, 40, WHITE, INK, a=S.k(S.w(2, ("zerdrückt", "geschmolzen", "verdampft")[j]) - .1, .3))
@@ -460,9 +461,9 @@ def sc_echt(S, tl):
         if u > 0: cv.glow(lerp(700, 960, u), lerp(300, 420, u) + 60, 120, (1, .6, .3), .7 * u)
         pill(cv, "AUCH DAS MUTTERSCHIFF", S.kio(.3, t1, .3), WHITE); pill(cv, "21. SEPTEMBER 2003", S.k(t1 + .1, .3))
     else:
-        k = S.k(t2, .3); globe(cv, 760, 500, 260, "mond", 40, 0, a=k); c = cv.c; c.save(); c.translate(760, 500); c.scale(1, 1)
+        k = S.k(t2, .3); globe(cv, 760, 500, 260, "mond", 40, 0, a=k); cv.circle(760, 500, 258, fill=(.92, .88, .80), a=.6 * k); c = cv.c; c.save(); c.translate(760, 500); c.scale(1, 1)
         for j in range(30): cv.line([(-240 + j * 16, -80 + 30 * math.sin(j)), (-230 + j * 16, 60 + 40 * math.cos(j))], (.6, .45, .3), 3, .5 * k)
-        c.restore(); cv.text("EUROPA", 760, 830 - 30, 40, "black", WHITE, k); cv.text("OZEAN UNTER DEM EIS?", 760, 200, 40, "black", CYAN, S.k(S.w(2, "Ozean") - .3, .3))
+        c.restore(); cv.text("EUROPA", 760, 200, 44, "black", WHITE, k); cv.text("OZEAN UNTER DEM EIS?", 1350, 300, 40, "black", CYAN, S.k(S.w(2, "Ozean") - .3, .3))
         kb = S.k(S.w(2, "Bakterie") - .3, .3); c.save(); c.translate(1350, 470); c.scale(1.6, 1); cv.circle(0, 0, 70, fill=GREEN, a=kb); c.restore(); [cv.line([(1350 + 110 * math.cos(j), 470 + 70 * math.sin(j)), (1350 + 150 * math.cos(j), 470 + 95 * math.sin(j))], GREEN, 5, kb) for j in np.linspace(0, 6.28, 9)]; cross(cv, 1350, 470, 260, a=kb)
     cv.done(); return img
 def sc_frage(S, tl):
