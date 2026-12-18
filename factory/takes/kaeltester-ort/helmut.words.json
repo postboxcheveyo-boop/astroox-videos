@@ -1,1 +1,908 @@
-[]
+[
+  {
+    "text": "Dieser",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "text": "Nebel",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.8
+  },
+  {
+    "text": "ist",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.04
+  },
+  {
+    "text": "kälter",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.52
+  },
+  {
+    "text": "als",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.68
+  },
+  {
+    "text": "das",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.92
+  },
+  {
+    "text": "leere",
+    "type": "word",
+    "start": 2,
+    "end": 2.32
+  },
+  {
+    "text": "Weltall.",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.28
+  },
+  {
+    "text": "Wie",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.68
+  },
+  {
+    "text": "kann",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.84
+  },
+  {
+    "text": "etwas",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.24
+  },
+  {
+    "text": "kälter",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.72
+  },
+  {
+    "text": "sein",
+    "type": "word",
+    "start": 4.84,
+    "end": 4.96
+  },
+  {
+    "text": "als",
+    "type": "word",
+    "start": 5.08,
+    "end": 5.2
+  },
+  {
+    "text": "nichts?",
+    "type": "word",
+    "start": 5.28,
+    "end": 6
+  },
+  {
+    "text": "Selbst",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.48
+  },
+  {
+    "text": "das",
+    "type": "word",
+    "start": 6.56,
+    "end": 6.72
+  },
+  {
+    "text": "leere",
+    "type": "word",
+    "start": 6.8,
+    "end": 7.04
+  },
+  {
+    "text": "All",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.44
+  },
+  {
+    "text": "hat",
+    "type": "word",
+    "start": 7.52,
+    "end": 7.6
+  },
+  {
+    "text": "noch",
+    "type": "word",
+    "start": 7.68,
+    "end": 7.76
+  },
+  {
+    "text": "einen",
+    "type": "word",
+    "start": 7.84,
+    "end": 8
+  },
+  {
+    "text": "Rest",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.32
+  },
+  {
+    "text": "Wärme.",
+    "type": "word",
+    "start": 8.4,
+    "end": 9
+  },
+  {
+    "text": "Das",
+    "type": "word",
+    "start": 9.2,
+    "end": 9.36
+  },
+  {
+    "text": "Nachglühen",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.92
+  },
+  {
+    "text": "des",
+    "type": "word",
+    "start": 10,
+    "end": 10.08
+  },
+  {
+    "text": "Urknalls",
+    "type": "word",
+    "start": 10.24,
+    "end": 10.88
+  },
+  {
+    "text": "wärmt",
+    "type": "word",
+    "start": 10.96,
+    "end": 11.2
+  },
+  {
+    "text": "es",
+    "type": "word",
+    "start": 11.28,
+    "end": 11.36
+  },
+  {
+    "text": "auf",
+    "type": "word",
+    "start": 11.44,
+    "end": 11.52
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 11.56,
+    "end": 11.76
+  },
+  {
+    "text": "minus",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.24
+  },
+  {
+    "text": "zweihundertsiebzig",
+    "type": "word",
+    "start": 12.4,
+    "end": 13.28
+  },
+  {
+    "text": "Grad.",
+    "type": "word",
+    "start": 13.44,
+    "end": 14.24
+  },
+  {
+    "text": "Doch",
+    "type": "word",
+    "start": 14.28,
+    "end": 14.48
+  },
+  {
+    "text": "fünftausend",
+    "type": "word",
+    "start": 14.56,
+    "end": 15.12
+  },
+  {
+    "text": "Lichtjahre",
+    "type": "word",
+    "start": 15.2,
+    "end": 15.68
+  },
+  {
+    "text": "entfernt",
+    "type": "word",
+    "start": 15.8,
+    "end": 16.24
+  },
+  {
+    "text": "liegt",
+    "type": "word",
+    "start": 16.32,
+    "end": 16.56
+  },
+  {
+    "text": "der",
+    "type": "word",
+    "start": 16.64,
+    "end": 16.72
+  },
+  {
+    "text": "Bumerangnebel.",
+    "type": "word",
+    "start": 16.8,
+    "end": 17.76
+  },
+  {
+    "text": "Unscharfe",
+    "type": "word",
+    "start": 18.16,
+    "end": 18.64
+  },
+  {
+    "text": "Bilder",
+    "type": "word",
+    "start": 18.72,
+    "end": 19.12
+  },
+  {
+    "text": "zeigten",
+    "type": "word",
+    "start": 19.2,
+    "end": 19.6
+  },
+  {
+    "text": "einst",
+    "type": "word",
+    "start": 19.68,
+    "end": 20
+  },
+  {
+    "text": "einen",
+    "type": "word",
+    "start": 20.08,
+    "end": 20.24
+  },
+  {
+    "text": "Bumerang.",
+    "type": "word",
+    "start": 20.32,
+    "end": 20.96
+  },
+  {
+    "text": "Heute",
+    "type": "word",
+    "start": 21.2,
+    "end": 21.6
+  },
+  {
+    "text": "eher",
+    "type": "word",
+    "start": 21.76,
+    "end": 22
+  },
+  {
+    "text": "ein",
+    "type": "word",
+    "start": 22.08,
+    "end": 22.24
+  },
+  {
+    "text": "Gespenst",
+    "type": "word",
+    "start": 22.32,
+    "end": 22.88
+  },
+  {
+    "text": "aus",
+    "type": "word",
+    "start": 23,
+    "end": 23.12
+  },
+  {
+    "text": "Gas.",
+    "type": "word",
+    "start": 23.2,
+    "end": 23.68
+  },
+  {
+    "text": "Dort",
+    "type": "word",
+    "start": 24,
+    "end": 24.32
+  },
+  {
+    "text": "misst",
+    "type": "word",
+    "start": 24.4,
+    "end": 24.56
+  },
+  {
+    "text": "man",
+    "type": "word",
+    "start": 24.64,
+    "end": 24.72
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 24.76,
+    "end": 25.04
+  },
+  {
+    "text": "minus",
+    "type": "word",
+    "start": 25.12,
+    "end": 25.44
+  },
+  {
+    "text": "zweihundertzweiundsiebzig",
+    "type": "word",
+    "start": 25.6,
+    "end": 26.88
+  },
+  {
+    "text": "Grad.",
+    "type": "word",
+    "start": 27.04,
+    "end": 27.68
+  },
+  {
+    "text": "Nur",
+    "type": "word",
+    "start": 27.76,
+    "end": 27.92
+  },
+  {
+    "text": "einen",
+    "type": "word",
+    "start": 28,
+    "end": 28.24
+  },
+  {
+    "text": "Hauch",
+    "type": "word",
+    "start": 28.32,
+    "end": 28.64
+  },
+  {
+    "text": "über",
+    "type": "word",
+    "start": 28.72,
+    "end": 28.88
+  },
+  {
+    "text": "dem",
+    "type": "word",
+    "start": 28.96,
+    "end": 29.04
+  },
+  {
+    "text": "absoluten",
+    "type": "word",
+    "start": 29.12,
+    "end": 29.76
+  },
+  {
+    "text": "Nullpunkt.",
+    "type": "word",
+    "start": 29.84,
+    "end": 30.64
+  },
+  {
+    "text": "In",
+    "type": "word",
+    "start": 30.88,
+    "end": 30.96
+  },
+  {
+    "text": "seiner",
+    "type": "word",
+    "start": 31,
+    "end": 31.2
+  },
+  {
+    "text": "Mitte",
+    "type": "word",
+    "start": 31.28,
+    "end": 31.6
+  },
+  {
+    "text": "stirbt",
+    "type": "word",
+    "start": 31.68,
+    "end": 32.08
+  },
+  {
+    "text": "ein",
+    "type": "word",
+    "start": 32.16,
+    "end": 32.24
+  },
+  {
+    "text": "alter",
+    "type": "word",
+    "start": 32.32,
+    "end": 32.64
+  },
+  {
+    "text": "Riesenstern.",
+    "type": "word",
+    "start": 32.72,
+    "end": 33.68
+  },
+  {
+    "text": "Er",
+    "type": "word",
+    "start": 33.84,
+    "end": 34
+  },
+  {
+    "text": "bläst",
+    "type": "word",
+    "start": 34.08,
+    "end": 34.4
+  },
+  {
+    "text": "seine",
+    "type": "word",
+    "start": 34.44,
+    "end": 34.64
+  },
+  {
+    "text": "Gashülle",
+    "type": "word",
+    "start": 34.72,
+    "end": 35.28
+  },
+  {
+    "text": "ins",
+    "type": "word",
+    "start": 35.4,
+    "end": 35.52
+  },
+  {
+    "text": "All.",
+    "type": "word",
+    "start": 35.6,
+    "end": 35.92
+  },
+  {
+    "text": "Mit",
+    "type": "word",
+    "start": 36.16,
+    "end": 36.32
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 36.4,
+    "end": 36.56
+  },
+  {
+    "text": "hundertsechzig",
+    "type": "word",
+    "start": 36.64,
+    "end": 37.36
+  },
+  {
+    "text": "Kilometern",
+    "type": "word",
+    "start": 37.52,
+    "end": 38
+  },
+  {
+    "text": "pro",
+    "type": "word",
+    "start": 38.08,
+    "end": 38.24
+  },
+  {
+    "text": "Sekunde.",
+    "type": "word",
+    "start": 38.32,
+    "end": 38.88
+  },
+  {
+    "text": "Damit",
+    "type": "word",
+    "start": 39.2,
+    "end": 39.44
+  },
+  {
+    "text": "wärst",
+    "type": "word",
+    "start": 39.52,
+    "end": 39.72
+  },
+  {
+    "text": "du",
+    "type": "word",
+    "start": 39.76,
+    "end": 39.84
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 39.96,
+    "end": 40.08
+  },
+  {
+    "text": "vier",
+    "type": "word",
+    "start": 40.16,
+    "end": 40.24
+  },
+  {
+    "text": "Sekunden",
+    "type": "word",
+    "start": 40.32,
+    "end": 40.88
+  },
+  {
+    "text": "von",
+    "type": "word",
+    "start": 40.96,
+    "end": 41.12
+  },
+  {
+    "text": "Zürich",
+    "type": "word",
+    "start": 41.28,
+    "end": 41.68
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 41.72,
+    "end": 41.76
+  },
+  {
+    "text": "Berlin!",
+    "type": "word",
+    "start": 41.84,
+    "end": 42.52
+  },
+  {
+    "text": "Und",
+    "type": "word",
+    "start": 42.72,
+    "end": 42.88
+  },
+  {
+    "text": "genau",
+    "type": "word",
+    "start": 43,
+    "end": 43.28
+  },
+  {
+    "text": "das",
+    "type": "word",
+    "start": 43.44,
+    "end": 43.68
+  },
+  {
+    "text": "macht",
+    "type": "word",
+    "start": 43.76,
+    "end": 44
+  },
+  {
+    "text": "ihn",
+    "type": "word",
+    "start": 44.08,
+    "end": 44.16
+  },
+  {
+    "text": "so",
+    "type": "word",
+    "start": 44.24,
+    "end": 44.32
+  },
+  {
+    "text": "kalt.",
+    "type": "word",
+    "start": 44.4,
+    "end": 44.8
+  },
+  {
+    "text": "Gas,",
+    "type": "word",
+    "start": 45.2,
+    "end": 45.56
+  },
+  {
+    "text": "das",
+    "type": "word",
+    "start": 45.6,
+    "end": 45.68
+  },
+  {
+    "text": "sich",
+    "type": "word",
+    "start": 45.72,
+    "end": 45.92
+  },
+  {
+    "text": "ausdehnt,",
+    "type": "word",
+    "start": 46,
+    "end": 46.72
+  },
+  {
+    "text": "kühlt",
+    "type": "word",
+    "start": 46.76,
+    "end": 47.04
+  },
+  {
+    "text": "ab.",
+    "type": "word",
+    "start": 47.12,
+    "end": 47.36
+  },
+  {
+    "text": "So",
+    "type": "word",
+    "start": 47.68,
+    "end": 47.84
+  },
+  {
+    "text": "funktioniert",
+    "type": "word",
+    "start": 47.92,
+    "end": 48.4
+  },
+  {
+    "text": "auch",
+    "type": "word",
+    "start": 48.44,
+    "end": 48.56
+  },
+  {
+    "text": "dein",
+    "type": "word",
+    "start": 48.6,
+    "end": 48.72
+  },
+  {
+    "text": "Kühlschrank.",
+    "type": "word",
+    "start": 48.8,
+    "end": 49.36
+  },
+  {
+    "text": "Ist",
+    "type": "word",
+    "start": 49.76,
+    "end": 50
+  },
+  {
+    "text": "er",
+    "type": "word",
+    "start": 50.08,
+    "end": 50.24
+  },
+  {
+    "text": "der",
+    "type": "word",
+    "start": 50.32,
+    "end": 50.4
+  },
+  {
+    "text": "kälteste",
+    "type": "word",
+    "start": 50.56,
+    "end": 51.04
+  },
+  {
+    "text": "Ort",
+    "type": "word",
+    "start": 51.12,
+    "end": 51.28
+  },
+  {
+    "text": "überhaupt?",
+    "type": "word",
+    "start": 51.4,
+    "end": 52.12
+  },
+  {
+    "text": "Nicht",
+    "type": "word",
+    "start": 52.32,
+    "end": 52.56
+  },
+  {
+    "text": "ganz!",
+    "type": "word",
+    "start": 52.6,
+    "end": 53.16
+  },
+  {
+    "text": "In",
+    "type": "word",
+    "start": 53.36,
+    "end": 53.44
+  },
+  {
+    "text": "einem",
+    "type": "word",
+    "start": 53.52,
+    "end": 53.68
+  },
+  {
+    "text": "Fallturm",
+    "type": "word",
+    "start": 53.84,
+    "end": 54.32
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 54.4,
+    "end": 54.48
+  },
+  {
+    "text": "Bremen",
+    "type": "word",
+    "start": 54.56,
+    "end": 55.04
+  },
+  {
+    "text": "kühlten",
+    "type": "word",
+    "start": 55.12,
+    "end": 55.52
+  },
+  {
+    "text": "Forscher",
+    "type": "word",
+    "start": 55.6,
+    "end": 56
+  },
+  {
+    "text": "Atome",
+    "type": "word",
+    "start": 56.08,
+    "end": 56.48
+  },
+  {
+    "text": "noch",
+    "type": "word",
+    "start": 56.56,
+    "end": 56.8
+  },
+  {
+    "text": "viel",
+    "type": "word",
+    "start": 56.88,
+    "end": 57.12
+  },
+  {
+    "text": "tiefer.",
+    "type": "word",
+    "start": 57.2,
+    "end": 57.84
+  },
+  {
+    "text": "Bis",
+    "type": "word",
+    "start": 58,
+    "end": 58.16
+  },
+  {
+    "text": "auf",
+    "type": "word",
+    "start": 58.32,
+    "end": 58.48
+  },
+  {
+    "text": "achtunddreißig",
+    "type": "word",
+    "start": 58.64,
+    "end": 59.36
+  },
+  {
+    "text": "Billionstel",
+    "type": "word",
+    "start": 59.44,
+    "end": 60.16
+  },
+  {
+    "text": "Grad",
+    "type": "word",
+    "start": 60.24,
+    "end": 60.56
+  },
+  {
+    "text": "über",
+    "type": "word",
+    "start": 60.64,
+    "end": 60.72
+  },
+  {
+    "text": "dem",
+    "type": "word",
+    "start": 60.8,
+    "end": 60.88
+  },
+  {
+    "text": "Nullpunkt.",
+    "type": "word",
+    "start": 60.96,
+    "end": 61.8
+  },
+  {
+    "text": "Nebel",
+    "type": "word",
+    "start": 62.08,
+    "end": 62.48
+  },
+  {
+    "text": "oder",
+    "type": "word",
+    "start": 62.64,
+    "end": 62.8
+  },
+  {
+    "text": "Fallturm:",
+    "type": "word",
+    "start": 62.96,
+    "end": 63.92
+  },
+  {
+    "text": "Wo",
+    "type": "word",
+    "start": 64,
+    "end": 64.08
+  },
+  {
+    "text": "hältst",
+    "type": "word",
+    "start": 64.16,
+    "end": 64.4
+  },
+  {
+    "text": "du",
+    "type": "word",
+    "start": 64.44,
+    "end": 64.48
+  },
+  {
+    "text": "es",
+    "type": "word",
+    "start": 64.56,
+    "end": 64.64
+  },
+  {
+    "text": "länger",
+    "type": "word",
+    "start": 64.72,
+    "end": 64.96
+  },
+  {
+    "text": "aus?",
+    "type": "word",
+    "start": 65.12,
+    "end": 65.6
+  }
+]
