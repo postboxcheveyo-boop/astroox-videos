@@ -90,3 +90,9 @@ Nächstes Mal besser:
 - 151 Helmut-Wörter ergaben 75 s (543 Credits); Scribe-Wortzeiten trafen alle 151 Wörter. In vid_*.py Wortmarken immer als angezeigte Ziffern schreiben («272», «5», «4»), nicht als gesprochene Zahlwörter, sonst StopIteration.
 - Untertitel mit 3 Zeilen reichen bis etwa y 1180: Pillen und Beschriftungen höchstens bis y 1100 setzen.
 - Prüfer-Tipp: Bei Laborrekorden den Ort konkret nennen (Fallturm Bremen statt «Labor»), das gibt ein Bild und ist genauer.
+
+## Fabrik, langes Video 2: jupiter-fall (18.12.2026)
+- 1'111 Wörter ergaben 8:59 (Helmut 7:05 Sprechzeit, 3'545 Credits). Scribe-Wortzeiten (Sprach-Knoten als connect_from, 0 Credits) trafen alle Wörter; Oxi-Zeilen mit hoher Whisper-Fehlerquote vorher mit Scribe gegenhören, statt neu aufzunehmen (alle richtig).
+- Eine Tiefenleiste links (Station + Kapsel) zieht sich durchs ganze Video und gibt der Reise eine Ordnung; Jupiter-Textur in jupiter-fall/kit.py (_jup_tex) ist wiederverwendbar.
+- Render nie zweimal starten: `A && nohup B &` schickt die ganze Kette in den Hintergrund. Liefen zwei render_long.py gleichzeitig, waren alle Teile ohne Videospur («Output file does not contain any stream»). Erst prüfen: `ps aux | grep render_long`.
+- Zum ersten Mal Musik aus der ElevenLabs-Bibliothek in einem langen Video (SL.music_plan, eine Stimmung pro Kapitel) statt Synth-Musik.

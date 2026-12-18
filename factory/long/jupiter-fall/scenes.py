@@ -194,7 +194,7 @@ def sc_feuer(S, tl):
     elif S.lt < t4:
         k = S.k(t3, .4); u = eio((S.lt - t3 - .3) / 2.0); probe(cv, 620, 520 + 40 * math.sin(S.t * 20) * (1 - u), 1.1, chute=0, heat=.5 * (1 - u))
         for j in range(4): cv.arrow(620, 260 - j * 0, 620, 380, CREAM, 10, 30, .0)
-        box(cv, 1250, 480, "ABBREMSUNG", f"{228 * u:.0f}-FACHES GEWICHT", a=k, w=640, size=56)
+        box(cv, 1250, 480, "ABBREMSUNG", f"{228 * u:.0f}-FACHES GEWICHT", a=k, w=700, size=46)
     else:
         k = S.k(t4, .4); tb = S.w(4, "Darum") - .3
         if S.lt < tb:
