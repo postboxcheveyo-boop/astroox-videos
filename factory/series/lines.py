@@ -911,3 +911,29 @@ VIDEOS["mikrowellen-signal"] = [
     ("echt", "wie die Sonne in drei Tagen.", "wie die Sonne in 3 Tagen."),
     ("end", "Reißt du die Mikrowelle auch zu früh auf? Schreib es!", "Reisst du die Mikrowelle auch zu früh auf? Schreib es!"),
 ]
+
+# ---- Fabrik-Short 5: Der Strafzettel für die NASA (18.12.2026)
+VIDEOS["skylab-strafzettel"] = [
+    ("hook", "Eine Raumstation stürzt auf Australien. Und die Nasa kriegt einen Strafzettel!", "Eine Raumstation stürzt auf Australien. Und die NASA kriegt einen Strafzettel!"),
+    ("hook", "Bezahlt hat ihn dreißig Jahre später ein ganz anderer.", "Bezahlt hat ihn 30 Jahre später ein ganz anderer."),
+    ("station", "Skailäb. Die erste Raumstation der USA, gestartet neunzehnhundertdreiundsiebzig.", "Skylab. Die erste Raumstation der USA, gestartet 1973."),
+    ("station", "Siebenundsiebzig Tonnen schwer. So viel wie rund fünfzig Autos.", "77 Tonnen schwer. So viel wie rund 50 Autos."),
+    ("sinkt", "Doch die Sonne bläht die Lufthülle der Erde auf.", "Doch die Sonne bläht die Lufthülle der Erde auf."),
+    ("sinkt", "Skailäb wird gebremst und sinkt.", "Skylab wird gebremst und sinkt."),
+    ("chance", "Niemand weiß genau, wo sie runterkommt.", "Niemand weiss genau, wo sie runterkommt."),
+    ("chance", "Die Nasa rechnet: Die Chance, dass ein Mensch getroffen wird: eins zu hundertzweiundfünfzig.", "Die NASA rechnet: Die Chance, dass ein Mensch getroffen wird: 1 zu 152."),
+    ("chance", "Schnell! Ich hol meinen Helm!", "Schnell! Ich hol meinen Helm!", "oxi"),
+    ("absturz", "Elfter Juli neunzehnhundertneunundsiebzig. Skailäb zerbricht in der Luft.", "11. Juli 1979. Skylab zerbricht in der Luft."),
+    ("absturz", "Glühende Trümmer regnen über Westaustralien.", "Glühende Trümmer regnen über Westaustralien."),
+    ("absturz", "Zum Glück wird niemand verletzt.", "Zum Glück wird niemand verletzt."),
+    ("busse", "Doch die Kleinstadt Esperens sieht das anders: Das ist Abfall!", "Doch die Kleinstadt Esperance sieht das anders: Das ist Abfall!"),
+    ("busse", "Die Nasa bekommt eine Buße: vierhundert Dollar. Wegen Littering!", "Die NASA bekommt eine Busse: 400 Dollar. Wegen Littering!"),
+    ("busse", "Eine Buße für eine Raumstation?!", "Eine Busse für eine Raumstation?!", "oxi"),
+    ("teen", "Ein Siebzehnjähriger aus Esperens fliegt mit Trümmern nach San Francisco.", "Ein 17-Jähriger aus Esperance fliegt mit Trümmern nach San Francisco."),
+    ("teen", "Eine Zeitung zahlt ihm dafür zehntausend Dollar!", "Eine Zeitung zahlt ihm dafür 10'000 Dollar!"),
+    ("zahlt", "Und der Strafzettel? Die Nasa zahlt nie.", "Und der Strafzettel? Die NASA zahlt nie."),
+    ("zahlt", "Zweitausendneun sammelt ein Radiomoderator aus Kalifornien bei seinen Hörern Geld.", "2009 sammelt ein Radiomoderator aus Kalifornien bei seinen Hörern Geld."),
+    ("zahlt", "Er schickt die vierhundert Dollar nach Esperens. Fall erledigt!", "Er schickt die 400 Dollar nach Esperance. Fall erledigt!"),
+    ("zahlt", "Der beste Radiomoderator der Welt!", "Der beste Radiomoderator der Welt!", "oxi"),
+    ("end", "Hätte die Nasa die Buße zahlen müssen?", "Hätte die NASA die Busse zahlen müssen?"),
+]
