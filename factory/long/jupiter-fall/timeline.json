@@ -1,0 +1,13299 @@
+{
+ "segs": [
+  {
+   "scene": "hook",
+   "start": 0.0,
+   "lines": [
+    {
+     "idx": 0,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/0.wav",
+     "shown": "Jupiter hat keine Oberfläche. Nirgends.",
+     "t0": 1.2,
+     "t1": 4.248185941043084,
+     "dur": 3.048185941043084,
+     "words": [
+      [
+       "Jupiter",
+       0.02,
+       0.516
+      ],
+      [
+       "hat",
+       0.516,
+       0.728
+      ],
+      [
+       "keine",
+       0.728,
+       1.082
+      ],
+      [
+       "Oberfläche.",
+       1.082,
+       1.79
+      ],
+      [
+       "Nirgends.",
+       2.17,
+       2.8
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 1,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/1.wav",
+     "shown": "Kein Fels, kein Strand, keine Stelle zum Stehen. Und trotzdem springst du jetzt hinein.",
+     "t0": 5.748185941043084,
+     "t1": 11.33702947845805,
+     "dur": 5.588843537414966,
+     "words": [
+      [
+       "Kein",
+       0.06,
+       0.44
+      ],
+      [
+       "Fels,",
+       0.44,
+       0.82
+      ],
+      [
+       "kein",
+       0.94,
+       1.256
+      ],
+      [
+       "Strand,",
+       1.256,
+       1.73
+      ],
+      [
+       "keine",
+       1.86,
+       2.14
+      ],
+      [
+       "Stelle",
+       2.14,
+       2.476
+      ],
+      [
+       "zum",
+       2.476,
+       2.644
+      ],
+      [
+       "Stehen.",
+       2.644,
+       2.98
+      ],
+      [
+       "Und",
+       3.36,
+       3.533
+      ],
+      [
+       "trotzdem",
+       3.533,
+       3.996
+      ],
+      [
+       "springst",
+       3.996,
+       4.458
+      ],
+      [
+       "du",
+       4.458,
+       4.574
+      ],
+      [
+       "jetzt",
+       4.574,
+       4.863
+      ],
+      [
+       "hinein.",
+       4.863,
+       5.21
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 2,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/2.wav",
+     "shown": "Irgendwo tief drin muss doch ein Boden sein. Oder?",
+     "t0": 11.83702947845805,
+     "t1": 15.206938775510203,
+     "dur": 3.3699092970521543,
+     "words": [
+      [
+       "Irgendwo",
+       0.09,
+       0.568
+      ],
+      [
+       "tief",
+       0.568,
+       0.807
+      ],
+      [
+       "drin",
+       0.807,
+       1.046
+      ],
+      [
+       "muss",
+       1.046,
+       1.284
+      ],
+      [
+       "doch",
+       1.284,
+       1.523
+      ],
+      [
+       "ein",
+       1.523,
+       1.703
+      ],
+      [
+       "Boden",
+       1.703,
+       2.001
+      ],
+      [
+       "sein.",
+       2.001,
+       2.24
+      ],
+      [
+       "Oder?",
+       2.71,
+       3.0
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 3,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/3.wav",
+     "shown": "Moment mal! Ich hab keinen Fallschirm!",
+     "t0": 16.506938775510203,
+     "t1": 19.806938775510204,
+     "dur": 3.3,
+     "words": [
+      [
+       "Moment",
+       0.03,
+       0.703
+      ],
+      [
+       "mal!",
+       0.703,
+       1.04
+      ],
+      [
+       "Ich",
+       1.35,
+       1.561
+      ],
+      [
+       "hab",
+       1.561,
+       1.773
+      ],
+      [
+       "keinen",
+       1.773,
+       2.195
+      ],
+      [
+       "Fallschirm!",
+       2.195,
+       2.9
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 0,
+   "end": 20.306938775510204
+  },
+  {
+   "scene": "teaser",
+   "start": 20.306938775510204,
+   "lines": [
+    {
+     "idx": 4,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/4.wav",
+     "shown": "Du stürzt durch Wolken aus Eis, durch Blitze, durch ein Meer, das zu Metall wird.",
+     "t0": 20.656938775510206,
+     "t1": 25.71888888888889,
+     "dur": 5.061950113378685,
+     "words": [
+      [
+       "Du",
+       0.14,
+       0.287
+      ],
+      [
+       "stürzt",
+       0.287,
+       0.729
+      ],
+      [
+       "durch",
+       0.729,
+       1.097
+      ],
+      [
+       "Wolken",
+       1.097,
+       1.538
+      ],
+      [
+       "aus",
+       1.538,
+       1.759
+      ],
+      [
+       "Eis,",
+       1.759,
+       1.98
+      ],
+      [
+       "durch",
+       2.16,
+       2.46
+      ],
+      [
+       "Blitze,",
+       2.46,
+       2.82
+      ],
+      [
+       "durch",
+       2.93,
+       3.638
+      ],
+      [
+       "ein",
+       3.638,
+       4.063
+      ],
+      [
+       "Meer,",
+       4.063,
+       4.63
+      ],
+      [
+       "das",
+       4.69,
+       4.7
+      ],
+      [
+       "zu",
+       4.7,
+       4.707
+      ],
+      [
+       "Metall",
+       4.707,
+       4.727
+      ],
+      [
+       "wird.",
+       4.727,
+       4.74
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 5,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/5.wav",
+     "shown": "Eine echte Raumsonde hat diesen Sturz gewagt. Nach 58 Minuten war sie verstummt.",
+     "t0": 26.21888888888889,
+     "t1": 31.92263038548753,
+     "dur": 5.7037414965986395,
+     "words": [
+      [
+       "Eine",
+       0.05,
+       0.307
+      ],
+      [
+       "echte",
+       0.307,
+       0.628
+      ],
+      [
+       "Raumsonde",
+       0.628,
+       1.206
+      ],
+      [
+       "hat",
+       1.206,
+       1.398
+      ],
+      [
+       "diesen",
+       1.398,
+       1.784
+      ],
+      [
+       "Sturz",
+       1.784,
+       2.105
+      ],
+      [
+       "gewagt.",
+       2.105,
+       2.49
+      ],
+      [
+       "Nach",
+       2.87,
+       3.114
+      ],
+      [
+       "58",
+       3.114,
+       3.968
+      ],
+      [
+       "Minuten",
+       3.968,
+       4.395
+      ],
+      [
+       "war",
+       4.395,
+       4.578
+      ],
+      [
+       "sie",
+       4.578,
+       4.761
+      ],
+      [
+       "verstummt.",
+       4.761,
+       5.31
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 6,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/6.wav",
+     "shown": "Und ganz am Ende wartet eine Frage: Kommst du jemals unten an?",
+     "t0": 32.42263038548753,
+     "t1": 36.69068027210884,
+     "dur": 4.2680498866213155,
+     "words": [
+      [
+       "Und",
+       0.09,
+       0.29
+      ],
+      [
+       "ganz",
+       0.29,
+       0.558
+      ],
+      [
+       "am",
+       0.558,
+       0.691
+      ],
+      [
+       "Ende",
+       0.691,
+       0.958
+      ],
+      [
+       "wartet",
+       0.958,
+       1.359
+      ],
+      [
+       "eine",
+       1.359,
+       1.626
+      ],
+      [
+       "Frage:",
+       1.626,
+       1.96
+      ],
+      [
+       "Kommst",
+       2.41,
+       2.853
+      ],
+      [
+       "du",
+       2.853,
+       3.0
+      ],
+      [
+       "jemals",
+       3.0,
+       3.443
+      ],
+      [
+       "unten",
+       3.443,
+       3.812
+      ],
+      [
+       "an?",
+       3.812,
+       3.96
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 7,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/7.wav",
+     "shown": "Die Antwort hat sogar Forscher überrascht.",
+     "t0": 37.19068027210884,
+     "t1": 39.4549433106576,
+     "dur": 2.2642630385487528,
+     "words": [
+      [
+       "Die",
+       0.15,
+       0.308
+      ],
+      [
+       "Antwort",
+       0.308,
+       0.678
+      ],
+      [
+       "hat",
+       0.678,
+       0.836
+      ],
+      [
+       "sogar",
+       0.836,
+       1.1
+      ],
+      [
+       "Forscher",
+       1.1,
+       1.522
+      ],
+      [
+       "überrascht.",
+       1.522,
+       2.05
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 8,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/8.wav",
+     "shown": "Wir finden es heraus. Schicht für Schicht. Spring!",
+     "t0": 39.9549433106576,
+     "t1": 43.83473922902495,
+     "dur": 3.8797959183673467,
+     "words": [
+      [
+       "Wir",
+       0.11,
+       0.313
+      ],
+      [
+       "finden",
+       0.313,
+       0.719
+      ],
+      [
+       "es",
+       0.719,
+       0.854
+      ],
+      [
+       "heraus.",
+       0.854,
+       1.26
+      ],
+      [
+       "Schicht",
+       1.57,
+       2.06
+      ],
+      [
+       "für",
+       2.06,
+       2.27
+      ],
+      [
+       "Schicht.",
+       2.27,
+       2.76
+      ],
+      [
+       "Spring!",
+       3.17,
+       3.63
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 0,
+   "end": 45.43473922902495
+  },
+  {
+   "scene": "__title",
+   "start": 45.43473922902495,
+   "end": 50.03473922902495,
+   "lines": []
+  },
+  {
+   "scene": "__card",
+   "start": 50.03473922902495,
+   "end": 53.63473922902495,
+   "lines": [],
+   "chapter": 1,
+   "title": "Der Aufprall"
+  },
+  {
+   "scene": "eintritt",
+   "start": 53.63473922902495,
+   "lines": [
+    {
+     "idx": 9,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/9.wav",
+     "shown": "Stell dir vor, du fällst aus weiter Ferne auf Jupiter zu. Er zieht dich immer schneller an.",
+     "t0": 53.98473922902495,
+     "t1": 59.18623582766441,
+     "dur": 5.201496598639456,
+     "words": [
+      [
+       "Stell",
+       0.08,
+       0.406
+      ],
+      [
+       "dir",
+       0.406,
+       0.602
+      ],
+      [
+       "vor,",
+       0.602,
+       0.798
+      ],
+      [
+       "du",
+       0.798,
+       0.929
+      ],
+      [
+       "fällst",
+       0.929,
+       1.32
+      ],
+      [
+       "aus",
+       1.32,
+       1.516
+      ],
+      [
+       "weiter",
+       1.516,
+       1.908
+      ],
+      [
+       "Ferne",
+       1.908,
+       2.234
+      ],
+      [
+       "auf",
+       2.234,
+       2.43
+      ],
+      [
+       "Jupiter",
+       2.43,
+       2.887
+      ],
+      [
+       "zu.",
+       2.887,
+       3.017
+      ],
+      [
+       "Er",
+       3.017,
+       3.148
+      ],
+      [
+       "zieht",
+       3.148,
+       3.474
+      ],
+      [
+       "dich",
+       3.474,
+       3.736
+      ],
+      [
+       "immer",
+       3.736,
+       4.062
+      ],
+      [
+       "schneller",
+       4.062,
+       4.649
+      ],
+      [
+       "an.",
+       4.649,
+       4.78
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 10,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/10.wav",
+     "shown": "Wenn du auf seine Luft triffst, bist du fast 60 Kilometer schnell. Pro Sekunde!",
+     "t0": 59.68623582766441,
+     "t1": 64.431768707483,
+     "dur": 4.745532879818594,
+     "words": [
+      [
+       "Wenn",
+       0.0,
+       0.299
+      ],
+      [
+       "du",
+       0.299,
+       0.449
+      ],
+      [
+       "auf",
+       0.449,
+       0.673
+      ],
+      [
+       "seine",
+       0.673,
+       1.047
+      ],
+      [
+       "Luft",
+       1.047,
+       1.346
+      ],
+      [
+       "triffst,",
+       1.346,
+       1.87
+      ],
+      [
+       "bist",
+       1.94,
+       2.106
+      ],
+      [
+       "du",
+       2.106,
+       2.189
+      ],
+      [
+       "fast",
+       2.189,
+       2.355
+      ],
+      [
+       "60",
+       2.355,
+       2.646
+      ],
+      [
+       "Kilometer",
+       2.646,
+       3.019
+      ],
+      [
+       "schnell.",
+       3.019,
+       3.31
+      ],
+      [
+       "Pro",
+       3.6,
+       3.876
+      ],
+      [
+       "Sekunde!",
+       3.876,
+       4.52
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 11,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/11.wav",
+     "shown": "Damit wärst du in knapp 4 Sekunden von Zürich in Genf.",
+     "t0": 65.53176870748301,
+     "t1": 68.9218367346939,
+     "dur": 3.3900680272108845,
+     "words": [
+      [
+       "Damit",
+       0.12,
+       0.437
+      ],
+      [
+       "wärst",
+       0.437,
+       0.755
+      ],
+      [
+       "du",
+       0.755,
+       0.882
+      ],
+      [
+       "in",
+       0.882,
+       1.009
+      ],
+      [
+       "knapp",
+       1.009,
+       1.326
+      ],
+      [
+       "4",
+       1.326,
+       1.58
+      ],
+      [
+       "Sekunden",
+       1.58,
+       2.088
+      ],
+      [
+       "von",
+       2.088,
+       2.278
+      ],
+      [
+       "Zürich",
+       2.278,
+       2.659
+      ],
+      [
+       "in",
+       2.659,
+       2.786
+      ],
+      [
+       "Genf.",
+       2.786,
+       3.04
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 12,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/12.wav",
+     "shown": "Verfehlen kannst du ihn nicht. Jupiter ist so gross, dass über 1000 Erden hineinpassen würden.",
+     "t0": 69.4218367346939,
+     "t1": 75.00795918367349,
+     "dur": 5.586122448979592,
+     "words": [
+      [
+       "Verfehlen",
+       0.02,
+       0.546
+      ],
+      [
+       "kannst",
+       0.546,
+       0.896
+      ],
+      [
+       "du",
+       0.896,
+       1.013
+      ],
+      [
+       "ihn",
+       1.013,
+       1.188
+      ],
+      [
+       "nicht.",
+       1.188,
+       1.48
+      ],
+      [
+       "Jupiter",
+       1.78,
+       2.344
+      ],
+      [
+       "ist",
+       2.344,
+       2.586
+      ],
+      [
+       "so",
+       2.586,
+       2.747
+      ],
+      [
+       "gross,",
+       2.747,
+       3.15
+      ],
+      [
+       "dass",
+       3.22,
+       3.406
+      ],
+      [
+       "über",
+       3.406,
+       3.593
+      ],
+      [
+       "1000",
+       3.593,
+       4.059
+      ],
+      [
+       "Erden",
+       4.059,
+       4.291
+      ],
+      [
+       "hineinpassen",
+       4.291,
+       4.85
+      ],
+      [
+       "würden.",
+       4.85,
+       5.13
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 1,
+   "end": 75.50795918367349
+  },
+  {
+   "scene": "feuer",
+   "start": 75.50795918367349,
+   "lines": [
+    {
+     "idx": 13,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/13.wav",
+     "shown": "Die Luft vor dir wird zusammengepresst und glüht. Du wirst zu einer riesigen Sternschnuppe.",
+     "t0": 75.85795918367349,
+     "t1": 81.105306122449,
+     "dur": 5.24734693877551,
+     "words": [
+      [
+       "Die",
+       0.01,
+       0.194
+      ],
+      [
+       "Luft",
+       0.194,
+       0.44
+      ],
+      [
+       "vor",
+       0.44,
+       0.625
+      ],
+      [
+       "dir",
+       0.625,
+       0.809
+      ],
+      [
+       "wird",
+       0.809,
+       1.055
+      ],
+      [
+       "zusammengepresst",
+       1.055,
+       2.038
+      ],
+      [
+       "und",
+       2.038,
+       2.223
+      ],
+      [
+       "glüht.",
+       2.223,
+       2.53
+      ],
+      [
+       "Du",
+       2.88,
+       2.993
+      ],
+      [
+       "wirst",
+       2.993,
+       3.274
+      ],
+      [
+       "zu",
+       3.274,
+       3.387
+      ],
+      [
+       "einer",
+       3.387,
+       3.668
+      ],
+      [
+       "riesigen",
+       3.668,
+       4.118
+      ],
+      [
+       "Sternschnuppe.",
+       4.118,
+       4.85
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 14,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/14.wav",
+     "shown": "Eine echte Sonde hat genau das erlebt: Galileo. Sie traf mit rund 47 Kilometern pro Sekunde auf. Wir treffen sie gleich wieder.",
+     "t0": 81.605306122449,
+     "t1": 89.71081632653062,
+     "dur": 8.105510204081632,
+     "words": [
+      [
+       "Eine",
+       0.06,
+       0.339
+      ],
+      [
+       "echte",
+       0.339,
+       0.687
+      ],
+      [
+       "Sonde",
+       0.687,
+       1.035
+      ],
+      [
+       "hat",
+       1.035,
+       1.245
+      ],
+      [
+       "genau",
+       1.245,
+       1.593
+      ],
+      [
+       "das",
+       1.593,
+       1.802
+      ],
+      [
+       "erlebt:",
+       1.802,
+       2.22
+      ],
+      [
+       "Galileo.",
+       2.53,
+       3.08
+      ],
+      [
+       "Sie",
+       3.53,
+       3.701
+      ],
+      [
+       "traf",
+       3.701,
+       3.929
+      ],
+      [
+       "mit",
+       3.929,
+       4.1
+      ],
+      [
+       "rund",
+       4.1,
+       4.328
+      ],
+      [
+       "47",
+       4.328,
+       5.239
+      ],
+      [
+       "Kilometern",
+       5.239,
+       5.809
+      ],
+      [
+       "pro",
+       5.809,
+       5.98
+      ],
+      [
+       "Sekunde",
+       5.98,
+       6.379
+      ],
+      [
+       "auf.",
+       6.379,
+       6.55
+      ],
+      [
+       "Wir",
+       6.86,
+       6.984
+      ],
+      [
+       "treffen",
+       6.984,
+       7.272
+      ],
+      [
+       "sie",
+       7.272,
+       7.396
+      ],
+      [
+       "gleich",
+       7.396,
+       7.643
+      ],
+      [
+       "wieder.",
+       7.643,
+       7.89
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 15,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/15.wav",
+     "shown": "Vor ihrem Hitzeschild glühte es mit 16'000 Grad. Fast 3-mal so heiss wie die Oberfläche der Sonne.",
+     "t0": 90.21081632653062,
+     "t1": 96.38725623582766,
+     "dur": 6.176439909297052,
+     "words": [
+      [
+       "Vor",
+       0.04,
+       0.241
+      ],
+      [
+       "ihrem",
+       0.241,
+       0.577
+      ],
+      [
+       "Hitzeschild",
+       0.577,
+       1.316
+      ],
+      [
+       "glühte",
+       1.316,
+       1.719
+      ],
+      [
+       "es",
+       1.719,
+       1.853
+      ],
+      [
+       "mit",
+       1.853,
+       2.054
+      ],
+      [
+       "16'000",
+       2.054,
+       3.061
+      ],
+      [
+       "Grad.",
+       3.061,
+       3.33
+      ],
+      [
+       "Fast",
+       3.59,
+       3.813
+      ],
+      [
+       "3-mal",
+       3.813,
+       4.203
+      ],
+      [
+       "so",
+       4.203,
+       4.314
+      ],
+      [
+       "heiss",
+       4.314,
+       4.593
+      ],
+      [
+       "wie",
+       4.593,
+       4.76
+      ],
+      [
+       "die",
+       4.76,
+       4.927
+      ],
+      [
+       "Oberfläche",
+       4.927,
+       5.484
+      ],
+      [
+       "der",
+       5.484,
+       5.651
+      ],
+      [
+       "Sonne.",
+       5.651,
+       5.93
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 16,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/16.wav",
+     "shown": "Beim Abbremsen drückte es sie mit dem 228-fachen ihres Gewichts.",
+     "t0": 96.88725623582766,
+     "t1": 101.41208616780045,
+     "dur": 4.524829931972789,
+     "words": [
+      [
+       "Beim",
+       0.14,
+       0.362
+      ],
+      [
+       "Abbremsen",
+       0.362,
+       0.861
+      ],
+      [
+       "drückte",
+       0.861,
+       1.249
+      ],
+      [
+       "es",
+       1.249,
+       1.36
+      ],
+      [
+       "sie",
+       1.36,
+       1.527
+      ],
+      [
+       "mit",
+       1.527,
+       1.693
+      ],
+      [
+       "dem",
+       1.693,
+       1.859
+      ],
+      [
+       "228-fachen",
+       1.859,
+       3.579
+      ],
+      [
+       "ihres",
+       3.579,
+       3.856
+      ],
+      [
+       "Gewichts.",
+       3.856,
+       4.3
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 17,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/17.wav",
+     "shown": "Ein Mensch wäre dabei so schwer wie 3 Elefanten. Darum fällst du in einer extrem starken Kapsel. Doch wie lange hält sie? Fallschirm auf!",
+     "t0": 101.91208616780045,
+     "t1": 110.6585260770975,
+     "dur": 8.746439909297052,
+     "words": [
+      [
+       "Ein",
+       0.07,
+       0.26
+      ],
+      [
+       "Mensch",
+       0.26,
+       0.64
+      ],
+      [
+       "wäre",
+       0.64,
+       0.893
+      ],
+      [
+       "dabei",
+       0.893,
+       1.21
+      ],
+      [
+       "so",
+       1.21,
+       1.337
+      ],
+      [
+       "schwer",
+       1.337,
+       1.717
+      ],
+      [
+       "wie",
+       1.717,
+       1.907
+      ],
+      [
+       "3",
+       1.907,
+       2.16
+      ],
+      [
+       "Elefanten.",
+       2.16,
+       2.73
+      ],
+      [
+       "Darum",
+       3.16,
+       3.472
+      ],
+      [
+       "fällst",
+       3.472,
+       3.845
+      ],
+      [
+       "du",
+       3.845,
+       3.97
+      ],
+      [
+       "in",
+       3.97,
+       4.095
+      ],
+      [
+       "einer",
+       4.095,
+       4.406
+      ],
+      [
+       "extrem",
+       4.406,
+       4.78
+      ],
+      [
+       "starken",
+       4.78,
+       5.216
+      ],
+      [
+       "Kapsel.",
+       5.216,
+       5.59
+      ],
+      [
+       "Doch",
+       6.02,
+       6.247
+      ],
+      [
+       "wie",
+       6.247,
+       6.418
+      ],
+      [
+       "lange",
+       6.418,
+       6.702
+      ],
+      [
+       "hält",
+       6.702,
+       6.929
+      ],
+      [
+       "sie?",
+       6.929,
+       7.1
+      ],
+      [
+       "Fallschirm",
+       7.57,
+       8.178
+      ],
+      [
+       "auf!",
+       8.178,
+       8.36
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 18,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/18.wav",
+     "shown": "3 Elefanten? Auf mir drauf?!",
+     "t0": 111.9585260770975,
+     "t1": 115.1785260770975,
+     "dur": 3.22,
+     "words": [
+      [
+       "3",
+       0.09,
+       0.49
+      ],
+      [
+       "Elefanten?",
+       0.49,
+       1.39
+      ],
+      [
+       "Auf",
+       1.79,
+       2.123
+      ],
+      [
+       "mir",
+       2.123,
+       2.455
+      ],
+      [
+       "drauf?!",
+       2.455,
+       3.01
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 1,
+   "end": 115.7785260770975
+  },
+  {
+   "scene": "__card",
+   "start": 115.7785260770975,
+   "end": 119.37852607709749,
+   "lines": [],
+   "chapter": 2,
+   "title": "Wolken aus Eis"
+  },
+  {
+   "scene": "wolken",
+   "start": 119.37852607709749,
+   "lines": [
+    {
+     "idx": 19,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/19.wav",
+     "shown": "Unter dir liegt ein endloses Meer aus weissen und braunen Streifen.",
+     "t0": 119.72852607709748,
+     "t1": 123.7791609977324,
+     "dur": 4.050634920634921,
+     "words": [
+      [
+       "Unter",
+       0.06,
+       0.384
+      ],
+      [
+       "dir",
+       0.384,
+       0.579
+      ],
+      [
+       "liegt",
+       0.579,
+       0.903
+      ],
+      [
+       "ein",
+       0.903,
+       1.097
+      ],
+      [
+       "endloses",
+       1.097,
+       1.616
+      ],
+      [
+       "Meer",
+       1.616,
+       1.875
+      ],
+      [
+       "aus",
+       1.875,
+       2.069
+      ],
+      [
+       "weissen",
+       2.069,
+       2.523
+      ],
+      [
+       "und",
+       2.523,
+       2.718
+      ],
+      [
+       "braunen",
+       2.718,
+       3.171
+      ],
+      [
+       "Streifen.",
+       3.171,
+       3.69
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 20,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/20.wav",
+     "shown": "Die oberste Wolkenschicht ist wohl aus Ammoniakeis. Ammoniak kennst du als stechenden Geruch aus manchen Putzmitteln.",
+     "t0": 124.2791609977324,
+     "t1": 130.99777777777774,
+     "dur": 6.718616780045352,
+     "words": [
+      [
+       "Die",
+       0.03,
+       0.215
+      ],
+      [
+       "oberste",
+       0.215,
+       0.648
+      ],
+      [
+       "Wolkenschicht",
+       0.648,
+       1.452
+      ],
+      [
+       "ist",
+       1.452,
+       1.637
+      ],
+      [
+       "wohl",
+       1.637,
+       1.885
+      ],
+      [
+       "aus",
+       1.885,
+       2.07
+      ],
+      [
+       "Ammoniakeis.",
+       2.07,
+       2.75
+      ],
+      [
+       "Ammoniak",
+       3.13,
+       3.643
+      ],
+      [
+       "kennst",
+       3.643,
+       4.028
+      ],
+      [
+       "du",
+       4.028,
+       4.156
+      ],
+      [
+       "als",
+       4.156,
+       4.348
+      ],
+      [
+       "stechenden",
+       4.348,
+       4.989
+      ],
+      [
+       "Geruch",
+       4.989,
+       5.374
+      ],
+      [
+       "aus",
+       5.374,
+       5.566
+      ],
+      [
+       "manchen",
+       5.566,
+       6.015
+      ],
+      [
+       "Putzmitteln.",
+       6.015,
+       6.72
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 21,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/21.wav",
+     "shown": "Hier oben ist es eiskalt: rund -108 Grad.",
+     "t0": 131.49777777777774,
+     "t1": 135.56142857142854,
+     "dur": 4.063650793650794,
+     "words": [
+      [
+       "Hier",
+       0.0,
+       0.332
+      ],
+      [
+       "oben",
+       0.332,
+       0.664
+      ],
+      [
+       "ist",
+       0.664,
+       0.913
+      ],
+      [
+       "es",
+       0.913,
+       1.079
+      ],
+      [
+       "eiskalt:",
+       1.079,
+       1.66
+      ],
+      [
+       "rund",
+       1.92,
+       2.236
+      ],
+      [
+       "-108",
+       2.236,
+       3.344
+      ],
+      [
+       "Grad.",
+       3.344,
+       3.66
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 22,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/22.wav",
+     "shown": "Und es stürmt. Mit bis zu 540 Kilometern pro Stunde. Schneller als ein Formel-1-Wagen.",
+     "t0": 136.06142857142854,
+     "t1": 142.53804988662128,
+     "dur": 6.476621315192744,
+     "words": [
+      [
+       "Und",
+       0.01,
+       0.326
+      ],
+      [
+       "es",
+       0.326,
+       0.537
+      ],
+      [
+       "stürmt.",
+       0.537,
+       1.17
+      ],
+      [
+       "Mit",
+       1.47,
+       1.64
+      ],
+      [
+       "bis",
+       1.64,
+       1.81
+      ],
+      [
+       "zu",
+       1.81,
+       1.923
+      ],
+      [
+       "540",
+       1.923,
+       2.943
+      ],
+      [
+       "Kilometern",
+       2.943,
+       3.51
+      ],
+      [
+       "pro",
+       3.51,
+       3.68
+      ],
+      [
+       "Stunde.",
+       3.68,
+       4.02
+      ],
+      [
+       "Schneller",
+       4.28,
+       4.94
+      ],
+      [
+       "als",
+       4.94,
+       5.16
+      ],
+      [
+       "ein",
+       5.16,
+       5.38
+      ],
+      [
+       "Formel-1-Wagen.",
+       5.38,
+       6.48
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 23,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/23.wav",
+     "shown": "Brrr! Wer hat die Heizung abgedreht?",
+     "t0": 143.03804988662128,
+     "t1": 146.09804988662128,
+     "dur": 3.06,
+     "words": [
+      [
+       "Brrr!",
+       0.11,
+       0.77
+      ],
+      [
+       "Wer",
+       1.09,
+       1.281
+      ],
+      [
+       "hat",
+       1.281,
+       1.472
+      ],
+      [
+       "die",
+       1.472,
+       1.662
+      ],
+      [
+       "Heizung",
+       1.662,
+       2.108
+      ],
+      [
+       "abgedreht?",
+       2.108,
+       2.68
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 2,
+   "end": 146.59804988662128
+  },
+  {
+   "scene": "fleck",
+   "start": 146.59804988662128,
+   "lines": [
+    {
+     "idx": 24,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/24.wav",
+     "shown": "Weit hinten dreht sich der Grosse Rote Fleck. Ein Wirbelsturm, grösser als die ganze Erde.",
+     "t0": 146.94804988662128,
+     "t1": 152.8000907029478,
+     "dur": 5.8520408163265305,
+     "words": [
+      [
+       "Weit",
+       0.0,
+       0.261
+      ],
+      [
+       "hinten",
+       0.261,
+       0.651
+      ],
+      [
+       "dreht",
+       0.651,
+       0.977
+      ],
+      [
+       "sich",
+       0.977,
+       1.238
+      ],
+      [
+       "der",
+       1.238,
+       1.433
+      ],
+      [
+       "Grosse",
+       1.433,
+       1.824
+      ],
+      [
+       "Rote",
+       1.824,
+       2.084
+      ],
+      [
+       "Fleck.",
+       2.084,
+       2.41
+      ],
+      [
+       "Ein",
+       2.74,
+       2.935
+      ],
+      [
+       "Wirbelsturm,",
+       2.935,
+       3.65
+      ],
+      [
+       "grösser",
+       3.83,
+       4.476
+      ],
+      [
+       "als",
+       4.476,
+       4.753
+      ],
+      [
+       "die",
+       4.753,
+       5.03
+      ],
+      [
+       "ganze",
+       5.03,
+       5.491
+      ],
+      [
+       "Erde.",
+       5.491,
+       5.86
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 25,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/25.wav",
+     "shown": "Und du wirst schwerer. Jupiter zieht mehr als doppelt so stark an dir wie die Erde.",
+     "t0": 153.3000907029478,
+     "t1": 158.0798639455782,
+     "dur": 4.779773242630386,
+     "words": [
+      [
+       "Und",
+       0.0,
+       0.21
+      ],
+      [
+       "du",
+       0.21,
+       0.35
+      ],
+      [
+       "wirst",
+       0.35,
+       0.7
+      ],
+      [
+       "schwerer.",
+       0.7,
+       1.26
+      ],
+      [
+       "Jupiter",
+       1.58,
+       1.988
+      ],
+      [
+       "zieht",
+       1.988,
+       2.28
+      ],
+      [
+       "mehr",
+       2.28,
+       2.513
+      ],
+      [
+       "als",
+       2.513,
+       2.688
+      ],
+      [
+       "doppelt",
+       2.688,
+       3.097
+      ],
+      [
+       "so",
+       3.097,
+       3.213
+      ],
+      [
+       "stark",
+       3.213,
+       3.505
+      ],
+      [
+       "an",
+       3.505,
+       3.622
+      ],
+      [
+       "dir",
+       3.622,
+       3.797
+      ],
+      [
+       "wie",
+       3.797,
+       3.972
+      ],
+      [
+       "die",
+       3.972,
+       4.147
+      ],
+      [
+       "Erde.",
+       4.147,
+       4.38
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 26,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/26.wav",
+     "shown": "Ein Rucksack mit 10 Kilo fühlt sich hier an wie über 20.",
+     "t0": 158.5798639455782,
+     "t1": 162.37467120181404,
+     "dur": 3.7948072562358277,
+     "words": [
+      [
+       "Ein",
+       0.01,
+       0.211
+      ],
+      [
+       "Rucksack",
+       0.211,
+       0.748
+      ],
+      [
+       "mit",
+       0.748,
+       0.949
+      ],
+      [
+       "10",
+       0.949,
+       1.217
+      ],
+      [
+       "Kilo",
+       1.217,
+       1.485
+      ],
+      [
+       "fühlt",
+       1.485,
+       1.821
+      ],
+      [
+       "sich",
+       1.821,
+       2.089
+      ],
+      [
+       "hier",
+       2.089,
+       2.357
+      ],
+      [
+       "an",
+       2.357,
+       2.491
+      ],
+      [
+       "wie",
+       2.491,
+       2.692
+      ],
+      [
+       "über",
+       2.692,
+       2.961
+      ],
+      [
+       "20.",
+       2.961,
+       3.43
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 27,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/27.wav",
+     "shown": "Du sinkst tiefer. Und plötzlich fängt es an zu stinken.",
+     "t0": 162.87467120181404,
+     "t1": 166.91494331065758,
+     "dur": 4.040272108843538,
+     "words": [
+      [
+       "Du",
+       0.03,
+       0.173
+      ],
+      [
+       "sinkst",
+       0.173,
+       0.601
+      ],
+      [
+       "tiefer.",
+       0.601,
+       1.03
+      ],
+      [
+       "Und",
+       1.42,
+       1.66
+      ],
+      [
+       "plötzlich",
+       1.66,
+       2.38
+      ],
+      [
+       "fängt",
+       2.38,
+       2.78
+      ],
+      [
+       "es",
+       2.78,
+       2.94
+      ],
+      [
+       "an",
+       2.94,
+       3.1
+      ],
+      [
+       "zu",
+       3.1,
+       3.26
+      ],
+      [
+       "stinken.",
+       3.26,
+       3.82
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 2,
+   "end": 168.11494331065757
+  },
+  {
+   "scene": "__card",
+   "start": 168.11494331065757,
+   "end": 171.71494331065756,
+   "lines": [],
+   "chapter": 3,
+   "title": "Gewitter aus der Tiefe"
+  },
+  {
+   "scene": "stink",
+   "start": 171.71494331065756,
+   "lines": [
+    {
+     "idx": 28,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/28.wav",
+     "shown": "Die nächste Wolkenschicht besteht wohl aus Ammoniumhydrogensulfid.",
+     "t0": 172.06494331065755,
+     "t1": 176.098798185941,
+     "dur": 4.033854875283446,
+     "words": [
+      [
+       "Die",
+       0.06,
+       0.254
+      ],
+      [
+       "nächste",
+       0.254,
+       0.706
+      ],
+      [
+       "Wolkenschicht",
+       0.706,
+       1.545
+      ],
+      [
+       "besteht",
+       1.545,
+       1.997
+      ],
+      [
+       "wohl",
+       1.997,
+       2.256
+      ],
+      [
+       "aus",
+       2.256,
+       2.449
+      ],
+      [
+       "Ammoniumhydrogensulfid.",
+       2.449,
+       3.87
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 29,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/29.wav",
+     "shown": "Klingt kompliziert. Aber den Stoff gibt es auch bei uns: in Stinkbomben.",
+     "t0": 176.598798185941,
+     "t1": 181.06693877551018,
+     "dur": 4.468140589569161,
+     "words": [
+      [
+       "Klingt",
+       0.09,
+       0.464
+      ],
+      [
+       "kompliziert.",
+       0.464,
+       1.15
+      ],
+      [
+       "Aber",
+       1.41,
+       1.634
+      ],
+      [
+       "den",
+       1.634,
+       1.802
+      ],
+      [
+       "Stoff",
+       1.802,
+       2.083
+      ],
+      [
+       "gibt",
+       2.083,
+       2.307
+      ],
+      [
+       "es",
+       2.307,
+       2.419
+      ],
+      [
+       "auch",
+       2.419,
+       2.644
+      ],
+      [
+       "bei",
+       2.644,
+       2.812
+      ],
+      [
+       "uns:",
+       2.812,
+       2.98
+      ],
+      [
+       "in",
+       3.3,
+       3.44
+      ],
+      [
+       "Stinkbomben.",
+       3.44,
+       4.21
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 30,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/30.wav",
+     "shown": "Dann wird es dunkler. Und wärmer. Unter dir türmen sich Wolken aus Wasser.",
+     "t0": 182.16693877551018,
+     "t1": 187.6109750566893,
+     "dur": 5.444036281179138,
+     "words": [
+      [
+       "Dann",
+       0.08,
+       0.339
+      ],
+      [
+       "wird",
+       0.339,
+       0.598
+      ],
+      [
+       "es",
+       0.598,
+       0.727
+      ],
+      [
+       "dunkler.",
+       0.727,
+       1.18
+      ],
+      [
+       "Und",
+       1.6,
+       1.853
+      ],
+      [
+       "wärmer.",
+       1.853,
+       2.36
+      ],
+      [
+       "Unter",
+       2.9,
+       3.245
+      ],
+      [
+       "dir",
+       3.245,
+       3.453
+      ],
+      [
+       "türmen",
+       3.453,
+       3.867
+      ],
+      [
+       "sich",
+       3.867,
+       4.144
+      ],
+      [
+       "Wolken",
+       4.144,
+       4.558
+      ],
+      [
+       "aus",
+       4.558,
+       4.765
+      ],
+      [
+       "Wasser.",
+       4.765,
+       5.18
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 31,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/31.wav",
+     "shown": "Iiih! Wer war das?!",
+     "t0": 188.1109750566893,
+     "t1": 190.3909750566893,
+     "dur": 2.28,
+     "words": [
+      [
+       "Iiih!",
+       0.03,
+       0.85
+      ],
+      [
+       "Wer",
+       0.96,
+       1.27
+      ],
+      [
+       "war",
+       1.27,
+       1.58
+      ],
+      [
+       "das?!",
+       1.58,
+       1.89
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 3,
+   "end": 190.8909750566893
+  },
+  {
+   "scene": "blitze",
+   "start": 190.8909750566893,
+   "lines": [
+    {
+     "idx": 32,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/32.wav",
+     "shown": "Hier wachsen Gewittertürme über 100 Kilometer hoch. Auf der Erde ist meist bei rund 10 Schluss.",
+     "t0": 191.2409750566893,
+     "t1": 197.23401360544213,
+     "dur": 5.993038548752835,
+     "words": [
+      [
+       "Hier",
+       0.12,
+       0.355
+      ],
+      [
+       "wachsen",
+       0.355,
+       0.767
+      ],
+      [
+       "Gewittertürme",
+       0.767,
+       1.532
+      ],
+      [
+       "über",
+       1.532,
+       1.767
+      ],
+      [
+       "100",
+       1.767,
+       2.355
+      ],
+      [
+       "Kilometer",
+       2.355,
+       2.885
+      ],
+      [
+       "hoch.",
+       2.885,
+       3.12
+      ],
+      [
+       "Auf",
+       3.53,
+       3.72
+      ],
+      [
+       "der",
+       3.72,
+       3.91
+      ],
+      [
+       "Erde",
+       3.91,
+       4.163
+      ],
+      [
+       "ist",
+       4.163,
+       4.353
+      ],
+      [
+       "meist",
+       4.353,
+       4.67
+      ],
+      [
+       "bei",
+       4.67,
+       4.86
+      ],
+      [
+       "rund",
+       4.86,
+       5.113
+      ],
+      [
+       "10",
+       5.113,
+       5.367
+      ],
+      [
+       "Schluss.",
+       5.367,
+       5.81
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 33,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/33.wav",
+     "shown": "Das sind mehr als 11 Mount Everests übereinander.",
+     "t0": 197.73401360544213,
+     "t1": 200.96104308390017,
+     "dur": 3.22702947845805,
+     "words": [
+      [
+       "Das",
+       0.07,
+       0.267
+      ],
+      [
+       "sind",
+       0.267,
+       0.53
+      ],
+      [
+       "mehr",
+       0.53,
+       0.793
+      ],
+      [
+       "als",
+       0.793,
+       0.99
+      ],
+      [
+       "11",
+       0.99,
+       1.187
+      ],
+      [
+       "Mount",
+       1.187,
+       1.516
+      ],
+      [
+       "Everests",
+       1.516,
+       2.041
+      ],
+      [
+       "übereinander.",
+       2.041,
+       2.83
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 34,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/34.wav",
+     "shown": "Und dann blitzt es. Die Juno-Sonde hat gemessen: Manche Blitze sind über 100-mal stärker als auf der Erde.",
+     "t0": 201.46104308390017,
+     "t1": 208.64693877551014,
+     "dur": 7.185895691609978,
+     "words": [
+      [
+       "Und",
+       0.08,
+       0.36
+      ],
+      [
+       "dann",
+       0.36,
+       0.733
+      ],
+      [
+       "blitzt",
+       0.733,
+       1.293
+      ],
+      [
+       "es.",
+       1.293,
+       1.48
+      ],
+      [
+       "Die",
+       1.9,
+       2.076
+      ],
+      [
+       "Juno-Sonde",
+       2.076,
+       2.604
+      ],
+      [
+       "hat",
+       2.604,
+       2.78
+      ],
+      [
+       "gemessen:",
+       2.78,
+       3.25
+      ],
+      [
+       "Manche",
+       3.61,
+       3.959
+      ],
+      [
+       "Blitze",
+       3.959,
+       4.307
+      ],
+      [
+       "sind",
+       4.307,
+       4.54
+      ],
+      [
+       "über",
+       4.54,
+       4.772
+      ],
+      [
+       "100-mal",
+       4.772,
+       5.528
+      ],
+      [
+       "stärker",
+       5.528,
+       5.935
+      ],
+      [
+       "als",
+       5.935,
+       6.109
+      ],
+      [
+       "auf",
+       6.109,
+       6.283
+      ],
+      [
+       "der",
+       6.283,
+       6.458
+      ],
+      [
+       "Erde.",
+       6.458,
+       6.69
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 35,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/35.wav",
+     "shown": "Bis hierhin kennen wir Jupiter ziemlich gut. Denn genau hier ist schon einmal etwas hindurchgefallen.",
+     "t0": 209.14693877551014,
+     "t1": 214.85791383219947,
+     "dur": 5.7109750566893425,
+     "words": [
+      [
+       "Bis",
+       0.07,
+       0.259
+      ],
+      [
+       "hierhin",
+       0.259,
+       0.7
+      ],
+      [
+       "kennen",
+       0.7,
+       1.078
+      ],
+      [
+       "wir",
+       1.078,
+       1.266
+      ],
+      [
+       "Jupiter",
+       1.266,
+       1.707
+      ],
+      [
+       "ziemlich",
+       1.707,
+       2.211
+      ],
+      [
+       "gut.",
+       2.211,
+       2.4
+      ],
+      [
+       "Denn",
+       2.74,
+       2.947
+      ],
+      [
+       "genau",
+       2.947,
+       3.205
+      ],
+      [
+       "hier",
+       3.205,
+       3.412
+      ],
+      [
+       "ist",
+       3.412,
+       3.567
+      ],
+      [
+       "schon",
+       3.567,
+       3.825
+      ],
+      [
+       "einmal",
+       3.825,
+       4.135
+      ],
+      [
+       "etwas",
+       4.135,
+       4.393
+      ],
+      [
+       "hindurchgefallen.",
+       4.393,
+       5.22
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 36,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/36.wav",
+     "shown": "Ich will sofort nach Hause!",
+     "t0": 215.35791383219947,
+     "t1": 217.01791383219947,
+     "dur": 1.66,
+     "words": [
+      [
+       "Ich",
+       0.02,
+       0.22
+      ],
+      [
+       "will",
+       0.22,
+       0.488
+      ],
+      [
+       "sofort",
+       0.488,
+       0.889
+      ],
+      [
+       "nach",
+       0.889,
+       1.156
+      ],
+      [
+       "Hause!",
+       1.156,
+       1.49
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 3,
+   "end": 217.61791383219946
+  },
+  {
+   "scene": "__card",
+   "start": 217.61791383219946,
+   "end": 221.21791383219946,
+   "lines": [],
+   "chapter": 4,
+   "title": "58 Minuten"
+  },
+  {
+   "scene": "galileo",
+   "start": 221.21791383219946,
+   "lines": [
+    {
+     "idx": 37,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/37.wav",
+     "shown": "Am 7. Dezember 1995 hängt die Galileo-Sonde an ihrem Fallschirm.",
+     "t0": 221.56791383219945,
+     "t1": 226.67274376417225,
+     "dur": 5.104829931972789,
+     "words": [
+      [
+       "Am",
+       0.01,
+       0.088
+      ],
+      [
+       "7.",
+       0.088,
+       0.32
+      ],
+      [
+       "Dezember",
+       0.42,
+       0.85
+      ],
+      [
+       "1995",
+       0.85,
+       2.731
+      ],
+      [
+       "hängt",
+       2.731,
+       3.0
+      ],
+      [
+       "die",
+       3.0,
+       3.161
+      ],
+      [
+       "Galileo-Sonde",
+       3.161,
+       3.806
+      ],
+      [
+       "an",
+       3.806,
+       3.914
+      ],
+      [
+       "ihrem",
+       3.914,
+       4.182
+      ],
+      [
+       "Fallschirm.",
+       4.182,
+       4.72
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 38,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/38.wav",
+     "shown": "Sie wiegt 337 Kilo, so viel wie 4 Erwachsene zusammen.",
+     "t0": 227.17274376417225,
+     "t1": 231.82981859410424,
+     "dur": 4.657074829931973,
+     "words": [
+      [
+       "Sie",
+       0.01,
+       0.18
+      ],
+      [
+       "wiegt",
+       0.18,
+       0.463
+      ],
+      [
+       "337",
+       0.463,
+       1.993
+      ],
+      [
+       "Kilo,",
+       1.993,
+       2.22
+      ],
+      [
+       "so",
+       2.47,
+       2.588
+      ],
+      [
+       "viel",
+       2.588,
+       2.824
+      ],
+      [
+       "wie",
+       2.824,
+       3.001
+      ],
+      [
+       "4",
+       3.001,
+       3.237
+      ],
+      [
+       "Erwachsene",
+       3.237,
+       3.828
+      ],
+      [
+       "zusammen.",
+       3.828,
+       4.3
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 39,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/39.wav",
+     "shown": "Sie misst Wind, Wärme und Druck und funkt alles zu ihrem Mutterschiff.",
+     "t0": 232.32981859410424,
+     "t1": 236.51938775510197,
+     "dur": 4.189569160997732,
+     "words": [
+      [
+       "Sie",
+       0.05,
+       0.542
+      ],
+      [
+       "misst",
+       0.542,
+       1.363
+      ],
+      [
+       "Wind,",
+       1.363,
+       2.02
+      ],
+      [
+       "Wärme",
+       2.16,
+       2.347
+      ],
+      [
+       "und",
+       2.347,
+       2.459
+      ],
+      [
+       "Druck",
+       2.459,
+       2.645
+      ],
+      [
+       "und",
+       2.645,
+       2.757
+      ],
+      [
+       "funkt",
+       2.757,
+       2.944
+      ],
+      [
+       "alles",
+       2.944,
+       3.131
+      ],
+      [
+       "zu",
+       3.131,
+       3.205
+      ],
+      [
+       "ihrem",
+       3.205,
+       3.392
+      ],
+      [
+       "Mutterschiff.",
+       3.392,
+       3.84
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 40,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/40.wav",
+     "shown": "Das Mutterschiff fliegt hoch über ihr vorbei und hört ihr zu, wie ein Freund am Telefon.",
+     "t0": 237.01938775510197,
+     "t1": 242.08340136054414,
+     "dur": 5.0640136054421765,
+     "words": [
+      [
+       "Das",
+       0.1,
+       0.284
+      ],
+      [
+       "Mutterschiff",
+       0.284,
+       1.021
+      ],
+      [
+       "fliegt",
+       1.021,
+       1.389
+      ],
+      [
+       "hoch",
+       1.389,
+       1.635
+      ],
+      [
+       "über",
+       1.635,
+       1.881
+      ],
+      [
+       "ihr",
+       1.881,
+       2.065
+      ],
+      [
+       "vorbei",
+       2.065,
+       2.433
+      ],
+      [
+       "und",
+       2.433,
+       2.617
+      ],
+      [
+       "hört",
+       2.617,
+       2.863
+      ],
+      [
+       "ihr",
+       2.863,
+       3.047
+      ],
+      [
+       "zu,",
+       3.047,
+       3.17
+      ],
+      [
+       "wie",
+       3.41,
+       3.596
+      ],
+      [
+       "ein",
+       3.596,
+       3.781
+      ],
+      [
+       "Freund",
+       3.781,
+       4.153
+      ],
+      [
+       "am",
+       4.153,
+       4.277
+      ],
+      [
+       "Telefon.",
+       4.277,
+       4.71
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 41,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/41.wav",
+     "shown": "58 Minuten lang. Dann bricht der Funk ab.",
+     "t0": 242.58340136054414,
+     "t1": 246.33755102040809,
+     "dur": 3.7541496598639457,
+     "words": [
+      [
+       "58",
+       0.07,
+       0.91
+      ],
+      [
+       "Minuten",
+       0.91,
+       1.33
+      ],
+      [
+       "lang.",
+       1.33,
+       1.57
+      ],
+      [
+       "Dann",
+       2.11,
+       2.377
+      ],
+      [
+       "bricht",
+       2.377,
+       2.778
+      ],
+      [
+       "der",
+       2.778,
+       2.979
+      ],
+      [
+       "Funk",
+       2.979,
+       3.246
+      ],
+      [
+       "ab.",
+       3.246,
+       3.38
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 4,
+   "end": 248.2375510204081
+  },
+  {
+   "scene": "funk",
+   "start": 248.2375510204081,
+   "lines": [
+    {
+     "idx": 42,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/42.wav",
+     "shown": "Bis dahin ist sie rund 180 Kilometer tief gesunken.",
+     "t0": 248.58755102040809,
+     "t1": 252.36532879818586,
+     "dur": 3.7777777777777777,
+     "words": [
+      [
+       "Bis",
+       0.07,
+       0.252
+      ],
+      [
+       "dahin",
+       0.252,
+       0.556
+      ],
+      [
+       "ist",
+       0.556,
+       0.738
+      ],
+      [
+       "sie",
+       0.738,
+       0.92
+      ],
+      [
+       "rund",
+       0.92,
+       1.163
+      ],
+      [
+       "180",
+       1.163,
+       2.195
+      ],
+      [
+       "Kilometer",
+       2.195,
+       2.741
+      ],
+      [
+       "tief",
+       2.741,
+       2.984
+      ],
+      [
+       "gesunken.",
+       2.984,
+       3.47
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 43,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/43.wav",
+     "shown": "Der Druck ist 23-mal so hoch wie bei uns. So stark drückt das Meer in rund 220 Metern Tiefe.",
+     "t0": 252.86532879818586,
+     "t1": 259.81743764172325,
+     "dur": 6.952108843537415,
+     "words": [
+      [
+       "Der",
+       0.14,
+       0.328
+      ],
+      [
+       "Druck",
+       0.328,
+       0.64
+      ],
+      [
+       "ist",
+       0.64,
+       0.828
+      ],
+      [
+       "23-mal",
+       0.828,
+       1.892
+      ],
+      [
+       "so",
+       1.892,
+       2.017
+      ],
+      [
+       "hoch",
+       2.017,
+       2.267
+      ],
+      [
+       "wie",
+       2.267,
+       2.455
+      ],
+      [
+       "bei",
+       2.455,
+       2.642
+      ],
+      [
+       "uns.",
+       2.642,
+       2.83
+      ],
+      [
+       "So",
+       3.12,
+       3.247
+      ],
+      [
+       "stark",
+       3.247,
+       3.563
+      ],
+      [
+       "drückt",
+       3.563,
+       3.943
+      ],
+      [
+       "das",
+       3.943,
+       4.132
+      ],
+      [
+       "Meer",
+       4.132,
+       4.385
+      ],
+      [
+       "in",
+       4.385,
+       4.512
+      ],
+      [
+       "rund",
+       4.512,
+       4.765
+      ],
+      [
+       "220",
+       4.765,
+       5.904
+      ],
+      [
+       "Metern",
+       5.904,
+       6.284
+      ],
+      [
+       "Tiefe.",
+       6.284,
+       6.6
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 44,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/44.wav",
+     "shown": "Danach sinkt sie stumm weiter. Irgendwann schmilzt sie und verdampft.",
+     "t0": 260.31743764172325,
+     "t1": 265.3008163265305,
+     "dur": 4.983378684807256,
+     "words": [
+      [
+       "Danach",
+       0.09,
+       0.539
+      ],
+      [
+       "sinkt",
+       0.539,
+       0.913
+      ],
+      [
+       "sie",
+       0.913,
+       1.137
+      ],
+      [
+       "stumm",
+       1.137,
+       1.511
+      ],
+      [
+       "weiter.",
+       1.511,
+       1.96
+      ],
+      [
+       "Irgendwann",
+       2.42,
+       3.102
+      ],
+      [
+       "schmilzt",
+       3.102,
+       3.647
+      ],
+      [
+       "sie",
+       3.647,
+       3.852
+      ],
+      [
+       "und",
+       3.852,
+       4.056
+      ],
+      [
+       "verdampft.",
+       4.056,
+       4.67
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 45,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/45.wav",
+     "shown": "Ab hier sind wir allein. Was jetzt kommt, kennen Forscher nur aus Messungen von aussen und aus Experimenten.",
+     "t0": 266.6008163265305,
+     "t1": 273.241678004535,
+     "dur": 6.640861678004535,
+     "words": [
+      [
+       "Ab",
+       0.11,
+       0.255
+      ],
+      [
+       "hier",
+       0.255,
+       0.546
+      ],
+      [
+       "sind",
+       0.546,
+       0.836
+      ],
+      [
+       "wir",
+       0.836,
+       1.054
+      ],
+      [
+       "allein.",
+       1.054,
+       1.49
+      ],
+      [
+       "Was",
+       1.99,
+       2.925
+      ],
+      [
+       "jetzt",
+       2.925,
+       4.482
+      ],
+      [
+       "kommt,",
+       4.482,
+       6.04
+      ],
+      [
+       "kennen",
+       6.15,
+       6.16
+      ],
+      [
+       "Forscher",
+       6.16,
+       6.172
+      ],
+      [
+       "nur",
+       6.172,
+       6.177
+      ],
+      [
+       "aus",
+       6.177,
+       6.182
+      ],
+      [
+       "Messungen",
+       6.182,
+       6.197
+      ],
+      [
+       "von",
+       6.197,
+       6.201
+      ],
+      [
+       "aussen",
+       6.201,
+       6.211
+      ],
+      [
+       "und",
+       6.211,
+       6.216
+      ],
+      [
+       "aus",
+       6.216,
+       6.221
+      ],
+      [
+       "Experimenten.",
+       6.221,
+       6.24
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 46,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/46.wav",
+     "shown": "Tschüss, kleine Sonde!",
+     "t0": 273.741678004535,
+     "t1": 275.121678004535,
+     "dur": 1.38,
+     "words": [
+      [
+       "Tschüss,",
+       0.09,
+       0.537
+      ],
+      [
+       "kleine",
+       0.537,
+       0.921
+      ],
+      [
+       "Sonde!",
+       0.921,
+       1.24
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 4,
+   "end": 275.721678004535
+  },
+  {
+   "scene": "__card",
+   "start": 275.721678004535,
+   "end": 279.32167800453504,
+   "lines": [],
+   "chapter": 5,
+   "title": "Ein Meer ohne Ufer"
+  },
+  {
+   "scene": "meer",
+   "start": 279.32167800453504,
+   "lines": [
+    {
+     "idx": 47,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/47.wav",
+     "shown": "Du sinkst weiter, Hunderte Kilometer. Bald ist es heisser als in einem Pizzaofen mit 400 Grad.",
+     "t0": 279.67167800453507,
+     "t1": 286.4136054421768,
+     "dur": 6.741927437641723,
+     "words": [
+      [
+       "Du",
+       0.09,
+       0.226
+      ],
+      [
+       "sinkst",
+       0.226,
+       0.633
+      ],
+      [
+       "weiter,",
+       0.633,
+       1.04
+      ],
+      [
+       "Hunderte",
+       1.45,
+       1.968
+      ],
+      [
+       "Kilometer.",
+       1.968,
+       2.55
+      ],
+      [
+       "Bald",
+       3.0,
+       3.253
+      ],
+      [
+       "ist",
+       3.253,
+       3.442
+      ],
+      [
+       "es",
+       3.442,
+       3.569
+      ],
+      [
+       "heisser",
+       3.569,
+       4.011
+      ],
+      [
+       "als",
+       4.011,
+       4.201
+      ],
+      [
+       "in",
+       4.201,
+       4.327
+      ],
+      [
+       "einem",
+       4.327,
+       4.643
+      ],
+      [
+       "Pizzaofen",
+       4.643,
+       5.212
+      ],
+      [
+       "mit",
+       5.212,
+       5.402
+      ],
+      [
+       "400",
+       5.402,
+       6.097
+      ],
+      [
+       "Grad.",
+       6.097,
+       6.35
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 48,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/48.wav",
+     "shown": "In knapp 700 Kilometern Tiefe: über 1000 Grad. Und der Druck ist 1000-mal so stark wie bei uns.",
+     "t0": 286.9136054421768,
+     "t1": 293.7625850340135,
+     "dur": 6.848979591836735,
+     "words": [
+      [
+       "In",
+       0.02,
+       0.133
+      ],
+      [
+       "knapp",
+       0.133,
+       0.414
+      ],
+      [
+       "700",
+       0.414,
+       1.146
+      ],
+      [
+       "Kilometern",
+       1.146,
+       1.709
+      ],
+      [
+       "Tiefe:",
+       1.709,
+       1.99
+      ],
+      [
+       "über",
+       2.23,
+       2.501
+      ],
+      [
+       "1000",
+       2.501,
+       3.179
+      ],
+      [
+       "Grad.",
+       3.179,
+       3.45
+      ],
+      [
+       "Und",
+       3.8,
+       3.99
+      ],
+      [
+       "der",
+       3.99,
+       4.181
+      ],
+      [
+       "Druck",
+       4.181,
+       4.498
+      ],
+      [
+       "ist",
+       4.498,
+       4.689
+      ],
+      [
+       "1000-mal",
+       4.689,
+       5.514
+      ],
+      [
+       "so",
+       5.514,
+       5.641
+      ],
+      [
+       "stark",
+       5.641,
+       5.959
+      ],
+      [
+       "wie",
+       5.959,
+       6.149
+      ],
+      [
+       "bei",
+       6.149,
+       6.34
+      ],
+      [
+       "uns.",
+       6.34,
+       6.53
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 49,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/49.wav",
+     "shown": "So einen Druck gibt es auf der Erde nur ganz unten im Marianengraben, der tiefsten Stelle des Meeres.",
+     "t0": 294.2625850340135,
+     "t1": 300.0517687074829,
+     "dur": 5.789183673469387,
+     "words": [
+      [
+       "So",
+       0.04,
+       0.17
+      ],
+      [
+       "einen",
+       0.17,
+       0.495
+      ],
+      [
+       "Druck",
+       0.495,
+       0.82
+      ],
+      [
+       "gibt",
+       0.82,
+       1.08
+      ],
+      [
+       "es",
+       1.08,
+       1.21
+      ],
+      [
+       "auf",
+       1.21,
+       1.405
+      ],
+      [
+       "der",
+       1.405,
+       1.6
+      ],
+      [
+       "Erde",
+       1.6,
+       1.86
+      ],
+      [
+       "nur",
+       1.86,
+       2.055
+      ],
+      [
+       "ganz",
+       2.055,
+       2.315
+      ],
+      [
+       "unten",
+       2.315,
+       2.64
+      ],
+      [
+       "im",
+       2.64,
+       2.77
+      ],
+      [
+       "Marianengraben,",
+       2.77,
+       3.68
+      ],
+      [
+       "der",
+       3.85,
+       4.037
+      ],
+      [
+       "tiefsten",
+       4.037,
+       4.535
+      ],
+      [
+       "Stelle",
+       4.535,
+       4.909
+      ],
+      [
+       "des",
+       4.909,
+       5.096
+      ],
+      [
+       "Meeres.",
+       5.096,
+       5.47
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 50,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/50.wav",
+     "shown": "Und die Luft um dich wird immer dichter. Sie fühlt sich bald an wie eine Flüssigkeit.",
+     "t0": 300.5517687074829,
+     "t1": 305.4010430839001,
+     "dur": 4.849274376417234,
+     "words": [
+      [
+       "Und",
+       0.11,
+       0.293
+      ],
+      [
+       "die",
+       0.293,
+       0.476
+      ],
+      [
+       "Luft",
+       0.476,
+       0.719
+      ],
+      [
+       "um",
+       0.719,
+       0.841
+      ],
+      [
+       "dich",
+       0.841,
+       1.085
+      ],
+      [
+       "wird",
+       1.085,
+       1.329
+      ],
+      [
+       "immer",
+       1.329,
+       1.633
+      ],
+      [
+       "dichter.",
+       1.633,
+       2.06
+      ],
+      [
+       "Sie",
+       2.49,
+       2.659
+      ],
+      [
+       "fühlt",
+       2.659,
+       2.941
+      ],
+      [
+       "sich",
+       2.941,
+       3.167
+      ],
+      [
+       "bald",
+       3.167,
+       3.392
+      ],
+      [
+       "an",
+       3.392,
+       3.505
+      ],
+      [
+       "wie",
+       3.505,
+       3.674
+      ],
+      [
+       "eine",
+       3.674,
+       3.9
+      ],
+      [
+       "Flüssigkeit.",
+       3.9,
+       4.52
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 5,
+   "end": 305.9010430839001
+  },
+  {
+   "scene": "ufer",
+   "start": 305.9010430839001,
+   "lines": [
+    {
+     "idx": 51,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/51.wav",
+     "shown": "Irgendwo, weit über 1000 Kilometer tief, ist aus dem Gas ein Meer aus flüssigem Wasserstoff geworden.",
+     "t0": 306.25104308390013,
+     "t1": 312.69643990929694,
+     "dur": 6.445396825396825,
+     "words": [
+      [
+       "Irgendwo,",
+       0.08,
+       0.71
+      ],
+      [
+       "weit",
+       0.85,
+       1.107
+      ],
+      [
+       "über",
+       1.107,
+       1.364
+      ],
+      [
+       "1000",
+       1.364,
+       2.005
+      ],
+      [
+       "Kilometer",
+       2.005,
+       2.583
+      ],
+      [
+       "tief,",
+       2.583,
+       2.84
+      ],
+      [
+       "ist",
+       2.9,
+       3.092
+      ],
+      [
+       "aus",
+       3.092,
+       3.284
+      ],
+      [
+       "dem",
+       3.284,
+       3.476
+      ],
+      [
+       "Gas",
+       3.476,
+       3.668
+      ],
+      [
+       "ein",
+       3.668,
+       3.86
+      ],
+      [
+       "Meer",
+       3.86,
+       4.116
+      ],
+      [
+       "aus",
+       4.116,
+       4.308
+      ],
+      [
+       "flüssigem",
+       4.308,
+       4.884
+      ],
+      [
+       "Wasserstoff",
+       4.884,
+       5.588
+      ],
+      [
+       "geworden.",
+       5.588,
+       6.1
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 52,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/52.wav",
+     "shown": "Aber dieses Meer hat keine Oberfläche. Keine Welle, keinen Strand.",
+     "t0": 313.19643990929694,
+     "t1": 317.4798185941042,
+     "dur": 4.283378684807256,
+     "words": [
+      [
+       "Aber",
+       0.07,
+       0.312
+      ],
+      [
+       "dieses",
+       0.312,
+       0.676
+      ],
+      [
+       "Meer",
+       0.676,
+       0.919
+      ],
+      [
+       "hat",
+       0.919,
+       1.101
+      ],
+      [
+       "keine",
+       1.101,
+       1.404
+      ],
+      [
+       "Oberfläche.",
+       1.404,
+       2.01
+      ],
+      [
+       "Keine",
+       2.41,
+       2.745
+      ],
+      [
+       "Welle,",
+       2.745,
+       3.08
+      ],
+      [
+       "keinen",
+       3.29,
+       3.64
+      ],
+      [
+       "Strand.",
+       3.64,
+       3.99
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 53,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/53.wav",
+     "shown": "Das Gas wird einfach immer dichter, bis es flüssig ist. Wie Nebel, der so dick wird, dass du plötzlich schwimmst.",
+     "t0": 318.5798185941042,
+     "t1": 325.33655328798176,
+     "dur": 6.756734693877551,
+     "words": [
+      [
+       "Das",
+       0.12,
+       0.233
+      ],
+      [
+       "Gas",
+       0.233,
+       0.346
+      ],
+      [
+       "wird",
+       0.346,
+       0.496
+      ],
+      [
+       "einfach",
+       0.496,
+       0.759
+      ],
+      [
+       "immer",
+       0.759,
+       0.947
+      ],
+      [
+       "dichter,",
+       0.947,
+       1.21
+      ],
+      [
+       "bis",
+       1.3,
+       1.472
+      ],
+      [
+       "es",
+       1.472,
+       1.587
+      ],
+      [
+       "flüssig",
+       1.587,
+       1.988
+      ],
+      [
+       "ist.",
+       1.988,
+       2.16
+      ],
+      [
+       "Wie",
+       2.3,
+       2.675
+      ],
+      [
+       "Nebel,",
+       2.675,
+       3.3
+      ],
+      [
+       "der",
+       3.66,
+       3.805
+      ],
+      [
+       "so",
+       3.805,
+       3.902
+      ],
+      [
+       "dick",
+       3.902,
+       4.096
+      ],
+      [
+       "wird,",
+       4.096,
+       4.29
+      ],
+      [
+       "dass",
+       4.37,
+       4.725
+      ],
+      [
+       "du",
+       4.725,
+       4.902
+      ],
+      [
+       "plötzlich",
+       4.902,
+       5.701
+      ],
+      [
+       "schwimmst.",
+       5.701,
+       6.5
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 54,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/54.wav",
+     "shown": "Du merkst nicht einmal, wann du eingetaucht bist. Und tief unter dir passiert etwas, das es auf der Erde nirgends gibt.",
+     "t0": 325.83655328798176,
+     "t1": 332.4618140589568,
+     "dur": 6.625260770975057,
+     "words": [
+      [
+       "Du",
+       0.12,
+       0.317
+      ],
+      [
+       "merkst",
+       0.317,
+       0.907
+      ],
+      [
+       "nicht",
+       0.907,
+       1.399
+      ],
+      [
+       "einmal,",
+       1.399,
+       1.99
+      ],
+      [
+       "wann",
+       2.08,
+       2.131
+      ],
+      [
+       "du",
+       2.131,
+       2.157
+      ],
+      [
+       "eingetaucht",
+       2.157,
+       2.299
+      ],
+      [
+       "bist.",
+       2.299,
+       2.35
+      ],
+      [
+       "Und",
+       2.77,
+       3.151
+      ],
+      [
+       "tief",
+       3.151,
+       3.66
+      ],
+      [
+       "unter",
+       3.66,
+       4.296
+      ],
+      [
+       "dir",
+       4.296,
+       4.677
+      ],
+      [
+       "passiert",
+       4.677,
+       5.694
+      ],
+      [
+       "etwas,",
+       5.694,
+       6.33
+      ],
+      [
+       "das",
+       6.45,
+       6.457
+      ],
+      [
+       "es",
+       6.457,
+       6.461
+      ],
+      [
+       "auf",
+       6.461,
+       6.468
+      ],
+      [
+       "der",
+       6.468,
+       6.474
+      ],
+      [
+       "Erde",
+       6.474,
+       6.483
+      ],
+      [
+       "nirgends",
+       6.483,
+       6.501
+      ],
+      [
+       "gibt.",
+       6.501,
+       6.51
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 55,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/55.wav",
+     "shown": "Wo ist hier der Bademeister?",
+     "t0": 332.9618140589568,
+     "t1": 334.8218140589568,
+     "dur": 1.86,
+     "words": [
+      [
+       "Wo",
+       0.11,
+       0.247
+      ],
+      [
+       "ist",
+       0.247,
+       0.451
+      ],
+      [
+       "hier",
+       0.451,
+       0.724
+      ],
+      [
+       "der",
+       0.724,
+       0.929
+      ],
+      [
+       "Bademeister?",
+       0.929,
+       1.68
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 5,
+   "end": 335.42181405895684
+  },
+  {
+   "scene": "__card",
+   "start": 335.42181405895684,
+   "end": 339.02181405895686,
+   "lines": [],
+   "chapter": 6,
+   "title": "Ein Meer aus Metall"
+  },
+  {
+   "scene": "metall",
+   "start": 339.02181405895686,
+   "lines": [
+    {
+     "idx": 56,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/56.wav",
+     "shown": "Der Druck steigt auf rund 2 Millionen Mal den Luftdruck auf der Erde.",
+     "t0": 339.3718140589569,
+     "t1": 343.21814058956915,
+     "dur": 3.8463265306122447,
+     "words": [
+      [
+       "Der",
+       0.03,
+       0.21
+      ],
+      [
+       "Druck",
+       0.21,
+       0.51
+      ],
+      [
+       "steigt",
+       0.51,
+       0.87
+      ],
+      [
+       "auf",
+       0.87,
+       1.05
+      ],
+      [
+       "rund",
+       1.05,
+       1.29
+      ],
+      [
+       "2",
+       1.29,
+       1.53
+      ],
+      [
+       "Millionen",
+       1.53,
+       2.07
+      ],
+      [
+       "Mal",
+       2.07,
+       2.25
+      ],
+      [
+       "den",
+       2.25,
+       2.43
+      ],
+      [
+       "Luftdruck",
+       2.43,
+       2.97
+      ],
+      [
+       "auf",
+       2.97,
+       3.15
+      ],
+      [
+       "der",
+       3.15,
+       3.33
+      ],
+      [
+       "Erde.",
+       3.33,
+       3.57
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 57,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/57.wav",
+     "shown": "Das sind 2000 Tonnen auf jedem Quadratzentimeter. Wie Hunderte Elefanten auf deinem Daumennagel.",
+     "t0": 343.71814058956915,
+     "t1": 350.0718594104308,
+     "dur": 6.353718820861678,
+     "words": [
+      [
+       "Das",
+       0.07,
+       0.269
+      ],
+      [
+       "sind",
+       0.269,
+       0.534
+      ],
+      [
+       "2000",
+       0.534,
+       1.264
+      ],
+      [
+       "Tonnen",
+       1.264,
+       1.662
+      ],
+      [
+       "auf",
+       1.662,
+       1.861
+      ],
+      [
+       "jedem",
+       1.861,
+       2.192
+      ],
+      [
+       "Quadratzentimeter.",
+       2.192,
+       3.32
+      ],
+      [
+       "Wie",
+       3.73,
+       3.908
+      ],
+      [
+       "Hunderte",
+       3.908,
+       4.384
+      ],
+      [
+       "Elefanten",
+       4.384,
+       4.92
+      ],
+      [
+       "auf",
+       4.92,
+       5.098
+      ],
+      [
+       "deinem",
+       5.098,
+       5.456
+      ],
+      [
+       "Daumennagel.",
+       5.456,
+       6.11
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 58,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/58.wav",
+     "shown": "Bei 8000 bis 10'000 Grad passiert etwas Verrücktes: Der Wasserstoff wird zu Metall.",
+     "t0": 350.5718594104308,
+     "t1": 356.2157369614512,
+     "dur": 5.643877551020408,
+     "words": [
+      [
+       "Bei",
+       0.09,
+       0.252
+      ],
+      [
+       "8000",
+       0.252,
+       0.846
+      ],
+      [
+       "bis",
+       0.846,
+       1.008
+      ],
+      [
+       "10'000",
+       1.008,
+       1.602
+      ],
+      [
+       "Grad",
+       1.602,
+       1.818
+      ],
+      [
+       "passiert",
+       1.818,
+       2.25
+      ],
+      [
+       "etwas",
+       2.25,
+       2.52
+      ],
+      [
+       "Verrücktes:",
+       2.52,
+       3.06
+      ],
+      [
+       "Der",
+       3.37,
+       3.593
+      ],
+      [
+       "Wasserstoff",
+       3.593,
+       4.409
+      ],
+      [
+       "wird",
+       4.409,
+       4.706
+      ],
+      [
+       "zu",
+       4.706,
+       4.855
+      ],
+      [
+       "Metall.",
+       4.855,
+       5.3
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 59,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/59.wav",
+     "shown": "Zu einem flüssigen Metall, ähnlich wie Quecksilber, das Strom leitet.",
+     "t0": 357.51573696145124,
+     "t1": 361.3457142857143,
+     "dur": 3.8299773242630386,
+     "words": [
+      [
+       "Zu",
+       0.08,
+       0.2
+      ],
+      [
+       "einem",
+       0.2,
+       0.5
+      ],
+      [
+       "flüssigen",
+       0.5,
+       1.04
+      ],
+      [
+       "Metall,",
+       1.04,
+       1.4
+      ],
+      [
+       "ähnlich",
+       1.4,
+       1.82
+      ],
+      [
+       "wie",
+       1.82,
+       2.0
+      ],
+      [
+       "Quecksilber,",
+       2.0,
+       2.66
+      ],
+      [
+       "das",
+       2.66,
+       2.84
+      ],
+      [
+       "Strom",
+       2.84,
+       3.14
+      ],
+      [
+       "leitet.",
+       3.14,
+       3.5
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 60,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/60.wav",
+     "shown": "Wasserstoff aus Metall? Echt jetzt?!",
+     "t0": 361.8457142857143,
+     "t1": 365.10571428571427,
+     "dur": 3.26,
+     "words": [
+      [
+       "Wasserstoff",
+       0.04,
+       0.915
+      ],
+      [
+       "aus",
+       0.915,
+       1.153
+      ],
+      [
+       "Metall?",
+       1.153,
+       1.63
+      ],
+      [
+       "Echt",
+       2.07,
+       2.599
+      ],
+      [
+       "jetzt?!",
+       2.599,
+       3.26
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 6,
+   "end": 365.60571428571427
+  },
+  {
+   "scene": "magnet",
+   "start": 365.60571428571427,
+   "lines": [
+    {
+     "idx": 61,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/61.wav",
+     "shown": "Und dieses Metallmeer ist ständig in Bewegung. Jupiter dreht sich in nicht einmal 10 Stunden einmal um sich selbst.",
+     "t0": 365.9557142857143,
+     "t1": 372.700589569161,
+     "dur": 6.744875283446712,
+     "words": [
+      [
+       "Und",
+       0.13,
+       0.325
+      ],
+      [
+       "dieses",
+       0.325,
+       0.714
+      ],
+      [
+       "Metallmeer",
+       0.714,
+       1.363
+      ],
+      [
+       "ist",
+       1.363,
+       1.557
+      ],
+      [
+       "ständig",
+       1.557,
+       2.011
+      ],
+      [
+       "in",
+       2.011,
+       2.141
+      ],
+      [
+       "Bewegung.",
+       2.141,
+       2.66
+      ],
+      [
+       "Jupiter",
+       3.04,
+       3.458
+      ],
+      [
+       "dreht",
+       3.458,
+       3.756
+      ],
+      [
+       "sich",
+       3.756,
+       3.994
+      ],
+      [
+       "in",
+       3.994,
+       4.114
+      ],
+      [
+       "nicht",
+       4.114,
+       4.412
+      ],
+      [
+       "einmal",
+       4.412,
+       4.77
+      ],
+      [
+       "10",
+       4.77,
+       5.009
+      ],
+      [
+       "Stunden",
+       5.009,
+       5.426
+      ],
+      [
+       "einmal",
+       5.426,
+       5.784
+      ],
+      [
+       "um",
+       5.784,
+       5.903
+      ],
+      [
+       "sich",
+       5.903,
+       6.142
+      ],
+      [
+       "selbst.",
+       6.142,
+       6.5
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 62,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/62.wav",
+     "shown": "Das wirbelnde Metall wirkt wie ein riesiger Dynamo, wie an einem Fahrrad.",
+     "t0": 373.200589569161,
+     "t1": 377.28403628117917,
+     "dur": 4.083446712018141,
+     "words": [
+      [
+       "Das",
+       0.12,
+       0.303
+      ],
+      [
+       "wirbelnde",
+       0.303,
+       0.854
+      ],
+      [
+       "Metall",
+       0.854,
+       1.221
+      ],
+      [
+       "wirkt",
+       1.221,
+       1.527
+      ],
+      [
+       "wie",
+       1.527,
+       1.71
+      ],
+      [
+       "ein",
+       1.71,
+       1.894
+      ],
+      [
+       "riesiger",
+       1.894,
+       2.383
+      ],
+      [
+       "Dynamo,",
+       2.383,
+       2.75
+      ],
+      [
+       "wie",
+       2.97,
+       3.129
+      ],
+      [
+       "an",
+       3.129,
+       3.235
+      ],
+      [
+       "einem",
+       3.235,
+       3.499
+      ],
+      [
+       "Fahrrad.",
+       3.499,
+       3.87
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 63,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/63.wav",
+     "shown": "Es erzeugt ein Magnetfeld, 16- bis 54-mal so stark wie das der Erde.",
+     "t0": 377.78403628117917,
+     "t1": 382.7797732426304,
+     "dur": 4.9957369614512475,
+     "words": [
+      [
+       "Es",
+       0.13,
+       0.26
+      ],
+      [
+       "erzeugt",
+       0.26,
+       0.715
+      ],
+      [
+       "ein",
+       0.715,
+       0.91
+      ],
+      [
+       "Magnetfeld,",
+       0.91,
+       1.56
+      ],
+      [
+       "16-",
+       1.67,
+       2.178
+      ],
+      [
+       "bis",
+       2.178,
+       2.369
+      ],
+      [
+       "54-mal",
+       2.369,
+       3.449
+      ],
+      [
+       "so",
+       3.449,
+       3.576
+      ],
+      [
+       "stark",
+       3.576,
+       3.894
+      ],
+      [
+       "wie",
+       3.894,
+       4.085
+      ],
+      [
+       "das",
+       4.085,
+       4.275
+      ],
+      [
+       "der",
+       4.275,
+       4.466
+      ],
+      [
+       "Erde.",
+       4.466,
+       4.72
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 64,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/64.wav",
+     "shown": "Es fängt so viel Strahlung ein, dass Juno ihre Elektronik in einem Tresor aus Titan schützen muss.",
+     "t0": 383.2797732426304,
+     "t1": 389.0327891156463,
+     "dur": 5.753015873015873,
+     "words": [
+      [
+       "Es",
+       0.09,
+       0.222
+      ],
+      [
+       "fängt",
+       0.222,
+       0.55
+      ],
+      [
+       "so",
+       0.55,
+       0.682
+      ],
+      [
+       "viel",
+       0.682,
+       0.945
+      ],
+      [
+       "Strahlung",
+       0.945,
+       1.537
+      ],
+      [
+       "ein,",
+       1.537,
+       1.734
+      ],
+      [
+       "dass",
+       1.734,
+       1.997
+      ],
+      [
+       "Juno",
+       1.997,
+       2.26
+      ],
+      [
+       "ihre",
+       2.26,
+       2.523
+      ],
+      [
+       "Elektronik",
+       2.523,
+       3.18
+      ],
+      [
+       "in",
+       3.18,
+       3.312
+      ],
+      [
+       "einem",
+       3.312,
+       3.64
+      ],
+      [
+       "Tresor",
+       3.64,
+       4.035
+      ],
+      [
+       "aus",
+       4.035,
+       4.232
+      ],
+      [
+       "Titan",
+       4.232,
+       4.561
+      ],
+      [
+       "schützen",
+       4.561,
+       5.087
+      ],
+      [
+       "muss.",
+       5.087,
+       5.35
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 65,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/65.wav",
+     "shown": "Wir sind jetzt tief im Metallmeer. Und vor uns liegt das grösste Rätsel.",
+     "t0": 389.5327891156463,
+     "t1": 394.2940136054422,
+     "dur": 4.761224489795918,
+     "words": [
+      [
+       "Wir",
+       0.08,
+       0.29
+      ],
+      [
+       "sind",
+       0.29,
+       0.57
+      ],
+      [
+       "jetzt",
+       0.57,
+       0.92
+      ],
+      [
+       "tief",
+       0.92,
+       1.2
+      ],
+      [
+       "im",
+       1.2,
+       1.34
+      ],
+      [
+       "Metallmeer.",
+       1.34,
+       2.04
+      ],
+      [
+       "Und",
+       2.44,
+       2.649
+      ],
+      [
+       "vor",
+       2.649,
+       2.858
+      ],
+      [
+       "uns",
+       2.858,
+       3.067
+      ],
+      [
+       "liegt",
+       3.067,
+       3.415
+      ],
+      [
+       "das",
+       3.415,
+       3.624
+      ],
+      [
+       "grösste",
+       3.624,
+       4.112
+      ],
+      [
+       "Rätsel.",
+       4.112,
+       4.53
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 6,
+   "end": 394.89401360544224
+  },
+  {
+   "scene": "__card",
+   "start": 394.89401360544224,
+   "end": 398.49401360544226,
+   "lines": [],
+   "chapter": 7,
+   "title": "Der verschwommene Kern"
+  },
+  {
+   "scene": "kern",
+   "start": 398.49401360544226,
+   "lines": [
+    {
+     "idx": 66,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/66.wav",
+     "shown": "Lange dachten Forscher: Ganz innen liegt ein fester Kern aus Gestein und Eis. Eine Kugel, vielleicht grösser als die Erde.",
+     "t0": 398.8440136054423,
+     "t1": 406.16437641723365,
+     "dur": 7.320362811791383,
+     "words": [
+      [
+       "Lange",
+       0.04,
+       0.318
+      ],
+      [
+       "dachten",
+       0.318,
+       0.706
+      ],
+      [
+       "Forscher:",
+       0.706,
+       1.15
+      ],
+      [
+       "Ganz",
+       1.33,
+       1.626
+      ],
+      [
+       "innen",
+       1.626,
+       1.996
+      ],
+      [
+       "liegt",
+       1.996,
+       2.365
+      ],
+      [
+       "ein",
+       2.365,
+       2.587
+      ],
+      [
+       "fester",
+       2.587,
+       3.031
+      ],
+      [
+       "Kern",
+       3.031,
+       3.327
+      ],
+      [
+       "aus",
+       3.327,
+       3.549
+      ],
+      [
+       "Gestein",
+       3.549,
+       4.066
+      ],
+      [
+       "und",
+       4.066,
+       4.288
+      ],
+      [
+       "Eis.",
+       4.288,
+       4.51
+      ],
+      [
+       "Eine",
+       4.8,
+       5.058
+      ],
+      [
+       "Kugel,",
+       5.058,
+       5.38
+      ],
+      [
+       "vielleicht",
+       5.57,
+       6.089
+      ],
+      [
+       "grösser",
+       6.089,
+       6.451
+      ],
+      [
+       "als",
+       6.451,
+       6.607
+      ],
+      [
+       "die",
+       6.607,
+       6.763
+      ],
+      [
+       "Erde.",
+       6.763,
+       6.97
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 67,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/67.wav",
+     "shown": "Dort wärst du endlich gelandet.",
+     "t0": 406.66437641723365,
+     "t1": 408.66120181405904,
+     "dur": 1.9968253968253968,
+     "words": [
+      [
+       "Dort",
+       0.07,
+       0.338
+      ],
+      [
+       "wärst",
+       0.338,
+       0.672
+      ],
+      [
+       "du",
+       0.672,
+       0.806
+      ],
+      [
+       "endlich",
+       0.806,
+       1.275
+      ],
+      [
+       "gelandet.",
+       1.275,
+       1.81
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 68,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/68.wav",
+     "shown": "Dann kam die Juno-Sonde. Ab 2016 vermass sie Jupiters Schwerkraft ganz genau.",
+     "t0": 409.96120181405905,
+     "t1": 415.56371882086177,
+     "dur": 5.602517006802721,
+     "words": [
+      [
+       "Dann",
+       0.07,
+       0.375
+      ],
+      [
+       "kam",
+       0.375,
+       0.604
+      ],
+      [
+       "die",
+       0.604,
+       0.833
+      ],
+      [
+       "Juno-Sonde.",
+       0.833,
+       1.52
+      ],
+      [
+       "Ab",
+       1.93,
+       2.047
+      ],
+      [
+       "2016",
+       2.047,
+       3.154
+      ],
+      [
+       "vermass",
+       3.154,
+       3.563
+      ],
+      [
+       "sie",
+       3.563,
+       3.737
+      ],
+      [
+       "Jupiters",
+       3.737,
+       4.204
+      ],
+      [
+       "Schwerkraft",
+       4.204,
+       4.845
+      ],
+      [
+       "ganz",
+       4.845,
+       5.078
+      ],
+      [
+       "genau.",
+       5.078,
+       5.37
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 69,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/69.wav",
+     "shown": "Das Ergebnis überraschte alle: Der Kern hat keinen klaren Rand.",
+     "t0": 416.06371882086177,
+     "t1": 420.48839002267584,
+     "dur": 4.424671201814059,
+     "words": [
+      [
+       "Das",
+       0.14,
+       0.323
+      ],
+      [
+       "Ergebnis",
+       0.323,
+       0.813
+      ],
+      [
+       "überraschte",
+       0.813,
+       1.485
+      ],
+      [
+       "alle:",
+       1.485,
+       1.73
+      ],
+      [
+       "Der",
+       2.1,
+       2.339
+      ],
+      [
+       "Kern",
+       2.339,
+       2.657
+      ],
+      [
+       "hat",
+       2.657,
+       2.896
+      ],
+      [
+       "keinen",
+       2.896,
+       3.374
+      ],
+      [
+       "klaren",
+       3.374,
+       3.852
+      ],
+      [
+       "Rand.",
+       3.852,
+       4.17
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 7,
+   "end": 421.7883900226758
+  },
+  {
+   "scene": "brei",
+   "start": 421.7883900226758,
+   "lines": [
+    {
+     "idx": 70,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/70.wav",
+     "shown": "Gestein und Eis sind mit dem Wasserstoff vermischt. Wie Zucker im Tee, den niemand richtig umgerührt hat.",
+     "t0": 422.1383900226758,
+     "t1": 428.0485714285715,
+     "dur": 5.910181405895692,
+     "words": [
+      [
+       "Gestein",
+       0.12,
+       0.527
+      ],
+      [
+       "und",
+       0.527,
+       0.701
+      ],
+      [
+       "Eis",
+       0.701,
+       0.876
+      ],
+      [
+       "sind",
+       0.876,
+       1.108
+      ],
+      [
+       "mit",
+       1.108,
+       1.283
+      ],
+      [
+       "dem",
+       1.283,
+       1.457
+      ],
+      [
+       "Wasserstoff",
+       1.457,
+       2.097
+      ],
+      [
+       "vermischt.",
+       2.097,
+       2.62
+      ],
+      [
+       "Wie",
+       2.88,
+       3.422
+      ],
+      [
+       "Zucker",
+       3.422,
+       4.506
+      ],
+      [
+       "im",
+       4.506,
+       4.868
+      ],
+      [
+       "Tee,",
+       4.868,
+       5.41
+      ],
+      [
+       "den",
+       5.48,
+       5.484
+      ],
+      [
+       "niemand",
+       5.484,
+       5.494
+      ],
+      [
+       "richtig",
+       5.494,
+       5.503
+      ],
+      [
+       "umgerührt",
+       5.503,
+       5.516
+      ],
+      [
+       "hat.",
+       5.516,
+       5.52
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 71,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/71.wav",
+     "shown": "Dieser verschwommene Kern reicht vielleicht bis zur Hälfte des Weges nach aussen.",
+     "t0": 428.5485714285715,
+     "t1": 432.61206349206356,
+     "dur": 4.063492063492063,
+     "words": [
+      [
+       "Dieser",
+       0.07,
+       0.392
+      ],
+      [
+       "verschwommene",
+       0.392,
+       1.089
+      ],
+      [
+       "Kern",
+       1.089,
+       1.303
+      ],
+      [
+       "reicht",
+       1.303,
+       1.625
+      ],
+      [
+       "vielleicht",
+       1.625,
+       2.161
+      ],
+      [
+       "bis",
+       2.161,
+       2.322
+      ],
+      [
+       "zur",
+       2.322,
+       2.483
+      ],
+      [
+       "Hälfte",
+       2.483,
+       2.805
+      ],
+      [
+       "des",
+       2.805,
+       2.966
+      ],
+      [
+       "Weges",
+       2.966,
+       3.234
+      ],
+      [
+       "nach",
+       3.234,
+       3.448
+      ],
+      [
+       "aussen.",
+       3.448,
+       3.77
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 72,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/72.wav",
+     "shown": "Im Zentrum ist es wohl rund 20'000 Grad heiss. Mehr als 3-mal so heiss wie die Oberfläche der Sonne.",
+     "t0": 433.11206349206356,
+     "t1": 439.23405895691616,
+     "dur": 6.121995464852608,
+     "words": [
+      [
+       "Im",
+       0.07,
+       0.209
+      ],
+      [
+       "Zentrum",
+       0.209,
+       0.696
+      ],
+      [
+       "ist",
+       0.696,
+       0.905
+      ],
+      [
+       "es",
+       0.905,
+       1.044
+      ],
+      [
+       "wohl",
+       1.044,
+       1.322
+      ],
+      [
+       "rund",
+       1.322,
+       1.6
+      ],
+      [
+       "20'000",
+       1.6,
+       2.574
+      ],
+      [
+       "Grad",
+       2.574,
+       2.852
+      ],
+      [
+       "heiss.",
+       2.852,
+       3.2
+      ],
+      [
+       "Mehr",
+       3.43,
+       3.652
+      ],
+      [
+       "als",
+       3.652,
+       3.819
+      ],
+      [
+       "3-mal",
+       3.819,
+       4.208
+      ],
+      [
+       "so",
+       4.208,
+       4.319
+      ],
+      [
+       "heiss",
+       4.319,
+       4.597
+      ],
+      [
+       "wie",
+       4.597,
+       4.763
+      ],
+      [
+       "die",
+       4.763,
+       4.93
+      ],
+      [
+       "Oberfläche",
+       4.93,
+       5.486
+      ],
+      [
+       "der",
+       5.486,
+       5.652
+      ],
+      [
+       "Sonne.",
+       5.652,
+       5.93
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 73,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/73.wav",
+     "shown": "Und der Druck ist rund 40'000-mal so gross wie am Grund des Pazifiks.",
+     "t0": 439.73405895691616,
+     "t1": 444.1957369614513,
+     "dur": 4.461678004535147,
+     "words": [
+      [
+       "Und",
+       0.1,
+       0.291
+      ],
+      [
+       "der",
+       0.291,
+       0.483
+      ],
+      [
+       "Druck",
+       0.483,
+       0.802
+      ],
+      [
+       "ist",
+       0.802,
+       0.993
+      ],
+      [
+       "rund",
+       0.993,
+       1.249
+      ],
+      [
+       "40'000-mal",
+       1.249,
+       2.333
+      ],
+      [
+       "so",
+       2.333,
+       2.461
+      ],
+      [
+       "gross",
+       2.461,
+       2.78
+      ],
+      [
+       "wie",
+       2.78,
+       2.971
+      ],
+      [
+       "am",
+       2.971,
+       3.099
+      ],
+      [
+       "Grund",
+       3.099,
+       3.418
+      ],
+      [
+       "des",
+       3.418,
+       3.61
+      ],
+      [
+       "Pazifiks.",
+       3.61,
+       4.12
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 74,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/74.wav",
+     "shown": "Warum ist der Kern so verschwommen? Vielleicht hat ihn vor Milliarden Jahren ein riesiger Brocken getroffen und durchgerührt.",
+     "t0": 444.6957369614513,
+     "t1": 451.3464625850341,
+     "dur": 6.650725623582766,
+     "words": [
+      [
+       "Warum",
+       0.07,
+       0.36
+      ],
+      [
+       "ist",
+       0.36,
+       0.533
+      ],
+      [
+       "der",
+       0.533,
+       0.707
+      ],
+      [
+       "Kern",
+       0.707,
+       0.939
+      ],
+      [
+       "so",
+       0.939,
+       1.055
+      ],
+      [
+       "verschwommen?",
+       1.055,
+       1.75
+      ],
+      [
+       "Vielleicht",
+       2.16,
+       2.718
+      ],
+      [
+       "hat",
+       2.718,
+       2.886
+      ],
+      [
+       "ihn",
+       2.886,
+       3.054
+      ],
+      [
+       "vor",
+       3.054,
+       3.221
+      ],
+      [
+       "Milliarden",
+       3.221,
+       3.779
+      ],
+      [
+       "Jahren",
+       3.779,
+       4.115
+      ],
+      [
+       "ein",
+       4.115,
+       4.282
+      ],
+      [
+       "riesiger",
+       4.282,
+       4.729
+      ],
+      [
+       "Brocken",
+       4.729,
+       5.12
+      ],
+      [
+       "getroffen",
+       5.12,
+       5.622
+      ],
+      [
+       "und",
+       5.622,
+       5.79
+      ],
+      [
+       "durchgerührt.",
+       5.79,
+       6.46
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 75,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/75.wav",
+     "shown": "Also gibt es gar keinen Boden?!",
+     "t0": 451.8464625850341,
+     "t1": 454.1464625850341,
+     "dur": 2.3,
+     "words": [
+      [
+       "Also",
+       0.0,
+       0.293
+      ],
+      [
+       "gibt",
+       0.293,
+       0.587
+      ],
+      [
+       "es",
+       0.587,
+       0.733
+      ],
+      [
+       "gar",
+       0.733,
+       0.953
+      ],
+      [
+       "keinen",
+       0.953,
+       1.393
+      ],
+      [
+       "Boden?!",
+       1.393,
+       1.76
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 7,
+   "end": 454.7464625850341
+  },
+  {
+   "scene": "fazit",
+   "start": 454.7464625850341,
+   "lines": [
+    {
+     "idx": 76,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/76.wav",
+     "shown": "Also: Kommst du jemals unten an?",
+     "t0": 455.09646258503415,
+     "t1": 457.7660997732428,
+     "dur": 2.669637188208617,
+     "words": [
+      [
+       "Also:",
+       0.07,
+       0.42
+      ],
+      [
+       "Kommst",
+       0.78,
+       1.191
+      ],
+      [
+       "du",
+       1.191,
+       1.329
+      ],
+      [
+       "jemals",
+       1.329,
+       1.74
+      ],
+      [
+       "unten",
+       1.74,
+       2.083
+      ],
+      [
+       "an?",
+       2.083,
+       2.22
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 77,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/77.wav",
+     "shown": "Nein. Es gibt kein Unten. Es wird nur immer heisser, immer dichter, immer enger.",
+     "t0": 459.2660997732428,
+     "t1": 465.1857142857144,
+     "dur": 5.9196145124716555,
+     "words": [
+      [
+       "Nein.",
+       0.01,
+       0.33
+      ],
+      [
+       "Es",
+       0.74,
+       0.888
+      ],
+      [
+       "gibt",
+       0.888,
+       1.184
+      ],
+      [
+       "kein",
+       1.184,
+       1.48
+      ],
+      [
+       "Unten.",
+       1.48,
+       1.85
+      ],
+      [
+       "Es",
+       2.24,
+       2.376
+      ],
+      [
+       "wird",
+       2.376,
+       2.649
+      ],
+      [
+       "nur",
+       2.649,
+       2.853
+      ],
+      [
+       "immer",
+       2.853,
+       3.193
+      ],
+      [
+       "heisser,",
+       3.193,
+       3.67
+      ],
+      [
+       "immer",
+       3.87,
+       4.199
+      ],
+      [
+       "dichter,",
+       4.199,
+       4.66
+      ],
+      [
+       "immer",
+       4.91,
+       5.3
+      ],
+      [
+       "enger.",
+       5.3,
+       5.69
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 78,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/78.wav",
+     "shown": "Lange bevor du den Kern erreichst, wärst du zerdrückt, geschmolzen und verdampft. Auch mit der stärksten Kapsel.",
+     "t0": 466.48571428571444,
+     "t1": 473.02047619047636,
+     "dur": 6.534761904761905,
+     "words": [
+      [
+       "Lange",
+       0.04,
+       0.52
+      ],
+      [
+       "bevor",
+       0.52,
+       1.001
+      ],
+      [
+       "du",
+       1.001,
+       1.193
+      ],
+      [
+       "den",
+       1.193,
+       1.481
+      ],
+      [
+       "Kern",
+       1.481,
+       1.865
+      ],
+      [
+       "erreichst,",
+       1.865,
+       2.73
+      ],
+      [
+       "wärst",
+       2.79,
+       2.828
+      ],
+      [
+       "du",
+       2.828,
+       2.843
+      ],
+      [
+       "zerdrückt,",
+       2.843,
+       2.91
+      ],
+      [
+       "geschmolzen",
+       3.04,
+       3.762
+      ],
+      [
+       "und",
+       3.762,
+       3.959
+      ],
+      [
+       "verdampft.",
+       3.959,
+       4.55
+      ],
+      [
+       "Auch",
+       4.89,
+       5.109
+      ],
+      [
+       "mit",
+       5.109,
+       5.274
+      ],
+      [
+       "der",
+       5.274,
+       5.438
+      ],
+      [
+       "stärksten",
+       5.438,
+       5.931
+      ],
+      [
+       "Kapsel.",
+       5.931,
+       6.26
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 79,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/79.wav",
+     "shown": "Deine Atome würden sich mit dem Wasserstoff vermischen. Du würdest ein Teil von Jupiter.",
+     "t0": 473.52047619047636,
+     "t1": 478.28000000000014,
+     "dur": 4.7595238095238095,
+     "words": [
+      [
+       "Deine",
+       0.12,
+       0.368
+      ],
+      [
+       "Atome",
+       0.368,
+       0.616
+      ],
+      [
+       "würden",
+       0.616,
+       0.913
+      ],
+      [
+       "sich",
+       0.913,
+       1.111
+      ],
+      [
+       "mit",
+       1.111,
+       1.26
+      ],
+      [
+       "dem",
+       1.26,
+       1.409
+      ],
+      [
+       "Wasserstoff",
+       1.409,
+       1.954
+      ],
+      [
+       "vermischen.",
+       1.954,
+       2.45
+      ],
+      [
+       "Du",
+       2.78,
+       2.915
+      ],
+      [
+       "würdest",
+       2.915,
+       3.386
+      ],
+      [
+       "ein",
+       3.386,
+       3.588
+      ],
+      [
+       "Teil",
+       3.588,
+       3.857
+      ],
+      [
+       "von",
+       3.857,
+       4.059
+      ],
+      [
+       "Jupiter.",
+       4.059,
+       4.53
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 80,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/80.wav",
+     "shown": "Jupiter würde nicht einmal merken, dass du da warst. Für ihn bist du nur eine winzige Sternschnuppe mehr.",
+     "t0": 478.78000000000014,
+     "t1": 484.6079818594106,
+     "dur": 5.827981859410431,
+     "words": [
+      [
+       "Jupiter",
+       0.05,
+       0.634
+      ],
+      [
+       "würde",
+       0.634,
+       1.051
+      ],
+      [
+       "nicht",
+       1.051,
+       1.469
+      ],
+      [
+       "einmal",
+       1.469,
+       1.969
+      ],
+      [
+       "merken,",
+       1.969,
+       2.47
+      ],
+      [
+       "dass",
+       2.78,
+       2.925
+      ],
+      [
+       "du",
+       2.925,
+       2.997
+      ],
+      [
+       "da",
+       2.997,
+       3.069
+      ],
+      [
+       "warst.",
+       3.069,
+       3.25
+      ],
+      [
+       "Für",
+       3.35,
+       3.51
+      ],
+      [
+       "ihn",
+       3.51,
+       3.67
+      ],
+      [
+       "bist",
+       3.67,
+       3.883
+      ],
+      [
+       "du",
+       3.883,
+       3.989
+      ],
+      [
+       "nur",
+       3.989,
+       4.149
+      ],
+      [
+       "eine",
+       4.149,
+       4.362
+      ],
+      [
+       "winzige",
+       4.362,
+       4.735
+      ],
+      [
+       "Sternschnuppe",
+       4.735,
+       5.427
+      ],
+      [
+       "mehr.",
+       5.427,
+       5.64
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 8,
+   "end": 485.1079818594106
+  },
+  {
+   "scene": "echt",
+   "start": 485.1079818594106,
+   "lines": [
+    {
+     "idx": 81,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/81.wav",
+     "shown": "Genau das ist auch mit Galileo passiert. Und zwar nicht nur mit der kleinen Sonde.",
+     "t0": 485.4579818594106,
+     "t1": 489.9996371882088,
+     "dur": 4.541655328798186,
+     "words": [
+      [
+       "Genau",
+       0.04,
+       0.395
+      ],
+      [
+       "das",
+       0.395,
+       0.607
+      ],
+      [
+       "ist",
+       0.607,
+       0.82
+      ],
+      [
+       "auch",
+       0.82,
+       1.104
+      ],
+      [
+       "mit",
+       1.104,
+       1.316
+      ],
+      [
+       "Galileo",
+       1.316,
+       1.813
+      ],
+      [
+       "passiert.",
+       1.813,
+       2.38
+      ],
+      [
+       "Und",
+       2.67,
+       2.824
+      ],
+      [
+       "zwar",
+       2.824,
+       3.028
+      ],
+      [
+       "nicht",
+       3.028,
+       3.285
+      ],
+      [
+       "nur",
+       3.285,
+       3.438
+      ],
+      [
+       "mit",
+       3.438,
+       3.592
+      ],
+      [
+       "der",
+       3.592,
+       3.745
+      ],
+      [
+       "kleinen",
+       3.745,
+       4.104
+      ],
+      [
+       "Sonde.",
+       4.104,
+       4.36
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 82,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/82.wav",
+     "shown": "2003 lenkte die NASA auch das Mutterschiff absichtlich in Jupiter hinein.",
+     "t0": 490.4996371882088,
+     "t1": 495.0779818594106,
+     "dur": 4.578344671201814,
+     "words": [
+      [
+       "2003",
+       0.09,
+       0.957
+      ],
+      [
+       "lenkte",
+       0.957,
+       1.304
+      ],
+      [
+       "die",
+       1.304,
+       1.477
+      ],
+      [
+       "NASA",
+       1.477,
+       1.709
+      ],
+      [
+       "auch",
+       1.709,
+       1.94
+      ],
+      [
+       "das",
+       1.94,
+       2.113
+      ],
+      [
+       "Mutterschiff",
+       2.113,
+       2.807
+      ],
+      [
+       "absichtlich",
+       2.807,
+       3.443
+      ],
+      [
+       "in",
+       3.443,
+       3.558
+      ],
+      [
+       "Jupiter",
+       3.558,
+       3.963
+      ],
+      [
+       "hinein.",
+       3.963,
+       4.31
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 83,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/83.wav",
+     "shown": "Sie wollte den Mond Europa schützen. Unter seinem Eis liegt vielleicht ein Ozean, und keine Bakterie von der Erde sollte jemals dorthin gelangen.",
+     "t0": 495.5779818594106,
+     "t1": 504.044807256236,
+     "dur": 8.466825396825397,
+     "words": [
+      [
+       "Sie",
+       0.12,
+       0.297
+      ],
+      [
+       "wollte",
+       0.297,
+       0.651
+      ],
+      [
+       "den",
+       0.651,
+       0.828
+      ],
+      [
+       "Mond",
+       0.828,
+       1.064
+      ],
+      [
+       "Europa",
+       1.064,
+       1.418
+      ],
+      [
+       "schützen.",
+       1.418,
+       1.89
+      ],
+      [
+       "Unter",
+       2.3,
+       2.589
+      ],
+      [
+       "seinem",
+       2.589,
+       2.936
+      ],
+      [
+       "Eis",
+       2.936,
+       3.11
+      ],
+      [
+       "liegt",
+       3.11,
+       3.399
+      ],
+      [
+       "vielleicht",
+       3.399,
+       3.977
+      ],
+      [
+       "ein",
+       3.977,
+       4.151
+      ],
+      [
+       "Ozean,",
+       4.151,
+       4.44
+      ],
+      [
+       "und",
+       4.74,
+       4.928
+      ],
+      [
+       "keine",
+       4.928,
+       5.243
+      ],
+      [
+       "Bakterie",
+       5.243,
+       5.745
+      ],
+      [
+       "von",
+       5.745,
+       5.934
+      ],
+      [
+       "der",
+       5.934,
+       6.122
+      ],
+      [
+       "Erde",
+       6.122,
+       6.374
+      ],
+      [
+       "sollte",
+       6.374,
+       6.751
+      ],
+      [
+       "jemals",
+       6.751,
+       7.128
+      ],
+      [
+       "dorthin",
+       7.128,
+       7.567
+      ],
+      [
+       "gelangen.",
+       7.567,
+       8.07
+      ]
+     ],
+     "speaker": "helmut"
+    },
+    {
+     "idx": 84,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/84.wav",
+     "shown": "Mach's gut, Galileo!",
+     "t0": 504.544807256236,
+     "t1": 506.02480725623604,
+     "dur": 1.48,
+     "words": [
+      [
+       "Mach's",
+       0.01,
+       0.423
+      ],
+      [
+       "gut,",
+       0.423,
+       0.671
+      ],
+      [
+       "Galileo!",
+       0.671,
+       1.25
+      ]
+     ],
+     "speaker": "oxi"
+    }
+   ],
+   "chapter": 8,
+   "end": 506.52480725623604
+  },
+  {
+   "scene": "frage",
+   "start": 506.52480725623604,
+   "lines": [
+    {
+     "idx": 85,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/85.wav",
+     "shown": "Würdest du in der Kapsel mitfallen? Schreib es in die Kommentare.",
+     "t0": 506.87480725623607,
+     "t1": 510.48748299319755,
+     "dur": 3.6126757369614513,
+     "words": [
+      [
+       "Würdest",
+       0.07,
+       0.48
+      ],
+      [
+       "du",
+       0.48,
+       0.598
+      ],
+      [
+       "in",
+       0.598,
+       0.715
+      ],
+      [
+       "der",
+       0.715,
+       0.891
+      ],
+      [
+       "Kapsel",
+       0.891,
+       1.242
+      ],
+      [
+       "mitfallen?",
+       1.242,
+       1.77
+      ],
+      [
+       "Schreib",
+       2.16,
+       2.495
+      ],
+      [
+       "es",
+       2.495,
+       2.591
+      ],
+      [
+       "in",
+       2.591,
+       2.687
+      ],
+      [
+       "die",
+       2.687,
+       2.831
+      ],
+      [
+       "Kommentare.",
+       2.831,
+       3.31
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 8,
+   "end": 511.98748299319755
+  },
+  {
+   "scene": "ende",
+   "start": 511.98748299319755,
+   "lines": [
+    {
+     "idx": 86,
+     "file": "/home/claude/fx/long/jupiter-fall/vo/86.wav",
+     "shown": "Und was passiert, wenn unser Mond heute Nacht verschwindet? Das Video dazu findest du hier. Abonniere, damit du nichts verpasst.",
+     "t0": 512.3374829931976,
+     "t1": 520.053151927438,
+     "dur": 7.715668934240362,
+     "words": [
+      [
+       "Und",
+       0.11,
+       0.174
+      ],
+      [
+       "was",
+       0.174,
+       0.239
+      ],
+      [
+       "passiert,",
+       0.239,
+       0.41
+      ],
+      [
+       "wenn",
+       0.56,
+       0.855
+      ],
+      [
+       "unser",
+       0.855,
+       1.223
+      ],
+      [
+       "Mond",
+       1.223,
+       1.518
+      ],
+      [
+       "heute",
+       1.518,
+       1.887
+      ],
+      [
+       "Nacht",
+       1.887,
+       2.255
+      ],
+      [
+       "verschwindet?",
+       2.255,
+       3.14
+      ],
+      [
+       "Das",
+       3.56,
+       3.764
+      ],
+      [
+       "Video",
+       3.764,
+       4.104
+      ],
+      [
+       "dazu",
+       4.104,
+       4.376
+      ],
+      [
+       "findest",
+       4.376,
+       4.852
+      ],
+      [
+       "du",
+       4.852,
+       4.988
+      ],
+      [
+       "hier.",
+       4.988,
+       5.26
+      ],
+      [
+       "Abonniere,",
+       5.71,
+       6.27
+      ],
+      [
+       "damit",
+       6.41,
+       6.686
+      ],
+      [
+       "du",
+       6.686,
+       6.797
+      ],
+      [
+       "nichts",
+       6.797,
+       7.128
+      ],
+      [
+       "verpasst.",
+       7.128,
+       7.57
+      ]
+     ],
+     "speaker": "helmut"
+    }
+   ],
+   "chapter": 8,
+   "end": 539.053151927438
+  }
+ ],
+ "lines": [
+  {
+   "idx": 0,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/0.wav",
+   "shown": "Jupiter hat keine Oberfläche. Nirgends.",
+   "t0": 1.2,
+   "t1": 4.248185941043084,
+   "dur": 3.048185941043084,
+   "words": [
+    [
+     "Jupiter",
+     0.02,
+     0.516
+    ],
+    [
+     "hat",
+     0.516,
+     0.728
+    ],
+    [
+     "keine",
+     0.728,
+     1.082
+    ],
+    [
+     "Oberfläche.",
+     1.082,
+     1.79
+    ],
+    [
+     "Nirgends.",
+     2.17,
+     2.8
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 1,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/1.wav",
+   "shown": "Kein Fels, kein Strand, keine Stelle zum Stehen. Und trotzdem springst du jetzt hinein.",
+   "t0": 5.748185941043084,
+   "t1": 11.33702947845805,
+   "dur": 5.588843537414966,
+   "words": [
+    [
+     "Kein",
+     0.06,
+     0.44
+    ],
+    [
+     "Fels,",
+     0.44,
+     0.82
+    ],
+    [
+     "kein",
+     0.94,
+     1.256
+    ],
+    [
+     "Strand,",
+     1.256,
+     1.73
+    ],
+    [
+     "keine",
+     1.86,
+     2.14
+    ],
+    [
+     "Stelle",
+     2.14,
+     2.476
+    ],
+    [
+     "zum",
+     2.476,
+     2.644
+    ],
+    [
+     "Stehen.",
+     2.644,
+     2.98
+    ],
+    [
+     "Und",
+     3.36,
+     3.533
+    ],
+    [
+     "trotzdem",
+     3.533,
+     3.996
+    ],
+    [
+     "springst",
+     3.996,
+     4.458
+    ],
+    [
+     "du",
+     4.458,
+     4.574
+    ],
+    [
+     "jetzt",
+     4.574,
+     4.863
+    ],
+    [
+     "hinein.",
+     4.863,
+     5.21
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 2,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/2.wav",
+   "shown": "Irgendwo tief drin muss doch ein Boden sein. Oder?",
+   "t0": 11.83702947845805,
+   "t1": 15.206938775510203,
+   "dur": 3.3699092970521543,
+   "words": [
+    [
+     "Irgendwo",
+     0.09,
+     0.568
+    ],
+    [
+     "tief",
+     0.568,
+     0.807
+    ],
+    [
+     "drin",
+     0.807,
+     1.046
+    ],
+    [
+     "muss",
+     1.046,
+     1.284
+    ],
+    [
+     "doch",
+     1.284,
+     1.523
+    ],
+    [
+     "ein",
+     1.523,
+     1.703
+    ],
+    [
+     "Boden",
+     1.703,
+     2.001
+    ],
+    [
+     "sein.",
+     2.001,
+     2.24
+    ],
+    [
+     "Oder?",
+     2.71,
+     3.0
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 3,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/3.wav",
+   "shown": "Moment mal! Ich hab keinen Fallschirm!",
+   "t0": 16.506938775510203,
+   "t1": 19.806938775510204,
+   "dur": 3.3,
+   "words": [
+    [
+     "Moment",
+     0.03,
+     0.703
+    ],
+    [
+     "mal!",
+     0.703,
+     1.04
+    ],
+    [
+     "Ich",
+     1.35,
+     1.561
+    ],
+    [
+     "hab",
+     1.561,
+     1.773
+    ],
+    [
+     "keinen",
+     1.773,
+     2.195
+    ],
+    [
+     "Fallschirm!",
+     2.195,
+     2.9
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 4,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/4.wav",
+   "shown": "Du stürzt durch Wolken aus Eis, durch Blitze, durch ein Meer, das zu Metall wird.",
+   "t0": 20.656938775510206,
+   "t1": 25.71888888888889,
+   "dur": 5.061950113378685,
+   "words": [
+    [
+     "Du",
+     0.14,
+     0.287
+    ],
+    [
+     "stürzt",
+     0.287,
+     0.729
+    ],
+    [
+     "durch",
+     0.729,
+     1.097
+    ],
+    [
+     "Wolken",
+     1.097,
+     1.538
+    ],
+    [
+     "aus",
+     1.538,
+     1.759
+    ],
+    [
+     "Eis,",
+     1.759,
+     1.98
+    ],
+    [
+     "durch",
+     2.16,
+     2.46
+    ],
+    [
+     "Blitze,",
+     2.46,
+     2.82
+    ],
+    [
+     "durch",
+     2.93,
+     3.638
+    ],
+    [
+     "ein",
+     3.638,
+     4.063
+    ],
+    [
+     "Meer,",
+     4.063,
+     4.63
+    ],
+    [
+     "das",
+     4.69,
+     4.7
+    ],
+    [
+     "zu",
+     4.7,
+     4.707
+    ],
+    [
+     "Metall",
+     4.707,
+     4.727
+    ],
+    [
+     "wird.",
+     4.727,
+     4.74
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 5,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/5.wav",
+   "shown": "Eine echte Raumsonde hat diesen Sturz gewagt. Nach 58 Minuten war sie verstummt.",
+   "t0": 26.21888888888889,
+   "t1": 31.92263038548753,
+   "dur": 5.7037414965986395,
+   "words": [
+    [
+     "Eine",
+     0.05,
+     0.307
+    ],
+    [
+     "echte",
+     0.307,
+     0.628
+    ],
+    [
+     "Raumsonde",
+     0.628,
+     1.206
+    ],
+    [
+     "hat",
+     1.206,
+     1.398
+    ],
+    [
+     "diesen",
+     1.398,
+     1.784
+    ],
+    [
+     "Sturz",
+     1.784,
+     2.105
+    ],
+    [
+     "gewagt.",
+     2.105,
+     2.49
+    ],
+    [
+     "Nach",
+     2.87,
+     3.114
+    ],
+    [
+     "58",
+     3.114,
+     3.968
+    ],
+    [
+     "Minuten",
+     3.968,
+     4.395
+    ],
+    [
+     "war",
+     4.395,
+     4.578
+    ],
+    [
+     "sie",
+     4.578,
+     4.761
+    ],
+    [
+     "verstummt.",
+     4.761,
+     5.31
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 6,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/6.wav",
+   "shown": "Und ganz am Ende wartet eine Frage: Kommst du jemals unten an?",
+   "t0": 32.42263038548753,
+   "t1": 36.69068027210884,
+   "dur": 4.2680498866213155,
+   "words": [
+    [
+     "Und",
+     0.09,
+     0.29
+    ],
+    [
+     "ganz",
+     0.29,
+     0.558
+    ],
+    [
+     "am",
+     0.558,
+     0.691
+    ],
+    [
+     "Ende",
+     0.691,
+     0.958
+    ],
+    [
+     "wartet",
+     0.958,
+     1.359
+    ],
+    [
+     "eine",
+     1.359,
+     1.626
+    ],
+    [
+     "Frage:",
+     1.626,
+     1.96
+    ],
+    [
+     "Kommst",
+     2.41,
+     2.853
+    ],
+    [
+     "du",
+     2.853,
+     3.0
+    ],
+    [
+     "jemals",
+     3.0,
+     3.443
+    ],
+    [
+     "unten",
+     3.443,
+     3.812
+    ],
+    [
+     "an?",
+     3.812,
+     3.96
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 7,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/7.wav",
+   "shown": "Die Antwort hat sogar Forscher überrascht.",
+   "t0": 37.19068027210884,
+   "t1": 39.4549433106576,
+   "dur": 2.2642630385487528,
+   "words": [
+    [
+     "Die",
+     0.15,
+     0.308
+    ],
+    [
+     "Antwort",
+     0.308,
+     0.678
+    ],
+    [
+     "hat",
+     0.678,
+     0.836
+    ],
+    [
+     "sogar",
+     0.836,
+     1.1
+    ],
+    [
+     "Forscher",
+     1.1,
+     1.522
+    ],
+    [
+     "überrascht.",
+     1.522,
+     2.05
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 8,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/8.wav",
+   "shown": "Wir finden es heraus. Schicht für Schicht. Spring!",
+   "t0": 39.9549433106576,
+   "t1": 43.83473922902495,
+   "dur": 3.8797959183673467,
+   "words": [
+    [
+     "Wir",
+     0.11,
+     0.313
+    ],
+    [
+     "finden",
+     0.313,
+     0.719
+    ],
+    [
+     "es",
+     0.719,
+     0.854
+    ],
+    [
+     "heraus.",
+     0.854,
+     1.26
+    ],
+    [
+     "Schicht",
+     1.57,
+     2.06
+    ],
+    [
+     "für",
+     2.06,
+     2.27
+    ],
+    [
+     "Schicht.",
+     2.27,
+     2.76
+    ],
+    [
+     "Spring!",
+     3.17,
+     3.63
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 9,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/9.wav",
+   "shown": "Stell dir vor, du fällst aus weiter Ferne auf Jupiter zu. Er zieht dich immer schneller an.",
+   "t0": 53.98473922902495,
+   "t1": 59.18623582766441,
+   "dur": 5.201496598639456,
+   "words": [
+    [
+     "Stell",
+     0.08,
+     0.406
+    ],
+    [
+     "dir",
+     0.406,
+     0.602
+    ],
+    [
+     "vor,",
+     0.602,
+     0.798
+    ],
+    [
+     "du",
+     0.798,
+     0.929
+    ],
+    [
+     "fällst",
+     0.929,
+     1.32
+    ],
+    [
+     "aus",
+     1.32,
+     1.516
+    ],
+    [
+     "weiter",
+     1.516,
+     1.908
+    ],
+    [
+     "Ferne",
+     1.908,
+     2.234
+    ],
+    [
+     "auf",
+     2.234,
+     2.43
+    ],
+    [
+     "Jupiter",
+     2.43,
+     2.887
+    ],
+    [
+     "zu.",
+     2.887,
+     3.017
+    ],
+    [
+     "Er",
+     3.017,
+     3.148
+    ],
+    [
+     "zieht",
+     3.148,
+     3.474
+    ],
+    [
+     "dich",
+     3.474,
+     3.736
+    ],
+    [
+     "immer",
+     3.736,
+     4.062
+    ],
+    [
+     "schneller",
+     4.062,
+     4.649
+    ],
+    [
+     "an.",
+     4.649,
+     4.78
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 10,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/10.wav",
+   "shown": "Wenn du auf seine Luft triffst, bist du fast 60 Kilometer schnell. Pro Sekunde!",
+   "t0": 59.68623582766441,
+   "t1": 64.431768707483,
+   "dur": 4.745532879818594,
+   "words": [
+    [
+     "Wenn",
+     0.0,
+     0.299
+    ],
+    [
+     "du",
+     0.299,
+     0.449
+    ],
+    [
+     "auf",
+     0.449,
+     0.673
+    ],
+    [
+     "seine",
+     0.673,
+     1.047
+    ],
+    [
+     "Luft",
+     1.047,
+     1.346
+    ],
+    [
+     "triffst,",
+     1.346,
+     1.87
+    ],
+    [
+     "bist",
+     1.94,
+     2.106
+    ],
+    [
+     "du",
+     2.106,
+     2.189
+    ],
+    [
+     "fast",
+     2.189,
+     2.355
+    ],
+    [
+     "60",
+     2.355,
+     2.646
+    ],
+    [
+     "Kilometer",
+     2.646,
+     3.019
+    ],
+    [
+     "schnell.",
+     3.019,
+     3.31
+    ],
+    [
+     "Pro",
+     3.6,
+     3.876
+    ],
+    [
+     "Sekunde!",
+     3.876,
+     4.52
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 11,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/11.wav",
+   "shown": "Damit wärst du in knapp 4 Sekunden von Zürich in Genf.",
+   "t0": 65.53176870748301,
+   "t1": 68.9218367346939,
+   "dur": 3.3900680272108845,
+   "words": [
+    [
+     "Damit",
+     0.12,
+     0.437
+    ],
+    [
+     "wärst",
+     0.437,
+     0.755
+    ],
+    [
+     "du",
+     0.755,
+     0.882
+    ],
+    [
+     "in",
+     0.882,
+     1.009
+    ],
+    [
+     "knapp",
+     1.009,
+     1.326
+    ],
+    [
+     "4",
+     1.326,
+     1.58
+    ],
+    [
+     "Sekunden",
+     1.58,
+     2.088
+    ],
+    [
+     "von",
+     2.088,
+     2.278
+    ],
+    [
+     "Zürich",
+     2.278,
+     2.659
+    ],
+    [
+     "in",
+     2.659,
+     2.786
+    ],
+    [
+     "Genf.",
+     2.786,
+     3.04
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 12,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/12.wav",
+   "shown": "Verfehlen kannst du ihn nicht. Jupiter ist so gross, dass über 1000 Erden hineinpassen würden.",
+   "t0": 69.4218367346939,
+   "t1": 75.00795918367349,
+   "dur": 5.586122448979592,
+   "words": [
+    [
+     "Verfehlen",
+     0.02,
+     0.546
+    ],
+    [
+     "kannst",
+     0.546,
+     0.896
+    ],
+    [
+     "du",
+     0.896,
+     1.013
+    ],
+    [
+     "ihn",
+     1.013,
+     1.188
+    ],
+    [
+     "nicht.",
+     1.188,
+     1.48
+    ],
+    [
+     "Jupiter",
+     1.78,
+     2.344
+    ],
+    [
+     "ist",
+     2.344,
+     2.586
+    ],
+    [
+     "so",
+     2.586,
+     2.747
+    ],
+    [
+     "gross,",
+     2.747,
+     3.15
+    ],
+    [
+     "dass",
+     3.22,
+     3.406
+    ],
+    [
+     "über",
+     3.406,
+     3.593
+    ],
+    [
+     "1000",
+     3.593,
+     4.059
+    ],
+    [
+     "Erden",
+     4.059,
+     4.291
+    ],
+    [
+     "hineinpassen",
+     4.291,
+     4.85
+    ],
+    [
+     "würden.",
+     4.85,
+     5.13
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 13,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/13.wav",
+   "shown": "Die Luft vor dir wird zusammengepresst und glüht. Du wirst zu einer riesigen Sternschnuppe.",
+   "t0": 75.85795918367349,
+   "t1": 81.105306122449,
+   "dur": 5.24734693877551,
+   "words": [
+    [
+     "Die",
+     0.01,
+     0.194
+    ],
+    [
+     "Luft",
+     0.194,
+     0.44
+    ],
+    [
+     "vor",
+     0.44,
+     0.625
+    ],
+    [
+     "dir",
+     0.625,
+     0.809
+    ],
+    [
+     "wird",
+     0.809,
+     1.055
+    ],
+    [
+     "zusammengepresst",
+     1.055,
+     2.038
+    ],
+    [
+     "und",
+     2.038,
+     2.223
+    ],
+    [
+     "glüht.",
+     2.223,
+     2.53
+    ],
+    [
+     "Du",
+     2.88,
+     2.993
+    ],
+    [
+     "wirst",
+     2.993,
+     3.274
+    ],
+    [
+     "zu",
+     3.274,
+     3.387
+    ],
+    [
+     "einer",
+     3.387,
+     3.668
+    ],
+    [
+     "riesigen",
+     3.668,
+     4.118
+    ],
+    [
+     "Sternschnuppe.",
+     4.118,
+     4.85
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 14,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/14.wav",
+   "shown": "Eine echte Sonde hat genau das erlebt: Galileo. Sie traf mit rund 47 Kilometern pro Sekunde auf. Wir treffen sie gleich wieder.",
+   "t0": 81.605306122449,
+   "t1": 89.71081632653062,
+   "dur": 8.105510204081632,
+   "words": [
+    [
+     "Eine",
+     0.06,
+     0.339
+    ],
+    [
+     "echte",
+     0.339,
+     0.687
+    ],
+    [
+     "Sonde",
+     0.687,
+     1.035
+    ],
+    [
+     "hat",
+     1.035,
+     1.245
+    ],
+    [
+     "genau",
+     1.245,
+     1.593
+    ],
+    [
+     "das",
+     1.593,
+     1.802
+    ],
+    [
+     "erlebt:",
+     1.802,
+     2.22
+    ],
+    [
+     "Galileo.",
+     2.53,
+     3.08
+    ],
+    [
+     "Sie",
+     3.53,
+     3.701
+    ],
+    [
+     "traf",
+     3.701,
+     3.929
+    ],
+    [
+     "mit",
+     3.929,
+     4.1
+    ],
+    [
+     "rund",
+     4.1,
+     4.328
+    ],
+    [
+     "47",
+     4.328,
+     5.239
+    ],
+    [
+     "Kilometern",
+     5.239,
+     5.809
+    ],
+    [
+     "pro",
+     5.809,
+     5.98
+    ],
+    [
+     "Sekunde",
+     5.98,
+     6.379
+    ],
+    [
+     "auf.",
+     6.379,
+     6.55
+    ],
+    [
+     "Wir",
+     6.86,
+     6.984
+    ],
+    [
+     "treffen",
+     6.984,
+     7.272
+    ],
+    [
+     "sie",
+     7.272,
+     7.396
+    ],
+    [
+     "gleich",
+     7.396,
+     7.643
+    ],
+    [
+     "wieder.",
+     7.643,
+     7.89
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 15,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/15.wav",
+   "shown": "Vor ihrem Hitzeschild glühte es mit 16'000 Grad. Fast 3-mal so heiss wie die Oberfläche der Sonne.",
+   "t0": 90.21081632653062,
+   "t1": 96.38725623582766,
+   "dur": 6.176439909297052,
+   "words": [
+    [
+     "Vor",
+     0.04,
+     0.241
+    ],
+    [
+     "ihrem",
+     0.241,
+     0.577
+    ],
+    [
+     "Hitzeschild",
+     0.577,
+     1.316
+    ],
+    [
+     "glühte",
+     1.316,
+     1.719
+    ],
+    [
+     "es",
+     1.719,
+     1.853
+    ],
+    [
+     "mit",
+     1.853,
+     2.054
+    ],
+    [
+     "16'000",
+     2.054,
+     3.061
+    ],
+    [
+     "Grad.",
+     3.061,
+     3.33
+    ],
+    [
+     "Fast",
+     3.59,
+     3.813
+    ],
+    [
+     "3-mal",
+     3.813,
+     4.203
+    ],
+    [
+     "so",
+     4.203,
+     4.314
+    ],
+    [
+     "heiss",
+     4.314,
+     4.593
+    ],
+    [
+     "wie",
+     4.593,
+     4.76
+    ],
+    [
+     "die",
+     4.76,
+     4.927
+    ],
+    [
+     "Oberfläche",
+     4.927,
+     5.484
+    ],
+    [
+     "der",
+     5.484,
+     5.651
+    ],
+    [
+     "Sonne.",
+     5.651,
+     5.93
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 16,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/16.wav",
+   "shown": "Beim Abbremsen drückte es sie mit dem 228-fachen ihres Gewichts.",
+   "t0": 96.88725623582766,
+   "t1": 101.41208616780045,
+   "dur": 4.524829931972789,
+   "words": [
+    [
+     "Beim",
+     0.14,
+     0.362
+    ],
+    [
+     "Abbremsen",
+     0.362,
+     0.861
+    ],
+    [
+     "drückte",
+     0.861,
+     1.249
+    ],
+    [
+     "es",
+     1.249,
+     1.36
+    ],
+    [
+     "sie",
+     1.36,
+     1.527
+    ],
+    [
+     "mit",
+     1.527,
+     1.693
+    ],
+    [
+     "dem",
+     1.693,
+     1.859
+    ],
+    [
+     "228-fachen",
+     1.859,
+     3.579
+    ],
+    [
+     "ihres",
+     3.579,
+     3.856
+    ],
+    [
+     "Gewichts.",
+     3.856,
+     4.3
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 17,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/17.wav",
+   "shown": "Ein Mensch wäre dabei so schwer wie 3 Elefanten. Darum fällst du in einer extrem starken Kapsel. Doch wie lange hält sie? Fallschirm auf!",
+   "t0": 101.91208616780045,
+   "t1": 110.6585260770975,
+   "dur": 8.746439909297052,
+   "words": [
+    [
+     "Ein",
+     0.07,
+     0.26
+    ],
+    [
+     "Mensch",
+     0.26,
+     0.64
+    ],
+    [
+     "wäre",
+     0.64,
+     0.893
+    ],
+    [
+     "dabei",
+     0.893,
+     1.21
+    ],
+    [
+     "so",
+     1.21,
+     1.337
+    ],
+    [
+     "schwer",
+     1.337,
+     1.717
+    ],
+    [
+     "wie",
+     1.717,
+     1.907
+    ],
+    [
+     "3",
+     1.907,
+     2.16
+    ],
+    [
+     "Elefanten.",
+     2.16,
+     2.73
+    ],
+    [
+     "Darum",
+     3.16,
+     3.472
+    ],
+    [
+     "fällst",
+     3.472,
+     3.845
+    ],
+    [
+     "du",
+     3.845,
+     3.97
+    ],
+    [
+     "in",
+     3.97,
+     4.095
+    ],
+    [
+     "einer",
+     4.095,
+     4.406
+    ],
+    [
+     "extrem",
+     4.406,
+     4.78
+    ],
+    [
+     "starken",
+     4.78,
+     5.216
+    ],
+    [
+     "Kapsel.",
+     5.216,
+     5.59
+    ],
+    [
+     "Doch",
+     6.02,
+     6.247
+    ],
+    [
+     "wie",
+     6.247,
+     6.418
+    ],
+    [
+     "lange",
+     6.418,
+     6.702
+    ],
+    [
+     "hält",
+     6.702,
+     6.929
+    ],
+    [
+     "sie?",
+     6.929,
+     7.1
+    ],
+    [
+     "Fallschirm",
+     7.57,
+     8.178
+    ],
+    [
+     "auf!",
+     8.178,
+     8.36
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 18,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/18.wav",
+   "shown": "3 Elefanten? Auf mir drauf?!",
+   "t0": 111.9585260770975,
+   "t1": 115.1785260770975,
+   "dur": 3.22,
+   "words": [
+    [
+     "3",
+     0.09,
+     0.49
+    ],
+    [
+     "Elefanten?",
+     0.49,
+     1.39
+    ],
+    [
+     "Auf",
+     1.79,
+     2.123
+    ],
+    [
+     "mir",
+     2.123,
+     2.455
+    ],
+    [
+     "drauf?!",
+     2.455,
+     3.01
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 19,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/19.wav",
+   "shown": "Unter dir liegt ein endloses Meer aus weissen und braunen Streifen.",
+   "t0": 119.72852607709748,
+   "t1": 123.7791609977324,
+   "dur": 4.050634920634921,
+   "words": [
+    [
+     "Unter",
+     0.06,
+     0.384
+    ],
+    [
+     "dir",
+     0.384,
+     0.579
+    ],
+    [
+     "liegt",
+     0.579,
+     0.903
+    ],
+    [
+     "ein",
+     0.903,
+     1.097
+    ],
+    [
+     "endloses",
+     1.097,
+     1.616
+    ],
+    [
+     "Meer",
+     1.616,
+     1.875
+    ],
+    [
+     "aus",
+     1.875,
+     2.069
+    ],
+    [
+     "weissen",
+     2.069,
+     2.523
+    ],
+    [
+     "und",
+     2.523,
+     2.718
+    ],
+    [
+     "braunen",
+     2.718,
+     3.171
+    ],
+    [
+     "Streifen.",
+     3.171,
+     3.69
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 20,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/20.wav",
+   "shown": "Die oberste Wolkenschicht ist wohl aus Ammoniakeis. Ammoniak kennst du als stechenden Geruch aus manchen Putzmitteln.",
+   "t0": 124.2791609977324,
+   "t1": 130.99777777777774,
+   "dur": 6.718616780045352,
+   "words": [
+    [
+     "Die",
+     0.03,
+     0.215
+    ],
+    [
+     "oberste",
+     0.215,
+     0.648
+    ],
+    [
+     "Wolkenschicht",
+     0.648,
+     1.452
+    ],
+    [
+     "ist",
+     1.452,
+     1.637
+    ],
+    [
+     "wohl",
+     1.637,
+     1.885
+    ],
+    [
+     "aus",
+     1.885,
+     2.07
+    ],
+    [
+     "Ammoniakeis.",
+     2.07,
+     2.75
+    ],
+    [
+     "Ammoniak",
+     3.13,
+     3.643
+    ],
+    [
+     "kennst",
+     3.643,
+     4.028
+    ],
+    [
+     "du",
+     4.028,
+     4.156
+    ],
+    [
+     "als",
+     4.156,
+     4.348
+    ],
+    [
+     "stechenden",
+     4.348,
+     4.989
+    ],
+    [
+     "Geruch",
+     4.989,
+     5.374
+    ],
+    [
+     "aus",
+     5.374,
+     5.566
+    ],
+    [
+     "manchen",
+     5.566,
+     6.015
+    ],
+    [
+     "Putzmitteln.",
+     6.015,
+     6.72
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 21,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/21.wav",
+   "shown": "Hier oben ist es eiskalt: rund -108 Grad.",
+   "t0": 131.49777777777774,
+   "t1": 135.56142857142854,
+   "dur": 4.063650793650794,
+   "words": [
+    [
+     "Hier",
+     0.0,
+     0.332
+    ],
+    [
+     "oben",
+     0.332,
+     0.664
+    ],
+    [
+     "ist",
+     0.664,
+     0.913
+    ],
+    [
+     "es",
+     0.913,
+     1.079
+    ],
+    [
+     "eiskalt:",
+     1.079,
+     1.66
+    ],
+    [
+     "rund",
+     1.92,
+     2.236
+    ],
+    [
+     "-108",
+     2.236,
+     3.344
+    ],
+    [
+     "Grad.",
+     3.344,
+     3.66
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 22,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/22.wav",
+   "shown": "Und es stürmt. Mit bis zu 540 Kilometern pro Stunde. Schneller als ein Formel-1-Wagen.",
+   "t0": 136.06142857142854,
+   "t1": 142.53804988662128,
+   "dur": 6.476621315192744,
+   "words": [
+    [
+     "Und",
+     0.01,
+     0.326
+    ],
+    [
+     "es",
+     0.326,
+     0.537
+    ],
+    [
+     "stürmt.",
+     0.537,
+     1.17
+    ],
+    [
+     "Mit",
+     1.47,
+     1.64
+    ],
+    [
+     "bis",
+     1.64,
+     1.81
+    ],
+    [
+     "zu",
+     1.81,
+     1.923
+    ],
+    [
+     "540",
+     1.923,
+     2.943
+    ],
+    [
+     "Kilometern",
+     2.943,
+     3.51
+    ],
+    [
+     "pro",
+     3.51,
+     3.68
+    ],
+    [
+     "Stunde.",
+     3.68,
+     4.02
+    ],
+    [
+     "Schneller",
+     4.28,
+     4.94
+    ],
+    [
+     "als",
+     4.94,
+     5.16
+    ],
+    [
+     "ein",
+     5.16,
+     5.38
+    ],
+    [
+     "Formel-1-Wagen.",
+     5.38,
+     6.48
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 23,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/23.wav",
+   "shown": "Brrr! Wer hat die Heizung abgedreht?",
+   "t0": 143.03804988662128,
+   "t1": 146.09804988662128,
+   "dur": 3.06,
+   "words": [
+    [
+     "Brrr!",
+     0.11,
+     0.77
+    ],
+    [
+     "Wer",
+     1.09,
+     1.281
+    ],
+    [
+     "hat",
+     1.281,
+     1.472
+    ],
+    [
+     "die",
+     1.472,
+     1.662
+    ],
+    [
+     "Heizung",
+     1.662,
+     2.108
+    ],
+    [
+     "abgedreht?",
+     2.108,
+     2.68
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 24,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/24.wav",
+   "shown": "Weit hinten dreht sich der Grosse Rote Fleck. Ein Wirbelsturm, grösser als die ganze Erde.",
+   "t0": 146.94804988662128,
+   "t1": 152.8000907029478,
+   "dur": 5.8520408163265305,
+   "words": [
+    [
+     "Weit",
+     0.0,
+     0.261
+    ],
+    [
+     "hinten",
+     0.261,
+     0.651
+    ],
+    [
+     "dreht",
+     0.651,
+     0.977
+    ],
+    [
+     "sich",
+     0.977,
+     1.238
+    ],
+    [
+     "der",
+     1.238,
+     1.433
+    ],
+    [
+     "Grosse",
+     1.433,
+     1.824
+    ],
+    [
+     "Rote",
+     1.824,
+     2.084
+    ],
+    [
+     "Fleck.",
+     2.084,
+     2.41
+    ],
+    [
+     "Ein",
+     2.74,
+     2.935
+    ],
+    [
+     "Wirbelsturm,",
+     2.935,
+     3.65
+    ],
+    [
+     "grösser",
+     3.83,
+     4.476
+    ],
+    [
+     "als",
+     4.476,
+     4.753
+    ],
+    [
+     "die",
+     4.753,
+     5.03
+    ],
+    [
+     "ganze",
+     5.03,
+     5.491
+    ],
+    [
+     "Erde.",
+     5.491,
+     5.86
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 25,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/25.wav",
+   "shown": "Und du wirst schwerer. Jupiter zieht mehr als doppelt so stark an dir wie die Erde.",
+   "t0": 153.3000907029478,
+   "t1": 158.0798639455782,
+   "dur": 4.779773242630386,
+   "words": [
+    [
+     "Und",
+     0.0,
+     0.21
+    ],
+    [
+     "du",
+     0.21,
+     0.35
+    ],
+    [
+     "wirst",
+     0.35,
+     0.7
+    ],
+    [
+     "schwerer.",
+     0.7,
+     1.26
+    ],
+    [
+     "Jupiter",
+     1.58,
+     1.988
+    ],
+    [
+     "zieht",
+     1.988,
+     2.28
+    ],
+    [
+     "mehr",
+     2.28,
+     2.513
+    ],
+    [
+     "als",
+     2.513,
+     2.688
+    ],
+    [
+     "doppelt",
+     2.688,
+     3.097
+    ],
+    [
+     "so",
+     3.097,
+     3.213
+    ],
+    [
+     "stark",
+     3.213,
+     3.505
+    ],
+    [
+     "an",
+     3.505,
+     3.622
+    ],
+    [
+     "dir",
+     3.622,
+     3.797
+    ],
+    [
+     "wie",
+     3.797,
+     3.972
+    ],
+    [
+     "die",
+     3.972,
+     4.147
+    ],
+    [
+     "Erde.",
+     4.147,
+     4.38
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 26,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/26.wav",
+   "shown": "Ein Rucksack mit 10 Kilo fühlt sich hier an wie über 20.",
+   "t0": 158.5798639455782,
+   "t1": 162.37467120181404,
+   "dur": 3.7948072562358277,
+   "words": [
+    [
+     "Ein",
+     0.01,
+     0.211
+    ],
+    [
+     "Rucksack",
+     0.211,
+     0.748
+    ],
+    [
+     "mit",
+     0.748,
+     0.949
+    ],
+    [
+     "10",
+     0.949,
+     1.217
+    ],
+    [
+     "Kilo",
+     1.217,
+     1.485
+    ],
+    [
+     "fühlt",
+     1.485,
+     1.821
+    ],
+    [
+     "sich",
+     1.821,
+     2.089
+    ],
+    [
+     "hier",
+     2.089,
+     2.357
+    ],
+    [
+     "an",
+     2.357,
+     2.491
+    ],
+    [
+     "wie",
+     2.491,
+     2.692
+    ],
+    [
+     "über",
+     2.692,
+     2.961
+    ],
+    [
+     "20.",
+     2.961,
+     3.43
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 27,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/27.wav",
+   "shown": "Du sinkst tiefer. Und plötzlich fängt es an zu stinken.",
+   "t0": 162.87467120181404,
+   "t1": 166.91494331065758,
+   "dur": 4.040272108843538,
+   "words": [
+    [
+     "Du",
+     0.03,
+     0.173
+    ],
+    [
+     "sinkst",
+     0.173,
+     0.601
+    ],
+    [
+     "tiefer.",
+     0.601,
+     1.03
+    ],
+    [
+     "Und",
+     1.42,
+     1.66
+    ],
+    [
+     "plötzlich",
+     1.66,
+     2.38
+    ],
+    [
+     "fängt",
+     2.38,
+     2.78
+    ],
+    [
+     "es",
+     2.78,
+     2.94
+    ],
+    [
+     "an",
+     2.94,
+     3.1
+    ],
+    [
+     "zu",
+     3.1,
+     3.26
+    ],
+    [
+     "stinken.",
+     3.26,
+     3.82
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 28,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/28.wav",
+   "shown": "Die nächste Wolkenschicht besteht wohl aus Ammoniumhydrogensulfid.",
+   "t0": 172.06494331065755,
+   "t1": 176.098798185941,
+   "dur": 4.033854875283446,
+   "words": [
+    [
+     "Die",
+     0.06,
+     0.254
+    ],
+    [
+     "nächste",
+     0.254,
+     0.706
+    ],
+    [
+     "Wolkenschicht",
+     0.706,
+     1.545
+    ],
+    [
+     "besteht",
+     1.545,
+     1.997
+    ],
+    [
+     "wohl",
+     1.997,
+     2.256
+    ],
+    [
+     "aus",
+     2.256,
+     2.449
+    ],
+    [
+     "Ammoniumhydrogensulfid.",
+     2.449,
+     3.87
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 29,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/29.wav",
+   "shown": "Klingt kompliziert. Aber den Stoff gibt es auch bei uns: in Stinkbomben.",
+   "t0": 176.598798185941,
+   "t1": 181.06693877551018,
+   "dur": 4.468140589569161,
+   "words": [
+    [
+     "Klingt",
+     0.09,
+     0.464
+    ],
+    [
+     "kompliziert.",
+     0.464,
+     1.15
+    ],
+    [
+     "Aber",
+     1.41,
+     1.634
+    ],
+    [
+     "den",
+     1.634,
+     1.802
+    ],
+    [
+     "Stoff",
+     1.802,
+     2.083
+    ],
+    [
+     "gibt",
+     2.083,
+     2.307
+    ],
+    [
+     "es",
+     2.307,
+     2.419
+    ],
+    [
+     "auch",
+     2.419,
+     2.644
+    ],
+    [
+     "bei",
+     2.644,
+     2.812
+    ],
+    [
+     "uns:",
+     2.812,
+     2.98
+    ],
+    [
+     "in",
+     3.3,
+     3.44
+    ],
+    [
+     "Stinkbomben.",
+     3.44,
+     4.21
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 30,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/30.wav",
+   "shown": "Dann wird es dunkler. Und wärmer. Unter dir türmen sich Wolken aus Wasser.",
+   "t0": 182.16693877551018,
+   "t1": 187.6109750566893,
+   "dur": 5.444036281179138,
+   "words": [
+    [
+     "Dann",
+     0.08,
+     0.339
+    ],
+    [
+     "wird",
+     0.339,
+     0.598
+    ],
+    [
+     "es",
+     0.598,
+     0.727
+    ],
+    [
+     "dunkler.",
+     0.727,
+     1.18
+    ],
+    [
+     "Und",
+     1.6,
+     1.853
+    ],
+    [
+     "wärmer.",
+     1.853,
+     2.36
+    ],
+    [
+     "Unter",
+     2.9,
+     3.245
+    ],
+    [
+     "dir",
+     3.245,
+     3.453
+    ],
+    [
+     "türmen",
+     3.453,
+     3.867
+    ],
+    [
+     "sich",
+     3.867,
+     4.144
+    ],
+    [
+     "Wolken",
+     4.144,
+     4.558
+    ],
+    [
+     "aus",
+     4.558,
+     4.765
+    ],
+    [
+     "Wasser.",
+     4.765,
+     5.18
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 31,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/31.wav",
+   "shown": "Iiih! Wer war das?!",
+   "t0": 188.1109750566893,
+   "t1": 190.3909750566893,
+   "dur": 2.28,
+   "words": [
+    [
+     "Iiih!",
+     0.03,
+     0.85
+    ],
+    [
+     "Wer",
+     0.96,
+     1.27
+    ],
+    [
+     "war",
+     1.27,
+     1.58
+    ],
+    [
+     "das?!",
+     1.58,
+     1.89
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 32,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/32.wav",
+   "shown": "Hier wachsen Gewittertürme über 100 Kilometer hoch. Auf der Erde ist meist bei rund 10 Schluss.",
+   "t0": 191.2409750566893,
+   "t1": 197.23401360544213,
+   "dur": 5.993038548752835,
+   "words": [
+    [
+     "Hier",
+     0.12,
+     0.355
+    ],
+    [
+     "wachsen",
+     0.355,
+     0.767
+    ],
+    [
+     "Gewittertürme",
+     0.767,
+     1.532
+    ],
+    [
+     "über",
+     1.532,
+     1.767
+    ],
+    [
+     "100",
+     1.767,
+     2.355
+    ],
+    [
+     "Kilometer",
+     2.355,
+     2.885
+    ],
+    [
+     "hoch.",
+     2.885,
+     3.12
+    ],
+    [
+     "Auf",
+     3.53,
+     3.72
+    ],
+    [
+     "der",
+     3.72,
+     3.91
+    ],
+    [
+     "Erde",
+     3.91,
+     4.163
+    ],
+    [
+     "ist",
+     4.163,
+     4.353
+    ],
+    [
+     "meist",
+     4.353,
+     4.67
+    ],
+    [
+     "bei",
+     4.67,
+     4.86
+    ],
+    [
+     "rund",
+     4.86,
+     5.113
+    ],
+    [
+     "10",
+     5.113,
+     5.367
+    ],
+    [
+     "Schluss.",
+     5.367,
+     5.81
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 33,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/33.wav",
+   "shown": "Das sind mehr als 11 Mount Everests übereinander.",
+   "t0": 197.73401360544213,
+   "t1": 200.96104308390017,
+   "dur": 3.22702947845805,
+   "words": [
+    [
+     "Das",
+     0.07,
+     0.267
+    ],
+    [
+     "sind",
+     0.267,
+     0.53
+    ],
+    [
+     "mehr",
+     0.53,
+     0.793
+    ],
+    [
+     "als",
+     0.793,
+     0.99
+    ],
+    [
+     "11",
+     0.99,
+     1.187
+    ],
+    [
+     "Mount",
+     1.187,
+     1.516
+    ],
+    [
+     "Everests",
+     1.516,
+     2.041
+    ],
+    [
+     "übereinander.",
+     2.041,
+     2.83
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 34,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/34.wav",
+   "shown": "Und dann blitzt es. Die Juno-Sonde hat gemessen: Manche Blitze sind über 100-mal stärker als auf der Erde.",
+   "t0": 201.46104308390017,
+   "t1": 208.64693877551014,
+   "dur": 7.185895691609978,
+   "words": [
+    [
+     "Und",
+     0.08,
+     0.36
+    ],
+    [
+     "dann",
+     0.36,
+     0.733
+    ],
+    [
+     "blitzt",
+     0.733,
+     1.293
+    ],
+    [
+     "es.",
+     1.293,
+     1.48
+    ],
+    [
+     "Die",
+     1.9,
+     2.076
+    ],
+    [
+     "Juno-Sonde",
+     2.076,
+     2.604
+    ],
+    [
+     "hat",
+     2.604,
+     2.78
+    ],
+    [
+     "gemessen:",
+     2.78,
+     3.25
+    ],
+    [
+     "Manche",
+     3.61,
+     3.959
+    ],
+    [
+     "Blitze",
+     3.959,
+     4.307
+    ],
+    [
+     "sind",
+     4.307,
+     4.54
+    ],
+    [
+     "über",
+     4.54,
+     4.772
+    ],
+    [
+     "100-mal",
+     4.772,
+     5.528
+    ],
+    [
+     "stärker",
+     5.528,
+     5.935
+    ],
+    [
+     "als",
+     5.935,
+     6.109
+    ],
+    [
+     "auf",
+     6.109,
+     6.283
+    ],
+    [
+     "der",
+     6.283,
+     6.458
+    ],
+    [
+     "Erde.",
+     6.458,
+     6.69
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 35,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/35.wav",
+   "shown": "Bis hierhin kennen wir Jupiter ziemlich gut. Denn genau hier ist schon einmal etwas hindurchgefallen.",
+   "t0": 209.14693877551014,
+   "t1": 214.85791383219947,
+   "dur": 5.7109750566893425,
+   "words": [
+    [
+     "Bis",
+     0.07,
+     0.259
+    ],
+    [
+     "hierhin",
+     0.259,
+     0.7
+    ],
+    [
+     "kennen",
+     0.7,
+     1.078
+    ],
+    [
+     "wir",
+     1.078,
+     1.266
+    ],
+    [
+     "Jupiter",
+     1.266,
+     1.707
+    ],
+    [
+     "ziemlich",
+     1.707,
+     2.211
+    ],
+    [
+     "gut.",
+     2.211,
+     2.4
+    ],
+    [
+     "Denn",
+     2.74,
+     2.947
+    ],
+    [
+     "genau",
+     2.947,
+     3.205
+    ],
+    [
+     "hier",
+     3.205,
+     3.412
+    ],
+    [
+     "ist",
+     3.412,
+     3.567
+    ],
+    [
+     "schon",
+     3.567,
+     3.825
+    ],
+    [
+     "einmal",
+     3.825,
+     4.135
+    ],
+    [
+     "etwas",
+     4.135,
+     4.393
+    ],
+    [
+     "hindurchgefallen.",
+     4.393,
+     5.22
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 36,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/36.wav",
+   "shown": "Ich will sofort nach Hause!",
+   "t0": 215.35791383219947,
+   "t1": 217.01791383219947,
+   "dur": 1.66,
+   "words": [
+    [
+     "Ich",
+     0.02,
+     0.22
+    ],
+    [
+     "will",
+     0.22,
+     0.488
+    ],
+    [
+     "sofort",
+     0.488,
+     0.889
+    ],
+    [
+     "nach",
+     0.889,
+     1.156
+    ],
+    [
+     "Hause!",
+     1.156,
+     1.49
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 37,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/37.wav",
+   "shown": "Am 7. Dezember 1995 hängt die Galileo-Sonde an ihrem Fallschirm.",
+   "t0": 221.56791383219945,
+   "t1": 226.67274376417225,
+   "dur": 5.104829931972789,
+   "words": [
+    [
+     "Am",
+     0.01,
+     0.088
+    ],
+    [
+     "7.",
+     0.088,
+     0.32
+    ],
+    [
+     "Dezember",
+     0.42,
+     0.85
+    ],
+    [
+     "1995",
+     0.85,
+     2.731
+    ],
+    [
+     "hängt",
+     2.731,
+     3.0
+    ],
+    [
+     "die",
+     3.0,
+     3.161
+    ],
+    [
+     "Galileo-Sonde",
+     3.161,
+     3.806
+    ],
+    [
+     "an",
+     3.806,
+     3.914
+    ],
+    [
+     "ihrem",
+     3.914,
+     4.182
+    ],
+    [
+     "Fallschirm.",
+     4.182,
+     4.72
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 38,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/38.wav",
+   "shown": "Sie wiegt 337 Kilo, so viel wie 4 Erwachsene zusammen.",
+   "t0": 227.17274376417225,
+   "t1": 231.82981859410424,
+   "dur": 4.657074829931973,
+   "words": [
+    [
+     "Sie",
+     0.01,
+     0.18
+    ],
+    [
+     "wiegt",
+     0.18,
+     0.463
+    ],
+    [
+     "337",
+     0.463,
+     1.993
+    ],
+    [
+     "Kilo,",
+     1.993,
+     2.22
+    ],
+    [
+     "so",
+     2.47,
+     2.588
+    ],
+    [
+     "viel",
+     2.588,
+     2.824
+    ],
+    [
+     "wie",
+     2.824,
+     3.001
+    ],
+    [
+     "4",
+     3.001,
+     3.237
+    ],
+    [
+     "Erwachsene",
+     3.237,
+     3.828
+    ],
+    [
+     "zusammen.",
+     3.828,
+     4.3
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 39,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/39.wav",
+   "shown": "Sie misst Wind, Wärme und Druck und funkt alles zu ihrem Mutterschiff.",
+   "t0": 232.32981859410424,
+   "t1": 236.51938775510197,
+   "dur": 4.189569160997732,
+   "words": [
+    [
+     "Sie",
+     0.05,
+     0.542
+    ],
+    [
+     "misst",
+     0.542,
+     1.363
+    ],
+    [
+     "Wind,",
+     1.363,
+     2.02
+    ],
+    [
+     "Wärme",
+     2.16,
+     2.347
+    ],
+    [
+     "und",
+     2.347,
+     2.459
+    ],
+    [
+     "Druck",
+     2.459,
+     2.645
+    ],
+    [
+     "und",
+     2.645,
+     2.757
+    ],
+    [
+     "funkt",
+     2.757,
+     2.944
+    ],
+    [
+     "alles",
+     2.944,
+     3.131
+    ],
+    [
+     "zu",
+     3.131,
+     3.205
+    ],
+    [
+     "ihrem",
+     3.205,
+     3.392
+    ],
+    [
+     "Mutterschiff.",
+     3.392,
+     3.84
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 40,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/40.wav",
+   "shown": "Das Mutterschiff fliegt hoch über ihr vorbei und hört ihr zu, wie ein Freund am Telefon.",
+   "t0": 237.01938775510197,
+   "t1": 242.08340136054414,
+   "dur": 5.0640136054421765,
+   "words": [
+    [
+     "Das",
+     0.1,
+     0.284
+    ],
+    [
+     "Mutterschiff",
+     0.284,
+     1.021
+    ],
+    [
+     "fliegt",
+     1.021,
+     1.389
+    ],
+    [
+     "hoch",
+     1.389,
+     1.635
+    ],
+    [
+     "über",
+     1.635,
+     1.881
+    ],
+    [
+     "ihr",
+     1.881,
+     2.065
+    ],
+    [
+     "vorbei",
+     2.065,
+     2.433
+    ],
+    [
+     "und",
+     2.433,
+     2.617
+    ],
+    [
+     "hört",
+     2.617,
+     2.863
+    ],
+    [
+     "ihr",
+     2.863,
+     3.047
+    ],
+    [
+     "zu,",
+     3.047,
+     3.17
+    ],
+    [
+     "wie",
+     3.41,
+     3.596
+    ],
+    [
+     "ein",
+     3.596,
+     3.781
+    ],
+    [
+     "Freund",
+     3.781,
+     4.153
+    ],
+    [
+     "am",
+     4.153,
+     4.277
+    ],
+    [
+     "Telefon.",
+     4.277,
+     4.71
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 41,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/41.wav",
+   "shown": "58 Minuten lang. Dann bricht der Funk ab.",
+   "t0": 242.58340136054414,
+   "t1": 246.33755102040809,
+   "dur": 3.7541496598639457,
+   "words": [
+    [
+     "58",
+     0.07,
+     0.91
+    ],
+    [
+     "Minuten",
+     0.91,
+     1.33
+    ],
+    [
+     "lang.",
+     1.33,
+     1.57
+    ],
+    [
+     "Dann",
+     2.11,
+     2.377
+    ],
+    [
+     "bricht",
+     2.377,
+     2.778
+    ],
+    [
+     "der",
+     2.778,
+     2.979
+    ],
+    [
+     "Funk",
+     2.979,
+     3.246
+    ],
+    [
+     "ab.",
+     3.246,
+     3.38
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 42,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/42.wav",
+   "shown": "Bis dahin ist sie rund 180 Kilometer tief gesunken.",
+   "t0": 248.58755102040809,
+   "t1": 252.36532879818586,
+   "dur": 3.7777777777777777,
+   "words": [
+    [
+     "Bis",
+     0.07,
+     0.252
+    ],
+    [
+     "dahin",
+     0.252,
+     0.556
+    ],
+    [
+     "ist",
+     0.556,
+     0.738
+    ],
+    [
+     "sie",
+     0.738,
+     0.92
+    ],
+    [
+     "rund",
+     0.92,
+     1.163
+    ],
+    [
+     "180",
+     1.163,
+     2.195
+    ],
+    [
+     "Kilometer",
+     2.195,
+     2.741
+    ],
+    [
+     "tief",
+     2.741,
+     2.984
+    ],
+    [
+     "gesunken.",
+     2.984,
+     3.47
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 43,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/43.wav",
+   "shown": "Der Druck ist 23-mal so hoch wie bei uns. So stark drückt das Meer in rund 220 Metern Tiefe.",
+   "t0": 252.86532879818586,
+   "t1": 259.81743764172325,
+   "dur": 6.952108843537415,
+   "words": [
+    [
+     "Der",
+     0.14,
+     0.328
+    ],
+    [
+     "Druck",
+     0.328,
+     0.64
+    ],
+    [
+     "ist",
+     0.64,
+     0.828
+    ],
+    [
+     "23-mal",
+     0.828,
+     1.892
+    ],
+    [
+     "so",
+     1.892,
+     2.017
+    ],
+    [
+     "hoch",
+     2.017,
+     2.267
+    ],
+    [
+     "wie",
+     2.267,
+     2.455
+    ],
+    [
+     "bei",
+     2.455,
+     2.642
+    ],
+    [
+     "uns.",
+     2.642,
+     2.83
+    ],
+    [
+     "So",
+     3.12,
+     3.247
+    ],
+    [
+     "stark",
+     3.247,
+     3.563
+    ],
+    [
+     "drückt",
+     3.563,
+     3.943
+    ],
+    [
+     "das",
+     3.943,
+     4.132
+    ],
+    [
+     "Meer",
+     4.132,
+     4.385
+    ],
+    [
+     "in",
+     4.385,
+     4.512
+    ],
+    [
+     "rund",
+     4.512,
+     4.765
+    ],
+    [
+     "220",
+     4.765,
+     5.904
+    ],
+    [
+     "Metern",
+     5.904,
+     6.284
+    ],
+    [
+     "Tiefe.",
+     6.284,
+     6.6
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 44,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/44.wav",
+   "shown": "Danach sinkt sie stumm weiter. Irgendwann schmilzt sie und verdampft.",
+   "t0": 260.31743764172325,
+   "t1": 265.3008163265305,
+   "dur": 4.983378684807256,
+   "words": [
+    [
+     "Danach",
+     0.09,
+     0.539
+    ],
+    [
+     "sinkt",
+     0.539,
+     0.913
+    ],
+    [
+     "sie",
+     0.913,
+     1.137
+    ],
+    [
+     "stumm",
+     1.137,
+     1.511
+    ],
+    [
+     "weiter.",
+     1.511,
+     1.96
+    ],
+    [
+     "Irgendwann",
+     2.42,
+     3.102
+    ],
+    [
+     "schmilzt",
+     3.102,
+     3.647
+    ],
+    [
+     "sie",
+     3.647,
+     3.852
+    ],
+    [
+     "und",
+     3.852,
+     4.056
+    ],
+    [
+     "verdampft.",
+     4.056,
+     4.67
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 45,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/45.wav",
+   "shown": "Ab hier sind wir allein. Was jetzt kommt, kennen Forscher nur aus Messungen von aussen und aus Experimenten.",
+   "t0": 266.6008163265305,
+   "t1": 273.241678004535,
+   "dur": 6.640861678004535,
+   "words": [
+    [
+     "Ab",
+     0.11,
+     0.255
+    ],
+    [
+     "hier",
+     0.255,
+     0.546
+    ],
+    [
+     "sind",
+     0.546,
+     0.836
+    ],
+    [
+     "wir",
+     0.836,
+     1.054
+    ],
+    [
+     "allein.",
+     1.054,
+     1.49
+    ],
+    [
+     "Was",
+     1.99,
+     2.925
+    ],
+    [
+     "jetzt",
+     2.925,
+     4.482
+    ],
+    [
+     "kommt,",
+     4.482,
+     6.04
+    ],
+    [
+     "kennen",
+     6.15,
+     6.16
+    ],
+    [
+     "Forscher",
+     6.16,
+     6.172
+    ],
+    [
+     "nur",
+     6.172,
+     6.177
+    ],
+    [
+     "aus",
+     6.177,
+     6.182
+    ],
+    [
+     "Messungen",
+     6.182,
+     6.197
+    ],
+    [
+     "von",
+     6.197,
+     6.201
+    ],
+    [
+     "aussen",
+     6.201,
+     6.211
+    ],
+    [
+     "und",
+     6.211,
+     6.216
+    ],
+    [
+     "aus",
+     6.216,
+     6.221
+    ],
+    [
+     "Experimenten.",
+     6.221,
+     6.24
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 46,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/46.wav",
+   "shown": "Tschüss, kleine Sonde!",
+   "t0": 273.741678004535,
+   "t1": 275.121678004535,
+   "dur": 1.38,
+   "words": [
+    [
+     "Tschüss,",
+     0.09,
+     0.537
+    ],
+    [
+     "kleine",
+     0.537,
+     0.921
+    ],
+    [
+     "Sonde!",
+     0.921,
+     1.24
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 47,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/47.wav",
+   "shown": "Du sinkst weiter, Hunderte Kilometer. Bald ist es heisser als in einem Pizzaofen mit 400 Grad.",
+   "t0": 279.67167800453507,
+   "t1": 286.4136054421768,
+   "dur": 6.741927437641723,
+   "words": [
+    [
+     "Du",
+     0.09,
+     0.226
+    ],
+    [
+     "sinkst",
+     0.226,
+     0.633
+    ],
+    [
+     "weiter,",
+     0.633,
+     1.04
+    ],
+    [
+     "Hunderte",
+     1.45,
+     1.968
+    ],
+    [
+     "Kilometer.",
+     1.968,
+     2.55
+    ],
+    [
+     "Bald",
+     3.0,
+     3.253
+    ],
+    [
+     "ist",
+     3.253,
+     3.442
+    ],
+    [
+     "es",
+     3.442,
+     3.569
+    ],
+    [
+     "heisser",
+     3.569,
+     4.011
+    ],
+    [
+     "als",
+     4.011,
+     4.201
+    ],
+    [
+     "in",
+     4.201,
+     4.327
+    ],
+    [
+     "einem",
+     4.327,
+     4.643
+    ],
+    [
+     "Pizzaofen",
+     4.643,
+     5.212
+    ],
+    [
+     "mit",
+     5.212,
+     5.402
+    ],
+    [
+     "400",
+     5.402,
+     6.097
+    ],
+    [
+     "Grad.",
+     6.097,
+     6.35
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 48,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/48.wav",
+   "shown": "In knapp 700 Kilometern Tiefe: über 1000 Grad. Und der Druck ist 1000-mal so stark wie bei uns.",
+   "t0": 286.9136054421768,
+   "t1": 293.7625850340135,
+   "dur": 6.848979591836735,
+   "words": [
+    [
+     "In",
+     0.02,
+     0.133
+    ],
+    [
+     "knapp",
+     0.133,
+     0.414
+    ],
+    [
+     "700",
+     0.414,
+     1.146
+    ],
+    [
+     "Kilometern",
+     1.146,
+     1.709
+    ],
+    [
+     "Tiefe:",
+     1.709,
+     1.99
+    ],
+    [
+     "über",
+     2.23,
+     2.501
+    ],
+    [
+     "1000",
+     2.501,
+     3.179
+    ],
+    [
+     "Grad.",
+     3.179,
+     3.45
+    ],
+    [
+     "Und",
+     3.8,
+     3.99
+    ],
+    [
+     "der",
+     3.99,
+     4.181
+    ],
+    [
+     "Druck",
+     4.181,
+     4.498
+    ],
+    [
+     "ist",
+     4.498,
+     4.689
+    ],
+    [
+     "1000-mal",
+     4.689,
+     5.514
+    ],
+    [
+     "so",
+     5.514,
+     5.641
+    ],
+    [
+     "stark",
+     5.641,
+     5.959
+    ],
+    [
+     "wie",
+     5.959,
+     6.149
+    ],
+    [
+     "bei",
+     6.149,
+     6.34
+    ],
+    [
+     "uns.",
+     6.34,
+     6.53
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 49,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/49.wav",
+   "shown": "So einen Druck gibt es auf der Erde nur ganz unten im Marianengraben, der tiefsten Stelle des Meeres.",
+   "t0": 294.2625850340135,
+   "t1": 300.0517687074829,
+   "dur": 5.789183673469387,
+   "words": [
+    [
+     "So",
+     0.04,
+     0.17
+    ],
+    [
+     "einen",
+     0.17,
+     0.495
+    ],
+    [
+     "Druck",
+     0.495,
+     0.82
+    ],
+    [
+     "gibt",
+     0.82,
+     1.08
+    ],
+    [
+     "es",
+     1.08,
+     1.21
+    ],
+    [
+     "auf",
+     1.21,
+     1.405
+    ],
+    [
+     "der",
+     1.405,
+     1.6
+    ],
+    [
+     "Erde",
+     1.6,
+     1.86
+    ],
+    [
+     "nur",
+     1.86,
+     2.055
+    ],
+    [
+     "ganz",
+     2.055,
+     2.315
+    ],
+    [
+     "unten",
+     2.315,
+     2.64
+    ],
+    [
+     "im",
+     2.64,
+     2.77
+    ],
+    [
+     "Marianengraben,",
+     2.77,
+     3.68
+    ],
+    [
+     "der",
+     3.85,
+     4.037
+    ],
+    [
+     "tiefsten",
+     4.037,
+     4.535
+    ],
+    [
+     "Stelle",
+     4.535,
+     4.909
+    ],
+    [
+     "des",
+     4.909,
+     5.096
+    ],
+    [
+     "Meeres.",
+     5.096,
+     5.47
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 50,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/50.wav",
+   "shown": "Und die Luft um dich wird immer dichter. Sie fühlt sich bald an wie eine Flüssigkeit.",
+   "t0": 300.5517687074829,
+   "t1": 305.4010430839001,
+   "dur": 4.849274376417234,
+   "words": [
+    [
+     "Und",
+     0.11,
+     0.293
+    ],
+    [
+     "die",
+     0.293,
+     0.476
+    ],
+    [
+     "Luft",
+     0.476,
+     0.719
+    ],
+    [
+     "um",
+     0.719,
+     0.841
+    ],
+    [
+     "dich",
+     0.841,
+     1.085
+    ],
+    [
+     "wird",
+     1.085,
+     1.329
+    ],
+    [
+     "immer",
+     1.329,
+     1.633
+    ],
+    [
+     "dichter.",
+     1.633,
+     2.06
+    ],
+    [
+     "Sie",
+     2.49,
+     2.659
+    ],
+    [
+     "fühlt",
+     2.659,
+     2.941
+    ],
+    [
+     "sich",
+     2.941,
+     3.167
+    ],
+    [
+     "bald",
+     3.167,
+     3.392
+    ],
+    [
+     "an",
+     3.392,
+     3.505
+    ],
+    [
+     "wie",
+     3.505,
+     3.674
+    ],
+    [
+     "eine",
+     3.674,
+     3.9
+    ],
+    [
+     "Flüssigkeit.",
+     3.9,
+     4.52
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 51,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/51.wav",
+   "shown": "Irgendwo, weit über 1000 Kilometer tief, ist aus dem Gas ein Meer aus flüssigem Wasserstoff geworden.",
+   "t0": 306.25104308390013,
+   "t1": 312.69643990929694,
+   "dur": 6.445396825396825,
+   "words": [
+    [
+     "Irgendwo,",
+     0.08,
+     0.71
+    ],
+    [
+     "weit",
+     0.85,
+     1.107
+    ],
+    [
+     "über",
+     1.107,
+     1.364
+    ],
+    [
+     "1000",
+     1.364,
+     2.005
+    ],
+    [
+     "Kilometer",
+     2.005,
+     2.583
+    ],
+    [
+     "tief,",
+     2.583,
+     2.84
+    ],
+    [
+     "ist",
+     2.9,
+     3.092
+    ],
+    [
+     "aus",
+     3.092,
+     3.284
+    ],
+    [
+     "dem",
+     3.284,
+     3.476
+    ],
+    [
+     "Gas",
+     3.476,
+     3.668
+    ],
+    [
+     "ein",
+     3.668,
+     3.86
+    ],
+    [
+     "Meer",
+     3.86,
+     4.116
+    ],
+    [
+     "aus",
+     4.116,
+     4.308
+    ],
+    [
+     "flüssigem",
+     4.308,
+     4.884
+    ],
+    [
+     "Wasserstoff",
+     4.884,
+     5.588
+    ],
+    [
+     "geworden.",
+     5.588,
+     6.1
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 52,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/52.wav",
+   "shown": "Aber dieses Meer hat keine Oberfläche. Keine Welle, keinen Strand.",
+   "t0": 313.19643990929694,
+   "t1": 317.4798185941042,
+   "dur": 4.283378684807256,
+   "words": [
+    [
+     "Aber",
+     0.07,
+     0.312
+    ],
+    [
+     "dieses",
+     0.312,
+     0.676
+    ],
+    [
+     "Meer",
+     0.676,
+     0.919
+    ],
+    [
+     "hat",
+     0.919,
+     1.101
+    ],
+    [
+     "keine",
+     1.101,
+     1.404
+    ],
+    [
+     "Oberfläche.",
+     1.404,
+     2.01
+    ],
+    [
+     "Keine",
+     2.41,
+     2.745
+    ],
+    [
+     "Welle,",
+     2.745,
+     3.08
+    ],
+    [
+     "keinen",
+     3.29,
+     3.64
+    ],
+    [
+     "Strand.",
+     3.64,
+     3.99
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 53,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/53.wav",
+   "shown": "Das Gas wird einfach immer dichter, bis es flüssig ist. Wie Nebel, der so dick wird, dass du plötzlich schwimmst.",
+   "t0": 318.5798185941042,
+   "t1": 325.33655328798176,
+   "dur": 6.756734693877551,
+   "words": [
+    [
+     "Das",
+     0.12,
+     0.233
+    ],
+    [
+     "Gas",
+     0.233,
+     0.346
+    ],
+    [
+     "wird",
+     0.346,
+     0.496
+    ],
+    [
+     "einfach",
+     0.496,
+     0.759
+    ],
+    [
+     "immer",
+     0.759,
+     0.947
+    ],
+    [
+     "dichter,",
+     0.947,
+     1.21
+    ],
+    [
+     "bis",
+     1.3,
+     1.472
+    ],
+    [
+     "es",
+     1.472,
+     1.587
+    ],
+    [
+     "flüssig",
+     1.587,
+     1.988
+    ],
+    [
+     "ist.",
+     1.988,
+     2.16
+    ],
+    [
+     "Wie",
+     2.3,
+     2.675
+    ],
+    [
+     "Nebel,",
+     2.675,
+     3.3
+    ],
+    [
+     "der",
+     3.66,
+     3.805
+    ],
+    [
+     "so",
+     3.805,
+     3.902
+    ],
+    [
+     "dick",
+     3.902,
+     4.096
+    ],
+    [
+     "wird,",
+     4.096,
+     4.29
+    ],
+    [
+     "dass",
+     4.37,
+     4.725
+    ],
+    [
+     "du",
+     4.725,
+     4.902
+    ],
+    [
+     "plötzlich",
+     4.902,
+     5.701
+    ],
+    [
+     "schwimmst.",
+     5.701,
+     6.5
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 54,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/54.wav",
+   "shown": "Du merkst nicht einmal, wann du eingetaucht bist. Und tief unter dir passiert etwas, das es auf der Erde nirgends gibt.",
+   "t0": 325.83655328798176,
+   "t1": 332.4618140589568,
+   "dur": 6.625260770975057,
+   "words": [
+    [
+     "Du",
+     0.12,
+     0.317
+    ],
+    [
+     "merkst",
+     0.317,
+     0.907
+    ],
+    [
+     "nicht",
+     0.907,
+     1.399
+    ],
+    [
+     "einmal,",
+     1.399,
+     1.99
+    ],
+    [
+     "wann",
+     2.08,
+     2.131
+    ],
+    [
+     "du",
+     2.131,
+     2.157
+    ],
+    [
+     "eingetaucht",
+     2.157,
+     2.299
+    ],
+    [
+     "bist.",
+     2.299,
+     2.35
+    ],
+    [
+     "Und",
+     2.77,
+     3.151
+    ],
+    [
+     "tief",
+     3.151,
+     3.66
+    ],
+    [
+     "unter",
+     3.66,
+     4.296
+    ],
+    [
+     "dir",
+     4.296,
+     4.677
+    ],
+    [
+     "passiert",
+     4.677,
+     5.694
+    ],
+    [
+     "etwas,",
+     5.694,
+     6.33
+    ],
+    [
+     "das",
+     6.45,
+     6.457
+    ],
+    [
+     "es",
+     6.457,
+     6.461
+    ],
+    [
+     "auf",
+     6.461,
+     6.468
+    ],
+    [
+     "der",
+     6.468,
+     6.474
+    ],
+    [
+     "Erde",
+     6.474,
+     6.483
+    ],
+    [
+     "nirgends",
+     6.483,
+     6.501
+    ],
+    [
+     "gibt.",
+     6.501,
+     6.51
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 55,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/55.wav",
+   "shown": "Wo ist hier der Bademeister?",
+   "t0": 332.9618140589568,
+   "t1": 334.8218140589568,
+   "dur": 1.86,
+   "words": [
+    [
+     "Wo",
+     0.11,
+     0.247
+    ],
+    [
+     "ist",
+     0.247,
+     0.451
+    ],
+    [
+     "hier",
+     0.451,
+     0.724
+    ],
+    [
+     "der",
+     0.724,
+     0.929
+    ],
+    [
+     "Bademeister?",
+     0.929,
+     1.68
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 56,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/56.wav",
+   "shown": "Der Druck steigt auf rund 2 Millionen Mal den Luftdruck auf der Erde.",
+   "t0": 339.3718140589569,
+   "t1": 343.21814058956915,
+   "dur": 3.8463265306122447,
+   "words": [
+    [
+     "Der",
+     0.03,
+     0.21
+    ],
+    [
+     "Druck",
+     0.21,
+     0.51
+    ],
+    [
+     "steigt",
+     0.51,
+     0.87
+    ],
+    [
+     "auf",
+     0.87,
+     1.05
+    ],
+    [
+     "rund",
+     1.05,
+     1.29
+    ],
+    [
+     "2",
+     1.29,
+     1.53
+    ],
+    [
+     "Millionen",
+     1.53,
+     2.07
+    ],
+    [
+     "Mal",
+     2.07,
+     2.25
+    ],
+    [
+     "den",
+     2.25,
+     2.43
+    ],
+    [
+     "Luftdruck",
+     2.43,
+     2.97
+    ],
+    [
+     "auf",
+     2.97,
+     3.15
+    ],
+    [
+     "der",
+     3.15,
+     3.33
+    ],
+    [
+     "Erde.",
+     3.33,
+     3.57
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 57,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/57.wav",
+   "shown": "Das sind 2000 Tonnen auf jedem Quadratzentimeter. Wie Hunderte Elefanten auf deinem Daumennagel.",
+   "t0": 343.71814058956915,
+   "t1": 350.0718594104308,
+   "dur": 6.353718820861678,
+   "words": [
+    [
+     "Das",
+     0.07,
+     0.269
+    ],
+    [
+     "sind",
+     0.269,
+     0.534
+    ],
+    [
+     "2000",
+     0.534,
+     1.264
+    ],
+    [
+     "Tonnen",
+     1.264,
+     1.662
+    ],
+    [
+     "auf",
+     1.662,
+     1.861
+    ],
+    [
+     "jedem",
+     1.861,
+     2.192
+    ],
+    [
+     "Quadratzentimeter.",
+     2.192,
+     3.32
+    ],
+    [
+     "Wie",
+     3.73,
+     3.908
+    ],
+    [
+     "Hunderte",
+     3.908,
+     4.384
+    ],
+    [
+     "Elefanten",
+     4.384,
+     4.92
+    ],
+    [
+     "auf",
+     4.92,
+     5.098
+    ],
+    [
+     "deinem",
+     5.098,
+     5.456
+    ],
+    [
+     "Daumennagel.",
+     5.456,
+     6.11
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 58,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/58.wav",
+   "shown": "Bei 8000 bis 10'000 Grad passiert etwas Verrücktes: Der Wasserstoff wird zu Metall.",
+   "t0": 350.5718594104308,
+   "t1": 356.2157369614512,
+   "dur": 5.643877551020408,
+   "words": [
+    [
+     "Bei",
+     0.09,
+     0.252
+    ],
+    [
+     "8000",
+     0.252,
+     0.846
+    ],
+    [
+     "bis",
+     0.846,
+     1.008
+    ],
+    [
+     "10'000",
+     1.008,
+     1.602
+    ],
+    [
+     "Grad",
+     1.602,
+     1.818
+    ],
+    [
+     "passiert",
+     1.818,
+     2.25
+    ],
+    [
+     "etwas",
+     2.25,
+     2.52
+    ],
+    [
+     "Verrücktes:",
+     2.52,
+     3.06
+    ],
+    [
+     "Der",
+     3.37,
+     3.593
+    ],
+    [
+     "Wasserstoff",
+     3.593,
+     4.409
+    ],
+    [
+     "wird",
+     4.409,
+     4.706
+    ],
+    [
+     "zu",
+     4.706,
+     4.855
+    ],
+    [
+     "Metall.",
+     4.855,
+     5.3
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 59,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/59.wav",
+   "shown": "Zu einem flüssigen Metall, ähnlich wie Quecksilber, das Strom leitet.",
+   "t0": 357.51573696145124,
+   "t1": 361.3457142857143,
+   "dur": 3.8299773242630386,
+   "words": [
+    [
+     "Zu",
+     0.08,
+     0.2
+    ],
+    [
+     "einem",
+     0.2,
+     0.5
+    ],
+    [
+     "flüssigen",
+     0.5,
+     1.04
+    ],
+    [
+     "Metall,",
+     1.04,
+     1.4
+    ],
+    [
+     "ähnlich",
+     1.4,
+     1.82
+    ],
+    [
+     "wie",
+     1.82,
+     2.0
+    ],
+    [
+     "Quecksilber,",
+     2.0,
+     2.66
+    ],
+    [
+     "das",
+     2.66,
+     2.84
+    ],
+    [
+     "Strom",
+     2.84,
+     3.14
+    ],
+    [
+     "leitet.",
+     3.14,
+     3.5
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 60,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/60.wav",
+   "shown": "Wasserstoff aus Metall? Echt jetzt?!",
+   "t0": 361.8457142857143,
+   "t1": 365.10571428571427,
+   "dur": 3.26,
+   "words": [
+    [
+     "Wasserstoff",
+     0.04,
+     0.915
+    ],
+    [
+     "aus",
+     0.915,
+     1.153
+    ],
+    [
+     "Metall?",
+     1.153,
+     1.63
+    ],
+    [
+     "Echt",
+     2.07,
+     2.599
+    ],
+    [
+     "jetzt?!",
+     2.599,
+     3.26
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 61,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/61.wav",
+   "shown": "Und dieses Metallmeer ist ständig in Bewegung. Jupiter dreht sich in nicht einmal 10 Stunden einmal um sich selbst.",
+   "t0": 365.9557142857143,
+   "t1": 372.700589569161,
+   "dur": 6.744875283446712,
+   "words": [
+    [
+     "Und",
+     0.13,
+     0.325
+    ],
+    [
+     "dieses",
+     0.325,
+     0.714
+    ],
+    [
+     "Metallmeer",
+     0.714,
+     1.363
+    ],
+    [
+     "ist",
+     1.363,
+     1.557
+    ],
+    [
+     "ständig",
+     1.557,
+     2.011
+    ],
+    [
+     "in",
+     2.011,
+     2.141
+    ],
+    [
+     "Bewegung.",
+     2.141,
+     2.66
+    ],
+    [
+     "Jupiter",
+     3.04,
+     3.458
+    ],
+    [
+     "dreht",
+     3.458,
+     3.756
+    ],
+    [
+     "sich",
+     3.756,
+     3.994
+    ],
+    [
+     "in",
+     3.994,
+     4.114
+    ],
+    [
+     "nicht",
+     4.114,
+     4.412
+    ],
+    [
+     "einmal",
+     4.412,
+     4.77
+    ],
+    [
+     "10",
+     4.77,
+     5.009
+    ],
+    [
+     "Stunden",
+     5.009,
+     5.426
+    ],
+    [
+     "einmal",
+     5.426,
+     5.784
+    ],
+    [
+     "um",
+     5.784,
+     5.903
+    ],
+    [
+     "sich",
+     5.903,
+     6.142
+    ],
+    [
+     "selbst.",
+     6.142,
+     6.5
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 62,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/62.wav",
+   "shown": "Das wirbelnde Metall wirkt wie ein riesiger Dynamo, wie an einem Fahrrad.",
+   "t0": 373.200589569161,
+   "t1": 377.28403628117917,
+   "dur": 4.083446712018141,
+   "words": [
+    [
+     "Das",
+     0.12,
+     0.303
+    ],
+    [
+     "wirbelnde",
+     0.303,
+     0.854
+    ],
+    [
+     "Metall",
+     0.854,
+     1.221
+    ],
+    [
+     "wirkt",
+     1.221,
+     1.527
+    ],
+    [
+     "wie",
+     1.527,
+     1.71
+    ],
+    [
+     "ein",
+     1.71,
+     1.894
+    ],
+    [
+     "riesiger",
+     1.894,
+     2.383
+    ],
+    [
+     "Dynamo,",
+     2.383,
+     2.75
+    ],
+    [
+     "wie",
+     2.97,
+     3.129
+    ],
+    [
+     "an",
+     3.129,
+     3.235
+    ],
+    [
+     "einem",
+     3.235,
+     3.499
+    ],
+    [
+     "Fahrrad.",
+     3.499,
+     3.87
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 63,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/63.wav",
+   "shown": "Es erzeugt ein Magnetfeld, 16- bis 54-mal so stark wie das der Erde.",
+   "t0": 377.78403628117917,
+   "t1": 382.7797732426304,
+   "dur": 4.9957369614512475,
+   "words": [
+    [
+     "Es",
+     0.13,
+     0.26
+    ],
+    [
+     "erzeugt",
+     0.26,
+     0.715
+    ],
+    [
+     "ein",
+     0.715,
+     0.91
+    ],
+    [
+     "Magnetfeld,",
+     0.91,
+     1.56
+    ],
+    [
+     "16-",
+     1.67,
+     2.178
+    ],
+    [
+     "bis",
+     2.178,
+     2.369
+    ],
+    [
+     "54-mal",
+     2.369,
+     3.449
+    ],
+    [
+     "so",
+     3.449,
+     3.576
+    ],
+    [
+     "stark",
+     3.576,
+     3.894
+    ],
+    [
+     "wie",
+     3.894,
+     4.085
+    ],
+    [
+     "das",
+     4.085,
+     4.275
+    ],
+    [
+     "der",
+     4.275,
+     4.466
+    ],
+    [
+     "Erde.",
+     4.466,
+     4.72
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 64,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/64.wav",
+   "shown": "Es fängt so viel Strahlung ein, dass Juno ihre Elektronik in einem Tresor aus Titan schützen muss.",
+   "t0": 383.2797732426304,
+   "t1": 389.0327891156463,
+   "dur": 5.753015873015873,
+   "words": [
+    [
+     "Es",
+     0.09,
+     0.222
+    ],
+    [
+     "fängt",
+     0.222,
+     0.55
+    ],
+    [
+     "so",
+     0.55,
+     0.682
+    ],
+    [
+     "viel",
+     0.682,
+     0.945
+    ],
+    [
+     "Strahlung",
+     0.945,
+     1.537
+    ],
+    [
+     "ein,",
+     1.537,
+     1.734
+    ],
+    [
+     "dass",
+     1.734,
+     1.997
+    ],
+    [
+     "Juno",
+     1.997,
+     2.26
+    ],
+    [
+     "ihre",
+     2.26,
+     2.523
+    ],
+    [
+     "Elektronik",
+     2.523,
+     3.18
+    ],
+    [
+     "in",
+     3.18,
+     3.312
+    ],
+    [
+     "einem",
+     3.312,
+     3.64
+    ],
+    [
+     "Tresor",
+     3.64,
+     4.035
+    ],
+    [
+     "aus",
+     4.035,
+     4.232
+    ],
+    [
+     "Titan",
+     4.232,
+     4.561
+    ],
+    [
+     "schützen",
+     4.561,
+     5.087
+    ],
+    [
+     "muss.",
+     5.087,
+     5.35
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 65,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/65.wav",
+   "shown": "Wir sind jetzt tief im Metallmeer. Und vor uns liegt das grösste Rätsel.",
+   "t0": 389.5327891156463,
+   "t1": 394.2940136054422,
+   "dur": 4.761224489795918,
+   "words": [
+    [
+     "Wir",
+     0.08,
+     0.29
+    ],
+    [
+     "sind",
+     0.29,
+     0.57
+    ],
+    [
+     "jetzt",
+     0.57,
+     0.92
+    ],
+    [
+     "tief",
+     0.92,
+     1.2
+    ],
+    [
+     "im",
+     1.2,
+     1.34
+    ],
+    [
+     "Metallmeer.",
+     1.34,
+     2.04
+    ],
+    [
+     "Und",
+     2.44,
+     2.649
+    ],
+    [
+     "vor",
+     2.649,
+     2.858
+    ],
+    [
+     "uns",
+     2.858,
+     3.067
+    ],
+    [
+     "liegt",
+     3.067,
+     3.415
+    ],
+    [
+     "das",
+     3.415,
+     3.624
+    ],
+    [
+     "grösste",
+     3.624,
+     4.112
+    ],
+    [
+     "Rätsel.",
+     4.112,
+     4.53
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 66,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/66.wav",
+   "shown": "Lange dachten Forscher: Ganz innen liegt ein fester Kern aus Gestein und Eis. Eine Kugel, vielleicht grösser als die Erde.",
+   "t0": 398.8440136054423,
+   "t1": 406.16437641723365,
+   "dur": 7.320362811791383,
+   "words": [
+    [
+     "Lange",
+     0.04,
+     0.318
+    ],
+    [
+     "dachten",
+     0.318,
+     0.706
+    ],
+    [
+     "Forscher:",
+     0.706,
+     1.15
+    ],
+    [
+     "Ganz",
+     1.33,
+     1.626
+    ],
+    [
+     "innen",
+     1.626,
+     1.996
+    ],
+    [
+     "liegt",
+     1.996,
+     2.365
+    ],
+    [
+     "ein",
+     2.365,
+     2.587
+    ],
+    [
+     "fester",
+     2.587,
+     3.031
+    ],
+    [
+     "Kern",
+     3.031,
+     3.327
+    ],
+    [
+     "aus",
+     3.327,
+     3.549
+    ],
+    [
+     "Gestein",
+     3.549,
+     4.066
+    ],
+    [
+     "und",
+     4.066,
+     4.288
+    ],
+    [
+     "Eis.",
+     4.288,
+     4.51
+    ],
+    [
+     "Eine",
+     4.8,
+     5.058
+    ],
+    [
+     "Kugel,",
+     5.058,
+     5.38
+    ],
+    [
+     "vielleicht",
+     5.57,
+     6.089
+    ],
+    [
+     "grösser",
+     6.089,
+     6.451
+    ],
+    [
+     "als",
+     6.451,
+     6.607
+    ],
+    [
+     "die",
+     6.607,
+     6.763
+    ],
+    [
+     "Erde.",
+     6.763,
+     6.97
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 67,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/67.wav",
+   "shown": "Dort wärst du endlich gelandet.",
+   "t0": 406.66437641723365,
+   "t1": 408.66120181405904,
+   "dur": 1.9968253968253968,
+   "words": [
+    [
+     "Dort",
+     0.07,
+     0.338
+    ],
+    [
+     "wärst",
+     0.338,
+     0.672
+    ],
+    [
+     "du",
+     0.672,
+     0.806
+    ],
+    [
+     "endlich",
+     0.806,
+     1.275
+    ],
+    [
+     "gelandet.",
+     1.275,
+     1.81
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 68,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/68.wav",
+   "shown": "Dann kam die Juno-Sonde. Ab 2016 vermass sie Jupiters Schwerkraft ganz genau.",
+   "t0": 409.96120181405905,
+   "t1": 415.56371882086177,
+   "dur": 5.602517006802721,
+   "words": [
+    [
+     "Dann",
+     0.07,
+     0.375
+    ],
+    [
+     "kam",
+     0.375,
+     0.604
+    ],
+    [
+     "die",
+     0.604,
+     0.833
+    ],
+    [
+     "Juno-Sonde.",
+     0.833,
+     1.52
+    ],
+    [
+     "Ab",
+     1.93,
+     2.047
+    ],
+    [
+     "2016",
+     2.047,
+     3.154
+    ],
+    [
+     "vermass",
+     3.154,
+     3.563
+    ],
+    [
+     "sie",
+     3.563,
+     3.737
+    ],
+    [
+     "Jupiters",
+     3.737,
+     4.204
+    ],
+    [
+     "Schwerkraft",
+     4.204,
+     4.845
+    ],
+    [
+     "ganz",
+     4.845,
+     5.078
+    ],
+    [
+     "genau.",
+     5.078,
+     5.37
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 69,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/69.wav",
+   "shown": "Das Ergebnis überraschte alle: Der Kern hat keinen klaren Rand.",
+   "t0": 416.06371882086177,
+   "t1": 420.48839002267584,
+   "dur": 4.424671201814059,
+   "words": [
+    [
+     "Das",
+     0.14,
+     0.323
+    ],
+    [
+     "Ergebnis",
+     0.323,
+     0.813
+    ],
+    [
+     "überraschte",
+     0.813,
+     1.485
+    ],
+    [
+     "alle:",
+     1.485,
+     1.73
+    ],
+    [
+     "Der",
+     2.1,
+     2.339
+    ],
+    [
+     "Kern",
+     2.339,
+     2.657
+    ],
+    [
+     "hat",
+     2.657,
+     2.896
+    ],
+    [
+     "keinen",
+     2.896,
+     3.374
+    ],
+    [
+     "klaren",
+     3.374,
+     3.852
+    ],
+    [
+     "Rand.",
+     3.852,
+     4.17
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 70,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/70.wav",
+   "shown": "Gestein und Eis sind mit dem Wasserstoff vermischt. Wie Zucker im Tee, den niemand richtig umgerührt hat.",
+   "t0": 422.1383900226758,
+   "t1": 428.0485714285715,
+   "dur": 5.910181405895692,
+   "words": [
+    [
+     "Gestein",
+     0.12,
+     0.527
+    ],
+    [
+     "und",
+     0.527,
+     0.701
+    ],
+    [
+     "Eis",
+     0.701,
+     0.876
+    ],
+    [
+     "sind",
+     0.876,
+     1.108
+    ],
+    [
+     "mit",
+     1.108,
+     1.283
+    ],
+    [
+     "dem",
+     1.283,
+     1.457
+    ],
+    [
+     "Wasserstoff",
+     1.457,
+     2.097
+    ],
+    [
+     "vermischt.",
+     2.097,
+     2.62
+    ],
+    [
+     "Wie",
+     2.88,
+     3.422
+    ],
+    [
+     "Zucker",
+     3.422,
+     4.506
+    ],
+    [
+     "im",
+     4.506,
+     4.868
+    ],
+    [
+     "Tee,",
+     4.868,
+     5.41
+    ],
+    [
+     "den",
+     5.48,
+     5.484
+    ],
+    [
+     "niemand",
+     5.484,
+     5.494
+    ],
+    [
+     "richtig",
+     5.494,
+     5.503
+    ],
+    [
+     "umgerührt",
+     5.503,
+     5.516
+    ],
+    [
+     "hat.",
+     5.516,
+     5.52
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 71,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/71.wav",
+   "shown": "Dieser verschwommene Kern reicht vielleicht bis zur Hälfte des Weges nach aussen.",
+   "t0": 428.5485714285715,
+   "t1": 432.61206349206356,
+   "dur": 4.063492063492063,
+   "words": [
+    [
+     "Dieser",
+     0.07,
+     0.392
+    ],
+    [
+     "verschwommene",
+     0.392,
+     1.089
+    ],
+    [
+     "Kern",
+     1.089,
+     1.303
+    ],
+    [
+     "reicht",
+     1.303,
+     1.625
+    ],
+    [
+     "vielleicht",
+     1.625,
+     2.161
+    ],
+    [
+     "bis",
+     2.161,
+     2.322
+    ],
+    [
+     "zur",
+     2.322,
+     2.483
+    ],
+    [
+     "Hälfte",
+     2.483,
+     2.805
+    ],
+    [
+     "des",
+     2.805,
+     2.966
+    ],
+    [
+     "Weges",
+     2.966,
+     3.234
+    ],
+    [
+     "nach",
+     3.234,
+     3.448
+    ],
+    [
+     "aussen.",
+     3.448,
+     3.77
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 72,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/72.wav",
+   "shown": "Im Zentrum ist es wohl rund 20'000 Grad heiss. Mehr als 3-mal so heiss wie die Oberfläche der Sonne.",
+   "t0": 433.11206349206356,
+   "t1": 439.23405895691616,
+   "dur": 6.121995464852608,
+   "words": [
+    [
+     "Im",
+     0.07,
+     0.209
+    ],
+    [
+     "Zentrum",
+     0.209,
+     0.696
+    ],
+    [
+     "ist",
+     0.696,
+     0.905
+    ],
+    [
+     "es",
+     0.905,
+     1.044
+    ],
+    [
+     "wohl",
+     1.044,
+     1.322
+    ],
+    [
+     "rund",
+     1.322,
+     1.6
+    ],
+    [
+     "20'000",
+     1.6,
+     2.574
+    ],
+    [
+     "Grad",
+     2.574,
+     2.852
+    ],
+    [
+     "heiss.",
+     2.852,
+     3.2
+    ],
+    [
+     "Mehr",
+     3.43,
+     3.652
+    ],
+    [
+     "als",
+     3.652,
+     3.819
+    ],
+    [
+     "3-mal",
+     3.819,
+     4.208
+    ],
+    [
+     "so",
+     4.208,
+     4.319
+    ],
+    [
+     "heiss",
+     4.319,
+     4.597
+    ],
+    [
+     "wie",
+     4.597,
+     4.763
+    ],
+    [
+     "die",
+     4.763,
+     4.93
+    ],
+    [
+     "Oberfläche",
+     4.93,
+     5.486
+    ],
+    [
+     "der",
+     5.486,
+     5.652
+    ],
+    [
+     "Sonne.",
+     5.652,
+     5.93
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 73,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/73.wav",
+   "shown": "Und der Druck ist rund 40'000-mal so gross wie am Grund des Pazifiks.",
+   "t0": 439.73405895691616,
+   "t1": 444.1957369614513,
+   "dur": 4.461678004535147,
+   "words": [
+    [
+     "Und",
+     0.1,
+     0.291
+    ],
+    [
+     "der",
+     0.291,
+     0.483
+    ],
+    [
+     "Druck",
+     0.483,
+     0.802
+    ],
+    [
+     "ist",
+     0.802,
+     0.993
+    ],
+    [
+     "rund",
+     0.993,
+     1.249
+    ],
+    [
+     "40'000-mal",
+     1.249,
+     2.333
+    ],
+    [
+     "so",
+     2.333,
+     2.461
+    ],
+    [
+     "gross",
+     2.461,
+     2.78
+    ],
+    [
+     "wie",
+     2.78,
+     2.971
+    ],
+    [
+     "am",
+     2.971,
+     3.099
+    ],
+    [
+     "Grund",
+     3.099,
+     3.418
+    ],
+    [
+     "des",
+     3.418,
+     3.61
+    ],
+    [
+     "Pazifiks.",
+     3.61,
+     4.12
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 74,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/74.wav",
+   "shown": "Warum ist der Kern so verschwommen? Vielleicht hat ihn vor Milliarden Jahren ein riesiger Brocken getroffen und durchgerührt.",
+   "t0": 444.6957369614513,
+   "t1": 451.3464625850341,
+   "dur": 6.650725623582766,
+   "words": [
+    [
+     "Warum",
+     0.07,
+     0.36
+    ],
+    [
+     "ist",
+     0.36,
+     0.533
+    ],
+    [
+     "der",
+     0.533,
+     0.707
+    ],
+    [
+     "Kern",
+     0.707,
+     0.939
+    ],
+    [
+     "so",
+     0.939,
+     1.055
+    ],
+    [
+     "verschwommen?",
+     1.055,
+     1.75
+    ],
+    [
+     "Vielleicht",
+     2.16,
+     2.718
+    ],
+    [
+     "hat",
+     2.718,
+     2.886
+    ],
+    [
+     "ihn",
+     2.886,
+     3.054
+    ],
+    [
+     "vor",
+     3.054,
+     3.221
+    ],
+    [
+     "Milliarden",
+     3.221,
+     3.779
+    ],
+    [
+     "Jahren",
+     3.779,
+     4.115
+    ],
+    [
+     "ein",
+     4.115,
+     4.282
+    ],
+    [
+     "riesiger",
+     4.282,
+     4.729
+    ],
+    [
+     "Brocken",
+     4.729,
+     5.12
+    ],
+    [
+     "getroffen",
+     5.12,
+     5.622
+    ],
+    [
+     "und",
+     5.622,
+     5.79
+    ],
+    [
+     "durchgerührt.",
+     5.79,
+     6.46
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 75,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/75.wav",
+   "shown": "Also gibt es gar keinen Boden?!",
+   "t0": 451.8464625850341,
+   "t1": 454.1464625850341,
+   "dur": 2.3,
+   "words": [
+    [
+     "Also",
+     0.0,
+     0.293
+    ],
+    [
+     "gibt",
+     0.293,
+     0.587
+    ],
+    [
+     "es",
+     0.587,
+     0.733
+    ],
+    [
+     "gar",
+     0.733,
+     0.953
+    ],
+    [
+     "keinen",
+     0.953,
+     1.393
+    ],
+    [
+     "Boden?!",
+     1.393,
+     1.76
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 76,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/76.wav",
+   "shown": "Also: Kommst du jemals unten an?",
+   "t0": 455.09646258503415,
+   "t1": 457.7660997732428,
+   "dur": 2.669637188208617,
+   "words": [
+    [
+     "Also:",
+     0.07,
+     0.42
+    ],
+    [
+     "Kommst",
+     0.78,
+     1.191
+    ],
+    [
+     "du",
+     1.191,
+     1.329
+    ],
+    [
+     "jemals",
+     1.329,
+     1.74
+    ],
+    [
+     "unten",
+     1.74,
+     2.083
+    ],
+    [
+     "an?",
+     2.083,
+     2.22
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 77,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/77.wav",
+   "shown": "Nein. Es gibt kein Unten. Es wird nur immer heisser, immer dichter, immer enger.",
+   "t0": 459.2660997732428,
+   "t1": 465.1857142857144,
+   "dur": 5.9196145124716555,
+   "words": [
+    [
+     "Nein.",
+     0.01,
+     0.33
+    ],
+    [
+     "Es",
+     0.74,
+     0.888
+    ],
+    [
+     "gibt",
+     0.888,
+     1.184
+    ],
+    [
+     "kein",
+     1.184,
+     1.48
+    ],
+    [
+     "Unten.",
+     1.48,
+     1.85
+    ],
+    [
+     "Es",
+     2.24,
+     2.376
+    ],
+    [
+     "wird",
+     2.376,
+     2.649
+    ],
+    [
+     "nur",
+     2.649,
+     2.853
+    ],
+    [
+     "immer",
+     2.853,
+     3.193
+    ],
+    [
+     "heisser,",
+     3.193,
+     3.67
+    ],
+    [
+     "immer",
+     3.87,
+     4.199
+    ],
+    [
+     "dichter,",
+     4.199,
+     4.66
+    ],
+    [
+     "immer",
+     4.91,
+     5.3
+    ],
+    [
+     "enger.",
+     5.3,
+     5.69
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 78,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/78.wav",
+   "shown": "Lange bevor du den Kern erreichst, wärst du zerdrückt, geschmolzen und verdampft. Auch mit der stärksten Kapsel.",
+   "t0": 466.48571428571444,
+   "t1": 473.02047619047636,
+   "dur": 6.534761904761905,
+   "words": [
+    [
+     "Lange",
+     0.04,
+     0.52
+    ],
+    [
+     "bevor",
+     0.52,
+     1.001
+    ],
+    [
+     "du",
+     1.001,
+     1.193
+    ],
+    [
+     "den",
+     1.193,
+     1.481
+    ],
+    [
+     "Kern",
+     1.481,
+     1.865
+    ],
+    [
+     "erreichst,",
+     1.865,
+     2.73
+    ],
+    [
+     "wärst",
+     2.79,
+     2.828
+    ],
+    [
+     "du",
+     2.828,
+     2.843
+    ],
+    [
+     "zerdrückt,",
+     2.843,
+     2.91
+    ],
+    [
+     "geschmolzen",
+     3.04,
+     3.762
+    ],
+    [
+     "und",
+     3.762,
+     3.959
+    ],
+    [
+     "verdampft.",
+     3.959,
+     4.55
+    ],
+    [
+     "Auch",
+     4.89,
+     5.109
+    ],
+    [
+     "mit",
+     5.109,
+     5.274
+    ],
+    [
+     "der",
+     5.274,
+     5.438
+    ],
+    [
+     "stärksten",
+     5.438,
+     5.931
+    ],
+    [
+     "Kapsel.",
+     5.931,
+     6.26
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 79,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/79.wav",
+   "shown": "Deine Atome würden sich mit dem Wasserstoff vermischen. Du würdest ein Teil von Jupiter.",
+   "t0": 473.52047619047636,
+   "t1": 478.28000000000014,
+   "dur": 4.7595238095238095,
+   "words": [
+    [
+     "Deine",
+     0.12,
+     0.368
+    ],
+    [
+     "Atome",
+     0.368,
+     0.616
+    ],
+    [
+     "würden",
+     0.616,
+     0.913
+    ],
+    [
+     "sich",
+     0.913,
+     1.111
+    ],
+    [
+     "mit",
+     1.111,
+     1.26
+    ],
+    [
+     "dem",
+     1.26,
+     1.409
+    ],
+    [
+     "Wasserstoff",
+     1.409,
+     1.954
+    ],
+    [
+     "vermischen.",
+     1.954,
+     2.45
+    ],
+    [
+     "Du",
+     2.78,
+     2.915
+    ],
+    [
+     "würdest",
+     2.915,
+     3.386
+    ],
+    [
+     "ein",
+     3.386,
+     3.588
+    ],
+    [
+     "Teil",
+     3.588,
+     3.857
+    ],
+    [
+     "von",
+     3.857,
+     4.059
+    ],
+    [
+     "Jupiter.",
+     4.059,
+     4.53
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 80,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/80.wav",
+   "shown": "Jupiter würde nicht einmal merken, dass du da warst. Für ihn bist du nur eine winzige Sternschnuppe mehr.",
+   "t0": 478.78000000000014,
+   "t1": 484.6079818594106,
+   "dur": 5.827981859410431,
+   "words": [
+    [
+     "Jupiter",
+     0.05,
+     0.634
+    ],
+    [
+     "würde",
+     0.634,
+     1.051
+    ],
+    [
+     "nicht",
+     1.051,
+     1.469
+    ],
+    [
+     "einmal",
+     1.469,
+     1.969
+    ],
+    [
+     "merken,",
+     1.969,
+     2.47
+    ],
+    [
+     "dass",
+     2.78,
+     2.925
+    ],
+    [
+     "du",
+     2.925,
+     2.997
+    ],
+    [
+     "da",
+     2.997,
+     3.069
+    ],
+    [
+     "warst.",
+     3.069,
+     3.25
+    ],
+    [
+     "Für",
+     3.35,
+     3.51
+    ],
+    [
+     "ihn",
+     3.51,
+     3.67
+    ],
+    [
+     "bist",
+     3.67,
+     3.883
+    ],
+    [
+     "du",
+     3.883,
+     3.989
+    ],
+    [
+     "nur",
+     3.989,
+     4.149
+    ],
+    [
+     "eine",
+     4.149,
+     4.362
+    ],
+    [
+     "winzige",
+     4.362,
+     4.735
+    ],
+    [
+     "Sternschnuppe",
+     4.735,
+     5.427
+    ],
+    [
+     "mehr.",
+     5.427,
+     5.64
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 81,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/81.wav",
+   "shown": "Genau das ist auch mit Galileo passiert. Und zwar nicht nur mit der kleinen Sonde.",
+   "t0": 485.4579818594106,
+   "t1": 489.9996371882088,
+   "dur": 4.541655328798186,
+   "words": [
+    [
+     "Genau",
+     0.04,
+     0.395
+    ],
+    [
+     "das",
+     0.395,
+     0.607
+    ],
+    [
+     "ist",
+     0.607,
+     0.82
+    ],
+    [
+     "auch",
+     0.82,
+     1.104
+    ],
+    [
+     "mit",
+     1.104,
+     1.316
+    ],
+    [
+     "Galileo",
+     1.316,
+     1.813
+    ],
+    [
+     "passiert.",
+     1.813,
+     2.38
+    ],
+    [
+     "Und",
+     2.67,
+     2.824
+    ],
+    [
+     "zwar",
+     2.824,
+     3.028
+    ],
+    [
+     "nicht",
+     3.028,
+     3.285
+    ],
+    [
+     "nur",
+     3.285,
+     3.438
+    ],
+    [
+     "mit",
+     3.438,
+     3.592
+    ],
+    [
+     "der",
+     3.592,
+     3.745
+    ],
+    [
+     "kleinen",
+     3.745,
+     4.104
+    ],
+    [
+     "Sonde.",
+     4.104,
+     4.36
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 82,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/82.wav",
+   "shown": "2003 lenkte die NASA auch das Mutterschiff absichtlich in Jupiter hinein.",
+   "t0": 490.4996371882088,
+   "t1": 495.0779818594106,
+   "dur": 4.578344671201814,
+   "words": [
+    [
+     "2003",
+     0.09,
+     0.957
+    ],
+    [
+     "lenkte",
+     0.957,
+     1.304
+    ],
+    [
+     "die",
+     1.304,
+     1.477
+    ],
+    [
+     "NASA",
+     1.477,
+     1.709
+    ],
+    [
+     "auch",
+     1.709,
+     1.94
+    ],
+    [
+     "das",
+     1.94,
+     2.113
+    ],
+    [
+     "Mutterschiff",
+     2.113,
+     2.807
+    ],
+    [
+     "absichtlich",
+     2.807,
+     3.443
+    ],
+    [
+     "in",
+     3.443,
+     3.558
+    ],
+    [
+     "Jupiter",
+     3.558,
+     3.963
+    ],
+    [
+     "hinein.",
+     3.963,
+     4.31
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 83,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/83.wav",
+   "shown": "Sie wollte den Mond Europa schützen. Unter seinem Eis liegt vielleicht ein Ozean, und keine Bakterie von der Erde sollte jemals dorthin gelangen.",
+   "t0": 495.5779818594106,
+   "t1": 504.044807256236,
+   "dur": 8.466825396825397,
+   "words": [
+    [
+     "Sie",
+     0.12,
+     0.297
+    ],
+    [
+     "wollte",
+     0.297,
+     0.651
+    ],
+    [
+     "den",
+     0.651,
+     0.828
+    ],
+    [
+     "Mond",
+     0.828,
+     1.064
+    ],
+    [
+     "Europa",
+     1.064,
+     1.418
+    ],
+    [
+     "schützen.",
+     1.418,
+     1.89
+    ],
+    [
+     "Unter",
+     2.3,
+     2.589
+    ],
+    [
+     "seinem",
+     2.589,
+     2.936
+    ],
+    [
+     "Eis",
+     2.936,
+     3.11
+    ],
+    [
+     "liegt",
+     3.11,
+     3.399
+    ],
+    [
+     "vielleicht",
+     3.399,
+     3.977
+    ],
+    [
+     "ein",
+     3.977,
+     4.151
+    ],
+    [
+     "Ozean,",
+     4.151,
+     4.44
+    ],
+    [
+     "und",
+     4.74,
+     4.928
+    ],
+    [
+     "keine",
+     4.928,
+     5.243
+    ],
+    [
+     "Bakterie",
+     5.243,
+     5.745
+    ],
+    [
+     "von",
+     5.745,
+     5.934
+    ],
+    [
+     "der",
+     5.934,
+     6.122
+    ],
+    [
+     "Erde",
+     6.122,
+     6.374
+    ],
+    [
+     "sollte",
+     6.374,
+     6.751
+    ],
+    [
+     "jemals",
+     6.751,
+     7.128
+    ],
+    [
+     "dorthin",
+     7.128,
+     7.567
+    ],
+    [
+     "gelangen.",
+     7.567,
+     8.07
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 84,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/84.wav",
+   "shown": "Mach's gut, Galileo!",
+   "t0": 504.544807256236,
+   "t1": 506.02480725623604,
+   "dur": 1.48,
+   "words": [
+    [
+     "Mach's",
+     0.01,
+     0.423
+    ],
+    [
+     "gut,",
+     0.423,
+     0.671
+    ],
+    [
+     "Galileo!",
+     0.671,
+     1.25
+    ]
+   ],
+   "speaker": "oxi"
+  },
+  {
+   "idx": 85,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/85.wav",
+   "shown": "Würdest du in der Kapsel mitfallen? Schreib es in die Kommentare.",
+   "t0": 506.87480725623607,
+   "t1": 510.48748299319755,
+   "dur": 3.6126757369614513,
+   "words": [
+    [
+     "Würdest",
+     0.07,
+     0.48
+    ],
+    [
+     "du",
+     0.48,
+     0.598
+    ],
+    [
+     "in",
+     0.598,
+     0.715
+    ],
+    [
+     "der",
+     0.715,
+     0.891
+    ],
+    [
+     "Kapsel",
+     0.891,
+     1.242
+    ],
+    [
+     "mitfallen?",
+     1.242,
+     1.77
+    ],
+    [
+     "Schreib",
+     2.16,
+     2.495
+    ],
+    [
+     "es",
+     2.495,
+     2.591
+    ],
+    [
+     "in",
+     2.591,
+     2.687
+    ],
+    [
+     "die",
+     2.687,
+     2.831
+    ],
+    [
+     "Kommentare.",
+     2.831,
+     3.31
+    ]
+   ],
+   "speaker": "helmut"
+  },
+  {
+   "idx": 86,
+   "file": "/home/claude/fx/long/jupiter-fall/vo/86.wav",
+   "shown": "Und was passiert, wenn unser Mond heute Nacht verschwindet? Das Video dazu findest du hier. Abonniere, damit du nichts verpasst.",
+   "t0": 512.3374829931976,
+   "t1": 520.053151927438,
+   "dur": 7.715668934240362,
+   "words": [
+    [
+     "Und",
+     0.11,
+     0.174
+    ],
+    [
+     "was",
+     0.174,
+     0.239
+    ],
+    [
+     "passiert,",
+     0.239,
+     0.41
+    ],
+    [
+     "wenn",
+     0.56,
+     0.855
+    ],
+    [
+     "unser",
+     0.855,
+     1.223
+    ],
+    [
+     "Mond",
+     1.223,
+     1.518
+    ],
+    [
+     "heute",
+     1.518,
+     1.887
+    ],
+    [
+     "Nacht",
+     1.887,
+     2.255
+    ],
+    [
+     "verschwindet?",
+     2.255,
+     3.14
+    ],
+    [
+     "Das",
+     3.56,
+     3.764
+    ],
+    [
+     "Video",
+     3.764,
+     4.104
+    ],
+    [
+     "dazu",
+     4.104,
+     4.376
+    ],
+    [
+     "findest",
+     4.376,
+     4.852
+    ],
+    [
+     "du",
+     4.852,
+     4.988
+    ],
+    [
+     "hier.",
+     4.988,
+     5.26
+    ],
+    [
+     "Abonniere,",
+     5.71,
+     6.27
+    ],
+    [
+     "damit",
+     6.41,
+     6.686
+    ],
+    [
+     "du",
+     6.686,
+     6.797
+    ],
+    [
+     "nichts",
+     6.797,
+     7.128
+    ],
+    [
+     "verpasst.",
+     7.128,
+     7.57
+    ]
+   ],
+   "speaker": "helmut"
+  }
+ ],
+ "total": 539.053151927438,
+ "chapters": [
+  {
+   "k": 0,
+   "label": "Einstieg",
+   "title": null,
+   "start": 0.0
+  },
+  {
+   "k": 1,
+   "label": "Der Aufprall",
+   "title": "Der Aufprall",
+   "start": 50.03473922902495
+  },
+  {
+   "k": 2,
+   "label": "Wolken aus Eis",
+   "title": "Wolken aus Eis",
+   "start": 115.7785260770975
+  },
+  {
+   "k": 3,
+   "label": "Gewitter aus der Tiefe",
+   "title": "Gewitter aus der Tiefe",
+   "start": 168.11494331065757
+  },
+  {
+   "k": 4,
+   "label": "58 Minuten",
+   "title": "58 Minuten",
+   "start": 217.61791383219946
+  },
+  {
+   "k": 5,
+   "label": "Ein Meer ohne Ufer",
+   "title": "Ein Meer ohne Ufer",
+   "start": 275.721678004535
+  },
+  {
+   "k": 6,
+   "label": "Ein Meer aus Metall",
+   "title": "Ein Meer aus Metall",
+   "start": 335.42181405895684
+  },
+  {
+   "k": 7,
+   "label": "Der verschwommene Kern",
+   "title": "Der verschwommene Kern",
+   "start": 394.89401360544224
+  },
+  {
+   "k": 8,
+   "label": "Die Antwort",
+   "title": null,
+   "start": 454.7464625850341
+  }
+ ]
+}
