@@ -57,6 +57,9 @@ def cut(take, idxs):
     x = load(f"{EL}/{take}.mp3"); wf = f"{EL}/{take}.words.json"
     words = [w for w in json.load(open(wf)) if w.get("type", "word") == "word"] if os.path.exists(wf) else []
     if not words: return cut_by_pauses(x, idxs)
+    # a line re-generated as el/line_<idx>.mp3 at the END of a take may have a different text now:
+    # drop it here (its words stay unused) and cut the previous line before the dropped words
+    while idxs and os.path.exists(f"{EL}/line_{idxs[-1]}.mp3"): idxs = idxs[:-1]
     spans, p = [], 0
     for i in idxs:
         need, got, first = len(letters(L[i][1])), 0, p
@@ -66,7 +69,7 @@ def cut(take, idxs):
     out = {}
     for j, (i, a, b) in enumerate(spans):
         lo = 0.0 if j == 0 else (spans[j - 1][2] + a) / 2
-        hi = len(x) / SR if j == len(spans) - 1 else (b + spans[j + 1][1]) / 2
+        hi = (len(x) / SR if p >= len(words) else (b + words[p]["start"]) / 2) if j == len(spans) - 1 else (b + spans[j + 1][1]) / 2
         out[i] = x[int(max(lo, a - 0.08) * SR): int(min(hi, b + 0.18) * SR)]
     return out
 segs = {}

@@ -137,7 +137,7 @@ Langes Video · Projekt `factory/long/mond-weg` · Prüfer-Score: Runde 1 **7.9*
 | echt | Helmut | Ganz verlieren werden wir ihn aber wohl nie. Vorher bläht sich die Sonne auf und verschluckt vielleicht beide. |
 | echt | Oxi | Bleib da, Mond! Ich mag dich! |
 | frage | Helmut | Was würdest du ohne Mond am meisten vermissen? Schreib es in die Kommentare. |
-| ende | Helmut | Und was passiert, wenn du in ein Schwarzes Loch fällst? Das siehst du in diesem Video. |
+| ende | Helmut | Am 3. Januar kommt mein nächstes langes Video: Was passiert, wenn du in ein Schwarzes Loch fällst? Abonniere, damit du es nicht verpasst. |
 
 ## Fakten und Rechnungen
 - **1,3 Sekunden:** 384'400 km / 299'792 km/s = 1,28 s (Distanz: Live Science).
