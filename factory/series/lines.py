@@ -937,3 +937,28 @@ VIDEOS["skylab-strafzettel"] = [
     ("zahlt", "Der beste Radiomoderator der Welt!", "Der beste Radiomoderator der Welt!", "oxi"),
     ("end", "Hätte die Nasa die Buße zahlen müssen?", "Hätte die NASA die Busse zahlen müssen?"),
 ]
+
+# ---- Fabrik-Short 6: Der kälteste bekannte Ort im Universum (18.12.2026)
+VIDEOS["kaeltester-ort"] = [
+    ("hook", "Dieser Nebel ist kälter als das leere Weltall.", "Dieser Nebel ist kälter als das leere Weltall."),
+    ("hook", "Wie kann etwas kälter sein als nichts?", "Wie kann etwas kälter sein als nichts?"),
+    ("leer", "Selbst das leere All hat noch einen Rest Wärme.", "Selbst das leere All hat noch einen Rest Wärme."),
+    ("leer", "Das Nachglühen des Urknalls wärmt es auf rund minus zweihundertsiebzig Grad.", "Das Nachglühen des Urknalls wärmt es auf rund -270 Grad."),
+    ("nebel", "Doch fünftausend Lichtjahre entfernt liegt der Bumerangnebel.", "Doch 5'000 Lichtjahre entfernt liegt der Bumerangnebel."),
+    ("nebel", "Unscharfe Bilder zeigten einst einen Bumerang. Heute eher ein Gespenst aus Gas.", "Unscharfe Bilder zeigten einst einen Bumerang. Heute eher ein Gespenst aus Gas."),
+    ("kalt", "Dort misst man rund minus zweihundertzweiundsiebzig Grad.", "Dort misst man rund -272 Grad."),
+    ("kalt", "Nur einen Hauch über dem absoluten Nullpunkt.", "Nur einen Hauch über dem absoluten Nullpunkt."),
+    ("kalt", "Brrr! Wo ist meine Mütze?!", "Brrr! Wo ist meine Mütze?!", "oxi"),
+    ("stern", "In seiner Mitte stirbt ein alter Riesenstern.", "In seiner Mitte stirbt ein alter Riesenstern."),
+    ("stern", "Er bläst seine Gashülle ins All. Mit rund hundertsechzig Kilometern pro Sekunde.", "Er bläst seine Gashülle ins All. Mit rund 160 Kilometern pro Sekunde."),
+    ("stern", "Damit wärst du in vier Sekunden von Zürich in Berlin!", "Damit wärst du in 4 Sekunden von Zürich in Berlin!"),
+    ("kuehl", "Und genau das macht ihn so kalt.", "Und genau das macht ihn so kalt."),
+    ("kuehl", "Gas, das sich ausdehnt, kühlt ab.", "Gas, das sich ausdehnt, kühlt ab."),
+    ("kuehl", "So funktioniert auch dein Kühlschrank.", "So funktioniert auch dein Kühlschrank."),
+    ("kuehl", "Ein Kühlschrank so groß wie ein Nebel?!", "Ein Kühlschrank so gross wie ein Nebel?!", "oxi"),
+    ("labor", "Ist er der kälteste Ort überhaupt? Nicht ganz!", "Ist er der kälteste Ort überhaupt? Nicht ganz!"),
+    ("labor", "In einem Fallturm in Bremen kühlten Forscher Atome noch viel tiefer.", "In einem Fallturm in Bremen kühlten Forscher Atome noch viel tiefer."),
+    ("labor", "Bis auf achtunddreißig Billionstel Grad über dem Nullpunkt.", "Bis auf 38 Billionstel Grad über dem Nullpunkt."),
+    ("labor", "Dann zieh ich lieber in den Nebel!", "Dann zieh ich lieber in den Nebel!", "oxi"),
+    ("end", "Nebel oder Fallturm: Wo hältst du es länger aus?", "Nebel oder Fallturm: Wo hältst du es länger aus?"),
+]
