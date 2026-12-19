@@ -962,3 +962,27 @@ VIDEOS["kaeltester-ort"] = [
     ("labor", "Dann zieh ich lieber in den Nebel!", "Dann zieh ich lieber in den Nebel!", "oxi"),
     ("end", "Nebel oder Fallturm: Wo hältst du es länger aus?", "Nebel oder Fallturm: Wo hältst du es länger aus?"),
 ]
+
+VIDEOS["erde-mit-ringen"] = [
+    ("hook", "Die Erde hatte vielleicht schon mal einen Ring. Wie Saturn.", "Die Erde hatte vielleicht schon mal einen Ring. Wie Saturn."),
+    ("hook", "Wie sähe das heute über deinem Haus aus?", "Wie sähe das heute über deinem Haus aus?"),
+    ("saturn", "Saturns Ringe messen von Kante zu Kante zweihundertzweiundachtzigtausend Kilometer.", "Saturns Ringe messen von Kante zu Kante 282'000 Kilometer."),
+    ("saturn", "Fast drei Viertel des Wegs von der Erde zum Mond.", "Fast drei Viertel des Wegs von der Erde zum Mond."),
+    ("saturn", "Aber oft nur zehn Meter dick. Wie ein Haus.", "Aber oft nur 10 Meter dick. Wie ein Haus."),
+    ("bogen", "Unser Ring wäre kleiner, aber bei uns ein riesiger Bogen am Himmel.", "Unser Ring wäre kleiner, aber bei uns ein riesiger Bogen am Himmel."),
+    ("bogen", "Wie ein Regenbogen, der nie verblasst. Tag und Nacht am selben Fleck.", "Wie ein Regenbogen, der nie verblasst. Tag und Nacht am selben Fleck."),
+    ("bogen", "Da will ich hochklettern!", "Da will ich hochklettern!", "oxi"),
+    ("aequator", "Am Äquator nur eine dünne Linie, senkrecht aus dem Horizont.", "Am Äquator nur eine dünne Linie, senkrecht aus dem Horizont."),
+    ("schatten", "Doch der Ring wirft Schatten.", "Doch der Ring wirft Schatten."),
+    ("schatten", "Genau auf die Erdhälfte, wo gerade Winter ist.", "Genau auf die Erdhälfte, wo gerade Winter ist."),
+    ("schatten", "Die Winter könnten noch kälter werden.", "Die Winter könnten noch kälter werden."),
+    ("schatten", "Noch kälter?! Nein danke!", "Noch kälter?! Nein danke!", "oxi"),
+    ("krater", "Zurück zum Ring von damals.", "Zurück zum Ring von damals."),
+    ("krater", "Vor rund vierhundertsechsundsechzig Millionen Jahren zerbrach wohl ein Asteroid nahe der Erde.", "Vor rund 466 Millionen Jahren zerbrach wohl ein Asteroid nahe der Erde."),
+    ("krater", "Einundzwanzig Krater aus jener Zeit lagen alle nahe am damaligen Äquator.", "21 Krater aus jener Zeit lagen alle nahe am damaligen Äquator."),
+    ("krater", "Genau dort, wo Ringtrümmer herunterfielen.", "Genau dort, wo Ringtrümmer herunterfielen."),
+    ("eiszeit", "Vielleicht hat der Ringschatten sogar eine Eiszeit mitverursacht.", "Vielleicht hat der Ringschatten sogar eine Eiszeit mitverursacht."),
+    ("eiszeit", "Hatten die Dinos also einen Ring?!", "Hatten die Dinos also einen Ring?!", "oxi"),
+    ("eiszeit", "Nein, Oxi. Die kamen erst über zweihundert Millionen Jahre später.", "Nein, Oxi. Die kamen erst über 200 Millionen Jahre später."),
+    ("end", "Würdest du gern unter einem Ring leben?", "Würdest du gern unter einem Ring leben?"),
+]
