@@ -107,3 +107,8 @@ Nächstes Mal besser:
 - In vid_*.py Wortmarken mit Komma («6,1», «3,5») gehen nicht (Komma wird entfernt → StopIteration): das Wort danach nehmen («Millionen», «Minuten»).
 - Angezeigten Text in lines.py immer zusammen mit dem gesprochenen ändern; nach einer Änderung vo_split.py neu laufen lassen (meta.json stammt daraus, keine Credits).
 - Weltkarten-Ausschnitt aus long/mond-weg/erde_2048.jpg (nur lesen) gibt Shorts eine echte Karte (atlantic() in vid_schnellstes_objekt.py).
+
+## Fabrik-Short 9: sowjetbuerger (19.12.2026)
+- 163 Helmut-Wörter ergaben 88 s (622 Credits); Scribe-Wortzeiten trafen alle 163 Wörter. Prüfer Runde 1 nur 7.9: Bei Geschichten die zeitliche Reihenfolge der Ursachen prüfen (Entscheid zu bleiben fiel im Juli 1991, *vor* dem Zerfall) und keine Oxi-Zeile, die einem Fakt widerspricht («Ferien ohne Rückflug» vs. angedockte Kapsel).
+- Karte mit Republiken: USSR-Umriss als Polygon, per nächstem Saatpunkt in 15 Teile geteilt (vid_sowjetbuerger.py, pieces()); flache Farben mit etwas Textur-Helligkeit wirken ruhiger als die eingefärbte Satellitentextur.
+- Oxi nie in die Mitte unter eine Grafik setzen: 3- bis 4-zeilige Untertitel reichen bis y ~1020 und Oxi verdeckt dann Text. Rechts (x ≥ 930) oder links (x ≤ 130) bleiben.

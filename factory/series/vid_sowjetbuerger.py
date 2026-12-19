@@ -420,7 +420,7 @@ def spot(V, t):
     if k == "landung":
         if t < V.lt("landung", 1) - 0.1: return (900, 1110, 0.42, True)
         if t < V.lt("landung", 2) - 0.1: return (930, 1110, 0.4, True)
-        if t < V.lt("landung", 4) - 0.1: return (540, 1110, 0.44, False) if t < V.lt("landung", 3) - 0.1 else (540, 1080, 0.52, False)
+        if t < V.lt("landung", 4) - 0.1: return (960, 1130, 0.38, True) if t < V.lt("landung", 3) - 0.1 else (930, 1110, 0.46, True)
         return (900, 1110, 0.42, True)
     return (950, 1140, 0.36, True)
 def post(V, im, t, i):
