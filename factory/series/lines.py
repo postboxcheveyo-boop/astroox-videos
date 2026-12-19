@@ -1010,3 +1010,25 @@ VIDEOS["schnellstes-objekt"] = [
     ('fall', 'Genau, Oxi. Und verfehlt die Sonne jedes Mal.', 'Genau, Oxi. Und verfehlt die Sonne jedes Mal.'),
     ('end', 'Würdest du einsteigen? Ja oder nein?', 'Würdest du einsteigen? Ja oder nein?'),
 ]
+
+VIDEOS["sowjetbuerger"] = [
+    ('hook', 'Er fliegt ins All. Bei der Landung ist sein Land weg.', 'Er fliegt ins All. Bei der Landung ist sein Land weg.'),
+    ('hook', 'Kein Krieg, kein Unfall. Es löst sich auf, während er oben ist.', 'Kein Krieg, kein Unfall. Es löst sich auf, während er oben ist.'),
+    ('start', 'Mai neunzehnhunderteinundneunzig. Sergej Krikaljoff startet zur Raumstation Mir.', 'Mai 1991. Sergei Krikaljow startet zur Raumstation Mir.'),
+    ('start', 'In seinem Pass steht: Sowjetunion. Geplant sind rund fünf Monate.', 'In seinem Pass steht: Sowjetunion. Geplant sind rund fünf Monate.'),
+    ('bleiben', 'Doch im Sommer werden zwei Flüge zusammengelegt. Sein Ersatzmann fliegt nicht.', 'Doch im Sommer werden zwei Flüge zusammengelegt. Sein Ersatzmann fliegt nicht.'),
+    ('bleiben', 'Krikaljoff sagt ja und bleibt oben. Eine Rückkehrkapsel ist immer angedockt.', 'Krikaljow sagt ja und bleibt oben. Eine Rückkehrkapsel ist immer angedockt.'),
+    ('unten', 'Dann, im September, heißt seine Heimatstadt Leningrad plötzlich Sankt Petersburg.', 'Dann, im September, heisst seine Heimatstadt Leningrad plötzlich Sankt Petersburg.'),
+    ('unten', 'Als kämst du aus den Ferien, und deine Stadt hat einen neuen Namen.', 'Als kämst du aus den Ferien, und deine Stadt hat einen neuen Namen.'),
+    ('unten', 'Sein Startplatz Baikonur liegt bald im Ausland: in Kasachstan.', 'Sein Startplatz Baikonur liegt bald im Ausland: in Kasachstan.'),
+    ('unten', 'Moment... wo landet er denn jetzt?!', 'Moment... wo landet er denn jetzt?!', 'oxi'),
+    ('dezember', 'Am sechsundzwanzigsten Dezember neunzehnhunderteinundneunzig gibt es die Sowjetunion nicht mehr.', 'Am 26. Dezember 1991 gibt es die Sowjetunion nicht mehr.'),
+    ('dezember', 'Er kreist da oben, als Bürger eines Landes, das nicht mehr existiert.', 'Er kreist da oben, als Bürger eines Landes, das nicht mehr existiert.'),
+    ('dezember', 'Waaas? Einfach weg?!', 'Waaas? Einfach weg?!', 'oxi'),
+    ('landung', 'Erst am fünfundzwanzigsten März neunzehnhundertzweiundneunzig landet er. Im Ausland, in Kasachstan. Nach dreihundertelf Tagen.', 'Erst am 25. März 1992 landet er. Im Ausland, in Kasachstan. Nach 311 Tagen.'),
+    ('landung', 'Er hat die Erde fast fünftausend Mal umrundet.', 'Er hat die Erde fast 5000 Mal umrundet.'),
+    ('landung', 'Bleich und geschwächt steigt er aus. Gestartet als Sowjetbürger, gelandet als Russe.', 'Bleich und geschwächt steigt er aus. Gestartet als Sowjetbürger, gelandet als Russe.'),
+    ('landung', 'Willkommen zurück... im neuen Land!', 'Willkommen zurück... im neuen Land!', 'oxi'),
+    ('landung', 'Man nennt ihn: den letzten Bürger der Sowjetunion.', 'Man nennt ihn: den letzten Bürger der Sowjetunion.'),
+    ('end', 'Wärst du oben geblieben?', 'Wärst du oben geblieben?'),
+]
