@@ -96,3 +96,8 @@ Nächstes Mal besser:
 - Eine Tiefenleiste links (Station + Kapsel) zieht sich durchs ganze Video und gibt der Reise eine Ordnung; Jupiter-Textur in jupiter-fall/kit.py (_jup_tex) ist wiederverwendbar.
 - Render nie zweimal starten: `A && nohup B &` schickt die ganze Kette in den Hintergrund. Liefen zwei render_long.py gleichzeitig, waren alle Teile ohne Videospur («Output file does not contain any stream»). Erst prüfen: `ps aux | grep render_long`.
 - Zum ersten Mal Musik aus der ElevenLabs-Bibliothek in einem langen Video (SL.music_plan, eine Stimmung pro Kapitel) statt Synth-Musik.
+
+## Fabrik-Short 7: erde-mit-ringen (19.12.2026)
+- 157 Helmut-Wörter ergaben 75 s (555 Credits); Scribe-Wortzeiten trafen alle 157 Wörter. Ein Short in einem Morgenlauf (rund 1 1/2 Std.).
+- Prüfer Runde 1 nur 7.4: Die echte Wendung (Ring vor 466 Mio. Jahren) als Hook nach vorne ziehen und erst später auflösen hob auf 8.4. Achtung bei Grössen: 282'000 km ist der Durchmesser der Saturnringe, nicht ihre «Breite»; Krater lagen am *damaligen* Äquator.
+- Eiskappen auf earthp-Sprites nicht mit chord() zeichnen (Sprite hat Glührand, Mitte und Radius stimmen nicht), sondern per Pixelmaske auf die Planetenscheibe (alpha 255).

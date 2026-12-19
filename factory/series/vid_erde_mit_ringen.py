@@ -28,11 +28,14 @@ def ringed_earth(r, tilt=0.3, rot=0.0, icy=0.0, ring_a=1.0):
     key = (r, round(tilt, 2), round(rot % 1.0, 2), round(icy, 2), round(ring_a, 2))
     if key in _c: return _c[key]
     body = earthp(r, rot)
-    if icy > 0:
-        body = body.copy(); dd = ImageDraw.Draw(body, "RGBA"); c = body.width / 2
-        h = r * (0.2 + 0.4 * icy); a = math.degrees(math.acos((r - h) / r))
-        dd.chord([c - r, c - r, c + r, c + r], 270 - a, 270 + a, fill=(240, 246, 252, int(235 * min(1, icy * 2))))
-        dd.chord([c - r, c - r, c + r, c + r], 90 - a, 90 + a, fill=(240, 246, 252, int(235 * min(1, icy * 2))))
+    if icy > 0:   # polar ice caps grow towards the equator (pixel mask on the planet disc)
+        arr = np.array(body).astype(np.float32); inside = arr[..., 3] >= 254
+        ys = np.where(inside.any(axis=1))[0]; cy_, R = (ys[0] + ys[-1]) / 2, (ys[-1] - ys[0]) / 2
+        yy = np.abs(np.arange(arr.shape[0])[:, None] - cy_) / R
+        m = inside & (yy > 1 - (0.25 + 0.4 * icy)) 
+        w = 0.88 * min(1, icy * 2)
+        arr[m, :3] = arr[m, :3] * (1 - w) + np.array([240, 246, 252]) * w
+        body = Image.fromarray(arr.clip(0, 255).astype(np.uint8), "RGBA")
     S = int(r * 4.8); im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     c = S / 2
     bands = [(2.25, 2.0, ROCK[0]), (1.95, 1.72, ROCK[1]), (1.66, 1.45, ROCK[3])]
@@ -252,7 +255,7 @@ def krater(V, im, d, t, sc):
             kf = clamp((t - t3) / 0.3); rng2 = random.Random(5)
             for j in range(14):     # debris falling into the band
                 x = rng2.uniform(x0 + 40, x1 - 40); ph = ((t - t3) * 0.8 + rng2.random()) % 1.0
-                y = lerp(560, ym + rng2.uniform(-band, band), ph)
+                y = lerp(y0 + 20, ym + rng2.uniform(-band, band), ph)
                 d.line([x - 10, y - 30, x, y], fill=A((255, 200, 120), kf * (1 - ph * 0.5)), width=5)
             head(im, d, kf, "TRÜMMER VOM RING?", "genau dort fielen sie", subk=kw(V, t, "krater", 3, "Ringtrümmer"), subcol=GOLD)
         else:
@@ -315,7 +318,7 @@ def spot(V, t):
     k = V.at(t)["key"]
     if k == "hook": return (900, 1110, 0.4, True) if t < V.lt("hook", 1) - 0.1 else (720, 1000, 0.46, True)
     if k == "saturn": return (930, 1090, 0.42, True) if t < V.lt("saturn", 2) - 0.1 else (900, 1060, 0.42, True)
-    if k == "bogen": return (760, 1000, 0.5, True) if t < V.lt("bogen", 2) - 0.1 else (700, 900, 0.62, True)
+    if k == "bogen": return (850, 960, 0.5, True) if t < V.lt("bogen", 2) - 0.1 else (700, 900, 0.62, True)
     if k == "aequator": return (720, 1000, 0.46, False)
     if k == "schatten": return (930, 1080, 0.42, True) if t < V.lt("schatten", 2) - 0.1 else (500, 980, 0.56, False) if t > V.lt("schatten", 3) - 0.1 else (480, 1010, 0.46, False)
     if k == "krater": return (920, 1080, 0.42, True) if t < V.lt("krater", 2) - 0.1 else (990, 1150, 0.34, True)
