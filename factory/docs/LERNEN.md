@@ -101,3 +101,9 @@ Nächstes Mal besser:
 - 157 Helmut-Wörter ergaben 75 s (555 Credits); Scribe-Wortzeiten trafen alle 157 Wörter. Ein Short in einem Morgenlauf (rund 1 1/2 Std.).
 - Prüfer Runde 1 nur 7.4: Die echte Wendung (Ring vor 466 Mio. Jahren) als Hook nach vorne ziehen und erst später auflösen hob auf 8.4. Achtung bei Grössen: 282'000 km ist der Durchmesser der Saturnringe, nicht ihre «Breite»; Krater lagen am *damaligen* Äquator.
 - Eiskappen auf earthp-Sprites nicht mit chord() zeichnen (Sprite hat Glührand, Mitte und Radius stimmen nicht), sondern per Pixelmaske auf die Planetenscheibe (alpha 255).
+
+## Fabrik-Short 8: schnellstes-objekt (19.12.2026)
+- 172 Helmut-Wörter ergaben 78 s (583 Credits); Scribe-Wortzeiten trafen alle 172 Wörter. Prüfer Runde 1: 8.7.
+- In vid_*.py Wortmarken mit Komma («6,1», «3,5») gehen nicht (Komma wird entfernt → StopIteration): das Wort danach nehmen («Millionen», «Minuten»).
+- Angezeigten Text in lines.py immer zusammen mit dem gesprochenen ändern; nach einer Änderung vo_split.py neu laufen lassen (meta.json stammt daraus, keine Credits).
+- Weltkarten-Ausschnitt aus long/mond-weg/erde_2048.jpg (nur lesen) gibt Shorts eine echte Karte (atlantic() in vid_schnellstes_objekt.py).
