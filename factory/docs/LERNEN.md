@@ -118,3 +118,8 @@ Nächstes Mal besser:
 - «km/h» angezeigt vs. «Kilometer pro Stunde» gesprochen: vo_split meldet 20 % CER und words_el behält nur Schätzzeiten für diese Zeilen. Aufnahme ist korrekt; Wortmarken dort aber ungenau, also Animationen in solchen Zeilen grosszügig takten (oder «km/h» auch anzeigen als «Kilometer pro Stunde»).
 - ImageDraw auf einem RGBA-Bild ersetzt Pixel statt zu mischen (halbtransparente Flächen werden hart): Thumbnails auf RGB zeichnen, nur draw_on wandelt selbst um.
 - Flügel für Oxi in post() hinter draw_on zeichnen (wings() in vid_titan_fliegen.py), wiederverwendbar.
+
+## Fabrik-Short 11: tunnel-erde (20.12.2026)
+- 160 Helmut-Wörter ergaben 71 s (542 Credits); Scribe-Wortzeiten trafen alle 160 Wörter. Prüfer Runde 1: 8.1. Bei Was-wäre-wenn mit Orten die Antipode nachrechnen: Von der Schweiz aus landet man im Pazifik (Meeresgrund) – Spanien → Neuseeland ist das bekannte Land-zu-Land-Paar.
+- Zahlen mit Einheit lieber ausgeschrieben anzeigen («28'000 Kilometer pro Stunde» statt «km/h»): Fehlerquote blieb überall unter 8 %, Wortmarken stimmen.
+- Bei Schnittbildern (Erdquerschnitt) Beschriftungen seitlich neben den Pin setzen (pin() in vid_tunnel_erde.py), sonst kollidieren sie oben mit der Unterzeile (y 495) und unten mit den Untertiteln. Bei 4–5-zeiligen Untertiteln Grafik höher setzen (Mitte y ~815, Radius 240).

@@ -119,24 +119,25 @@ def tunnel(V, im, d, t, sc):
         d.line([360, CY, CX - R * 0.19 - 10, CY], fill=A(WHITE, kc), width=4)
     head(im, d, k, "QUER DURCH", "mitten durch den Erdkern" if kc > 0.5 else "durch die ganze Erde", subcol=GOLD)
 
+ZY, ZR = 815, 240
 def ziel(V, im, d, t, sc):
     k = eo((t - sc["start"]) / 0.35); t1 = V.lt("ziel", 1) - 0.1
     sp = kw(V, t, "ziel", 0, "Spanien"); nz = kw(V, t, "ziel", 0, "Neuseeland")
-    d = xsec(im, k, t)
+    d = xsec(im, k, t, cy=ZY, r=ZR)
     d = ImageDraw.Draw(im, "RGBA")
     kch = k * (1 - sp)
     if kch > 0.01:
-        pin(d, CX, CY - R, "Schweiz", (230, 40, 40), kch, fg=WHITE)
+        pin(d, CX, ZY - ZR, "Schweiz", (230, 40, 40), kch, fg=WHITE)
         kp = kw(V, t, "ziel", 0, "Pazifiks")
         # waves + red cross at the bottom exit
         for j in range(4):
-            yy = CY + R + 20 + j * 14; ph = t * 3 + j
+            yy = ZY + ZR + 20 + j * 14; ph = t * 3 + j
             d.line([(x, yy + 6 * math.sin(x / 26 + ph)) for x in range(CX - 120, CX + 121, 10)], fill=A(SKY, kp * kch), width=5)
-        pill_k(d, CX - 250, CY + R - 110, "Pazifik!", F("black", 40), A(WHITE, kp * kch), A(SEA, kp * kch))
-        d.line([CX - 40, CY + R - 110, CX + 40, CY + R - 30], fill=A(RED, kp * kch), width=12); d.line([CX + 40, CY + R - 110, CX - 40, CY + R - 30], fill=A(RED, kp * kch), width=12)
+        pill_k(d, CX - 250, ZY + ZR - 110, "Pazifik!", F("black", 40), A(WHITE, kp * kch), A(SEA, kp * kch))
+        d.line([CX - 40, ZY + ZR - 110, CX + 40, ZY + ZR - 30], fill=A(RED, kp * kch), width=12); d.line([CX + 40, ZY + ZR - 110, CX - 40, ZY + ZR - 30], fill=A(RED, kp * kch), width=12)
     if sp > 0.01:
-        pin(d, CX, CY - R, "Spanien", CREAM, sp)
-        pin(d, CX, CY + R, "Neuseeland", GOLD, nz, below=True)
+        pin(d, CX, ZY - ZR, "Spanien", CREAM, sp)
+        pin(d, CX, ZY + ZR, "Neuseeland", GOLD, nz, below=True)
     if t < t1:
         head(im, d, k, "GENAU GEGENÜBER" if sp > 0.5 else "NICHT AB DER SCHWEIZ", "Spanien → Neuseeland" if sp > 0.5 else "sonst landest du im Meer", subk=nz if sp > 0.5 else None, subcol=GOLD)
     else:
@@ -307,7 +308,7 @@ def spot(V, t):
         if t < V.lt("pendel", 1) - 0.1: return (130, 1000, 0.34, False)
         return (180, 760, 0.55, False)
     if k == "real":
-        if t < V.wt("real", 0, "Erdkern") - 0.1: return (990, 960, 0.28, True)
+        if t < V.wt("real", 0, "Erdkern") - 0.1: return (120, 760, 0.28, False)
         return (990, 960, 0.28, True)
     return (960, 1020, 0.36, True)
 
