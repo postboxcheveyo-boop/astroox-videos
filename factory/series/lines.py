@@ -1069,3 +1069,24 @@ VIDEOS["tunnel-erde"] = [
     ('real', 'Nur: Bohren können wir so ein Loch nicht. Das tiefste Loch der Welt ist gerade mal zwölf Kilometer tief. Und im Erdkern ist es über fünftausend Grad heiß.', 'Nur: Bohren können wir so ein Loch nicht. Das tiefste Loch der Welt ist gerade mal 12 Kilometer tief. Und im Erdkern ist es über 5000 Grad heiss.'),
     ('end', 'Würdest du springen? Ja oder nein?', 'Würdest du springen? Ja oder nein?'),
 ]
+
+VIDEOS["wasserspeicher"] = [
+    ('hook', 'Diese Wolke hat hundertvierzig Billionen Mal so viel Wasser wie alle Ozeane.', 'Diese Wolke hat 140 Billionen Mal so viel Wasser wie alle Ozeane.'),
+    ('hook', 'Aber trinken könntest du davon keinen einzigen Schluck.', 'Aber trinken könntest du davon keinen einzigen Schluck.'),
+    ('ort', 'Die Wolke umgibt ein Schwarzes Loch. Zwanzig Milliarden Mal schwerer als die Sonne.', 'Die Wolke umgibt ein Schwarzes Loch. 20 Milliarden Mal schwerer als die Sonne.'),
+    ('ort', 'Sein Name klingt wie ein Passwort: A P M null acht zwei sieben neun.', 'Sein Name klingt wie ein Passwort: APM 08279+5255.'),
+    ('quasar', 'Es frisst Gas und strahlt dabei so viel Energie ab wie tausend Billionen Sonnen.', 'Es frisst Gas und strahlt dabei so viel Energie ab wie tausend Billionen Sonnen.'),
+    ('quasar', 'Ich brauch eine Sonnenbrille!', 'Ich brauch eine Sonnenbrille!', 'oxi'),
+    ('wolke', 'Dieser Wasserdampf reicht über Hunderte Lichtjahre.', 'Dieser Wasserdampf reicht über Hunderte Lichtjahre.'),
+    ('tropfen', 'Schrumpf alle Ozeane der Erde auf einen einzigen Tropfen.', 'Schrumpf alle Ozeane der Erde auf einen einzigen Tropfen.'),
+    ('tropfen', 'Dann füllt diese Wolke rund zweitausendachthundert Olympia-Schwimmbecken.', 'Dann füllt diese Wolke rund 2800 Olympia-Schwimmbecken.'),
+    ('milch', 'Unsere ganze Milchstraße hat viertausend Mal weniger Wasserdampf.', 'Unsere ganze Milchstrasse hat 4000 Mal weniger Wasserdampf.'),
+    ('schluck', 'Und warum kein Schluck? Der Dampf ist minus dreiundfünfzig Grad kalt.', 'Und warum kein Schluck? Der Dampf ist minus 53 Grad kalt.'),
+    ('schluck', 'Und dreihundert Billionen Mal dünner als die Luft auf der Erde.', 'Und 300 Billionen Mal dünner als die Luft auf der Erde.'),
+    ('schluck', 'Aber ich hab Durst!', 'Aber ich hab Durst!', 'oxi'),
+    ('zeit', 'Und ihr Licht war zwölf Milliarden Jahre zu uns unterwegs.', 'Und ihr Licht war 12 Milliarden Jahre zu uns unterwegs.'),
+    ('zeit', 'Wir sehen Wasser aus einer Zeit, als das Universum erst eins Komma sechs Milliarden Jahre alt war.', 'Wir sehen Wasser aus einer Zeit, als das Universum erst 1,6 Milliarden Jahre alt war.'),
+    ('zeit', 'Wasser gab es also schon kurz nach dem Urknall.', 'Wasser gab es also schon kurz nach dem Urknall.'),
+    ('zeit', 'Uraltes Wasser?! Das ist abgelaufen!', 'Uraltes Wasser?! Das ist abgelaufen!', 'oxi'),
+    ('end', 'Würdest du uraltes Weltraumwasser trinken?', 'Würdest du uraltes Weltraumwasser trinken?'),
+]
