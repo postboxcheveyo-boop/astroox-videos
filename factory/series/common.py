@@ -339,7 +339,7 @@ class Frame:
         for fillc in ((0, 0, 0), (255, 255, 255)):
             c = Image.new("RGB", (W, H), fillc); dc = ImageDraw.Draw(c, "RGBA")
             m.DRAW[sc["key"]](V, c, dc, t, sc); planes.append(np.asarray(c))
-        content = L2.matte(planes[0], planes[1])
+        content = L2.plastic(L2.matte(planes[0], planes[1]))
         out = L2.composite(bgu, content, L2.plane_homography(rx, ry, s_, tx, ty), alpha)
         im = Image.fromarray(out); d = ImageDraw.Draw(im, "RGBA")
         gx0, gw, gap = 60, W - 120, 12; nf = len(V.fact_keys); segw = (gw - gap * (nf - 1)) / max(1, nf)
@@ -351,7 +351,11 @@ class Frame:
             n = V.fact_keys.index(sc["key"]) + 1; k = clamp((t - sc["start"]) / 0.3)
             pill(d, 540, 215, f"FAKT {n} / {nf}", F("black", 46), (255, 255, 255, int(235 * k)), (25, 10, 15, int(255 * k)))
         captions(V, d, t)
-        if hasattr(m, "post"): im = m.post(V, im, t, i)
+        if hasattr(m, "post"):                                   # Oxi: own layer, also shaded (plastic), not tilted
+            ox = []
+            for fillc in ((0, 0, 0), (255, 255, 255)):
+                ox.append(np.asarray(m.post(V, Image.new("RGB", (W, H), fillc), t, i).convert("RGB")))
+            im = Image.fromarray(L2.over(np.asarray(im.convert("RGB")), L2.plastic(L2.matte(ox[0], ox[1]), 0.8)))
         return Image.fromarray(L2.grade(np.asarray(im.convert("RGB")), i))
 
 def run(name, mod, mode, times=()):

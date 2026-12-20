@@ -184,3 +184,32 @@ def stack_caption_glow(d, x, y, w, font, col):
     """soft glow behind the active caption word"""
     for r, a in ((16, 26), (9, 42)):
         d.rounded_rectangle([x - r, y - font.size * 0.62 - r * 0.4, x + w + r, y + font.size * 0.55 + r * 0.4], 18 + r, fill=col[:3] + (a,))
+
+# ---------------------------------------------------------------- plastic shading of flat drawings (21.12.2026)
+_LD = np.array([-0.52, -0.62, 0.59], np.float32); _LD /= np.linalg.norm(_LD)
+def plastic(content_pm, strength=1.0):
+    """Turns flat vector drawings into rounded, lit objects: a height field is built from the drawing's
+    coverage (rounded towards the inside of every shape) and its dark outlines (grooves), lit from the
+    top left with a soft highlight. Works on the premultiplied content plane, so every scene gets it."""
+    h2, w2 = H // 2, W // 2
+    a = cv2.resize(content_pm[..., 3], (w2, h2), interpolation=cv2.INTER_AREA) / 255
+    lum = cv2.resize(content_pm[..., :3].mean(axis=2), (w2, h2), interpolation=cv2.INTER_AREA) / 255
+    ink = np.clip((0.22 - lum / np.maximum(a, 1e-3)) / 0.22, 0, 1) * a          # dark outline strokes
+    hgt = (0.42 * cv2.GaussianBlur(a, (0, 0), 2.5) + 0.30 * cv2.GaussianBlur(a, (0, 0), 9)
+           + 0.35 * cv2.GaussianBlur(a, (0, 0), 26) - 0.20 * cv2.GaussianBlur(ink, (0, 0), 1.2))
+    gx = cv2.Sobel(hgt, cv2.CV_32F, 1, 0, ksize=3) * 9.0
+    gy = cv2.Sobel(hgt, cv2.CV_32F, 0, 1, ksize=3) * 9.0
+    nz = 1.0 / np.sqrt(gx * gx + gy * gy + 1.0)
+    lam = np.clip((-gx * _LD[0] - gy * _LD[1] + _LD[2]) * nz, 0, 1)
+    fac = 1 + strength * 1.05 * (lam - _LD[2])                                  # flat areas keep their colour
+    spec = strength * 0.30 * np.clip((lam - 0.86) / 0.14, 0, 1) ** 2            # soft highlight on the lit rims
+    fac = cv2.resize(fac, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    spec = cv2.resize(spec * a, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    out = content_pm.copy()
+    out[..., :3] = np.minimum(content_pm[..., :3] * fac + spec * 255 * (content_pm[..., 3:4] / 255), content_pm[..., 3:4])
+    return out
+
+def over(rgb_u8, layer_pm):
+    """put a premultiplied layer (e.g. Oxi) on top without moving it"""
+    a = layer_pm[..., 3:4] / 255
+    return np.clip(rgb_u8.astype(np.float32) * (1 - a) + layer_pm[..., :3], 0, 255).astype(np.uint8)
