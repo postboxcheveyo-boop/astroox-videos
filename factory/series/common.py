@@ -364,7 +364,7 @@ def run(name, mod, mode, times=()):
         return
     tmp = f"{base}/video_only.tmp.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-crf", "20" if LOOK2 else "18", "-preset", "medium" if LOOK2 else "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
     for i in range(N):
         p.stdin.write(fr.render(i).convert("RGB").tobytes())
         if i % 300 == 0: print(name, "frame", i, flush=True)

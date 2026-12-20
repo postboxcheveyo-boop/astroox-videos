@@ -37,7 +37,7 @@ _r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.47) / (H * 0.52)) *
 VIGNETTE = (1 - 0.42 * np.clip(_r - 0.35, 0, 1) ** 1.5)[..., None].astype(np.float32)
 _rr = np.sqrt(((xx - W / 2) / 520) ** 2 + ((yy - 900) / 560) ** 2)
 SPOT = np.clip(1 - _rr, 0, 1) ** 2.2                          # soft light behind the subject
-GRAIN = [(_rng.normal(0, 5.5, (H // 2, W // 2))).astype(np.float32) for _ in range(6)]
+GRAIN = [(_rng.normal(0, 2.2, (H // 3, W // 3))).astype(np.float32) for _ in range(4)]   # light, so the files stay small
 del yy, xx, _r, _rr
 
 # 3D star field: points in a box in front of the camera (x, y in [-1, 1] * spread, z in (0.2, 4])
@@ -154,8 +154,7 @@ def composite(bg_u8, content_pm, Hm, alpha):
 
 def grade(rgb_u8, i):
     img = rgb_u8.astype(np.float32) * VIGNETTE
-    g = cv2.resize(GRAIN[i % len(GRAIN)], (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
-    img += g
+    # (film grain removed 21.12.2026: it made the files 5-7x bigger, over the 100 MB GitHub limit)
     # gentle contrast curve
     img = 255 * (np.clip(img, 0, 255) / 255) ** 1.04
     return np.clip(img, 0, 255).astype(np.uint8)
