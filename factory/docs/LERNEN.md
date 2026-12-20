@@ -123,3 +123,9 @@ Nächstes Mal besser:
 - 160 Helmut-Wörter ergaben 71 s (542 Credits); Scribe-Wortzeiten trafen alle 160 Wörter. Prüfer Runde 1: 8.1. Bei Was-wäre-wenn mit Orten die Antipode nachrechnen: Von der Schweiz aus landet man im Pazifik (Meeresgrund) – Spanien → Neuseeland ist das bekannte Land-zu-Land-Paar.
 - Zahlen mit Einheit lieber ausgeschrieben anzeigen («28'000 Kilometer pro Stunde» statt «km/h»): Fehlerquote blieb überall unter 8 %, Wortmarken stimmen.
 - Bei Schnittbildern (Erdquerschnitt) Beschriftungen seitlich neben den Pin setzen (pin() in vid_tunnel_erde.py), sonst kollidieren sie oben mit der Unterzeile (y 495) und unten mit den Untertiteln. Bei 4–5-zeiligen Untertiteln Grafik höher setzen (Mitte y ~815, Radius 240).
+
+## Fabrik-Short 12: wasserspeicher (20.12.2026)
+- 154 Helmut-Wörter ergaben 75 s (550 Credits); Scribe-Wortzeiten trafen alle 154 Wörter. Prüfer Runde 1 7.9 (schwacher Einstieg «Im All schwebt», «12 Mrd. Lichtjahre weit weg» ist falsch → Lichtlaufzeit sagen), Runde 2 8.3.
+- Buchstabierte Namen («A P M null acht …») misst Whisper als 70 % CER, weil es nach dem Doppelpunkt abbricht. Gegenprobe: nur das Teilstück transkribieren (asr.transcribe) → «APM 08279», also in Ordnung.
+- Wolken-Sprites aus Rauschen brauchen eine Randabblendung (alpha × Kantenfenster), sonst sieht man bei grosser Skalierung ein Rechteck (cloud() in vid_wasserspeicher.py).
+- Thumbnail auf RGB zeichnen: soft_glow auf RGBA ergab eine harte weisse Scheibe.

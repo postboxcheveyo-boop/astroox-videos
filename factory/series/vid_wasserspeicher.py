@@ -42,7 +42,8 @@ def cloud():
     col = np.zeros((Sy, Sx, 4), np.float32)
     for i, (c0, c1) in enumerate(zip(VAPOR, (235, 248, 255))):
         col[..., i] = c0 + (c1 - c0) * np.clip(core + 0.25 * noise * dens, 0, 1)
-    col[..., 3] = np.clip(dens * 200 + core * 55, 0, 235)
+    edge = np.clip((1 - np.maximum(np.abs(u), np.abs(v))) / 0.18, 0, 1) ** 2   # fade to 0 at the sprite border
+    col[..., 3] = np.clip(dens * 200 + core * 55, 0, 235) * edge
     _c["cloud"] = Image.fromarray(col.astype(np.uint8), "RGBA"); return _c["cloud"]
 
 def quasar(im, x, y, k, t, s=1.0, bright=0.0):
