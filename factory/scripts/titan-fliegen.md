@@ -38,3 +38,8 @@ Short (Was-wäre-wenn), ~85 s · Datei `titan-fliegen.mp4` · Thumbnail `titan-f
 - https://www.sciencedaily.com/releases/2014/03/140303084300.htm
 - https://space.com/24910-usain-bolt-could-fly-on-moon-titan.html
 - https://science.nasa.gov/missions/dragonfly/nasas-dragonfly-rotorcraft-mission-to-saturns-moon-titan-confirmed/
+
+## Posting
+- **Termin:** Mo 28.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Auf diesem Mond kannst du fliegen 🪽🪐
+- **Caption:** Auf dem Saturnmond Titan könntest du mit Flügeln abheben 🪽 Dichte Luft, wenig Schwerkraft – und die NASA schickt schon eine Drohne hin. Würdest du dort fliegen? #titan #saturn #waswärewenn #nasa #weltall #space #fakten #wissen #fy #fürdich

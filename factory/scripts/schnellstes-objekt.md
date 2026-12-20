@@ -40,3 +40,8 @@ Short (Rekord), ~85 s · Datei `schnellstes-objekt.mp4` · Thumbnail `schnellste
 - https://science.nasa.gov/missions/parker-solar-probe/10-things-to-know-about-parker-solar-probe
 - https://en.wikipedia.org/wiki/Parker_Solar_Probe
 - https://www.airmilescalculator.com/distance/zrh-to-jfk/
+
+## Posting
+- **Termin:** Sa 26.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Zürich–New York in 33 Sekunden 🚀☀️
+- **Caption:** 692'000 km/h ☀️ Die Parker Solar Probe ist das schnellste Ding, das Menschen je gebaut haben – und das Tempo kommt von der Sonne selbst. Würdest du einsteigen? #nasa #parkersolarprobe #sonne #rekord #weltall #space #fakten #wissen #fy #fürdich

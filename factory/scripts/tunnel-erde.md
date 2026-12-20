@@ -35,3 +35,8 @@ Short (Was-wäre-wenn), ~71 s · Datei `tunnel-erde.mp4` · Thumbnail `tunnel-er
 - https://en.wikipedia.org/wiki/Gravity_train
 - https://www.geodatos.net/en/antipodes/switzerland/zurich
 - https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole
+
+## Posting
+- **Termin:** Di 29.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Spring durch die Erde: 38 Minuten bis Neuseeland 🕳️🌍
+- **Caption:** Ein Tunnel quer durch die Erde – nach 38 Minuten bist du in Neuseeland 🌍 Aber nur, wenn du dich am Ende festhältst! Würdest du springen? #erde #waswärewenn #physik #weltall #space #fakten #wissen #fy #fürdich

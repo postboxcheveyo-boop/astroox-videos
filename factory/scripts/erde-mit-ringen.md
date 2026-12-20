@@ -46,3 +46,8 @@ Short, ~75 s · Datei `erde-mit-ringen.mp4` · Thumbnail `erde-mit-ringen.png` �
 - https://coolcosmos.ipac.caltech.edu/ask/108-How-large-are-Saturn-s-rings
 - https://science.nasa.gov/saturn/facts
 - https://www.nhm.ac.uk/discover/when-did-dinosaurs-live.html
+
+## Posting
+- **Termin:** Do 24.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Was wäre, wenn die Erde Ringe hätte? 🪐🌍
+- **Caption:** Die Erde hatte vielleicht schon mal einen Ring wie Saturn 🪐 Vor rund 466 Millionen Jahren – und er hat vielleicht sogar eine Eiszeit mitverursacht. Würdest du gern unter einem Ring leben? #erde #saturn #waswärewenn #weltall #space #fakten #wissen #fy #fürdich

@@ -41,3 +41,8 @@ Short (Geschichte), 88 s · Datei `sowjetbuerger.mp4` · Thumbnail `sowjetbuerge
 - https://www.historynet.com/cosmonaut-sergei-krikalev-the-last-soviet-citizen.htm
 - https://www.discovermagazine.com/the-last-soviet-citizen-1492
 - https://en.wikipedia.org/wiki/Soyuz_TM-13
+
+## Posting
+- **Termin:** Fr 25.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Er flog ins All – und sein Land verschwand 🚀🛰️
+- **Caption:** 311 Tage im All – und bei der Landung gab es sein Land nicht mehr 🛰️ Sergei Krikaljow, der letzte Bürger der Sowjetunion. Wärst du oben geblieben? #raumstation #mir #astronaut #geschichte #weltall #space #fakten #wissen #fy #fürdich
