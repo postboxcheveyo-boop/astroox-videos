@@ -1051,3 +1051,21 @@ VIDEOS["titan-fliegen"] = [
     ('drohne', 'Die NASA schickt schon eine Flugdrohne hin: Drägenflai. Start zweitausendachtundzwanzig, Ankunft zweitausendvierunddreißig.', 'Die NASA schickt schon eine Flugdrohne hin: Dragonfly. Start 2028, Ankunft 2034.'),
     ('end', 'Würdest du dort fliegen? Ja oder nein?', 'Würdest du dort fliegen? Ja oder nein?'),
 ]
+
+VIDEOS["tunnel-erde"] = [
+    ('hook', 'Spring in dieses Loch. In achtunddreißig Minuten stehst du in Neuseeland.', 'Spring in dieses Loch. In 38 Minuten stehst du in Neuseeland.'),
+    ('hook', 'Aber nur, wenn du am Ende eines nicht vergisst.', 'Aber nur, wenn du am Ende eines nicht vergisst.'),
+    ('tunnel', 'Der Tunnel ist luftleer und geht quer durch die ganze Erde: zwölftausendsiebenhundert Kilometer, mitten durch den Erdkern.', "Der Tunnel ist luftleer und geht quer durch die ganze Erde: 12'700 Kilometer, mitten durch den Erdkern."),
+    ('ziel', 'Aus der Schweiz kämst du am Grund des Pazifiks raus. Darum starten wir in Spanien. Genau gegenüber liegt Neuseeland.', 'Aus der Schweiz kämst du am Grund des Pazifiks raus. Darum starten wir in Spanien. Genau gegenüber liegt Neuseeland.'),
+    ('ziel', 'Ich pack schon mal die Sonnencreme ein!', 'Ich pack schon mal die Sonnencreme ein!', 'oxi'),
+    ('fall', 'Du fällst immer schneller. Im Erdmittelpunkt bist du über achtundzwanzigtausend Kilometer pro Stunde schnell.', "Du fällst immer schneller. Im Erdmittelpunkt bist du über 28'000 Kilometer pro Stunde schnell."),
+    ('fall', 'Mehr als dreißigmal schneller als ein Passagierflugzeug.', 'Mehr als dreissigmal schneller als ein Passagierflugzeug.'),
+    ('fall', 'Mir wird schlecht!', 'Mir wird schlecht!', 'oxi'),
+    ('brems', 'Danach zieht dich die Erde zurück. Du bremst ab, bis auf null.', 'Danach zieht dich die Erde zurück. Du bremst ab, bis auf null.'),
+    ('brems', 'Nach achtunddreißig Minuten kommst du oben an. So lange wie eine Pizzalieferung.', 'Nach 38 Minuten kommst du oben an. So lange wie eine Pizzalieferung.'),
+    ('rand', 'Der Trick: Am Rand stehst du kurz still. Halt dich fest!', 'Der Trick: Am Rand stehst du kurz still. Halt dich fest!'),
+    ('pendel', 'Sonst fällst du zurück. Und wieder. Hin und her wie ein Pendel, für immer.', 'Sonst fällst du zurück. Und wieder. Hin und her wie ein Pendel, für immer.'),
+    ('pendel', 'Ich will aussteigen!', 'Ich will aussteigen!', 'oxi'),
+    ('real', 'Nur: Bohren können wir so ein Loch nicht. Das tiefste Loch der Welt ist gerade mal zwölf Kilometer tief. Und im Erdkern ist es über fünftausend Grad heiß.', 'Nur: Bohren können wir so ein Loch nicht. Das tiefste Loch der Welt ist gerade mal 12 Kilometer tief. Und im Erdkern ist es über 5000 Grad heiss.'),
+    ('end', 'Würdest du springen? Ja oder nein?', 'Würdest du springen? Ja oder nein?'),
+]
