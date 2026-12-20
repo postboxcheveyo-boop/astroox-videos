@@ -9,6 +9,7 @@ _NM = sys.argv[1] if len(sys.argv) > 1 else ""
 _DF = f"/home/claude/fx/series/{_NM}/dur.txt"
 STORY = os.path.exists(_DF)            # story shorts: own length, no fact counter, no outro card
 _D7 = f"/home/claude/fx/series/{_NM}/dur7.txt"   # 7-Fakten videos longer than 60 s (Helmut speaks slower)
+LOOK2 = bool(_NM) and os.path.exists(f"/home/claude/fx/series/{_NM}/look2.txt")   # Look 2.0 (21.12.2026), only new shorts
 DUR = float(open(_DF).read()) if STORY else (float(open(_D7).read()) if os.path.exists(_D7) else 60.0)
 N = int(DUR * FPS)
 FD = "/usr/share/fonts/opentype/inter/"
@@ -98,8 +99,16 @@ def earth(r):
     return im
 
 # ------------------------------------------------------------------ drawing helpers
+_ext = {}
 def pop_text(im, txt, font, color, cx, cy, k, shadow=True):
     if k <= 0.01: return
+    if LOOK2 and font.size >= 70:
+        import look2 as L2
+        key = (txt, font.size, color)
+        if key not in _ext: _ext[key] = L2.extruded(txt, font, color, depth=max(8, font.size // 11))[0]
+        sp = _ext[key]; sc = back(k)
+        if abs(sc - 1) > 0.01: sp = sp.resize((max(1, int(sp.width * sc)), max(1, int(sp.height * sc))), Image.BILINEAR)
+        paste_c(im, sp, cx + 4, cy + 6, clamp(k * 3)); return
     tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     bb = tmp.textbbox((0, 0), txt, font=font)
     w, h = bb[2] - bb[0] + 40, bb[3] - bb[1] + 40
@@ -232,6 +241,8 @@ def captions(V, d, t):
         rw = sum(x[2] for x in r) + sp * (len(r) - 1); x = 540 - rw / 2
         y = top + ri * lh + lh / 2 + (1 - kin) * 20
         for wi, w, wl in r:
+            if LOOK2 and wi == active and not oxi_line:
+                import look2 as L2; L2.stack_caption_glow(d, x, y, wl, font, GOLD)
             col = GOLD + (255,) if wi == active else (255, 255, 255, int((255 if wi < active else 150) * kin))
             if oxi_line: col = (11, 15, 38, int(255 * kin)) if wi <= active else (11, 15, 38, int(150 * kin))
             if not oxi_line: d.text((x + 3, y + 5), w, font=font, fill=(0, 0, 0, int(160 * kin)), anchor="lm")
@@ -274,6 +285,7 @@ class Frame:
         self.th = {k: (1.0 if k == self.m.theme_for(self.V, t) else 0.0) for k in self.m.THEMES}
         self.bd = 1.0 if self.m.backdrop_wanted(self.V, t) else 0.0
     def render(self, i):
+        if LOOK2: return self.render2(i)
         V, m = self.V, self.m; t = i / FPS
         want = m.theme_for(V, t)
         for k in self.th: self.th[k] += ((1.0 if k == want else 0.0) - self.th[k]) * 0.18
@@ -306,6 +318,41 @@ class Frame:
             if 0 <= dt < 0.18: d.rectangle([0, 0, W, H], fill=(255, 240, 220, int(90 * (1 - dt / 0.18))))
         if hasattr(m, "post"): im = m.post(V, im, t, i)
         return im
+
+    def render2(self, i):
+        """Look 2.0: background, 3D content plane, calm overlay, grading (see look2.py)"""
+        import look2 as L2
+        V, m = self.V, self.m; t = i / FPS
+        want = m.theme_for(V, t)
+        for k in self.th: self.th[k] += ((1.0 if k == want else 0.0) - self.th[k]) * 0.18
+        tot = sum(self.th.values())
+        top = tuple(sum(m.THEMES[k][0][c] * w for k, w in self.th.items()) / tot for c in range(3))
+        bot = tuple(sum(m.THEMES[k][1][c] * w for k, w in self.th.items()) / tot for c in range(3))
+        base = bg(top, bot)
+        star_a = sum(self.th.get(k, 0) * w for k, w in m.STAR_WEIGHT.items())
+        self.bd += ((1.0 if m.backdrop_wanted(V, t) else 0.0) - self.bd) * 0.12
+        if self.bd > 0.02: m.backdrop(base, t, 2060 + (1 - self.bd) * 500)
+        sc = V.at(t); idx = V.scenes.index(sc)
+        rx, ry, s_, tx, ty, alpha, boost = L2.camera(V, t, sc, idx)
+        bgu = L2.background(np.asarray(base.convert("RGB")), t, top, bot, star_a, boost)
+        planes = []
+        for fillc in ((0, 0, 0), (255, 255, 255)):
+            c = Image.new("RGB", (W, H), fillc); dc = ImageDraw.Draw(c, "RGBA")
+            m.DRAW[sc["key"]](V, c, dc, t, sc); planes.append(np.asarray(c))
+        content = L2.matte(planes[0], planes[1])
+        out = L2.composite(bgu, content, L2.plane_homography(rx, ry, s_, tx, ty), alpha)
+        im = Image.fromarray(out); d = ImageDraw.Draw(im, "RGBA")
+        gx0, gw, gap = 60, W - 120, 12; nf = len(V.fact_keys); segw = (gw - gap * (nf - 1)) / max(1, nf)
+        for k, key in enumerate(V.fact_keys):
+            s2 = V.S(key); p = clamp((t - s2["start"]) / (s2["end"] - s2["start"])); x0 = gx0 + k * (segw + gap)
+            d.rounded_rectangle([x0, 130, x0 + segw, 142], 6, fill=(255, 255, 255, 70))
+            if p > 0: d.rounded_rectangle([x0, 130, x0 + max(12, segw * p), 142], 6, fill=(255, 255, 255, 235))
+        if sc["key"] in V.fact_keys:
+            n = V.fact_keys.index(sc["key"]) + 1; k = clamp((t - sc["start"]) / 0.3)
+            pill(d, 540, 215, f"FAKT {n} / {nf}", F("black", 46), (255, 255, 255, int(235 * k)), (25, 10, 15, int(255 * k)))
+        captions(V, d, t)
+        if hasattr(m, "post"): im = m.post(V, im, t, i)
+        return Image.fromarray(L2.grade(np.asarray(im.convert("RGB")), i))
 
 def run(name, mod, mode, times=()):
     V = Video(name); fr = Frame(V, mod)
