@@ -41,7 +41,7 @@ def lake(d, cx, cy, rx, ry, k, t=0.0, label=None):
 
 def landscape(im, t, k=1.0, ground=1060, lake_on=True):
     d = ImageDraw.Draw(im, "RGBA")
-    haze(d, k)
+    haze(d, k, ground - 500, ground + 100)
     # far dunes, near dunes (Titan has long linear dunes)
     pts = [(0, 1920), (0, ground - 60)]
     for x in range(0, 1100, 30): pts.append((x, ground - 60 - 22 * math.sin(x / 90 + 0.4) - 10 * math.sin(x / 33)))
@@ -204,7 +204,7 @@ def flug(V, im, d, t, sc):
         else:
             kb = eo((t - tb) / 0.3); lift = eio((t - tl) / 1.4) if t > tl else 0.0
             speedometer(d, 800, 760, 170, 21, 60, kb)
-            gx = 320 + 240 * lift; gy = 1080 - 330 * lift
+            gx = 320 + 200 * lift; gy = 1080 - 170 * lift
             runner(d, gx, gy, 1.4, kb, t if lift < 0.2 else 0.0, wing=3.0)
             pill_k(d, 800, 990, "3× Flügel: 20 km/h", F("black", 42), A(INK, kb), A(GOLD, kb))
             head(im, d, kb, "ABHEBEN!" if lift > 0.1 else "3× GRÖSSERE FLÜGEL", "und dann gleiten" if lift > 0.1 else "reichen gut 20 km/h", subcol=AMBER)

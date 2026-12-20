@@ -112,3 +112,9 @@ Nächstes Mal besser:
 - 163 Helmut-Wörter ergaben 88 s (622 Credits); Scribe-Wortzeiten trafen alle 163 Wörter. Prüfer Runde 1 nur 7.9: Bei Geschichten die zeitliche Reihenfolge der Ursachen prüfen (Entscheid zu bleiben fiel im Juli 1991, *vor* dem Zerfall) und keine Oxi-Zeile, die einem Fakt widerspricht («Ferien ohne Rückflug» vs. angedockte Kapsel).
 - Karte mit Republiken: USSR-Umriss als Polygon, per nächstem Saatpunkt in 15 Teile geteilt (vid_sowjetbuerger.py, pieces()); flache Farben mit etwas Textur-Helligkeit wirken ruhiger als die eingefärbte Satellitentextur.
 - Oxi nie in die Mitte unter eine Grafik setzen: 3- bis 4-zeilige Untertitel reichen bis y ~1020 und Oxi verdeckt dann Text. Rechts (x ≥ 930) oder links (x ≤ 130) bleiben.
+
+## Fabrik-Short 10: titan-fliegen (20.12.2026)
+- 162 Helmut-Wörter ergaben 80 s (573 Credits); Scribe-Wortzeiten trafen alle 162 Wörter. Prüfer Runde 1 7.9 (zu lang, «Sauerstoffmaske» zu knapp, Seen nur «Methan»), Runde 2 8.6 mit «Zwei Tricks» als Neugier-Lücke.
+- «km/h» angezeigt vs. «Kilometer pro Stunde» gesprochen: vo_split meldet 20 % CER und words_el behält nur Schätzzeiten für diese Zeilen. Aufnahme ist korrekt; Wortmarken dort aber ungenau, also Animationen in solchen Zeilen grosszügig takten (oder «km/h» auch anzeigen als «Kilometer pro Stunde»).
+- ImageDraw auf einem RGBA-Bild ersetzt Pixel statt zu mischen (halbtransparente Flächen werden hart): Thumbnails auf RGB zeichnen, nur draw_on wandelt selbst um.
+- Flügel für Oxi in post() hinter draw_on zeichnen (wings() in vid_titan_fliegen.py), wiederverwendbar.
