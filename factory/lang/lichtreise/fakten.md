@@ -10,6 +10,7 @@
 - **Sonne 8 Minuten 19 Sekunden:** 1 AE = 149'597'871 km / 299'792 = 499 s = 8 min 19 s (IAU). «Würde sie erlöschen, merkst du es erst gut 8 Minuten später» (Licht und Schwerkraft breiten sich mit c aus).
 - **Jupiter rund eine Dreiviertelstunde:** mittlerer Abstand 5,2 AE ≈ 778 Mio. km → 43 min (je nach Stellung 33–54 min; NASA Jupiter Facts).
 - **Juno fast 5 Jahre:** Start 5.8.2011, Ankunft 4.7.2016 = 4 Jahre 11 Monate (NASA).
+- **Nicht einmal einen Fussballmatch lang:** Fussballspiel 90 min > 80 min (Saturn).
 - **Saturn rund 80 Minuten:** mittlerer Abstand 9,5 AE ≈ 1,43 Mrd. km → 79,5 min (NASA Saturn Facts).
 - **Cassini fast 7 Jahre:** Start 15.10.1997, Ankunft 1.7.2004 = 6,7 Jahre (NASA).
 - **Neptun gut 4 Stunden:** 30,07 AE ≈ 4,5 Mrd. km / 299'792 = 15'010 s = 4 h 10 min (NASA Neptune Facts).
@@ -19,7 +20,8 @@
 - **Strom wird knapper:** Radioisotopen-Batterien verlieren jedes Jahr rund 4 Watt, Instrumente werden nach und nach abgeschaltet (NASA JPL).
 - **1 Lichtjahr = rund 9,5 Billionen km:** 299'792,458 × 31'557'600 s = 9,46 · 10¹² km (IAU).
 - **Sonne hellster Stern am Himmel aus 1 Lichtjahr:** absolute Helligkeit 4,83 mag; 1 Lj = 0,307 pc → m = 4,83 + 5·log10(0,307/10) = −2,7 mag, heller als Sirius (−1,46 mag) von der Erde aus → «hellster Stern», nur ein Punkt.
-- **Oortsche Wolke:** innen ab rund 2'000–5'000 AE, aussen bis 10'000–100'000 AE (NASA Oort Cloud Facts); 1 Lj = 63'241 AE → nach 1 Jahr mittendrin; 100'000 AE = 1,58 Lj → «nach gut 1,5 Jahren durch». «Hundreds of billions, even trillions, of icy bodies» (NASA). Quelle vieler (langperiodischer) Kometen; nie direkt beobachtet, Objekte zu klein und zu weit (NASA). Voyager 1: rund 300 Jahre bis zum Eintritt, vielleicht 30'000 Jahre bis zum Austritt (NASA).
+- **Oortsche Wolke:** innen ab rund 2'000–5'000 AE, aussen bis 10'000–100'000 AE (NASA Oort Cloud Facts); 1 Lj = 63'241 AE → nach 1 Jahr mittendrin; 100'000 AE = 1,58 Lj → «spätestens nach gut 1,5 Jahren durch» (Aussenrand unsicher, 100'000 AE ist der Höchstwert). «Hundreds of billions, even trillions, of icy bodies» (NASA). Quelle vieler (langperiodischer) Kometen; nie direkt beobachtet, Objekte zu klein und zu weit (NASA). Voyager 1: rund 300 Jahre bis zum Eintritt, vielleicht 30'000 Jahre bis zum Austritt (NASA).
+- **Sandkorn-Vergleich:** Sonnendurchmesser 1'392'700 km ≙ 1 mm; Proxima 4,01·10¹³ km / 1'392'700 km = 28,8 Mio. mm = 28,8 km → «knapp 30 Kilometer».
 - **Proxima Centauri 4,24 Lj:** NASA; 4,24 Jahre = 4 Jahre und 2,9 Monate → «4 Jahre und knapp 3 Monate». Roter Zwerg, kühler und leuchtschwächer als die Sonne (NASA).
 - **Mit Voyager-Tempo rund 75'000 Jahre:** 4,24 × 9,46·10¹² km = 4,01·10¹³ km / 17 km/s = 2,36·10¹² s = 74'800 Jahre (gleiche Zahl bei 19fortyfive 2026: «75,000 years»).
 - **Proxima b:** mindestens 1,07 Erdmassen («mindestens so schwer wie die Erde»), Umlaufzeit 11,2 Tage, in der habitablen Zone; Stern mit starken Flares/Strahlungsausbrüchen (ESO/NASA JPL 2016, NASA Exoplanet Catalog).
@@ -29,6 +31,7 @@
 - **Ausdehnung beschleunigt sich:** Nobelpreis Physik 2011 (Supernova-Messungen).
 - **18 Mrd. Lj, 94 %:** «reachability limit … ~18 billion light-years away», «Only 6% of presently observable galaxies remain reachable; 94% already lie beyond our reach» (Ethan Siegel, Big Think «Starts With A Bang»; Grundlage: kosmologischer Ereignishorizont, Davis & Lineweaver 2004). Beobachtbares Universum Radius rund 46 Mrd. Lj.
 - **Kein Rand:** Nach heutigem Standardmodell hat das Universum keinen Rand/Mittelpunkt (homogen, isotrop) → «vermutlich», «soweit Forscher wissen».
+- **Reise-Uhr = Erdzeit:** Alle Zeiten im Video gelten auf der Uhr der Erde; für Reisende nahe c vergeht weniger Zeit (im Video so gesagt: «Auf der Uhr der Erde …», Auflösung am Schluss).
 - **Zeitdilatation:** Spezielle Relativität: bewegte Uhren gehen langsamer. Bei konstanter Beschleunigung von 1 g wären bis Andromeda für die Reisenden rund 28 Jahre Bordzeit nötig, auf der Erde vergingen gut 2,5 Mio. Jahre (Standardrechnung relativistische Rakete) → «in einem Menschenleben».
 
 ## Quellen

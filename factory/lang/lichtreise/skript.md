@@ -1,6 +1,6 @@
 # Mit Lichtgeschwindigkeit durchs Universum: Wie weit kommst du?
 
-Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
+Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: Runde 1 **7.9**, Runde 2 **8.3** (Änderungen übernommen)
 
 
 ## Einstieg
@@ -47,14 +47,13 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 | Szene | Wer | Text |
 |---|---|---|
 | riesen | Helmut | Du fliegst weiter. Nach rund einer Dreiviertelstunde ziehst du an Jupiter vorbei. |
-| riesen | Helmut | Die Sonde Juno brauchte bis dorthin fast 5 Jahre. |
-| riesen | Helmut | Nach rund 80 Minuten: Saturn mit seinen Ringen. Die Sonde Cassini war fast 7 Jahre unterwegs. |
+| riesen | Helmut | Nach rund 80 Minuten: Saturn mit seinen Ringen. Juno und Cassini brauchten bis zu diesen Riesen 5 und 7 Jahre. Du nicht einmal einen Fussballmatch lang. |
 | riesen | Helmut | Und nach gut 4 Stunden erreichst du Neptun, den äussersten Planeten. |
 | riesen | Oxi | Halt! Ich wollte die Ringe sehen! |
 | funk | Helmut | Voyager 2 kam 1989 hier vorbei. Nach 12 Jahren Flug. |
 | funk | Helmut | Jeder Funkspruch von dort war über 4 Stunden unterwegs. So lange wie ein ganzer Schulvormittag. |
 | funk | Helmut | Frage und Antwort zusammen dauerten über 8 Stunden. Ein ganzer Arbeitstag für ein einziges Hallo. |
-| funk | Helmut | Für dich waren es nur Stunden. Aber draussen bist du noch lange nicht. Und weit vor dir fliegt noch jemand. |
+| funk | Helmut | Auf der Uhr waren es nur Stunden. Aber draussen bist du noch lange nicht. Und weit vor dir fliegt noch jemand. |
 | funk | Oxi | Hallo? … Hallo?! Dauert das! |
 
 ## 1 Tag
@@ -81,14 +80,14 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 | eis | Helmut | Hier ziehen vermutlich Hunderte Milliarden eisige Brocken langsam um die Sonne. Vielleicht sogar Billionen. |
 | eis | Helmut | Viele Kometen stammen von hier. Aber gesehen hat diese Wolke noch nie jemand. Die Brocken sind zu klein, zu dunkel und zu weit weg. |
 | eis | Helmut | Voyager braucht rund 300 Jahre, nur um hineinzufliegen. Und vielleicht 30'000, bis sie wieder draussen ist. |
-| eis | Helmut | Du bist nach gut 1,5 Jahren durch. Und dann kommt erst einmal: nichts. |
+| eis | Helmut | Spätestens nach gut 1,5 Jahren bist du durch. Und dann kommt erst einmal: nichts. |
 | eis | Oxi | Brrr! Hier ist ja alles tiefgefroren! |
 
 ## 4 Jahre
 
 | Szene | Wer | Text |
 |---|---|---|
-| proxima | Helmut | Jahrelang fliegst du durch fast leeren Raum. Kein Planet, kein Stein, kein Licht in der Nähe. |
+| proxima | Helmut | Jahrelang fliegst du durch fast leeren Raum. Wie leer? Wäre die Sonne ein Sandkorn, läge das nächste Sandkorn knapp 30 Kilometer weiter. |
 | proxima | Helmut | Dann, nach 4 Jahren und knapp 3 Monaten: Proxima Centauri. Der nächste Stern nach der Sonne. |
 | proxima | Helmut | Ein kleiner roter Zwerg, viel kühler und schwächer als unsere Sonne. |
 | proxima | Helmut | Mit dem Tempo von Voyager wärst du rund 75'000 Jahre unterwegs. |
@@ -102,14 +101,14 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 
 | Szene | Wer | Text |
 |---|---|---|
-| galaxie | Helmut | Jetzt drehen wir die Uhr weit nach vorne. |
+| galaxie | Helmut | Jetzt drehen wir die Uhr so weit nach vorne, dass ein ganzes Menschenleben darin verschwindet. |
 | galaxie | Helmut | Um die Milchstrasse von einem Rand zum anderen zu durchqueren, bräuchtest du rund 100'000 Jahre. |
 | galaxie | Helmut | Darin leuchten Hunderte Milliarden Sterne. Und um die meisten kreisen Planeten. |
 | galaxie | Helmut | Licht von der anderen Seite der Milchstrasse flog los, als noch Mammuts über die Erde zogen. |
 | andromeda | Helmut | Und dann die nächste grosse Galaxie: Andromeda. 2,5 Millionen Lichtjahre weit weg. |
 | andromeda | Helmut | In einer dunklen Nacht siehst du sie sogar ohne Fernrohr. Als kleinen, verwaschenen Fleck. |
 | andromeda | Helmut | Doch dieses Licht flog los, als es noch gar keine Menschen wie dich und mich gab. |
-| andromeda | Helmut | Für dich heisst das: 2,5 Millionen Jahre Flug. Und das ist erst die Nachbarschaft. |
+| andromeda | Helmut | Auf der Uhr der Erde heisst das: 2,5 Millionen Jahre Flug. Und auf deiner eigenen Uhr? Das verrate ich ganz am Schluss. Dabei ist das erst die Nachbarschaft. |
 | andromeda | Oxi | 2,5 Millionen?! Sind wir bald da? |
 
 ## Die Antwort
@@ -123,7 +122,7 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 | rand | Helmut | Galaxien, die heute weiter als rund 18 Milliarden Lichtjahre entfernt sind, erreichst du nie. Nicht einmal mit Lichtgeschwindigkeit. |
 | rand | Helmut | Das sind rund 94 Prozent aller Galaxien, die wir heute sehen können. |
 | rand | Helmut | Und den Rand? Den gibt es vermutlich gar nicht. Soweit Forscher wissen, hat das Universum keine Kante, an die du klopfen kannst. |
-| rand | Helmut | Und noch etwas Verrücktes: Je näher du der Lichtgeschwindigkeit kommst, desto langsamer tickt deine eigene Uhr. |
+| rand | Helmut | Und noch etwas Verrücktes: Je näher du der Lichtgeschwindigkeit kommst, desto langsamer tickt deine eigene Uhr. Bei genau Lichtgeschwindigkeit bliebe sie sogar ganz stehen. |
 | rand | Helmut | Fast so schnell wie Licht könntest du Andromeda in einem Menschenleben erreichen. Doch auf der Erde wären dann 2,5 Millionen Jahre vergangen. |
 | rand | Oxi | Dann komm ich ja viel zu spät zum Znacht! |
 | frage | Helmut | Würdest du einsteigen, auch ohne Rückkehr? Schreib es in die Kommentare. |
@@ -141,6 +140,7 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 - **Sonne 8 Minuten 19 Sekunden:** 1 AE = 149'597'871 km / 299'792 = 499 s = 8 min 19 s (IAU). «Würde sie erlöschen, merkst du es erst gut 8 Minuten später» (Licht und Schwerkraft breiten sich mit c aus).
 - **Jupiter rund eine Dreiviertelstunde:** mittlerer Abstand 5,2 AE ≈ 778 Mio. km → 43 min (je nach Stellung 33–54 min; NASA Jupiter Facts).
 - **Juno fast 5 Jahre:** Start 5.8.2011, Ankunft 4.7.2016 = 4 Jahre 11 Monate (NASA).
+- **Nicht einmal einen Fussballmatch lang:** Fussballspiel 90 min > 80 min (Saturn).
 - **Saturn rund 80 Minuten:** mittlerer Abstand 9,5 AE ≈ 1,43 Mrd. km → 79,5 min (NASA Saturn Facts).
 - **Cassini fast 7 Jahre:** Start 15.10.1997, Ankunft 1.7.2004 = 6,7 Jahre (NASA).
 - **Neptun gut 4 Stunden:** 30,07 AE ≈ 4,5 Mrd. km / 299'792 = 15'010 s = 4 h 10 min (NASA Neptune Facts).
@@ -150,7 +150,8 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 - **Strom wird knapper:** Radioisotopen-Batterien verlieren jedes Jahr rund 4 Watt, Instrumente werden nach und nach abgeschaltet (NASA JPL).
 - **1 Lichtjahr = rund 9,5 Billionen km:** 299'792,458 × 31'557'600 s = 9,46 · 10¹² km (IAU).
 - **Sonne hellster Stern am Himmel aus 1 Lichtjahr:** absolute Helligkeit 4,83 mag; 1 Lj = 0,307 pc → m = 4,83 + 5·log10(0,307/10) = −2,7 mag, heller als Sirius (−1,46 mag) von der Erde aus → «hellster Stern», nur ein Punkt.
-- **Oortsche Wolke:** innen ab rund 2'000–5'000 AE, aussen bis 10'000–100'000 AE (NASA Oort Cloud Facts); 1 Lj = 63'241 AE → nach 1 Jahr mittendrin; 100'000 AE = 1,58 Lj → «nach gut 1,5 Jahren durch». «Hundreds of billions, even trillions, of icy bodies» (NASA). Quelle vieler (langperiodischer) Kometen; nie direkt beobachtet, Objekte zu klein und zu weit (NASA). Voyager 1: rund 300 Jahre bis zum Eintritt, vielleicht 30'000 Jahre bis zum Austritt (NASA).
+- **Oortsche Wolke:** innen ab rund 2'000–5'000 AE, aussen bis 10'000–100'000 AE (NASA Oort Cloud Facts); 1 Lj = 63'241 AE → nach 1 Jahr mittendrin; 100'000 AE = 1,58 Lj → «spätestens nach gut 1,5 Jahren durch» (Aussenrand unsicher, 100'000 AE ist der Höchstwert). «Hundreds of billions, even trillions, of icy bodies» (NASA). Quelle vieler (langperiodischer) Kometen; nie direkt beobachtet, Objekte zu klein und zu weit (NASA). Voyager 1: rund 300 Jahre bis zum Eintritt, vielleicht 30'000 Jahre bis zum Austritt (NASA).
+- **Sandkorn-Vergleich:** Sonnendurchmesser 1'392'700 km ≙ 1 mm; Proxima 4,01·10¹³ km / 1'392'700 km = 28,8 Mio. mm = 28,8 km → «knapp 30 Kilometer».
 - **Proxima Centauri 4,24 Lj:** NASA; 4,24 Jahre = 4 Jahre und 2,9 Monate → «4 Jahre und knapp 3 Monate». Roter Zwerg, kühler und leuchtschwächer als die Sonne (NASA).
 - **Mit Voyager-Tempo rund 75'000 Jahre:** 4,24 × 9,46·10¹² km = 4,01·10¹³ km / 17 km/s = 2,36·10¹² s = 74'800 Jahre (gleiche Zahl bei 19fortyfive 2026: «75,000 years»).
 - **Proxima b:** mindestens 1,07 Erdmassen («mindestens so schwer wie die Erde»), Umlaufzeit 11,2 Tage, in der habitablen Zone; Stern mit starken Flares/Strahlungsausbrüchen (ESO/NASA JPL 2016, NASA Exoplanet Catalog).
@@ -160,6 +161,7 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: folgt
 - **Ausdehnung beschleunigt sich:** Nobelpreis Physik 2011 (Supernova-Messungen).
 - **18 Mrd. Lj, 94 %:** «reachability limit … ~18 billion light-years away», «Only 6% of presently observable galaxies remain reachable; 94% already lie beyond our reach» (Ethan Siegel, Big Think «Starts With A Bang»; Grundlage: kosmologischer Ereignishorizont, Davis & Lineweaver 2004). Beobachtbares Universum Radius rund 46 Mrd. Lj.
 - **Kein Rand:** Nach heutigem Standardmodell hat das Universum keinen Rand/Mittelpunkt (homogen, isotrop) → «vermutlich», «soweit Forscher wissen».
+- **Reise-Uhr = Erdzeit:** Alle Zeiten im Video gelten auf der Uhr der Erde; für Reisende nahe c vergeht weniger Zeit (im Video so gesagt: «Auf der Uhr der Erde …», Auflösung am Schluss).
 - **Zeitdilatation:** Spezielle Relativität: bewegte Uhren gehen langsamer. Bei konstanter Beschleunigung von 1 g wären bis Andromeda für die Reisenden rund 28 Jahre Bordzeit nötig, auf der Erde vergingen gut 2,5 Mio. Jahre (Standardrechnung relativistische Rakete) → «in einem Menschenleben».
 
 ## Quellen
