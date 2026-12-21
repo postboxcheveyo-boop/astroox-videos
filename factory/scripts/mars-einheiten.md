@@ -1,4 +1,6 @@
-# Skript: «Die 125-Millionen-Dollar-Panne mit Pfund und Newton» (Short, Ziel 60–90 s, Story)
+# Die 125-Millionen-Dollar-Panne mit Pfund und Newton
+
+Short (Geschichte), Datei `mars-einheiten.mp4` · Thumbnail `mars-einheiten.png` · 90 s · Look 2.0 · Prüfer-Score: Runde 1 7.7 (Fakten 6: «ein Wort hätte gerettet» falsch, Zoll kommt nicht vor), Runde 2 **8.0**
 
 | Szene | Sprecher | Text (angezeigt) | Geplantes Bild |
 |---|---|---|---|
@@ -30,3 +32,11 @@
 - Signal nach dem Bremsmanöver hinter dem Mars nicht wieder empfangen (JPL 23.9.1999); vermutlich in der Atmosphäre zerstört (NASA Science: «burned up in Mars' atmosphere»).
 
 - Zoll kommt im Fall nicht vor; Schlussfrage daher «metrisch oder amerikanisch».
+
+## Quellen
+- https://science.nasa.gov/mission/mars-climate-orbiter
+- https://www.jpl.nasa.gov/news/nasas-mars-climate-orbiter-believed-to-be-lost
+- https://www.jpl.nasa.gov/news/press_kits/mcoarrivehq.pdf
+- https://spectrum.ieee.org/why-the-mars-probe-went-off-course
+- https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (Mishap Investigation Board, Phase I)
+- https://www.guinnessworldrecords.com/world-records/101255-most-expensive-metric-imperial-conversion-error

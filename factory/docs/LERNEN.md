@@ -130,6 +130,11 @@ Nächstes Mal besser:
 - Wolken-Sprites aus Rauschen brauchen eine Randabblendung (alpha × Kantenfenster), sonst sieht man bei grosser Skalierung ein Rechteck (cloud() in vid_wasserspeicher.py).
 - Thumbnail auf RGB zeichnen: soft_glow auf RGBA ergab eine harte weisse Scheibe.
 
+## Fabrik-Short 13: mars-einheiten (21.12.2026, erstes Look-2.0-Video)
+- 171 Helmut-Wörter ergaben 90 s mit `--tight` (667 Credits); Scribe-Wortzeiten trafen alle 171 Wörter. Ohne --tight wären es 106 s: Für 75 s bei Geschichten höchstens ~145 Helmut-Wörter planen (Jahreszahlen ausgeschrieben zählen viele Wörter).
+- Prüfer Runde 1 7.7 (Fakten 6): Pointe «ein Wort hätte sie gerettet» war falsch, es fehlte eine Umrechnung (× 4,45); «Zoll» aus dem Ideen-Titel kam im Fall gar nicht vor. Ideen-Titel vor dem Skript gegen die Quelle prüfen.
+- Look 2.0 rendert rund 2 Bilder/s (90 s ≈ 22 Min.) – im Hintergrund starten und Thumbnail/Texte in der Zeit erledigen. Sonde nach hinten verschwinden lassen: zuerst Sonde, dann den Planeten darüber zeichnen.
+
 ## 21.12.2026 – Analyse-Agent: Zuschauerbindung (YouTube-Kurven von 5 alten 7-Fakten-Shorts, 300–1'150 Aufrufe)
 - 2026-12-21: Der Hook hält (95–99 % nach 3 s), aber bei 4–7 s fällt die Kurve am stärksten (−15 bis −25 %): beim Übergang «Erstens: …» in den ersten Fakt. Am schlimmsten bei Schwarzen Löchern («Nicht einmal Licht kann einem Schwarzen Loch entkommen» = bekanntester Fakt). Folge: keine Aufzählungs-Ansage («Erstens:»), direkt nach dem Hook die überraschendste Zahl oder Behauptung bringen; bekannte Fakten nie an Platz 1.
 - 2026-12-21: Am Schluss (Frage «Welcher Fakt hat dich am meisten überrascht? Schreib mir in die Kommentare!» plus 3–3,6 s Schlusskarte) gehen in den letzten ~6 s 28–39 % der Zuschauer weg, und auf YouTube kam insgesamt 1 Kommentar. Folge: Kommentar-Aufforderung am Schluss weglassen (höchstens eine kurze Frage mitten im Video), kurzen Loop-Schluss beibehalten. Vergleich mit den neuen kurzen Schlüssen folgt, sobald 3 neue Shorts Kurven haben.
