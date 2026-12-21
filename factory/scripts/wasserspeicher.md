@@ -35,3 +35,8 @@ Short (Rekord), Datei `wasserspeicher.mp4` · Thumbnail `wasserspeicher.png` · 
 - https://www.jpl.nasa.gov/news/astronomers-find-largest-most-distant-reservoir-of-water/
 - https://www.pma.caltech.edu/news/caltech-led-astronomers-discover-largest-and-most-distant-reservoir-water-yet-1704
 - https://www.snopes.com/fact-check/water-reservoir-space/
+
+## Posting
+- **Termin:** Mi 30.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** 140 Billionen Mal alle Ozeane – und kein Schluck trinkbar 💧🌌
+- **Caption:** Diese Wolke im All hat 140 Billionen Mal so viel Wasser wie alle Ozeane der Erde 💧 Trinken kannst du trotzdem keinen Schluck. Würdest du uraltes Weltraumwasser probieren? #wasser #quasar #schwarzesloch #weltall #space #fakten #wissen #fy #fürdich
