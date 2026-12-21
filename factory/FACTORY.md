@@ -59,6 +59,7 @@ Seit 17.12.2026 gibt es **zwei Sendeplätze pro Tag**: **18:00** (Hauptplatz) un
 3. Pro Tag und Platz höchstens ein Video. Tage, an denen ein langes Video (17:00) erscheint, bekommen keinen 12:00-Short.
 4. Dokument `videos/<datum>_<name>` anlegen (kind «neu», time, ig/tt/yt false), job.plannedDate (und job.plannedTime) setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen.
 5. Wer postet: 18:00-Videos postet der Posting-Agent (Instagram, YouTube über Windsor). 12:00-Videos plant der Buffer-Agent auf allen drei Plattformen ein (Instagram, YouTube Shorts, TikTok), weil Windsor-YouTube nur 1 Upload pro Tag erlaubt. TikTok geht für alle Videos über Buffer.
+   **YouTube-24-Stunden-Regel (21.12.2026):** Buffer lässt höchstens 2 YouTube-Videos pro 24 Stunden zu und zählt dabei alle Videos des Kanals (auch Windsor-Uploads und lange Videos). Am Montag nach einem langen Video oder nach einem Buffer-Ersatz-Short schiebt der Buffer-Agent darum nur den YouTube-Teil des 12:00-Shorts auf den nächsten freien Tag (12:00). Instagram und TikTok bleiben pünktlich.
 
 ## Ablauf eines langen Videos (8–10 Min., nur YouTube, seit 17.12.2026)
 Gilt für Jobs mit format «Langes Video». `<name>` nur aus a–z, 0–9 und «-»; der Projektordner heisst gleich: `factory/long/<name>/`.
