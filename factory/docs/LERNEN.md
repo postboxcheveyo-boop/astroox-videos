@@ -145,3 +145,8 @@ Nächstes Mal besser:
 - 164 Helmut-Wörter ergaben 86 s mit `--tight` (618 Credits); Scribe-Wortzeiten (connect_from = Sprach-Node im selben Flow, 0 Credits) trafen alle 170 Wörter. Prüfer Runde 1 7.7: Der Widerspruch («angeblich meilenweit») muss in den ersten Satz, nicht in den zweiten; Vergleiche fair wählen (Eisen 6 gegen Eisen 6, nicht gegen den Driver-Durchschnitt). Runde 2 8.8.
 - Der Prüfer zweifelte belegte Details an (Krater, Orbit-Fotos): Bei Rückfragen die Quellenzitate mitschicken statt den Text abzuschwächen.
 - Eigene Figur golfer() (einhändiger Schwung, Schwungwinkel als Parameter) und ground() mit geseedeten Kratern in vid_mond_golf.py, wiederverwendbar für Mond-Geschichten.
+
+## Fabrik, langes Video 3: lichtreise (21.12.2026, Lauf 1)
+- 1'135 Wörter → Helmut 4 Takes (3'405 Credits), Sprechzeit rund 6:40 bei Tempo 1.1; geschätzt 8:45–9:00 mit Oxi, Pausen und Karten. Scribe-Wortzeiten trafen alle Wörter, Whisper-Check: alle Helmut-Zeilen in Ordnung.
+- Prüfer Runde 1 7.9: «Für dich 2,5 Mio. Jahre» ist bei Lichtgeschwindigkeits-Reisen physikalisch falsch (Zeitdilatation) → Reise-Uhr ausdrücklich als «Uhr der Erde» benennen. Gleiches Muster «Sonde brauchte X Jahre» höchstens 2–3-mal, sonst ermüdet es.
+- Oxis Stimme «Tibble Tink» (kWMPlWxejKeWQl1yXPc7) ist eine fremde Profi-Stimme aus der Bibliothek und wurde am 21.12. vom Besitzer deaktiviert (Generierung schlägt fehl, keine Credits). Fehlgeschlagene Takes kosten nichts; Helmut-Takes trotzdem sofort sichern. make_vo_el.py braucht alle Oxi-Zeilen: Für einen reinen Helmut-Check eine Kopie des Projekts mit leisen Platzhaltern (el/line_<idx>.mp3) nehmen und danach löschen.
