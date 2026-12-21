@@ -1,4 +1,4 @@
-"""Voices for a new short: Helmut narrates, Oxi (Tibble Tink) throws in short lines.
+"""Voices for a new short: Helmut narrates, Oxi (own voice «Oxi (astroox)», pZAYVvMsEfWO2GZq8aRA) throws in short lines.
 VIDEOS entries are (key, spoken, shown) for Helmut or (key, spoken, shown, "oxi") for Oxi.
 One ElevenLabs take for all Helmut lines (separated by blank lines) and, if the script has Oxi
 lines, one take for all Oxi lines -> one file per line, cut at the longest pauses ->

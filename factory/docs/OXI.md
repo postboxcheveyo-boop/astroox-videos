@@ -11,7 +11,7 @@ Gilt nur für NEUE Videos. Bereits geplante oder erstellte Videos bleiben unver�
 
 ## Oxi spricht (Entscheid des Nutzers 16.12.2026)
 - Helmut (ElevenLabs JiW03c2Gt43XNUQAumRP) bleibt der Erzähler. Oxi wirft kurze Sätze dazwischen.
-- Oxis Stimme: ElevenLabs «Tibble Tink – Quirky & Zippy», voice_id kWMPlWxejKeWQl1yXPc7.
+- Oxis Stimme (seit 21.12.2026, vom Nutzer gewählt): eigene ElevenLabs-Stimme «Oxi (astroox)», voice_id pZAYVvMsEfWO2GZq8aRA (mit dem Stimm-Designer erstellt, gehört dem Konto). Die frühere Bibliotheksstimme «Tibble Tink» (kWMPlWxejKeWQl1yXPc7) wurde von ihrem Besitzer deaktiviert und darf nicht mehr verwendet werden. Fertige Videos behalten ihre alten Oxi-Aufnahmen.
 - Oxi-Zeilen: kurz (2–8 Wörter), Reaktion oder Frage aus Zuschauersicht, z. B. «Waaas? Echt jetzt?!», «Ich will da hin!», «Moment… wie schwer?!». Nie Fakten erklären – das macht Helmut.
 - Shorts: 3 Oxi-Zeilen pro Video (Nutzerwunsch 16.12.), verteilt über das Video. Lange Videos: etwa alle 45–60 Sekunden eine.
 - Shorts dürfen länger sein, müssen aber mindestens 60 Sekunden dauern (Nutzerwunsch 16.12.).

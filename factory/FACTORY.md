@@ -34,7 +34,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
 3. **Stimmen-Agent**: Helmut erzählt, Oxi ruft dazwischen (siehe docs/OXI.md). ElevenLabs-Connector `creative_generate_speech`, model `eleven_v4`, generations_count 1:
    - Helmut: voice_id `JiW03c2Gt43XNUQAumRP`, Text = alle Helmut-Zeilen, getrennt durch Leerzeilen.
-   - Oxi: voice_id `kWMPlWxejKeWQl1yXPc7` (Tibble Tink), Text = alle Oxi-Zeilen, getrennt durch Leerzeilen.
+   - Oxi: voice_id `pZAYVvMsEfWO2GZq8aRA` («Oxi (astroox)», eigene Stimme seit 21.12.2026), Text = alle Oxi-Zeilen, getrennt durch Leerzeilen.
    Vorher `account_get_usage` prüfen: reichen die Credits nicht, stage bleibt «stimme», status «Wartet auf ElevenLabs-Credits», Nutzer informieren. MP3s über die Download-URLs (creative_get_flow_run_status) mit curl laden, dann
    `python vo_split.py <name> helmut.mp3 --oxi oxi.mp3 --tempo 1.1` (Helmut 10 % schneller, so klingt er noch natürlich) → Helmut-Zeilen ≤ 8 % CER, Oxi-Zeilen ≤ 15 %, sonst nur diese Zeilen einzeln neu erzeugen und `i=datei.mp3` anhängen.
    **Wortzeiten mitspeichern:** creative_get_flow_run_status liefert pro Aufnahme `media[].words`. Speichere sie als `<aufnahme>.words.json` neben die MP3 (z. B. helmut.words.json) – vo_split schneidet dann exakt an Wortgrenzen.
@@ -84,7 +84,7 @@ Gilt für Jobs mit format «Langes Video». `<name>` nur aus a–z, 0–9 und «
 2. **pruefung** – separater Sub-Agent, sieht nur Skript, Quellenliste, geplante Bilder und docs/VIRALITAET.md (inkl. Abschnitt «Lange Videos»). Score ≥ 8.0, höchstens 3 Runden, sonst job.error. job.scriptScore setzen.
 3. **stimme** – `python3 prep_el.py <name>` schreibt die Takes nach `<name>/el/*.txt` und zeigt die Zeichenzahl.
    - Zuerst `account_get_usage`. Ein langes Video kostet rund 3'500–4'500 Credits. Nur aufnehmen, wenn danach noch mindestens 5'000 für die Shorts übrig sind. Reicht es nicht: stage bleibt «stimme», status «Wartet auf ElevenLabs-Credits (nötig: …, vorhanden: …)», Nutzer informieren.
-   - Jeden Take genau einmal erzeugen: `creative_generate_speech`, eleven_v4, generations_count 1, Helmut `JiW03c2Gt43XNUQAumRP`, Oxi `kWMPlWxejKeWQl1yXPc7` (alle Oxi-Zeilen in einem Take). Ergebnis von `creative_get_flow_run_status` speichern, mit `python3 ../series/fetch_takes.py <ergebnis.json> <name>/el <gen_id>=helmut_1 …` laden.
+   - Jeden Take genau einmal erzeugen: `creative_generate_speech`, eleven_v4, generations_count 1, Helmut `JiW03c2Gt43XNUQAumRP`, Oxi `pZAYVvMsEfWO2GZq8aRA` (alle Oxi-Zeilen in einem Take). Ergebnis von `creative_get_flow_run_status` speichern, mit `python3 ../series/fetch_takes.py <ergebnis.json> <name>/el <gen_id>=helmut_1 …` laden.
    - Lange Takes (über ca. 60 s) liefern keine Wortzeiten: `creative_transcribe_audio` (eleven_scribe_v1, 0 Credits) auf den Take, dessen `words` als `<name>/el/helmut_N.words.json` speichern.
    - **Sofort committen und pushen** (die Aufnahmen kosten Geld).
    - `python3 make_vo_el.py <name>` schneidet, Tempo 1.1, prüft mit Whisper. CHECK-Zeilen ansehen; Zahlen als Ziffern sind ok. Wirklich falsche Zeilen einzeln neu erzeugen und als `<name>/el/line_<idx>.mp3` speichern, dann make_vo_el.py wiederholen. Nach Stimme keine Zeilen mehr einfügen oder verschieben.
