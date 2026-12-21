@@ -277,7 +277,7 @@ def messung(V, im, d, t, sc):
         for j in range(4):   # camera scan cone
             d.line([640, 885, 760 + j * 50, 960], fill=A(SKY, ko * 0.4), width=3)
         pill_k(d, 400, 1080, "Fotos aus der Umlaufbahn", F("black", 40), A(INK, ko), A(SKY, ko))
-    if ka > 0: pill_k(d, 300, 860, "Bildexperte Andy Saunders", F("black", 40), A(INK, ka), A(GOLD, ka))
+    if ka > 0: pill_k(d, 340, 860, "Bildexperte Andy Saunders", F("black", 40), A(INK, ka), A(GOLD, ka))
     head(im, d, k, "2021", "die Nachmessung", subcol=SKY)
 
 def ergebnis(V, im, d, t, sc):
@@ -333,7 +333,7 @@ def museum(V, im, d, t, sc):
     d.rectangle([120, 620, 560, 1120], fill=A((200, 230, 240), k * 0.18), outline=A((220, 240, 250), k), width=5)
     d.rectangle([100, 1120, 580, 1170], fill=A((70, 50, 35), k))
     club(d, 420, 690, -0.35, 360, k, 1.6)
-    pill_k(d, 340, 1210, "Golfmuseum, USA", F("black", 40), A(INK, k), A(GOLD, k))
+    pill_k(d, 340, 575, "Golfmuseum, USA", F("black", 40), A(INK, k), A(GOLD, k))
     if kb > 0:
         paste_c(im, moon(170, t * 0.03), 830, 860, kb); d = ImageDraw.Draw(im, "RGBA")
         tw = 0.5 + 0.5 * math.sin(t * 5)
