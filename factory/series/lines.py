@@ -1090,3 +1090,22 @@ VIDEOS["wasserspeicher"] = [
     ('zeit', 'Uraltes Wasser?! Das ist abgelaufen!', 'Uraltes Wasser?! Das ist abgelaufen!', 'oxi'),
     ('end', 'Würdest du uraltes Weltraumwasser trinken?', 'Würdest du uraltes Weltraumwasser trinken?'),
 ]
+
+VIDEOS["mars-einheiten"] = [
+    ('hook', 'Diese Sonde flog sechshundertneunundsechzig Millionen Kilometer und scheiterte an einer Umrechnung.', 'Diese Sonde flog 669 Millionen Kilometer und scheiterte an einer Umrechnung.'),
+    ('hook', 'Preis des Fehlers: rund hundertfünfundzwanzig Millionen Dollar.', 'Preis des Fehlers: rund 125 Millionen Dollar.'),
+    ('start', 'Dezember neunzehnhundertachtundneunzig: Der Mars Climate Orbiter startet. Neuneinhalb Monate Flug zum Mars.', 'Dezember 1998: Der Mars Climate Orbiter startet. 9,5 Monate Flug zum Mars.'),
+    ('duesen', 'Weil sein Solarpanel nur auf einer Seite sitzt, muss er fast jeden Tag kleine Düsen zünden.', 'Weil sein Solarpanel nur auf einer Seite sitzt, muss er fast jeden Tag kleine Düsen zünden.'),
+    ('teams', 'Wie stark die Stöße sind, berechnet ein Programm der Firma Lockheed Martin. Die Flugbahn steuern Ingenieure der NASA.', 'Wie stark die Stösse sind, berechnet ein Programm der Firma Lockheed Martin. Die Flugbahn steuern Ingenieure der NASA.'),
+    ('teams', 'Klingt nach Teamwork!', 'Klingt nach Teamwork!', 'oxi'),
+    ('einheit', 'Nur: Das Programm liefert die Werte in amerikanischen Pfund-Einheiten. Die NASA liest sie metrisch, in Newton.', 'Nur: Das Programm liefert die Werte in amerikanischen Pfund-Einheiten. Die NASA liest sie metrisch, in Newton.'),
+    ('rezept', 'Als stünde im Rezept nur «zweihundert Zucker». Gramm oder Pfund? Keiner hakt nach.', 'Als stünde im Rezept nur «200 Zucker». Gramm oder Pfund? Keiner hakt nach.'),
+    ('faktor', 'Jeder Düsenstoß war rund viereinhalbmal stärker, als die Navigation glaubte.', 'Jeder Düsenstoss war rund 4,5-mal stärker, als die Navigation glaubte.'),
+    ('drift', 'Monatelang driftet die Sonde ganz langsam vom Kurs ab. Es gibt Hinweise, doch niemand findet die Ursache.', 'Monatelang driftet die Sonde ganz langsam vom Kurs ab. Es gibt Hinweise, doch niemand findet die Ursache.'),
+    ('drift', 'Ähm… ist das schlimm?', 'Ähm… ist das schlimm?', 'oxi'),
+    ('ankunft', 'Dreiundzwanzigster September neunzehnhundertneunundneunzig. Geplant sind hundertfünfzig Kilometer über dem Mars. Tatsächlich sind es nur rund sechzig.', '23. September 1999. Geplant sind 150 Kilometer über dem Mars. Tatsächlich sind es nur rund 60.'),
+    ('verglueht', 'Unter rund fünfundachtzig Kilometern überlebt die Sonde nicht. Sie verschwindet hinter dem Mars und meldet sich nie wieder.', 'Unter rund 85 Kilometern überlebt die Sonde nicht. Sie verschwindet hinter dem Mars und meldet sich nie wieder.'),
+    ('verglueht', 'Wegen Pfund?! Echt jetzt?!', 'Wegen Pfund?! Echt jetzt?!', 'oxi'),
+    ('wort', 'Eine einzige Umrechnung hätte sie gerettet: mal vier Komma vier fünf.', 'Eine einzige Umrechnung hätte sie gerettet: mal 4,45.'),
+    ('end', 'Metrisch oder amerikanisch: Was ist logischer?', 'Metrisch oder amerikanisch: Was ist logischer?'),
+]
