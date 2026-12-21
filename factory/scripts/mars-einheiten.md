@@ -40,3 +40,8 @@ Short (Geschichte), Datei `mars-einheiten.mp4` · Thumbnail `mars-einheiten.png`
 - https://spectrum.ieee.org/why-the-mars-probe-went-off-course
 - https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (Mishap Investigation Board, Phase I)
 - https://www.guinnessworldrecords.com/world-records/101255-most-expensive-metric-imperial-conversion-error
+
+## Posting
+- **Termin:** Do 31.12.2026, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Die 125-Millionen-Dollar-Panne mit Pfund und Newton 🚀💥
+- **Caption:** Eine Mars-Sonde für rund 125 Millionen Dollar – verloren wegen Pfund und Newton 🚀💥 Ein Team rechnete amerikanisch, das andere metrisch. Metrisch oder amerikanisch: Was ist logischer? #nasa #mars #panne #raumfahrt #weltall #space #fakten #wissen #fy #fürdich

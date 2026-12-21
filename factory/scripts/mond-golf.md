@@ -38,3 +38,8 @@ Short (Geschichte), Datei `mond-golf.mp4` · Thumbnail `mond-golf.png` · 86 s �
 - https://www.smithsonianmag.com/smithsonian-institution/when-astronaut-alan-shepard-hit-golf-shot-heard-round-world-180976903/
 - https://airandspace.si.edu/collection-objects/head-golf-club-apollo-14-replica/nasm_A19751468000
 - https://www.astronomy.com/observing/alan-shepard-smacked-golf-balls-on-the-moon-and-now-we-know-where-they-landed/
+
+## Posting
+- **Termin:** Fr 1.1.2027, 12:00 (Buffer: Instagram, YouTube Shorts, TikTok)
+- **YouTube-Titel:** Der Astronaut, der auf dem Mond Golf spielte ⛳🌕
+- **Caption:** 1971 schlug Alan Shepard auf dem Mond zwei Golfbälle ⛳🌕 Einhändig, im steifen Raumanzug – der zweite flog rund 37 Meter. Hättest du weiter geschlagen? #mond #apollo14 #golf #nasa #weltall #space #fakten #wissen #fy #fürdich
