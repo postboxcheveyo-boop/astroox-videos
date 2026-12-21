@@ -1,0 +1,21 @@
+# Geplante Bilder (pro Szene)
+Durchgehend: eine **Reise-Uhr** oben rechts (Zeit seit dem Start, springt pro Kapitel) und eine **logarithmische Distanzleiste** unten über die ganze Breite (Mond · Sonne · Neptun · Voyager · Oort · Proxima · Milchstrasse · Andromeda), auf der Oxis Lichtpunkt vorrückt.
+- hook: Oxi in einem Lichtstrahl-Schiff an der Erde, Sterne ziehen zu Streifen; Zähler 300'000 km/s; Schild «Gedankenexperiment».
+- teaser: Distanzleiste baut sich auf, Voyager-Symbol mit «49 Jahre» gegen «1 Tag»; am rechten Rand ein Fragezeichen «Rand?»; Uhr springt auf 0:00.
+- sekunde: Erde mit 7,5 Umrundungs-Ringen, die sich in 1 s aufwickeln; Flugzeug-Symbol mit Kalender «14 Tage».
+- mond: Mond zischt vorbei, Uhr 1,3 s; Apollo-Kapsel mit «3 Tage»; Lichtstrahl vom Mond zum Auge mit «vor 1,3 s».
+- sonne: Sonnensystem von oben, Planeten auf ihren Bahnen (nicht in einer Reihe), Kreis-Radius wächst mit der Uhr; Mars-Abstand 3–22 min als Bogen; Rover-Symbol «7 Monate»; Uhr 8:19 bei 1 AE.
+- zeit: Sonnenstrahl wandert 8:19 lang (verkürzt) zu einem Gesicht; Sonne «erlischt» und das Licht kommt noch an (Wellenfront); Uhr «−8 min».
+- riesen: Jupiter (Streifen), Saturn mit Ringen, Neptun blau; je Uhr und Sonden-Balken (Juno 5 J., Cassini 7 J.) gegen Licht (45 min, 80 min).
+- funk: Voyager 2 an Neptun 1989, Funkwelle kriecht 4 h zur Erde; Stundenplan «Schulvormittag»; Ping-Pong-Balken 8 h.
+- voyager: Uhr 24:00; Voyager 1 (Antenne) blinkt; Zeitstrahl 1977 → 18.11.2026 mit «49 Jahre» gegen «1 Tag».
+- lichttag: Schweizkarte Zürich → Genf mit 13-s-Uhr; Funkwelle 1 Tag hin, 1 Tag zurück; Batterieanzeige sinkt.
+- wolke: Uhr 1 Jahr; Sonne als hellster Punkt in einem Sternenfeld; um sie eine riesige Kugel aus Eispunkten (Oortsche Wolke).
+- eis: Nahaufnahme eisiger Brocken, Komet löst sich und fällt nach innen; Voyager-Balken «300 J. rein, 30'000 J. raus» gegen Licht 1,5 J.
+- proxima: Leere mit wenigen Sternen; roter Zwerg wächst; Vergleich Grösse Sonne/Proxima; Balken Voyager 75'000 J. gegen 4,24 J.
+- planet: Proxima b umkreist eng seinen Stern (Kalender 11 Tage), grüne habitable Zone, Flare-Ausbrüche.
+- galaxie: Milchstrasse von oben (Spiralarme, Sonnenposition markiert), Massstab 100'000 Lj; Mammut-Silhouette am Lichtstrahl.
+- andromeda: Andromeda-Spirale wächst, Nachthimmel mit Fleck «ohne Fernrohr»; Zeitstrahl 2,5 Mio. J. mit Punkt «Menschen wie wir» kurz vor jetzt.
+- fazit: Galaxien rücken auseinander (Gitter dehnt sich); Rolltreppe läuft entgegen, wird schneller.
+- rand: Kugel des beobachtbaren Universums, innen kleine Kugel «erreichbar» (18 Mrd. Lj), Torte 6 % / 94 %; Kugel ohne Kante; zwei Uhren (Schiff tickt langsam, Erde rast) mit 2,5 Mio. Jahren.
+- frage/ende: Oxi winkt im Lichtschiff; Endbild mit Platz für das Jupiter-Video.

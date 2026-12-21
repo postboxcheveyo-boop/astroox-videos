@@ -1,0 +1,47 @@
+## Fakten und Rechnungen
+- **Gedankenexperiment:** Nichts mit Masse erreicht Lichtgeschwindigkeit (spezielle Relativitätstheorie) → «Ein echtes Raumschiff schafft das nie».
+- **300'000 km/s:** Lichtgeschwindigkeit 299'792,458 km/s (Definition, SI).
+- **7,5-mal um die Erde in 1 s:** Erdumfang am Äquator 40'075 km; 299'792 / 40'075 = 7,48.
+- **Fast 2 Wochen im Linienflugzeug:** 299'792 km / 900 km/h = 333 h = 13,9 Tage.
+- **Mond nach 1,3 s:** mittlerer Abstand 384'400 km / 299'792 = 1,28 s (NASA Moon Facts).
+- **Apollo rund 3 Tage:** Apollo 11 Start 16.7.1969, Einschuss in die Mondumlaufbahn 19.7.1969 (rund 3 Tage, NASA).
+- **Mars 3 bis 22 Minuten:** Abstand Erde–Mars 55–400 Mio. km → 3,1–22,2 min (NASA: Funksignale brauchen «between 3 and 22 minutes»).
+- **Perseverance fast 7 Monate:** Start 30.7.2020, Landung 18.2.2021 = 203 Tage = 6,7 Monate (NASA).
+- **Sonne 8 Minuten 19 Sekunden:** 1 AE = 149'597'871 km / 299'792 = 499 s = 8 min 19 s (IAU). «Würde sie erlöschen, merkst du es erst gut 8 Minuten später» (Licht und Schwerkraft breiten sich mit c aus).
+- **Jupiter rund eine Dreiviertelstunde:** mittlerer Abstand 5,2 AE ≈ 778 Mio. km → 43 min (je nach Stellung 33–54 min; NASA Jupiter Facts).
+- **Juno fast 5 Jahre:** Start 5.8.2011, Ankunft 4.7.2016 = 4 Jahre 11 Monate (NASA).
+- **Saturn rund 80 Minuten:** mittlerer Abstand 9,5 AE ≈ 1,43 Mrd. km → 79,5 min (NASA Saturn Facts).
+- **Cassini fast 7 Jahre:** Start 15.10.1997, Ankunft 1.7.2004 = 6,7 Jahre (NASA).
+- **Neptun gut 4 Stunden:** 30,07 AE ≈ 4,5 Mrd. km / 299'792 = 15'010 s = 4 h 10 min (NASA Neptune Facts).
+- **Voyager 2 bei Neptun 1989, nach 12 Jahren:** Start 20.8.1977, Vorbeiflug 25.8.1989 (NASA JPL, «30 Years Ago: Voyager 2's Historic Neptune Flyby»); Funksignale über 4 Stunden unterwegs (JPL, 4 h 6 min). Hin und zurück > 8 h.
+- **Voyager 1 einen Lichttag entfernt am 18.11.2026:** NASA SVS 15120 («On November 18, 2026, the spacecraft will reach a distance of one light-day from Earth»), EarthSky (18.11.2026, 10:16 UTC; 25,9 Mrd. km = 173 AE). Start 5.9.1977 → 49 Jahre. Fernstes von Menschen gebautes Objekt (NASA). Ein Befehl braucht 24 h hin, die Antwort 24 h zurück (NASA SVS).
+- **Rund 17 km/s:** NASA: Voyager 1 fliegt mit rund 61'000 km/h (38'000 mph) = 17 km/s; Kontrolle: 173 AE in 49,2 Jahren = 16,6 km/s im Mittel. Zürich–Genf Luftlinie rund 224 km: 224 / 17 = 13,2 s.
+- **Strom wird knapper:** Radioisotopen-Batterien verlieren jedes Jahr rund 4 Watt, Instrumente werden nach und nach abgeschaltet (NASA JPL).
+- **1 Lichtjahr = rund 9,5 Billionen km:** 299'792,458 × 31'557'600 s = 9,46 · 10¹² km (IAU).
+- **Sonne hellster Stern am Himmel aus 1 Lichtjahr:** absolute Helligkeit 4,83 mag; 1 Lj = 0,307 pc → m = 4,83 + 5·log10(0,307/10) = −2,7 mag, heller als Sirius (−1,46 mag) von der Erde aus → «hellster Stern», nur ein Punkt.
+- **Oortsche Wolke:** innen ab rund 2'000–5'000 AE, aussen bis 10'000–100'000 AE (NASA Oort Cloud Facts); 1 Lj = 63'241 AE → nach 1 Jahr mittendrin; 100'000 AE = 1,58 Lj → «nach gut 1,5 Jahren durch». «Hundreds of billions, even trillions, of icy bodies» (NASA). Quelle vieler (langperiodischer) Kometen; nie direkt beobachtet, Objekte zu klein und zu weit (NASA). Voyager 1: rund 300 Jahre bis zum Eintritt, vielleicht 30'000 Jahre bis zum Austritt (NASA).
+- **Proxima Centauri 4,24 Lj:** NASA; 4,24 Jahre = 4 Jahre und 2,9 Monate → «4 Jahre und knapp 3 Monate». Roter Zwerg, kühler und leuchtschwächer als die Sonne (NASA).
+- **Mit Voyager-Tempo rund 75'000 Jahre:** 4,24 × 9,46·10¹² km = 4,01·10¹³ km / 17 km/s = 2,36·10¹² s = 74'800 Jahre (gleiche Zahl bei 19fortyfive 2026: «75,000 years»).
+- **Proxima b:** mindestens 1,07 Erdmassen («mindestens so schwer wie die Erde»), Umlaufzeit 11,2 Tage, in der habitablen Zone; Stern mit starken Flares/Strahlungsausbrüchen (ESO/NASA JPL 2016, NASA Exoplanet Catalog).
+- **Milchstrasse rund 100'000 Lj Durchmesser, 100–400 Mrd. Sterne:** NASA. «Die meisten Sterne haben Planeten»: NASA («on average, every star in the galaxy has at least one planet»; Kepler-Statistik).
+- **Mammuts:** Licht von der anderen Seite der Milchstrasse (Sonne 26'000 Lj vom Zentrum → Gegenseite rund 50'000–75'000 Lj) ist Zehntausende Jahre unterwegs; Wollhaarmammuts lebten bis vor rund 4'000 Jahren, also auch vor 50'000–75'000 Jahren.
+- **Andromeda 2,5 Mio. Lj, mit blossem Auge sichtbar:** NASA Hubble Messier 31 («visible to the naked eye» bei dunklem Himmel, 2,5 Mio. Lj). Homo sapiens seit rund 300'000 Jahren → das Licht flog los, bevor es Menschen wie uns gab.
+- **Ausdehnung beschleunigt sich:** Nobelpreis Physik 2011 (Supernova-Messungen).
+- **18 Mrd. Lj, 94 %:** «reachability limit … ~18 billion light-years away», «Only 6% of presently observable galaxies remain reachable; 94% already lie beyond our reach» (Ethan Siegel, Big Think «Starts With A Bang»; Grundlage: kosmologischer Ereignishorizont, Davis & Lineweaver 2004). Beobachtbares Universum Radius rund 46 Mrd. Lj.
+- **Kein Rand:** Nach heutigem Standardmodell hat das Universum keinen Rand/Mittelpunkt (homogen, isotrop) → «vermutlich», «soweit Forscher wissen».
+- **Zeitdilatation:** Spezielle Relativität: bewegte Uhren gehen langsamer. Bei konstanter Beschleunigung von 1 g wären bis Andromeda für die Reisenden rund 28 Jahre Bordzeit nötig, auf der Erde vergingen gut 2,5 Mio. Jahre (Standardrechnung relativistische Rakete) → «in einem Menschenleben».
+
+## Quellen
+- https://svs.gsfc.nasa.gov/15120
+- https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/
+- https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/
+- https://www.jpl.nasa.gov/news/30-years-ago-voyager-2s-historic-neptune-flyby/
+- https://science.nasa.gov/solar-system/oort-cloud/facts
+- https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system
+- https://www.jpl.nasa.gov/news/eso-discovers-earth-size-planet-in-habitable-zone-of-nearest-star/
+- https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/
+- https://bigthink.com/starts-with-a-bang/universes-galaxies-unreachable/
+- https://science.nasa.gov/mars/facts/
+- https://science.nasa.gov/jupiter/facts/
+- https://science.nasa.gov/saturn/facts/
+- https://science.nasa.gov/neptune/facts/
