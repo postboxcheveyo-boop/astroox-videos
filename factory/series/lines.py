@@ -1109,3 +1109,22 @@ VIDEOS["mars-einheiten"] = [
     ('wort', 'Eine einzige Umrechnung hätte sie gerettet: mal vier Komma vier fünf.', 'Eine einzige Umrechnung hätte sie gerettet: mal 4,45.'),
     ('end', 'Metrisch oder amerikanisch: Was ist logischer?', 'Metrisch oder amerikanisch: Was ist logischer?'),
 ]
+
+VIDEOS["mond-golf"] = [
+    ('hook', 'Ein Astronaut schlug auf dem Mond Golf. Angeblich meilenweit.', 'Ein Astronaut schlug auf dem Mond Golf. Angeblich meilenweit.'),
+    ('hook', 'Fünfzig Jahre später hat jemand nachgemessen.', '50 Jahre später hat jemand nachgemessen.'),
+    ('socke', 'Alan Shepard, Kommandant von Apollo vierzehn, hat zwei Golfbälle in einer Socke dabei.', 'Alan Shepard, Kommandant von Apollo 14, hat zwei Golfbälle in einer Socke dabei.'),
+    ('schlaeger', 'Sein Schläger: der Stiel eines Werkzeugs für Mondgestein, unten der Kopf eines Eisen sechs.', 'Sein Schläger: der Stiel eines Werkzeugs für Mondgestein, unten der Kopf eines Eisen 6.'),
+    ('schlaeger', 'Ein Werkzeug als Golfschläger?!', 'Ein Werkzeug als Golfschläger?!', 'oxi'),
+    ('anzug', 'Der Raumanzug ist so steif, dass er nur mit einer Hand schlagen kann. Seine Füße sieht er kaum.', 'Der Raumanzug ist so steif, dass er nur mit einer Hand schlagen kann. Seine Füsse sieht er kaum.'),
+    ('schwerkraft', 'Dafür hilft der Mond: sechsmal weniger Schwerkraft und keine Luft, die bremst.', 'Dafür hilft der Mond: 6-mal weniger Schwerkraft und keine Luft, die bremst.'),
+    ('schlag', 'Sechster Februar neunzehnhunderteinundsiebzig, live im Fernsehen. Der erste Ball landet in einem Krater daneben.', '6. Februar 1971, live im Fernsehen. Der erste Ball landet in einem Krater daneben.'),
+    ('schlag', 'Oje… voll daneben!', 'Oje… voll daneben!', 'oxi'),
+    ('meilen', 'Den zweiten trifft er besser. Der fliegt, sagt Shepard, meilen- und meilenweit.', 'Den zweiten trifft er besser. Der fliegt, sagt Shepard, meilen- und meilenweit.'),
+    ('messung', 'Zweitausendeinundzwanzig wertet der Bildexperte Andy Saunders den alten Film und Fotos aus der Mondumlaufbahn aus.', '2021 wertet der Bildexperte Andy Saunders den alten Film und Fotos aus der Mondumlaufbahn aus.'),
+    ('ergebnis', 'Ergebnis: Ball eins flog rund zweiundzwanzig Meter. Ball zwei rund siebenunddreißig.', 'Ergebnis: Ball 1 flog rund 22 Meter. Ball 2 rund 37.'),
+    ('ergebnis', 'Meilenweit?! Echt jetzt?!', 'Meilenweit?! Echt jetzt?!', 'oxi'),
+    ('becken', 'Das ist nicht einmal ein Olympia-Schwimmbecken lang. Mit einem Eisen sechs schafft ein Hobbygolfer auf der Erde weit über hundert Meter.', 'Das ist nicht einmal ein Olympia-Schwimmbecken lang. Mit einem Eisen 6 schafft ein Hobbygolfer auf der Erde weit über 100 Meter.'),
+    ('museum', 'Der Schläger hängt heute in einem Golfmuseum in den USA. Die Bälle liegen noch immer auf dem Mond.', 'Der Schläger hängt heute in einem Golfmuseum in den USA. Die Bälle liegen noch immer auf dem Mond.'),
+    ('end', 'Hättest du weiter als siebenunddreißig Meter geschlagen?', 'Hättest du weiter als 37 Meter geschlagen?'),
+]
