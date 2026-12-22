@@ -1181,7 +1181,7 @@ VIDEOS["earthrise-3d"] = [     # Umbau von earthrise (22.12.2026); Helmut-Zeilen
     ('apollo', 'Mit Apollo acht flogen drei Astronauten als erste Menschen zum Mond.', 'Mit Apollo 8 flogen drei Astronauten als erste Menschen zum Mond.'),
     ('apollo', 'Moment… habt ihr den Herd ausgemacht?!', 'Moment… habt ihr den Herd ausgemacht?!', 'oxi'),
     ('orbit', 'An Heiligabend kreisten sie um den Mond.', 'An Heiligabend kreisten sie um den Mond.'),
-    ('orbit', 'Drei Runden lang sah keiner die Erde aufgehen: Die Fenster zeigten in die falsche Richtung!', 'Drei Runden lang sah keiner die Erde aufgehen: Die Fenster zeigten in die falsche Richtung!'),
+    ('orbit', 'Drei Runden lang sah keiner die Erde aufgehen: Die Fenster zeigten in die falsche Richtung!', 'Drei Runden lang sah keiner die Erde aufgehen. Die Fenster zeigten in die falsche Richtung!'),
     ('rise', 'Plötzlich tauchte die Erde über dem Mondhorizont auf.', 'Plötzlich tauchte die Erde über dem Mondhorizont auf.'),
     ('rise', 'Astronaut Bill Anders griff sofort zur Kamera.', 'Astronaut Bill Anders griff sofort zur Kamera.'),
     ('film', 'Klick! Aber der Film war nur schwarz-weiß.', 'Klick! Aber der Film war nur schwarz-weiss.'),
