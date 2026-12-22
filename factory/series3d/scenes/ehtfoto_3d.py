@@ -55,13 +55,13 @@ def sonnsys(P, x, y, R, a=1.):      # R = Neptunbahn; Bahnen gleichmaessig verte
         for i in range(8): r = int((c - 14) * (.17 + .83 * i / 7)); cv2.circle(im, (c, c), r, (255, 190, 150, 235), 3 if q == 3 else (12 if i == 7 else 5 if i % 2 else 1), cv2.LINE_AA)
         for i, (co, s) in enumerate(PLA): r = (c - 14) * (.17 + .83 * i / 7); b = i * 2.1 + .5; p = (int(c + r * cs(b)), int(c + r * sn(b))); cv2.circle(im, p, int(s * (1.5 if q == 3 else 2.5)), co[::-1] + (255,), -1, cv2.LINE_AA)
         cv2.circle(im, (c, c), 34 if q == 3 else 48, (90, 215, 255, 255), -1, cv2.LINE_AA); _sp[q] = Spr(im)
-    X, Y, z = P.xy(x, y); P.halo(x, y, R * 1.5, (120, 160, 255), .35 * a); S3.blit(P.img, _sp[q], X, Y, 2 * R * z / 720, P.t * 26, a)
+    X, Y, z = P.xy(x, y); P.halo(x, y, R * 1.5, (120, 160, 255), .35 * a); S3.blit(P.img, _sp[q], X, Y, 2 * R * z / 720, P.t * (26 if R < 90 else 64), a)
 
 # ---- Globus mit den acht Teleskopen (Laenge, Breite, Versatz)
 def ort(lo, la, X, Y, R, lon0, lat0, h=1.):
     a, b, c = math.radians(lo - lon0), math.radians(la), math.radians(lat0); x = cs(b) * sn(a) * h; y = (cs(c) * sn(b) - sn(c) * cs(b) * cs(a)) * h; z = (sn(c) * sn(b) + cs(c) * cs(b) * cs(a)) * h; k = R * math.sqrt(35) / (6 - z); return X + x * k, Y - y * k
 TEL = (("Chile", -67.75, -23.0, -26, 6), ("", -67.75, -23.0, 34, -4), ("Mexiko", -97.3, 19.0, 0, 0), ("Arizona", -109.9, 32.7, 0, 0), ("Hawaii", -155.5, 19.8, -22, -8), ("", -155.5, 19.8, 30, 10), ("Spanien", -3.4, 37.1, 0, 0), ("Südpol", 0, -90, 0, 10))
-LAB = {"Chile": (-128, 26), "Mexiko": (-70, 56), "Arizona": (-30, -128), "Hawaii": (0, 74), "Spanien": (10, -124), "Südpol": (126, 34)}
+LAB = {"Chile": (-128, 26), "Mexiko": (92, 30), "Arizona": (-30, -128), "Hawaii": (0, 74), "Spanien": (10, -124), "Südpol": (126, 34)}
 
 def direct(V):
     w = V.wt; lt = V.lt; s0 = {c["key"]: c["start"] for c in V.scenes}; s1 = {c["key"]: c["end"] for c in V.scenes}; T = V.dur; J = lambda **k: k
@@ -106,7 +106,7 @@ def direct(V):
             for i in range(22):      # Sonnen auf Spiralbahnen
                 u = (t * .42 + i / 22) % 1; e = ss(z2 + .1, z2 + .5, t); b = i * 2.39996 + 5.5 * u ** 1.6; d = lerp(620, 60, u ** 1.35); x, y = X + d * cs(b), Y + d * .62 * sn(b); r = lerp(46, 6, u ** 1.2); al = ss(0, .10, u) * (1 - ss(.90, 1, u)) * e
                 if al > .02: pt = lambda v: (lambda D, B: (X + D * cs(B), Y + D * .62 * sn(B)))(lerp(620, 60, max(0, v) ** 1.35), i * 2.39996 + 5.5 * max(0, v) ** 1.6); P.trail([pt(u - .09 + .012 * j) for j in range(8)], (70, 180, 255), r * .7, .7 * al); P.halo(x, y, r * 2.4, (255, 190, 80), .7 * al); P.planet("sun", x, y, r, lon=t * 40 + i * 30, a=al)
-            P.count(zahl(6.5e9 * eout((t - n65 + .3) / max(.6, mrd - n65 + .75), 2.4)) if t < mrd + .5 else "6'500'000'000", 540, 300, 168, n65 - .3, None, "gold", maxw=960); P.word("SONNEN SCHWER", 540, 425, 112, swe - .1, None, "cream", .015, "pop"); P.p("sun_" if False else "star", 0, 0, .001, None) if False else None; P.burst(X, Y, son, 50, "spark", 820, 1., 7)
+            P.count(zahl(6.5e9 * eout((t - n65 + .3) / max(.6, mrd - n65 + .75), 2.4)) if t < mrd + .5 else "6'500'000'000", 540, 300, 168, n65 - .3, None, "gold", maxw=960); P.word("SONNEN SCHWER", 540, 422, 100, swe - .1, None, "cream", .015, "pop"); P.p("sun_" if False else "star", 0, 0, .001, None) if False else None; P.burst(X, Y, son, 50, "spark", 820, 1., 7)
         oxi()
 
     # ---------------------------------------------------------------- Donut auf dem Mond
@@ -206,7 +206,7 @@ def direct(V):
         i = int(cl((t - ach + .05) / (spa + .12 - ach + .05), 0, .999) * 9)
         if ach - .2 < t < ka: P.p("kalender", 285, 480, .62, ach - .25, ka - .15, rot=-5 + 7 * sn(t * 30) * (t < spa)); P.tag(MO[i], 700, 505, 66, "orange" if i < 8 else "gruen", ach - .1, ka - .1, rot=3 * sn(t * 20) * (i < 8)); P.word(f"{min(8, i)} MONATE", 540, 290, 170, ach - .1, ka - .1, "gold", 0, "pop", fixed=True)
         if t > dor - .1:      # Flugzeug kommt, dreht um
-            u = cl((t - dor + .1) / (kfl - dor + .1)); v = max(0, t - kfl); X = lerp(1350, 640, eout(u, 2)) + 900 * ein(v / 1.1, 2); Y = 500 + 14 * sn(t * 3) - 160 * ein(v / 1.1, 2); P.p("skiflugzeug", X, Y, .72, None, rot=-3 + 10 * sn(pi * cl(v / .5)), flip=v > .16); P.p("verbot", 540, 520, .92, kfl + .02, None, rot=4 * sn(t * 4)); P.word("−60 °C".replace("−", "-"), 540, 290, 170, wtr - .1, kfl - .1, "eis", .02, "pop"); P.word("KEIN FLUG!", 540, 290, 165, flz - .15, None, "rot", .02, "pop")
+            u = cl((t - dor + .1) / (kfl - dor + .1)); v = max(0, t - kfl); X = lerp(1350, 640, eout(u, 2)) + 900 * ein(v / 1.1, 2); Y = 500 + 14 * sn(t * 3) - 160 * ein(v / 1.1, 2); P.p("skiflugzeug", X, Y, .72, None, rot=-3 + 10 * sn(pi * cl(v / .5)), flip=v > .16); P.p("verbot", 560, 548, .74, kfl + .02, None, rot=4 * sn(t * 4)); P.word("−60 °C".replace("−", "-"), 540, 290, 170, wtr - .1, kfl - .1, "eis", .02, "pop"); P.word("KEIN FLUG!", 540, 290, 165, flz - .15, None, "rot", .02, "pop")
             for j in range(16): q = (t * 1.5 + j * .173) % 1; yy = 380 + (j * 97) % 760; P.trail([(1180 - 1500 * q + 22 * m, yy + 6 * sn(q * 9 + m)) for m in range(7, -1, -1)], (255, 250, 245), 7, .5 * ss(wtr - .2, wtr + .2, t))
         oxi()
 
@@ -223,6 +223,9 @@ def direct(V):
             if of < 1.6:
                 sx = lerp(1., .22, cl(of)) if t > str_ - .2 else .22; sp = prop("vorhang")["spr"][0]; X_ = (.98 - .49 * sx) * 262 * f; wb = 1 + .02 * sn(t * 5 + i); [S3.blit(P.img, sp, *P.xy(x + sd * X_, y + 24 * f)[:2], .92 * f * P.xy(x, y)[2], 0, 1., sx=sx * wb * (-1 if sd > 0 else 1)) for sd in (-1, 1)]
             P.tag(f"TEAM {i + 1}", x, y - 262 * f, 38, "weiss", tt + .12); zu > .8 and not on and P.p("schloss", x, y + 30, .24, get - .05 + i * .06, all4 - .15, rot=8 * sn(t * 6 + i)); P.burst(x, y, all4 + .12 + i * .11, 22, "spark", 380, .8, 20 + i)
+            e = (t - s - .30 - i * .13) / .5      # jedes Team bekommt eine Festplatte
+            if e > 0 and zu < .6: q = min(1, e); P.p("festplatte", lerp(540, x + 88, q), lerp(120, y + 118 * f / .57, q ** 2) - 90 * sn(pi * q), .15 + .10 * (1 - q), None, rot=360 * (1 - q) + 9 * sn(t * 9 + i), phase=i * .2, a=1 - cl(zu / .6)); P.burst(x + 88, y + 110, s + .80 + i * .13, 12, "spark", 200, .5, 60 + i)
+        P.word("4 TEAMS", 540, 200, 120, t4 - .1, str_ - .2, "gold", .02, "pop"); P.word("STRENG GETRENNT", 540, 200, 100, str_ - .08, all4 - .2, "cream", .012, "pop"); P.word("ALLE GLEICH!", 540, 200, 112, fan - .1, None, "gold", .012, "pop")
         P.stempel("ABSCHREIBEN VERBOTEN", 540, 682, abs_ - .2, all4 - .2, "rot", 54, -3); P.stempel("4x DERSELBE RING", 540, 682, rin - .15, None, "orange", 56, 3)
         oxi()
 
@@ -255,27 +258,30 @@ def direct(V):
             for i in range(1, 11):
                 tt = meh + .12 + i * max(.05, (zeh + .55 - meh - .12) / 11); e = back((t - tt) / .28, 2.2) if t > tt else 0; n += t > tt; e > .02 and sonnsys(P, X - RS + rk * (2 * i + 1), Y - 60 * (1 - min(1, e)), rk * e)
             if t >= zeh + .1: sonnsys(P, X - RS + rk, Y, rk)
-            P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 368, 128, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 340, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(540, 305, hin, 60, "spark", 820, 1., 41)
+            P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 366, 116, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 340, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(540, 305, hin, 60, "spark", 820, 1., 41)
         oxi()
 
     # ---------------------------------------------------------------- Ende: alles faellt hinein; der Donut auch; Sofortbild wie am Anfang
     DI = (("auto", .42), ("koffer", .36), ("socke", .32), ("festplatte", .30), ("teeloeffel", .36), ("badeente", .34), ("kuh", .38), ("tasse", .30), ("pizza", .34))
     def ende(P, t, oxi):
-        s = s0["ende"]; m = ss(ox3 - .25, ox3 + .2, t); sl = ss(T - 1.05, T - .55, t); X, Y, R = lerp(540, 238, m), lerp(720, 600, m), lerp(250, 158, m) * (1 - sl); R > 4 and ring(P, X, Y, R * back((t - s + .1) / .45, 1.2), 0, 1., 0, .9)
+        s = s0["ende"]; m = ss(ox3 - .25, ox3 + .2, t); sl = ss(T - 1.05, T - .55, t); X, Y, R = lerp(540, 238, m), lerp(720, 600, m), lerp(250, 158, m) * (1 - sl); t > nit + .42 and P.halo(X, Y, R * 3.4, (255, 150, 60), .9 * sn(pi * cl((t - nit - .42) / .5))); R > 4 and ring(P, X, Y, R * back((t - s + .1) / .45, 1.2), 0, 1., 0, .9)
         for i, (nm, sc) in enumerate(DI):
             u = (t - s - .02 - i * .17) / 1.25; q = lambda v: (lambda D, B: (X + D * cs(B), Y + D * sn(B)))(lerp(660, 0, cl(v) ** 1.25), i * 2.39996 + 3.6 * cl(v) ** 1.5)
             if 0 < u < 1: x, y = q(u); P.trail([q(u - .10 + .014 * j) for j in range(8)], (110, 180, 255), 26 * (1 - u), .6); P.p(nm, x, y, sc * 1.35 * (1 - u) ** .75 * min(1, u * 8), None, rot=560 * u * u + i * 40)
         P.word("WAS REINFÄLLT,", 540, 300, 128, s + .08, nie - .3, "cream", .012, "pop"); P.word("NIE WIEDER!", 540, 300, 160, nie - .1, ox3 - .15, "rot", .02, "pop"); P.burst(540, 300, nie, 40, "spark", 700, .9, 50)
+        if ox3 + .5 < t < nit + .6:      # erste Streusel fliegen schon los
+            for i in range(14):
+                v = ((t - ox3 - .5) * .62 + i * .618) % 1; b = ss(ox3 + .5, ox3 + 1.1, t) * sn(pi * min(1, v * 1.05)); E = lambda v: (lerp(838, X, v ** 1.2) + (1 - v) * 95 * cs(i * 2.4 + v * 5), lerp(545, Y, v ** 1.2) - 150 * sn(pi * v) + (1 - v) * 95 * sn(i * 2.4 + v * 5)); P.trail([E(max(0, v - .045 + .015 * j)) for j in range(4)], ((90, 200, 255), (255, 210, 90), (120, 235, 120), (250, 250, 250), (200, 120, 255))[i % 5], 22 * (1 - .6 * v), b)
         if ox3 - .1 < t < T - .3:      # der Donut rutscht weg
-            z = ss(nit + .02, nit + .52, t); D = lambda v: (lerp(838, X, v ** 1.2) + 0, lerp(545, Y, v ** 1.2) - 150 * sn(pi * v)); x, y = D(z); k = back((t - ox3 - .02) / .4, 1.8) if t > ox3 + .02 else 0; k > .02 and z < .99 and (P.halo(x, y, 330 * k * (1 - z), (255, 120, 180), .6), P.trail([D(max(0, z - .2 + .025 * j)) for j in range(9)], (190, 130, 255), 34 * (1 - z), .7), P.p("donut", x, y, .47 * k * (1 + .06 * sn(t * 9))  * (1 - z) ** .7, None, rot=12 * sn(t * 3) + 420 * z * z)); P.word("NICHT DEN DONUT!", 540, 300, 122, don3 - .05, T - 1.1, "gold", .012, "pop"); t > nit + .42 and P.halo(X, Y, R * 3.4, (255, 150, 60), .9 * sn(pi * cl((t - nit - .42) / .5)))
+            z = ss(nit + .02, nit + .52, t); D = lambda v: (lerp(838, X, v ** 1.2) + 0, lerp(545, Y, v ** 1.2) - 150 * sn(pi * v)); x, y = D(z); k = back((t - ox3 - .02) / .4, 1.8) if t > ox3 + .02 else 0; k > .02 and z < .99 and (P.halo(x, y, 330 * k * (1 - z), (255, 120, 180), .6), P.trail([D(max(0, z - .2 + .025 * j)) for j in range(9)], (190, 130, 255), 34 * (1 - z), .7), P.p("donut", x, y, .47 * k * (1 + .06 * sn(t * 9))  * (1 - z) ** .7, None, rot=12 * sn(t * 3) + 420 * z * z)); P.word("NICHT DEN DONUT!", 540, 300, 122, don3 - .05, T - 1.1, "gold", .012, "pop")
         if sl > .01: q = back((t - T + 1.05) / .55, 1.2); foto(P, 540, 742 + 7 * sn(t * 1.8) + 1300 * (1 - q), .76, -3 + 2.5 * sn(t * 1.3), lerp(1, .55, ss(T - .4, T, t))); P.word("DAS ERSTE FOTO", 540, 285, 122, T - .75, None, "cream", .02)
         oxi()
 
     return dict(
         mood="mysterious", counter=None, theme=dict(hook="dusk", ziel="space", donut="cold", erde="teal", nacht="deep", daten="rose", pol="cold", teams="dusk", bild="gold", ring="deep", ende="dusk"), trans=dict(ziel="zoom", donut="left", erde="up", nacht="left", daten="right", pol="up", teams="left", bild="zoom", ring="zoom", ende="left"),
         scenes=dict(hook=hook, ziel=ziel, donut=donut, erde=erde, nacht=nacht, daten=daten, pol=pol, teams=teams, bild=bild_, ring=ring_, ende=ende),
-        cam=[(0, (0, 0, 1.0)), (swz - .2, (0, 0, 1.05), .8), (ox1 - .2, (0, 0, 1.), .4), (s0["ziel"], (0, 0, 1.), .001), (n65, (0, 0, 1.05), 1.4), (s0["donut"], (0, 0, 1.), .001), (s0["erde"], (0, 0, 1.), .001), (zus, (0, 0, 1.04), .6), (z3 + .1, (0, 0, 1.), .5), (s0["nacht"], (0, 0, 1.), .001), (nae, (0, 0, 1.03), .8), (s0["daten"], (0, 0, 1.), .001), (hal, (0, 0, 1.04), .3), (ox2 - .2, (0, 0, 1.), .3), (s0["pol"], (0, 0, 1.0), .001), (dor, (0, 0, 1.03), 1.5), (s0["teams"], (0, 0, 1.), .001), (all4, (0, 0, 1.02), .6), (s0["bild"], (0, 0, 1.), .001), (wlt, (0, 0, 1.04), .6), (s0["ring"], (0, 0, 1.), .001), (dun, (0, 0, 1.06), 1.4), (z4 - .1, (0, 0, 1.), .5), (neb, (0, 0, 1.03), .6), (s0["ende"], (0, 0, 1.), .001)],
-        blur=[(c1_, c1_ + .3) for c1_ in (als - .2, vie - .3, fpl - .4, ox2 - .2)], warp=[(.05, .5), (n55 - .2, 1.6), (win - .1, .9), (hif, 1.2)],
+        cam=[(0, (0, 0, 1.0)), (swz - .2, (0, 0, 1.05), .8), (ox1 - .2, (0, 0, 1.), .4), (s0["ziel"], (0, 0, 1.), .001), (n65, (0, 0, 1.05), 1.4), (s0["donut"], (0, 0, 1.), .001), (s0["erde"], (0, 0, 1.), .001), (zus, (0, 0, 1.04), .6), (z3 + .1, (0, 0, 1.), .5), (s0["nacht"], (0, 0, 1.), .001), (nae, (0, 0, 1.03), .8), (s0["daten"], (0, 0, 1.), .001), (hal, (0, 0, 1.04), .3), (ox2 - .2, (0, 0, 1.), .3), (s0["pol"], (0, 0, 1.0), .001), (dor, (0, 0, 1.03), 1.5), (s0["teams"], (0, 0, 1.), .001), (all4, (0, 0, 1.02), .6), (s0["bild"], (0, 0, 1.), .001), (wlt, (0, 0, 1.04), .6), (s0["ring"], (0, 0, 1.), .001), (dun, (0, 0, 1.06), 1.4), (z4 - .1, (0, 0, .97), .4), (z4 + .3, (0, 0, 1.07), 2.0), (meh - .3, (0, 0, 1.), .4), (neb, (0, 0, 1.03), .6), (s0["ende"], (0, 0, 1.), .001)],
+        blur=[(c1_, c1_ + .3) for c1_ in (als - .2, vie - .3, fpl - .4, ox2 - .2)], warp=[(z4 + .1, 1.6), (.05, .5), (n55 - .2, 1.6), (win - .1, .9), (hif, 1.2)],
         shake=[(.30, 8), (unm, 16), (don1, 8), (ent, 8), (son, 14), (don2 + .18, 15), (gro, 10), (gro + .2, 10), (zus + .3, 9), (erd, 14), (rei, 8), (fst + .16, 20), (ema + .03, 14), (spa + .1, 9), (kfl + .04, 13), (abs_ - .18, 14), (all4 + .2, 10), (rin - .1, 13), (s0["bild"] + .25, 12), (hin, 14), (nie, 12), (nit + .5, 10)], rumble=[(n65 - .2, son, 5), (hif - .1, nie, 5)],
         flash=[(.26, .16), (son, .08), (erd, .10), (fst + .16, .10), (all4 + .1, .08), (s0["bild"] + .22, .18), (hin, .10)],
         oxi=dict(
