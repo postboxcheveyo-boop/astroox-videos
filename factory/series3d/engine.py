@@ -74,10 +74,7 @@ def clip(name):
         print("WARNUNG: Oxi-Clip fehlt:", name, "-> idle", flush=True); _clips[name] = clip("idle"); return _clips[name]
     if not os.path.exists(f"{d}/visor.json"):
         os.makedirs(d, exist_ok=True); src = f"{OXI_SRC}/{name}.webm"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", src, f"{d}/%04d.png", "-start_number", "0"], check=True)
-        # ffmpeg numeriert ab 1 -> auf 0 verschieben
-        for f in sorted(os.listdir(d)):
-            if f.endswith(".png"): os.rename(f"{d}/{f}", f"{d}/{int(f[:4]) - 1:04d}.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", src, "-start_number", "0", f"{d}/%04d.png"], check=True)
         json.dump(json.load(open(f"{OXI_SRC}/{name}.json")), open(f"{d}/visor.json", "w"))
     v = json.load(open(f"{d}/visor.json")); _clips[name] = dict(dir=d, n=v["frames"], data=v["frames_data"], dur=v["frames"] / v["fps"]); return _clips[name]
 _png = {}

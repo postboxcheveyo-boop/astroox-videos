@@ -93,7 +93,7 @@ SCENES = {
     "small": dict(bg=dict(type="sky", lon0=120, lon1=124), oxi=(880, 1900, .66), oxi_clips=["shock"], under=[small_under]),
     "year":  dict(bg=dict(type="sky", lon0=200, lon1=205), oxi=(860, 1890, .74), oxi_clips=["think"], under=[year_under], over=[year_over]),
     "probe": dict(bg=dict(type="planet", planet="pluto", cam0=dict(dist=9.0, lon=-8, lat=6, tx=0, tz=1.6), cam1=dict(dist=6.0, lon=0, lat=8, tz=1.0), sun=(-50, 12)),
-                  oxi=(850, 1890, .74), oxi_clips=["point_r"], under=[probe_under], over=[probe_over]),
+                  oxi=(850, 1890, .74), oxi_clips=["point_l"], under=[probe_under], over=[probe_over]),
     "ashes": dict(bg=dict(type="planet", planet="pluto", cam0=dict(dist=3.2, lon=10, lat=4, tz=1.1), cam1=dict(dist=3.0, lon=16, lat=6, tz=1.1), sun=(-40, 10)),
                   oxi=(860, 1890, .74), oxi_clips=["idle", "wave"], face="happy", under=[ashes_under], over=[ashes_over]),
 }
