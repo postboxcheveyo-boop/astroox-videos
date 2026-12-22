@@ -30,12 +30,12 @@ def stern(P, x, y, r, col=(255, 236, 200), a=1., funkeln=0.):
 def brocken(P, i, x, y, sc, ph=0., tempo=1., rot=0., hell=1., a=1., d=1.):
     q = prop("oortbrocken_" + "abc"[i % 3]); X, Y, z = P.xy(x, y, d); f = (P.t * 30 * tempo * .55 + ph * 60) % q["n"]; t_ = (hell * lerp(1.12, 1, hell), hell, hell * lerp(.82, 1, hell)); blit(P.img, q["spr"][int(f)], X, Y, sc * z, rot, a, tint=t_)
 _BF = np.random.default_rng(14); BF = [(_BF.uniform(0, 2 * pi), _BF.uniform(.27, 1.35), _BF.uniform(0, 1), _BF.uniform(.55, 1.15), _BF.uniform(0, 1), _BF.uniform(-40, 40), _BF.uniform(.35, 1.)) for _ in range(46)]
-def brockenflug(P, weg, a=1., mx=640, my=690, n=46, voll=1.):
+def brockenflug(P, weg, a=1., mx=640, my=690, n=46, hell=1.):
     """Flug durch die Wolke: weg = zurueckgelegte Strecke (laeuft); Brocken kommen aus der Tiefe und ziehen vorbei"""
     L = []
     for i, (w, r, z0, s, ph, ro, tp) in enumerate(BF[:n]):
         z = (z0 - weg) % 1.; zz = .10 + z * 1.5; L.append((zz, i, mx + r * cs(w) * 330 / zz, my + r * sn(w) * 200 / zz, s * .115 / zz, ph, tp, ro, min(1, (1 - z) * 6) * ss(0, .05, z)))
-    for zz, i, x, y, s, ph, tp, ro, al in sorted(L, reverse=True): brocken(P, i, x, y, s, ph, tp * .8, ro, lerp(1., .42, cl(zz / 1.5)), al * a)
+    for zz, i, x, y, s, ph, tp, ro, al in sorted(L, reverse=True): brocken(P, i, x, y, s, ph, tp * .8, ro, hell * lerp(1., .42, cl(zz / 1.5)), al * a)
 _OR = np.random.default_rng(6)
 def _wolke(n=9000):
     v = _OR.normal(size=(n, 3)); v /= np.linalg.norm(v, axis=1)[:, None]; r = np.empty(n); k = n // 5; r[:k] = _OR.uniform(.06, .5, k); v[:k, 1] *= .30; r[k:] = _OR.uniform(.42 ** 2.4, 1, n - k) ** (1 / 2.4); return v * r[:, None], _OR.uniform(.25, 1, n), _OR.random(n) < .10
@@ -69,6 +69,13 @@ def lupe(P, x, y, R, k):
     """Lupe mit dem Sandkorn darin"""
     if k < .02: return
     X, Y, z = P.xy(x, y); cv2.circle(P.img, (int(X), int(Y)), int(R * k * z), (120, 70, 40), -1, cv2.LINE_AA); q = prop("sandkorn"); blit(P.img, q["spr"][int(P.t * 30) % q["n"]], X, Y, 1.5 * R * k * z / q["spr"][0].w, 0, 1.); sp = prop("lupe")["spr"][0]; blit(P.img, sp, X + R * .46 * k * z, Y + R * .43 * k * z, 3.0 * R * k * z / sp.w, 0, 1.)
+def kalt():
+    """Thermometer mit leerer Saeule und blauer Kugel (aus dem roten umgefaerbt)"""
+    if "thermometer_kalt" in S3._props: return
+    o = prop("thermometer"); L = []
+    for q in o["spr"]:
+        m = q.m[0].astype(np.float32).copy(); rot = np.clip((m[..., 2] - m[..., 1] * 1.25 - 14) / 40, 0, 1)[..., None]; breit = (rot[..., 0] > .5).sum(1); yk = int(np.nonzero(breit > .75 * breit.max())[0][0]) - 6; k = (np.arange(q.h) < yk)[:, None, None]; lum = m.max(2, keepdims=True); blau = m[..., [2, 1, 0, 3]].copy(); blau[..., 1] = np.minimum(255, blau[..., 1] + .45 * blau[..., 0]); leer = np.dstack([lum * .92, lum * .86, lum * .88, m[..., 3]]); m = m * (1 - rot) + np.where(k, leer, blau) * rot; L.append(Spr(np.clip(m, 0, 255).astype(np.uint8), True))
+    S3._props["thermometer_kalt"] = dict(meta=o["meta"], spr=L, n=len(L))
 def tausend(n): return f"{int(n):,}".replace(",", "'")
 def zahl(v, n=1): return f"{v:.{n}f}".replace(".", ",")
 
@@ -85,12 +92,12 @@ def direct(V):
     def wolke(P, t, oxi):
         if t < B1 + .3:      # ein Jahr = eine Runde der Erde um die Sonne
             k = ss(.10, jahr + .10, t); weg = 1 - ein((t - B1 + .28) / .3) if t > B1 - .28 else 1; w = -pi / 2 - .55 + 2 * pi * k; R = 660 * eout(t / .5) * (1 + .5 * (1 - weg)); r = np.random.default_rng(3)
-            P.bahn(540, 680, R, .40, (120, 150, 255), .6 * weg); ex, ey = 540 + R * cs(w), 680 + R * .40 * sn(w); er = 62 * (1 + .25 * sn(w)); erde = lambda: weg > .1 and P.planet("earth", ex, ey, er, lon=t * 300, lat=14, sun=(-60 if ex > 540 else 60, 10), glow=(100, 170, 255))
+            P.bahn(540, 510, R, .20, (120, 150, 255), .6 * weg); ex, ey = 540 + R * cs(w), 510 + R * .20 * sn(w); er = 62 * (1 + .25 * sn(w)); erde = lambda: weg > .1 and P.planet("earth", ex, ey, er, lon=t * 300, lat=14, sun=(-60 if ex > 540 else 60, 10), glow=(100, 170, 255))
             sn(w) < 0 and erde()
             for i in range(30):      # abgerissene Tage fliegen uns entgegen
                 a0 = .02 + i * .045; u = (t - a0) / .75; b = r.uniform(0, 6.28); q = r.uniform(.5, 1.)
-                if 0 < u < 1: P.p("kalenderblatt_leer", 540 + 1150 * q * u * u * cs(b), 680 + 720 * q * u * u * sn(b), .05 + .55 * u * u, None, rot=200 * u * (-1) ** i, a=1 - ss(.85, 1, u), phase=i * .3, sh=.2)
-            P.sonne(540, 680, 108 * back(t / .4) * weg) if weg > .05 else None; sn(w) >= 0 and erde()
+                if 0 < u < 1: P.p("kalenderblatt_leer", 540 + 1150 * q * u * u * cs(b), 480 + 720 * q * u * u * sn(b), .05 + .55 * u * u, None, rot=200 * u * (-1) ** i, a=1 - ss(.85, 1, u), phase=i * .3, sh=.2)
+            P.sonne(540, 475, 80 * back(t / .4) * weg) if weg > .05 else None; sn(w) >= 0 and erde()
             P.kapitel(jahr - .04, "1 JAHR", B1 - jahr - .32, None)
         Q = P.teil(B1, C1, "unten", "oben")
         if Q:      # 9,5 Billionen Kilometer = 1 Lichtjahr
@@ -123,38 +130,38 @@ def direct(V):
         voll = ss(E.a + 2, eisig + 1, t) * .5
         Q = P.teil(E.a, F1, None, "links")
         if Q:      # mitten durch die Eisbrocken
-            u = t - E.a; stern(Q, 640, 690, 13, (255, 230, 170)); Q.label("Sonne", 640, 752, 34, (255, 232, 190), E.a + .4, billi); brockenflug(Q, .115 * u + .62); Q.word("HUNDERTE MILLIARDEN", 680, 415, 140, hund - .1, vie - .1, "cream", .015, "pop", maxw=1360); Q.word("BILLIONEN?", 660, 420, 200, billi - .2, None, "gold", .03, "pop")
-            Q.tag("In Wirklichkeit weit verstreut: Millionen Kilometer Abstand", 700, 1030, 38, "dunkel", eisig, vie - .05)
+            u = t - E.a; stern(Q, 640, 690, 13, (255, 230, 170)); Q.label("Sonne", 640, 752, 34, (255, 232, 190), E.a + .4, billi); brockenflug(Q, .115 * u + .62, hell=1 - .35 * ss(hund - .2, hund + .2, t) * (1 - ss(F1 - .5, F1, t))); Q.word("HUNDERTE MILLIARDEN", 680, 415, 140, hund - .1, vie - .1, "cream", .015, "pop", maxw=1360); Q.word("BILLIONEN?", 660, 420, 200, billi - .2, None, "gold", .03, "pop")
+            Q.tag("In Wirklichkeit weit verstreut: Millionen Kilometer Abstand", 700, 1030, 38, "dunkel", vie, None)
         Q = P.teil(F1, G1, "rechts", "oben")
         if Q:      # ein Brocken faellt nach innen und wird zum Komet
             k = ss(F1 + .05, G1 + .35, t) ** 1.25; X0, Y0 = 330, 640; oort(Q, 1900, 640, 900, .8, 2.2 + .1 * t); w = lerp(-.42, 1.0, k); d = lerp(960, 250, k); x, y = X0 + d * cs(w * .55), Y0 + d * sn(w * .55) * .8; Q.sonne(X0, Y0, 105); pt = lambda q: (X0 + lerp(960, 250, q) * cs(lerp(-.42, 1., q) * .55), Y0 + lerp(960, 250, q) * sn(lerp(-.42, 1., q) * .55) * .8)
-            leuchten(Q, [[pt(j / 40 * k) for j in range(41)]], (110, 130, 210), 5, .7); wi = math.degrees(math.atan2(y - Y0, x - X0)); nah = cl(1.25 - d / 900); Q.komet(x, y, 56, wi, .25 + .75 * nah, True, None, 3 + 13 * nah); brocken(Q, 1, x, y, .30, .2, 1.6, 0, 1.); Q.tag("Heimat der Kometen", 1130, 400, 50, "blau", E("Kometen") - .1); Q.label("Der Schweif zeigt immer von der Sonne weg", 900, 1080, 34, (214, 226, 255), E("von"))
+            leuchten(Q, [[pt(j / 40 * k) for j in range(41)]], (110, 130, 210), 5, .7); wi = math.degrees(math.atan2(y - Y0, x - X0)); nah = cl(1.25 - d / 900); Q.komet(x, y, 56, wi, .25 + .75 * nah, True, None, 3 + 13 * nah); brocken(Q, 1, x, y, .30, .2, 1.6, 0, 1.); Q.tag("Reise ins innere Sonnensystem", 640, 1050, 44, "dunkel", E("Kometen") + .1); Q.tag("Heimat der Kometen", 1130, 400, 50, "blau", E("Kometen") - .1);
         Q = P.teil(G1, H1, "unten", "links")
         if Q:      # Blick ins Okular: nichts zu sehen
             Q.p("boden_wiese", 40, 1165, 1.0, None, sh=.3); Q.p("telescope", 215, 1115, .98, None, anchor="foot", sh=.3); Q.p("forscherin_think" if t < nie - .1 else "forscherin_shock" if t < brk else "forscherin_sad", -95, 1120, .92, None, anchor="foot", sh=.3)
             cx, cy, R = 765, 690, 318; leuchten(Q, [[(402, 676), (cx - R * .92, cy - 130)], [(402, 690), (cx - R * .92, cy + 130)]], (110, 180, 255), 6, .55); X, Y, z = Q.xy(cx, cy); Rz = int(R * z); cv2.circle(P.img, (int(X), int(Y) + 8), Rz + 34, (30, 18, 14), -1, cv2.LINE_AA); cv2.circle(P.img, (int(X), int(Y)), Rz + 30, (74, 54, 48), -1, cv2.LINE_AA); cv2.circle(P.img, (int(X), int(Y)), Rz + 30, (150, 130, 120), 4, cv2.LINE_AA); cv2.circle(P.img, (int(X), int(Y)), Rz, (30, 13, 9), -1, cv2.LINE_AA); r = np.random.default_rng(12)
             for i in range(46): b, q = r.uniform(0, 6.28), R * .93 * math.sqrt(r.uniform(0, 1)); Q.halo(cx + q * cs(b), cy + q * sn(b), r.uniform(5, 13), (220, 230, 255), .5 + .4 * sn(t * 3 + i))
-            s = float(track([(0, .0), (brk - .1, .62, .4, "back"), (klein - .05, .20, .4), (weit, .03, .7, "in")], t)); h = lerp(1., .20, ss(dunkel - .05, dunkel + .35, t)); s > .02 and brocken(Q, 0, cx + 8 * sn(t * 2), cy, s, .1, 1., 10, h, 1 - ss(weit + .45, weit + .7, t))
+            s = float(track([(0, .0), (brk - .1, .46, .4, "back"), (klein - .30, .10, .4), (weit, .03, .7, "in")], t)); h = lerp(1., .20, ss(dunkel - .05, dunkel + .35, t)); s > .02 and brocken(Q, 0, cx + 8 * sn(t * 2), cy, s, .1, 1., 10, h, 1 - ss(weit + .45, weit + .7, t))
             for d in ((1, 0), (0, 1)): leuchten(Q, [[(cx + q * d[0] * R * .97, cy + q * d[1] * R * .97), (cx + q * d[0] * R * .70, cy + q * d[1] * R * .70)] for q in (-1, 1)], (255, 120, 70), 4, .8)
             k = 1 if t < brk - .1 or t > weit + .6 else 0; t0 = nie - .1 if t < brk else weit + .62; Q.p("fragezeichen", cx, cy, .62, t0, brk - .3 if t < brk else None, rot=7 * sn(t * 3), sh=.3) if k else None
             for i, (tx, tw) in enumerate((("zu klein", klein), ("zu dunkel", dunkel), ("zu weit weg", weit))): Q.tag(tx, 1275, 430 + 105 * i, 46, ("orange", "lila", "blau")[i], tw - .06)
-            Q.tag("Noch nie gesehen!", cx, cy + R + 62, 50, "rot", nie - .05, brk - .1)
+            Q.tag("gezeichnet, nicht fotografiert", cx - 30, cy + R + 62, 32, "dunkel", brk, klein - .1); Q.tag("Noch nie gesehen!", cx, cy + R + 62, 50, "rot", nie - .05, brk - .1)
         Q = P.teil(H1, I1, "rechts", "links")
         if Q:      # Voyager: 300 Jahre hinein, 30'000 wieder hinaus
-            y = 670; k1 = ss(H1 + .2, jz, t); k2 = ss(viel - .1, wied, t); xv = lerp(-40, 330, k1) + 1010 * k2; Q.sonne(-300, y, 80); Q.halo(840, y, 560, (70, 130, 255), .28); r = np.random.default_rng(8)
-            for i in range(70):
-                bx, by, bs, ph = r.uniform(395, 1290), y + r.normal(0, 95), r.uniform(.045, .16), r.uniform(0, 1)
-                if abs(by - y) < 200: brocken(Q, i, bx + 9 * sn(t * .8 + i), by + 7 * cs(t * .7 + i), bs, ph, .5, i * 47, .55 + .4 * ph)
-            for xx in (360, 1325): leuchten(Q, [[(xx + 40 * cs(b), y + 235 * sn(b)) for b in [-1.2 + 2.4 * j / 20 for j in range(21)]]], (120, 200, 255), 7, .8)
-            leuchten(Q, [[(-200, y), (xv - 40, y)]], (120, 180, 255), 7, .8); Q.p("voyager", xv, y - 8 + 6 * sn(t * 2), lerp(.62, .42, k2), None, rot=3 * sn(t)); v = 300 * k1 if k2 <= 0 else 300 + 29700 * k2 ** 1.6; v = int(round(v / 10) * 10) if v < 1000 else int(round(v / 100) * 100); Q.count(tausend(v) + " JAHRE", 560, 415, 175, j300 - .45, None, "blau" if t < viel else "gold", maxw=1300); Q.label("Innenrand", 330, y + 262, 34, (190, 220, 255), H1 + .5); Q.label("Aussenrand", 1325, y + 262, 34, (190, 220, 255), H1 + .7)
-            if t > j30 - .1: Q.p("boden_schnee", 700, 1130, .62, j30 - .05, None, sh=.3); Q.p("urmensch_wave", 640, 1100, .62, j30 + .05, None, anchor="foot", inn="drop"); Q.p("feuer", 790, 1100, .32, j30 + .2, None, anchor="foot"); Q.tag("Vor 30'000 Jahren war Eiszeit", 1160, 1060, 40, "dunkel", j30 + .35)
+            y = 670; k1 = ss(H1 + .2, jz, t); k2 = ss(viel - .1, wied, t); xv = lerp(-190, 20, k1) + 1320 * k2; Q.sonne(-330, y - 30, 58); Q.halo(840, y, 560, (70, 130, 255), .28); r = np.random.default_rng(8)
+            for i in range(84):
+                bx, by, bs, ph = r.uniform(110, 1290), y + r.normal(0, 95), r.uniform(.045, .16), r.uniform(0, 1)
+                if abs(by - y) < 200: brocken(Q, i, bx + 9 * sn(t * .8 + i), by + 7 * cs(t * .7 + i), bs, ph, .5, i * 47, (.55 + .4 * ph) * (1 - .45 * ss(j30, j30 + .5, t)))
+            for xx in (60, 1325): leuchten(Q, [[(xx + 40 * cs(b), y + 235 * sn(b)) for b in [-1.2 + 2.4 * j / 20 for j in range(21)]]], (120, 200, 255), 7, .8)
+            leuchten(Q, [[(-262, y), (xv - 40, y)]], (120, 180, 255), 7, .8); Q.p("voyager", xv, y - 8 + 6 * sn(t * 2), lerp(.62, .42, k2), None, rot=3 * sn(t)); v = 300 * k1 if k2 <= 0 else 300 + 29700 * k2 ** 1.6; v = int(round(v / 10) * 10) if v < 1000 else int(round(v / 100) * 100); Q.count(tausend(v) + " JAHRE", 560, 415, 175, j300 - .45, None, "blau" if t < viel else "gold", maxw=1300); Q.tag("Nicht massstäblich", 780, y + 262, 34, "dunkel", H1 + .6, j30 - .1); Q.label("Innenrand", 90, y + 262, 34, (190, 220, 255), H1 + .5); Q.label("Aussenrand", 1325, y + 262, 34, (190, 220, 255), H1 + .7)
+            if t > j30 - .1: Q.p("boden_schnee", 520, 1130, .62, j30 - .05, None, sh=.3); Q.p("urmensch_wave", 460, 1100, .62, j30 + .05, None, anchor="foot", inn="drop"); Q.p("feuer", 610, 1100, .32, j30 + .2, None, anchor="foot"); Q.tag("Vor 30'000 Jahren war Eiszeit", 1000, 1055, 40, "dunkel", j30 + .35)
         Q = P.teil(I1, und2 + .05, "rechts", "zoom")
         if Q:      # hinaus: Ortsende
             u = t - I1; brockenflug(Q, .30 * u + .2 + .25 * ein(u / 3, 2), 1 - .8 * ss(anderth, durch, t), 760, 690); x = lerp(1900, 840, eout((t - anderth + .55) / .8)); Q.p("ortsschild_sonnensystem", x, 815 + 8 * sn(t * 1.7), .84, None, rot=1.5 * sn(t * 1.3)); Q.strike(x - 4, 672, 760, -14, durch - .08); Q.burst(x, 672, durch, 34, "ice", 560, 1.0, 4); Q.word("1,5 JAHRE", 700, 385, 140, anderth - .1, None, "gold", .02, "pop", maxw=900)
-        if t > und2 - .25: schleier(P, (1, 1, 6), .93 * ss(und2 - .25, und2 + 1.1, t) * (1 - .55 * ss(J1, J1 + .5, t)))      # das Nichts
+        if t > und2 - .25: schleier(P, (1, 1, 6), .93 * ss(und2 - .25, und2 + 1.1, t) * (1 - .12 * ss(J1, J1 + .5, t)))      # das Nichts
         if t > J1 - .1:      # Oxi friert ein
-            k = back((t - J1) / .5, 1.3); tf = E("tiefgefroren"); P.halo(1000, 720, 640, (90, 170, 255), .45 * cl(k)); sp = prop("eiszapfen_rand")["spr"][0]; X, Y, z = P.xy(540, 285); blit(P.img, sp, X, Y - 420 * (1 - eout((t - J1) / .5)) + 60, 2000 / sp.w * z, 0, 1.)
-            P.p("thermometer", 1270, 760 + 6 * sn(t * 40) * math.exp(-max(0, t - J1 - .3) * 1.2), 1.12, J1 + .15, None, rot=6 * sn(t * 1.5)); P.tag("unter –260 °C", 1210, 1095, 56, "blau", E("Hier", 2)); q = tf - .12
+            k = back((t - J1) / .5, 1.3); tf = E("tiefgefroren"); P.halo(1000, 720, 640, (60, 120, 230), .30 * cl(k)); sp = prop("eiszapfen_rand")["spr"][0]; X, Y, z = P.xy(540, 285); blit(P.img, sp, X, Y - 420 * (1 - eout((t - J1) / .5)) + 60, 2000 / sp.w * z, 0, 1.)
+            kalt(); P.p("thermometer_kalt", 1270, 760 + 6 * sn(t * 40) * math.exp(-max(0, t - J1 - .3) * 1.2), 1.12, J1 + .15, None, rot=6 * sn(t * 1.5)); P.tag("unter –260 °C", 1210, 1095, 56, "blau", E("Hier", 2)); q = tf - .12
             if t > q: P.p("badeente", 860, 800, .56, q + .02, None, inn="drop", frame=0, sh=0); P.p("eiswuerfel", 860, 800, 1.0, q, None, a=.55, inn="drop", frame=0); P.burst(860, 800, q + .32, 30, "ice", 520, 1.1, 6)
             else: P.p("schneeflocke", 860, 780, .8, E("Brrr") - .05, q - .05, rot=t * 40)
         reif(P, voll * (1 - ss(und2 - .2, und2 + .6, t)) if t < J1 else .35 + .65 * ss(J1, J1 + 1.2, t)); oxi(); haube(P, ss(eisig, eisig + 2.2, t))
@@ -188,14 +195,14 @@ def direct(V):
                 for i, (w0, tt, g) in enumerate(((-.6, vier - .3, 1.), (-2.4, prx, 1.), (.5, naech, .9), (-1.45, naech + 1.1, 1.1))):      # Ausbrueche am Rand
                     u = (t - tt) / 1.5
                     if 0 < u < 1: h_ = .34 * g * sn(pi * u) ** .7; [leuchten(Q, [[(x + R * cs(w0 + .17 * c * q_) * (1 + h_ * c2), y + R * sn(w0 + .17 * c * q_) * (1 + h_ * c2)) for c, c2 in [(-cs(pi * j / 16), sn(pi * j / 16)) for j in range(17)]]], c_, th, .9 * sn(pi * u)) for q_, c_, th in ((1., (255, 110, 50), 12), (.62, (255, 190, 110), 7))]
-                P.kapitel(vier - .06, "4 JAHRE", mon - vier + .2, "und knapp 3 Monate", "gold") if t < mon + .7 else None; Q.word("PROXIMA CENTAURI", 730, 400, 140, prx - .08, None, "rot", .018, "pop", maxw=1230); Q.tag("Der nächste Stern nach der Sonne", 640, 1105, 48, "dunkel", naech - .1)
-                a = ss(naech, naech + .5, t); stern(Q, 1165, 560, 15, (255, 240, 200), a); stern(Q, 1232, 592, 12, (255, 206, 150), a); Q.label("Alpha Centauri A und B:", 1200, 680, 34, (255, 226, 200), naech + .3); Q.label("ein bisschen weiter weg", 1200, 724, 34, (255, 226, 200), naech + .4)
+                P.kapitel(vier - .06, "4 JAHRE", mon - vier + .2, "und knapp 3 Monate", "gold") if t < mon + .7 else None; Q.word("PROXIMA CENTAURI", 730, 400, 140, prx - .08, None, "rot", .018, "pop", maxw=1230); Q.tag("4,24 Lichtjahre entfernt", 640, 1105, 48, "dunkel", naech - .1)
+                a = ss(naech, naech + .5, t); stern(Q, 1165, 560, 15, (255, 240, 200), a); stern(Q, 1232, 592, 12, (255, 206, 150), a); Q.label("Alpha Centauri A und B:", 1180, 690, 40, (255, 226, 200), naech + .3); Q.label("ein bisschen weiter weg", 1180, 742, 40, (255, 226, 200), naech + .4)
         Q = P.teil(N1_, O1, "rechts", "oben")
         if Q:      # echter Groessenvergleich: 0,154 Sonnenradien
             R = 620; r = R * .1542; xz, y = 330, 700; Q.sonne(1500, 760, R); Q.sonne(xz, y, r * back((t - N1_) / .5), "stern_rot"); Q.eyes(xz, y, r * 1.15, "happy" if t < schw else "sad", t); Q.tag("Proxima", xz, y - 170, 46, "rot", kl - .1); Q.tag("Sonne", 1210, 470, 54, "gold", N1_ + .3); Q.tag("Durchmesser: nur rund 1/7", xz + 60, y + 165, 44, "dunkel", zw - .15); Q.tag("2'700 °C", xz + 265, y - 10, 50, "rot", kue - .08); Q.tag("5'500 °C", 1180, 700, 58, "orange", kue + .1); Q.tag("leuchtet rund 600-mal schwächer", xz + 60, y + 262, 44, "dunkel", schw - .05)
         Q = P.teil(O1, T - .75, "unten", "rechts")
         if Q:      # Voyager kommt 75'000 Jahre spaeter
-            k = ss(voy, j75 + 1.05, t); y = 610; x = lerp(1560, 470, k); Q.sonne(215, y, 98, "stern_rot"); leuchten(Q, [[(330, y + 88), (1500, y + 88)]], (120, 90, 140), 5, .8); leuchten(Q, [[(x, y + 88), (1500, y + 88)]], (120, 180, 255), 9, .9); Q.p("voyager", x, y - 5 + 6 * sn(t * 2), .60, None, flip=True, rot=-3 * sn(t)); v = 75000 * k; Q.count(tausend(round(v / 100) * 100) + " JAHRE", 780, 865, 180, voy + .05, None, "blau", maxw=1050);
+            k = ss(voy - .35, j75 + .10, t); y = 610; x = lerp(1560, 470, k); Q.sonne(215, y, 98, "stern_rot"); leuchten(Q, [[(330, y + 88), (1500, y + 88)]], (120, 90, 140), 5, .8); leuchten(Q, [[(x, y + 88), (1500, y + 88)]], (120, 180, 255), 9, .9); Q.p("voyager", x, y - 5 + 6 * sn(t * 2), .60, None, flip=True, rot=-3 * sn(t)); v = 75000 * k; Q.count(tausend(round(v / 100) * 100) + " JAHRE", 780, 865, 180, voy - .3, None, "blau", maxw=1050); Q.burst(430, y, j75 + .1, 30, "spark", 420, .9, 6);
             Q.p("sanduhr", 1385, 890, .50, voy + .1, None, rot=360 * ss(0, 1, ((t - voy) * .9) % 1) if k < 1 else 0, sh=.3); Q.tag("Voyager", 520, 1025, 46, "blau", voy); Q.tag("Du: 4,24 Jahre", 930, 1025, 54, "gold", du_ - .1)
         oxi(); haube(P, 1 - ss(vier + .2, mon + 1.2, t), ss(vier, mon + 1.2, t))
     # ================================================= Oxi
