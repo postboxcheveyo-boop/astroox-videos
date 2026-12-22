@@ -18,6 +18,9 @@ def foto(modus, rand=True):
         _f[k] = Spr(np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]))
     return _f[k]
 def direct(V):
+    if not prop("herd").get("weich"):     # Dampf oben weich auslaufen lassen
+        for q in prop("herd")["spr"]: m = q.m[0]; m[:70] = (m[:70] * np.linspace(0, 1, 70)[:, None, None] ** 1.3).astype(np.uint8); q.m = [m]
+        prop("herd")["weich"] = True
     w = V.wt; s0 = {c["key"]: c["start"] for c in V.scenes}; s1 = {c["key"]: c["end"] for c in V.scenes}; T = V.dur; J = lambda **k: k; CX = 1112
     # Wortzeiten
     ging, welt, und, fast, verp = w("hook", 0, "ging"), w("hook", 0, "Welt"), w("hook", 1, "Und"), w("hook", 1, "fast"), w("hook", 1, "verpasst")
@@ -169,8 +172,8 @@ def direct(V):
                 v = R.uniform(.28, .5) * (1 if i % 2 else -1); u = ((t - s) * abs(v) + i * .37) % 1.0; x = lerp(-180, 1260, u if v > 0 else 1 - u); y = 420 + (i * 173) % 640 + 70 * sn(t * 1.6 + i * 2); P.p(nm, x, y + (1000 if i % 2 else -1300) * fort, sc, None, rot=(t * 110 * (1 if i % 2 else -1) + i * 50), sh=.3)
             a = ein(ruhig, 2) * 900; P.p("frank_float", 215 + 45 * sn(t * 2.9), 850 + 50 * sn(t * 4.1) + a, .84, None, rot=26 * sn(t * 2.3), fps=48, sh=.35); P.p("bill_shock", 500 + 40 * sn(t * 3.4 + 2), 1150 + 20 * sn(t * 5) + a, .84, None, anchor="foot", fps=40, rot=9 * sn(t * 4), sh=.35)
             if t < farb: P.p("jim_float", 790 + 60 * sn(t * 2.5 + 3), 720 + 60 * sn(t * 3.7) + a, .84, None, rot=-30 * sn(t * 2.1), fps=48, sh=.35)
-            P.p("stoppuhr", 175, 290, .40, halb - .1, zus - .15, rot=8 * sn(t * 30) * .5, fps=60); n = int(27 * cl((t - halb) / (farb - halb))); P.count(f"{n} s", 590, 285, 210, halb, zus - .15, "cream")
-            if t >= farb - .05: P.halo(600, 560, 330, (255, 200, 90), .3 * (1 - ruhig)); P.p("jim_float", 780, 850 + a, .95, None, fps=30, sh=.35); P.p("film_farbe", 600, 560 + a, .66, farb - .05, None, rot=10 * sn(t * 4)); P.burst(600, 560, farb, 40, "confetti", 520, 1.2, 8); P.burst(600, 560, farb, 16, "star", 460, .9, 9)
+            n = int(27 * cl((t - halb) / (farb - halb))); P.p("stoppuhr", 175, 290, .40, halb - .1, zus - .15, rot=4 * sn(t * 30) * (n < 27), frame=n); P.count(f"{n} s", 590, 285, 210, halb, zus - .15, "cream")
+            if t >= farb - .05: P.halo(600, 560, 330, (255, 200, 90), .3 * (1 - ruhig)); P.p("jim_float", 780, 850 + a, .95, None, fps=30, sh=.35); P.p("film_farbe", 600, 560 + a, .66, farb - .05, None, rot=10 * sn(t * 4)); P.burst(600, 560, farb, 40, "confetti", 520, 1.2, 8); P.burst(600, 560, farb, 7, "star", 300, .7, 9, size=.7)
         if t > zus - .2: P.word("ZU SPÄT!", 540, 246, 196, zus - .10, s1["suche"] - .40, "rot", .025, "pop"); P.p("bill_sad", 800, 1155, .92, zus + .15, s1["suche"] - .32, anchor="foot", inn="drop"); P.word("?", 540, cy - 40, 170, weg - .05, s1["suche"] - .40, "cream", 0, "pop", wave=10)
         oxi()
 
