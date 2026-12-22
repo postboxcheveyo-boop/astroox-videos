@@ -84,8 +84,8 @@ def direct(V):
                 z = (i * 1.1 - e * (3 + 3.5 * e)) % 28.6 + .5; m = np.array([Q.xy(*pr(x, zz))[:2] for x, zz in ((-.07, z), (-.07, z + .5), (.07, z + .5), (.07, z))]); a = ss(28, 12, z) if z > 12 else 1; cv2.fillPoly(P.img, [np.int32(m * 16)], tuple(int(v * a + w * (1 - a)) for v, w in zip((225, 235, 250), (92, 40, 62))), cv2.LINE_AA, 4)
             for i in range(6):       # Galaxien am Strassenrand
                 z = (i * 1.7 - e * (1.0 + 1.1 * e)) % 10.2 + .8; s = (-1) ** i; x, y = pr(s * (2.0 + .5 * (i % 3)), z); gala(Q, i * 5 + 1, x, y - 330 / z, 250 / z, ss(10.6, 8, z) * ss(.8, 1.1, z), False, t * 10)
-            Q.halo(vx, vy, 300, (255, 220, 160), .8); Q.p("weltraumtor", vx, vy - 6, .085, None, sh=.2, frame=0)
-            Q.word("NEIN!", 700, 690, 430, nein - .06, F("liegt") + .20, "rot", .03, "pop", maxw=1150); Q.burst(700, 690, nein + .02, 60, "spark", 1000, .9, 3); Q.word("46 MILLIARDEN LICHTJAHRE", 790, 400, 130, weg_ - .15, None, "gold", .012, "pop", maxw=1080); Q.tag("so weit sehen wir heute", 790, 500, 42, "dunkel", lang - .1)
+            Q.halo(vx, vy, 420, (255, 200, 130), .9); Q.halo(vx, vy, 160, (255, 250, 230), .9); Q.nebel("nebel_rosa", vx, vy - 20, 170, .5)
+            Q.word("NEIN!", 700, 690, 430, nein - .06, F("liegt") + .20, "rot", .03, "pop", maxw=1150); Q.burst(700, 690, nein + .02, 60, "spark", 1000, .9, 3); Q.word("SO WEIT SEHEN WIR HEUTE", 790, 400, 130, weg_ - .15, None, "gold", .012, "pop", maxw=1080); Q.tag("rund 46 Milliarden Lichtjahre", 790, 505, 50, "gold", lang - .1)
         Q = P.teil(F2, F3, "unten", "links")
         if Q:      # der Raum als Gummituch: Galaxien bleiben gleich gross, die Abstaende wachsen
             u = max(0, t - gr + .35); a = math.exp(.030 * u ** 2 + .035 * u); f = 520; hy = 330; ux, uz = -1.05, 2.05
@@ -95,10 +95,10 @@ def direct(V):
                 o = []
                 for k in range(m + 1):
                     x, z = lerp(p[0], q[0], k / m), lerp(p[1], q[1], k / m)
-                    if z < .62: continue
+                    if z < .45: continue
                     gi, gj = round((x - ux) / a / .86), round((z - uz) / a / .80); wx, wz = we(gi, gj); d2 = (x - wx) ** 2 + (z - wz) ** 2; X, Y = pj(x, z); o.append((X, Y + 62 / z * math.exp(-d2 / .045)))
                 return o
-            L1 = [lin(we(i, -3), we(i, 9), 60) for i in range(-10, 11)] + [lin(we(-10, j), we(10, j), 150) for j in range(-3, 9)]; leuchten(Q, [l for l in L1 if len(l) > 1], (176, 100, 255), 5, .46)
+            L1 = [lin(we(i, -3), we(i, 9), 260) for i in range(-10, 11)] + [lin(we(-10, j), we(10, j), 340) for j in range(-3, 9)]; leuchten(Q, [l for l in L1 if len(l) > 1], (176, 100, 255), 5, .46)
             for n_, (i, j) in enumerate(GG):
                 x, z = we(i, j)
                 if .75 < z < 14: X, Y = pj(x, z); r = 215 / z; Q.halo(X, Y - r * .1, r * .9, (150, 170, 255), .45 * ss(12, 5, z)); (-560 < X < 1650) and gala(Q, i * 7 + j * 3 + 40, X, Y - r * .10, r, ss(.75, 1.0, z) * ss(14, 9, z), False, t * 14 * (-1) ** i)
@@ -134,15 +134,19 @@ def direct(V):
                 if e > 0 and a > .02:
                     s = Rr * (1 - math.exp(-e * 2.2)) * .985; gx = Rr * 1.13 + 95 * e ** 1.25; Q.lichtspur([(x + s * (.55 + .45 * i / 9) * cs(b), y + s * (.55 + .45 * i / 9) * sn(b)) for i in range(10)], (255, 220, 130), 18, a); photon(Q, x + s * cs(b), y + s * sn(b), 26, "wow" if e > .8 else "happy", a); gala(Q, g, x + gx * cs(b), y + gx * sn(b), 74, a * eout(e / .3), False, t * 12)
             Q.stempel("NIE!", 1180, 930, nie, R[1] - .35, "rot", 130, -9)
-            if zo > .4: v = int(round(94 * ss(R[1] + .15, z94 + .35, t))); Q.count(f"{v} %", 1090, 560, 330, R[1] + .2, None, "eis", maxw=660); Q.tag("für immer unerreichbar", 1090, 760, 54, "lila", R("Prozent") + .1); Q.tag("6 % erreichbar", x, y + Rr + 52, 42, "gold", R("aller")); Q.tag("alle Galaxien, die wir heute sehen können", 1040, 1010, 40, "dunkel", seh)
+            if zo > .4: v = int(round(94 * ss(R[1] - .1, z94 + .08, t))); Q.count(f"{v} %", 1090, 560, 330, R[1] - .05, None, "eis", maxw=660); Q.tag("für immer unerreichbar", 1090, 760, 54, "lila", R("Prozent") + .1); Q.tag("6 % erreichbar", x, y + Rr + 52, 42, "gold", R("aller")); leuchten(Q, [[(690, 955), (860, 985)]], (170, 150, 255), 6, .9 * ss(seh, seh + .3, t)); Q.tag("alle Galaxien,\ndie wir heute sehen können", 1120, 985, 38, "dunkel", seh)
         Q = P.teil(R2, RM, "zoom", "links")
         if Q:      # Tor im Tor im Tor
             c = 1.25 * ein((t - gar + .55) / (RM + .2 - gar + .55), 1.5) * 2.1 if t > gar - .55 else 0; q0 = 4.; feld(Q, 26, 14, 1.); u = 1000 / 5.3
+            offen = 0.
             for k in range(5):
                 s = .86 * q0 ** (c - k)
-                if s > 6 or s < .004: continue
+                if s > 6: offen = 1.; continue
+                if s < .004: continue
                 gx, gy = 540, 735; m = 742 - 735; au = ss(gibt - .05, gibt + .55, t) if k == 0 else ss(.10, .32, s); vis = 1 - ss(2.6, 4.6, s)
-                if vis < .02: continue
+                if vis < .02: offen = 1.; continue
+                if k and ss(.35, .7, offen) < .05: break
+                vis *= ss(.35, .7, offen) if k else 1; offen = au
                 Q.halo(gx, gy, 620 * s, (200, 150, 255), .5 * vis); Q.p("weltraumtor", gx, gy + 7 * s, s, None, sh=.35, frame=int(39 * au), a=vis)
                 if au > .35:
                     b = 1.02 * ss(.35, 1, au); po = [(-b, -1.72), (b, -1.72)] + [(b * cs(pi * i / 20), .50 + 1.18 * sn(pi * i / 20)) for i in range(21)]; X = np.array([Q.xy(gx + px * u * s, gy + 7 * s - (pz - .17) * u * s)[:2] for px, pz in po]); ov = P.img.copy(); cv2.fillPoly(ov, [np.int32(X * 16)], (38, 14, 18), cv2.LINE_AA, 4); al = ss(.35, .7, au) * vis; cv2.addWeighted(ov, al, P.img, 1 - al, 0, P.img); r = np.random.default_rng(k + 5)
@@ -159,7 +163,7 @@ def direct(V):
                     d = math.hypot(x - 700, y - 800); wa = 7 * math.exp(-d / 260) * sum(math.exp(-(t - k0) * 14) * sn((t - k0) * 60) for k0 in (klopf - .02, klopf + .20) if t > k0); u = max(0, e - d / 3000)
                     if u > 1.3: continue
                     P_ = 1 - ss(.75, 1.25, u); nx, ny = (x - 640) / max(60, d), (y - 800) / max(60, d); Q.p("mauerstein" if (r * 3 + s) % 4 else "mauerstein_b", x + wa + (900 * nx + 260 * w1) * u * w3, y + (760 * ny + 200 * w2) * u * w3, .8 * (1 + .5 * u * w3), None, rot=300 * w1 * u, a=P_, sh=.35)
-            if t < kann + .3: Q.tag("ENDE DES UNIVERSUMS", 1090, 560, 62, "rot", kante - .2, kann - .02, -3)
+            if t < kann + .3: Q.tag("ENDE DES UNIVERSUMS?", 1085, 560, 58, "rot", kante - .2, kann - .02, -3)
             [Q.tag("klopf!", 560 + 60 * i, 500 - 85 * i, 54, "weiss", klopf - .04 + .22 * i, kann + .25, -8 + 14 * i) for i in range(2)]; Q.burst(700, 800, kann, 60, "star", 900, 1.1, 5, g=40)
         Q = P.teil(R3, R4, "unten", "links")
         if Q:      # zwei Uhren, echte Zeitdehnung
@@ -167,20 +171,20 @@ def direct(V):
             Q.tag("Deine Uhr", Xk, 955, 50, "blau", R3 + .25); Q.tag("Uhr auf der Erde", Xe, 955, 50, "gruen", R3 + .4)
             if t > R("näher") - .3:      # Tempo-Balken
                 x0, x1, yb = 130, 1180, 1066; k = eout((t - R("näher") + .3) / .4); leuchten(Q, [[(x0, yb), (lerp(x0, x1, k), yb)]], (110, 100, 180), 14, .9); xx = lerp(x0, x1, v ** 3 if v < 1 else 1); xx > x0 + 4 and leuchten(Q, [[(x0, yb), (xx, yb)]], (255, 190, 80), 18, 1.); photon(Q, xx, yb, 34, "happy" if v < .99 else "wow"); tx = "100" if v >= .99995 else f"{v * 100:.1f}".replace(".", ",") if v > .99 else f"{v * 100:.0f}"; Q.count(tx + " %", 655, 430, 150, R("näher") - .2, None, "gold", maxw=430); Q.label("der Lichtgeschwindigkeit", 655, 520, 36, (255, 240, 220), R("näher"))
-                if v > .3: Q.tag("tickt langsamer", Xk + 300, 835, 40, "blau", R("langsamer"), R("genau"), 3)
-            if t > steht - .1: Q.stempel("STEHT STILL", Xk + 235, 835, steht - .02, None, "rot", 62, -5); Q.burst(Xk, y, steht, 46, "ice", 620, 1.2, 4)
+                if v > .3: Q.tag("tickt langsamer\n(von der Erde aus gesehen)", Xk + 455, 800, 34, "blau", R("langsamer"), R("genau"), 3)
+            if t > steht - .1: Q.stempel("STEHT STILL", Xk + 330, 790, steht - .02, None, "rot", 62, -5); Q.burst(Xk, y, steht, 46, "ice", 620, 1.2, 4)
             t > R("sogar") and Q.tag("schafft nur das Licht selbst", 655, 600, 34, "dunkel", R("sogar"))
         Q = P.teil(R4, R5, "rechts", "oben")
         if Q:      # in einem Menschenleben bis Andromeda
-            Q.galaxie("galaxie_andromeda", 1215, 560, 330, 64, 22, 7, 1.); Q.halo(1215, 560, 420, (190, 180, 255), .8); Q.halo(1215, 560, 120, (255, 240, 210), .8); Q.planet("earth", -330, 600, 86, lon=t * 20, lat=18, sun=(-40, 22), glow=(90, 160, 255)); x = OXF(t); Q.lichtspur([(lerp(-250, x - 60, i / 9), 612 - 0 * i) for i in range(10)], (255, 214, 120), 26, ss(-180, 0, x))
-            for i, (nm, xx, tx) in enumerate((("junge_wave", 60, "10 Jahre alt"), ("jungemitte_cheer", 500, "45 Jahre alt"), ("jungealt_cheer", 940, "80 Jahre alt"))): t0 = (R4 + .25, R("in") - .1, R("Lebe") if False else leb + .15)[i]; Q.p("platform", xx, 1005, .30, R4 - .1, None, sh=.3); Q.figur(nm, xx, 1000, .62, t0); Q.tag(tx, xx, 1062, 40, ("blau", "lila", "orange")[i], t0 + .15)
-            Q.word("EIN MENSCHENLEBEN", 440, 410, 135, leb - .15, None, "gold", .012, "pop", maxw=1000); Q.tag("Andromeda", 1240, 850, 46, "dunkel", andr - .1) if False else Q.tag("Andromeda", 1260, 370, 46, "dunkel", andr - .1)
+            Q.galaxie("galaxie_andromeda", 1215, 560, 330, 64, 22, 7, 1.); Q.halo(1215, 560, 420, (190, 180, 255), .8); Q.halo(1215, 560, 120, (255, 240, 210), .8); Q.planet("earth", -330, 560, 86, lon=t * 20, lat=18, sun=(-40, 22), glow=(90, 160, 255)); x = OXF(t); Q.lichtspur([(lerp(-250, x - 60, i / 9), 567) for i in range(10)], (255, 214, 120), 26, ss(-180, 0, x))
+            for i, (nm, xx, tx) in enumerate((("junge_wave", 60, "10 Jahre alt"), ("jungemitte_cheer", 500, "45 Jahre alt"), ("jungealt_cheer", 940, "80 Jahre alt"))): t0 = (R4 + .25, andr + .1, leb - .30)[i]; Q.p("platform", xx, 1005, .30, R4 - .1, None, sh=.3); Q.p(nm, xx, 1000, .56, t0, None, anchor="foot", sh=.35); Q.tag(tx, xx, 1062, 40, ("blau", "lila", "orange")[i], t0 + .15)
+            Q.word("AN BORD: EIN MENSCHENLEBEN", 380, 395, 120, R("in") - .1, None, "gold", .010, "pop", maxw=1180); Q.tag("Andromeda", 1240, 850, 46, "dunkel", andr - .1) if False else Q.tag("Andromeda", 1260, 370, 46, "dunkel", andr - .1)
         Q = P.teil(R5, R6, "unten", "links")
         if Q:      # 2,5 Millionen Jahre im Zeitraffer: Dorf, Eiszeit, Wald
             e = t - R5; k = ss(R("Erde", 2) - .1 if False else R("wären") - .3, mio + .35, t); j = 2.5e6 * k ** 1.5; ph = e * 5.5; hell = .5 + .5 * sn(ph * 2); schleier(P, (70, 120, 200), (.20 + .45 * hell) * ss(R5 + .02, R5 + .45, t))
             for b, nm in ((0, "sun"), (pi, "moon")):
-                x, y = 540 - 900 * cs(ph + b), 1000 - 640 * sn(ph + b)
-                if y < 1050: Q.lichtspur([(540 - 900 * cs(ph + b - .05 * i), 1000 - 640 * sn(ph + b - .05 * i)) for i in range(9, -1, -1)], (255, 200, 110) if nm == "sun" else (170, 190, 255), 46, .5); Q.planet(nm, x, y, 66, lon=0) if nm == "moon" else Q.sonne(x, y, 66)
+                x, y = 540 - 900 * cs(ph + b), 1000 - 300 * sn(ph + b)
+                if y < 1200: Q.lichtspur([(540 - 900 * cs(ph + b - .05 * i), 1000 - 300 * sn(ph + b - .05 * i)) for i in range(9, -1, -1)], (255, 200, 110) if nm == "sun" else (170, 190, 255), 46, .5); Q.planet(nm, x, y, 66, lon=0) if nm == "moon" else Q.sonne(x, y, 66)
             t1, t2, t3 = R("wären"), R("2,5") + .05, mio + .1; w1, w2 = ss(t1 - .1, t2, t), ss(t2 + .25, t3 + .35, t)
             if w1 < 1: dorf(Q, 0, .86, .78 + .35 * hell)
             else:
@@ -189,12 +193,13 @@ def direct(V):
             if 0 < w1 and w2 < 1:      # Gletscher schiebt sich herein und schmilzt wieder
                 for s in (1, 0): Q.p("eiswand", 0 + 1080 * s + 2150 * (1 - w1), 960 + 900 * ein(w2, 2), 1.02, None, sh=.3, flip=s == 0)
                 AB_k = w1 * (1 - w2); r = np.random.default_rng(2); [cv2.circle(P.img, (int((r.uniform(0, 1920) - t * 500 * q) % 1920), int((r.uniform(0, 1080) + t * 260 * q) % 1080)), int(3 + 4 * q), (255, 250, 244), -1, cv2.LINE_AA) for q in r.uniform(.5, 1.4, int(120 * AB_k))]
+            Q.halo(-262, 603, 210, (150, 140, 255), .6); a = Q.xy(-262, 603); cv2.circle(P.img, (int(a[0]), int(a[1])), int(136 * a[2]), (214, 236, 255), -1, cv2.LINE_AA); cv2.circle(P.img, (int(a[0]), int(a[1])), int(127 * a[2]), (60, 22, 26), -1, cv2.LINE_AA); gala(Q, 1, -225, 560, 74, 1., False, t * 8); Q.tag("Oxi bei Andromeda", -240, 775, 34, "dunkel", R5 + .15)
             s = f"{int(j):,}".replace(",", "'"); Q.count(s, 540, 440, 230, R("Erde", 1) - .1, None, "gold", maxw=1200); Q.tag("Jahre sind auf der Erde vergangen", 540, 590, 48, "dunkel", R("Erde", 1) + .1)
         Q = P.teil(R6, None, "unten", None)
         if Q:      # der Znacht ist kalt
             Q.halo(960, 720, 700, (255, 170, 90), .45); Q.strahlen(960, 700, 640, (255, 200, 140), 14, .30, 6); w = 1 + .02 * math.exp(-max(0, t - R("Znacht")) * 6) * sn(t * 50); Q.p("znacht_alt", 960, 790, .84 * w, None, sh=.4); r = np.random.default_rng(7)
             for i in range(34): q = r.uniform(.4, 1); Q.halo(430 + r.uniform(0, 1050), (r.uniform(300, 1100) + 26 * t * q) % 850 + 290, 9 * q + 4, (255, 235, 210), .5 * q)      # Staub
-            Q.tag("kalt seit 2,5 Millionen Jahren", 960, 400, 54, "blau", R("viel") - .1, None, -3); Q.stempel("ZU SPÄT!", 1240, 950, R("spät"), None, "rot", 80, -10)
+            Q.tag("kalt seit Millionen Jahren", 960, 400, 54, "blau", R("viel") - .1, None, -3); Q.stempel("ZU SPÄT!", 1240, 950, R("spät"), None, "rot", 80, -10)
         oxi()
 
     def OXF(t): return lerp(-170, 1130, ss(R("könntest") - .3, R("erreichen") + .25, t))
@@ -230,15 +235,15 @@ def direct(V):
     plan += [(F.z - .42, (-700, 1200, .33), None, None), (R.a + .25, (-215, 1130, .32), "point", "happy", dict(zu=(540, 700))), (err, None, "think", "think", dict(zu=(700, 800))), (nie + .1, None, "shock", "sad", dict(zu=(1000, 800))), (z94, (-250, 1130, .30), "shock", "wow", dict(zu=(900, 560))), (seh, None, "sideL", "sad", dict(zu=(900, 700))),
              (R2 + .1, (-130, 1120, .42), "think", "think", dict(zu=(540, 700))), (gibt, None, "shock", "wow", dict(zu=(540, 700))), (gar + .5, None, "fly", "joy", dict(zu=(540, 700))), (RM + .15, (330, 1130, .56), "side", "happy", dict(zu=(900, 760))), (klopf - .16, None, "point", "think", dict(zu=(900, 760))), (kann + .05, None, "shock", "wow", dict(zu=(1050, 700))),
              (R3 + .1, (-255, 1130, .33), "side", "happy", dict(zu=(230, 700))), (R("langsamer"), None, "think", "think", dict(zu=(230, 700))), (R("sie", 1), None, "shock", "wow", dict(zu=(230, 700)))]
-    f0, f1 = R("könntest") - .3, R("erreichen") + .25; plan += [(R4 + .05, (-170, 735, .24), "fly", "joy", dict(zu=(1200, 600), legs="fly"))]
-    plan += [(R5 + .05, (-265, 1130, .31), "shock", "wow", dict(zu=(540, 640))), (R("vergangen"), None, "sad", "sad", dict(zu=(540, 700))), (R[5] - .28, (40, 1165, .70), "talk", "sad", dict(huepf=True, zu=(960, 760))), (R("spät") - .1, None, "shock", "wow", dict(zu=(960, 760))),
+    f0, f1 = R("könntest") - .3, R("erreichen") + .25; plan += [(R4 + .05, (-170, 690, .24), "fly", "joy", dict(zu=(1200, 600), legs="fly"))]
+    plan += [(R5 + .05, (-262, 695, .16), "shock", "wow", dict(zu=(540, 640))), (R("vergangen"), None, "sad", "sad", dict(zu=(540, 700))), (R[5] - .28, (40, 1165, .70), "talk", "sad", dict(huepf=True, zu=(960, 760))), (R("spät") - .1, None, "shock", "wow", dict(zu=(960, 760))),
              (N.a - .02, (-280, 900, .34), "point", "wow", dict(zu=(700, 640))), (E2, (540, 1175, .37), "side", "happy", dict(zu=(-75, 660))), (abo - .1, None, "up", "joy", dict(zu=(540, 600))), (abo + 1.6, None, "wave", "joy", dict(zu=(540, 760)))]
     for i, a in enumerate((74.6, 78.4, 82.2, 85.4)): plan.append((a, None, ("pointL", "wave", "side", "wave")[i], ("happy", "joy", "happy", "joy")[i], dict(zu=((-75, 660), (540, 760), (1155, 660), (540, 760))[i], huepf=i % 2 == 1)))
     O = oxi_plan(V, plan, start="da", hops=[a - .05 for a, _ in st], spins=[(mehr + .55, .7)]); pos = []
     for p in O["pos"]:      # Flug nach Andromeda genau an der Lichtspur; Huepfer auf der Treppe kurz
         if any(abs(p[0] - a) < .03 for a, _ in st[1:]): p = (p[0], p[1], .28, "out")
         pos.append(p)
-        if abs(p[0] - R4 - .05) < .03: pos += [(f0 + (f1 - f0) * i / 12, (OXF(f0 + (f1 - f0) * (i + 1) / 12), 735, .24), (f1 - f0) / 12 + .02) for i in range(12)]
+        if abs(p[0] - R4 - .05) < .03: pos += [(f0 + (f1 - f0) * i / 12, (OXF(f0 + (f1 - f0) * (i + 1) / 12), 690, .24), (f1 - f0) / 12 + .02) for i in range(12)]
     O["pos"] = sorted(pos, key=lambda p: p[0])
     def uhr(t):
         if t > F3 - .1: return None
