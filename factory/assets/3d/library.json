@@ -1,0 +1,438 @@
+{
+ "stand": "2026-12-22",
+ "fps": 24,
+ "hinweis": "Oxi ohne Gesicht gerendert; Gesicht/Mund zeichnet series3d/face.py anhand von <clip>.json (Visier-Gitter 7x9 pro Bild, foot = Fusspunkt).",
+ "bausteine": [
+  {
+   "id": "oxi_idle",
+   "typ": "oxi",
+   "datei": "oxi/idle.webm",
+   "daten": "oxi/idle.json",
+   "dauer_s": 3.0,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "happy",
+   "beschreibung": "schwebt ruhig, Arme unten",
+   "passt_zu": "neutral, zuhoeren, Erklaerung"
+  },
+  {
+   "id": "oxi_talk",
+   "typ": "oxi",
+   "datei": "oxi/talk.webm",
+   "daten": "oxi/talk.json",
+   "dauer_s": 3.0,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "talk",
+   "beschreibung": "erzaehlt mit beiden Haenden",
+   "passt_zu": "Oxi spricht, erklaert, fragt"
+  },
+  {
+   "id": "oxi_wave",
+   "typ": "oxi",
+   "datei": "oxi/wave.webm",
+   "daten": "oxi/wave.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "happy",
+   "beschreibung": "winkt mit rechts",
+   "passt_zu": "Hallo, Tschuess, Schluss, Abonnieren"
+  },
+  {
+   "id": "oxi_point_r",
+   "typ": "oxi",
+   "datei": "oxi/point_r.webm",
+   "daten": "oxi/point_r.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "happy",
+   "beschreibung": "zeigt nach rechts oben",
+   "passt_zu": "schau mal, Objekt rechts"
+  },
+  {
+   "id": "oxi_point_l",
+   "typ": "oxi",
+   "datei": "oxi/point_l.webm",
+   "daten": "oxi/point_l.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "happy",
+   "beschreibung": "zeigt nach links oben",
+   "passt_zu": "schau mal, Objekt links"
+  },
+  {
+   "id": "oxi_shock",
+   "typ": "oxi",
+   "datei": "oxi/shock.webm",
+   "daten": "oxi/shock.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "wow",
+   "beschreibung": "erschrickt, Haende hoch, zuckt zurueck",
+   "passt_zu": "Hook, Ueberraschung, Was?!"
+  },
+  {
+   "id": "oxi_cheer",
+   "typ": "oxi",
+   "datei": "oxi/cheer.webm",
+   "daten": "oxi/cheer.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "joy",
+   "beschreibung": "jubelt mit beiden Armen, huepft",
+   "passt_zu": "super, Rekord, Freude"
+  },
+  {
+   "id": "oxi_think",
+   "typ": "oxi",
+   "datei": "oxi/think.webm",
+   "daten": "oxi/think.json",
+   "dauer_s": 3.0,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "think",
+   "beschreibung": "Hand am Kinn, nachdenklich",
+   "passt_zu": "Frage, Raetsel, hmm"
+  },
+  {
+   "id": "oxi_sad",
+   "typ": "oxi",
+   "datei": "oxi/sad.webm",
+   "daten": "oxi/sad.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "sad",
+   "beschreibung": "laesst Kopf und Arme haengen",
+   "passt_zu": "schade, traurig, Pech"
+  },
+  {
+   "id": "oxi_shiver",
+   "typ": "oxi",
+   "datei": "oxi/shiver.webm",
+   "daten": "oxi/shiver.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "wow",
+   "beschreibung": "umarmt sich und zittert",
+   "passt_zu": "kalt, Angst, unheimlich"
+  },
+  {
+   "id": "oxi_shrug",
+   "typ": "oxi",
+   "datei": "oxi/shrug.webm",
+   "daten": "oxi/shrug.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "meh",
+   "beschreibung": "zuckt mit den Schultern",
+   "passt_zu": "keine Ahnung, unklar, vielleicht"
+  },
+  {
+   "id": "oxi_thumbs",
+   "typ": "oxi",
+   "datei": "oxi/thumbs.webm",
+   "daten": "oxi/thumbs.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "joy",
+   "beschreibung": "reckt eine Faust nach vorne (Daumen hoch)",
+   "passt_zu": "stimmt, gut, Fakt bestaetigt"
+  },
+  {
+   "id": "oxi_laugh",
+   "typ": "oxi",
+   "datei": "oxi/laugh.webm",
+   "daten": "oxi/laugh.json",
+   "dauer_s": 2.5,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "joy",
+   "beschreibung": "lacht und wackelt",
+   "passt_zu": "lustig, Witz"
+  },
+  {
+   "id": "oxi_spin",
+   "typ": "oxi",
+   "datei": "oxi/spin.webm",
+   "daten": "oxi/spin.json",
+   "dauer_s": 3.0,
+   "schleife": true,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "happy",
+   "beschreibung": "dreht sich einmal im Schweben",
+   "passt_zu": "Uebergang, Freude, Schwerelosigkeit"
+  },
+  {
+   "id": "oxi_enter",
+   "typ": "oxi",
+   "datei": "oxi/enter.webm",
+   "daten": "oxi/enter.json",
+   "dauer_s": 1.5,
+   "schleife": false,
+   "groesse_px": [
+    720,
+    1280
+   ],
+   "ankerpunkt": "foot (pro Bild in der .json)",
+   "gesicht": "happy",
+   "beschreibung": "fliegt von unten ins Bild (keine Schleife, endet in Grundpose)",
+   "passt_zu": "erster Auftritt"
+  },
+  {
+   "id": "planet_sun",
+   "typ": "planet",
+   "datei": "planets/sun.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Sonne (leuchtend): live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "sun"
+  },
+  {
+   "id": "planet_mercury",
+   "typ": "planet",
+   "datei": "planets/mercury.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Merkur: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "mercury"
+  },
+  {
+   "id": "planet_venus",
+   "typ": "planet",
+   "datei": "planets/venus.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Venus: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "venus"
+  },
+  {
+   "id": "planet_earth",
+   "typ": "planet",
+   "datei": "planets/earth.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Erde mit Wolken, Nachtlichtern, Meeresglanz: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "earth"
+  },
+  {
+   "id": "planet_moon",
+   "typ": "planet",
+   "datei": "planets/moon.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Mond: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "moon"
+  },
+  {
+   "id": "planet_mars",
+   "typ": "planet",
+   "datei": "planets/mars.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Mars mit Polkappen: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "mars"
+  },
+  {
+   "id": "planet_jupiter",
+   "typ": "planet",
+   "datei": "planets/jupiter.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Jupiter mit Grossem Roten Fleck: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "jupiter"
+  },
+  {
+   "id": "planet_saturn",
+   "typ": "planet",
+   "datei": "planets/saturn.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Saturn mit Ringen: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "saturn"
+  },
+  {
+   "id": "planet_uranus",
+   "typ": "planet",
+   "datei": "planets/uranus.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Uranus: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "uranus"
+  },
+  {
+   "id": "planet_neptune",
+   "typ": "planet",
+   "datei": "planets/neptune.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Neptun mit dunklem Fleck: live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "neptune"
+  },
+  {
+   "id": "planet_pluto",
+   "typ": "planet",
+   "datei": "planets/pluto.jpg (Textur, wird beim ersten Gebrauch erzeugt)",
+   "dauer_s": null,
+   "schleife": true,
+   "beschreibung": "Pluto mit Herz (Tombaugh Regio): live gerendert mit series3d/planets.py (beliebige Kamera, Licht, Drehung)",
+   "passt_zu": "pluto"
+  },
+  {
+   "id": "obj_probe",
+   "typ": "objekt",
+   "datei": "objects/probe.webm",
+   "dauer_s": 2.0,
+   "schleife": true,
+   "groesse_px": [
+    560,
+    560
+   ],
+   "beschreibung": "Raumsonde (New-Horizons-artig) (48 Drehbilder)",
+   "passt_zu": "probe"
+  },
+  {
+   "id": "obj_rocket",
+   "typ": "objekt",
+   "datei": "objects/rocket.webm",
+   "dauer_s": 2.0,
+   "schleife": true,
+   "groesse_px": [
+    560,
+    560
+   ],
+   "beschreibung": "Rakete (48 Drehbilder)",
+   "passt_zu": "rocket"
+  },
+  {
+   "id": "obj_satellite",
+   "typ": "objekt",
+   "datei": "objects/satellite.webm",
+   "dauer_s": 2.0,
+   "schleife": true,
+   "groesse_px": [
+    560,
+    560
+   ],
+   "beschreibung": "Satellit mit Solarpaneelen (48 Drehbilder)",
+   "passt_zu": "satellite"
+  },
+  {
+   "id": "obj_capsule",
+   "typ": "objekt",
+   "datei": "objects/capsule.webm",
+   "dauer_s": 2.0,
+   "schleife": true,
+   "groesse_px": [
+    560,
+    560
+   ],
+   "beschreibung": "Raumkapsel (48 Drehbilder)",
+   "passt_zu": "capsule"
+  },
+  {
+   "id": "obj_telescope",
+   "typ": "objekt",
+   "datei": "objects/telescope.webm",
+   "dauer_s": 2.0,
+   "schleife": true,
+   "groesse_px": [
+    560,
+    560
+   ],
+   "beschreibung": "Weltraumteleskop (48 Drehbilder)",
+   "passt_zu": "telescope"
+  },
+  {
+   "id": "obj_ufo_rock",
+   "typ": "objekt",
+   "datei": "objects/ufo_rock.webm",
+   "dauer_s": 2.0,
+   "schleife": true,
+   "groesse_px": [
+    560,
+    560
+   ],
+   "beschreibung": "Asteroid (48 Drehbilder)",
+   "passt_zu": "ufo_rock"
+  },
+  {
+   "id": "text3d",
+   "typ": "infografik",
+   "datei": "blender/text3d.py",
+   "beschreibung": "echte 3D-Schrift (Zahlen, Titel) in Poppins Bold, pro Video einmal gerendert (ca. 5 s pro Text)",
+   "passt_zu": "Zahlen, Vergleiche, Titel"
+  },
+  {
+   "id": "hintergrund_sky",
+   "typ": "hintergrund",
+   "datei": "blender/textures/sky.exr",
+   "beschreibung": "Sternenhimmel mit Nebel (8192x4096), als 3D-Panorama mit Kameraschwenk",
+   "passt_zu": "Weltraum"
+  }
+ ]
+}

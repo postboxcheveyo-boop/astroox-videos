@@ -118,7 +118,7 @@ def make(name):
         la_ = _la * np.ones_like(_lo); lo_ = np.abs(_lo * np.ones_like(_la))
         band = np.clip(1 - np.abs(la_ + .05) / .32, 0, 1) ** .7 * np.clip((lo_ - 1.0) / .6, 0, 1) * np.clip((n - .25) * 3, 0, 1)
         img = img * (1 - .55 * band[..., None])   # dunkler Cthulhu-Guertel
-        return img * (1 - m) + (np.array([214, 204, 190]) * (.88 + .12 * n[..., None])) * m
+        return img * (1 - m) + (np.array([196, 186, 172]) * (.86 + .14 * n[..., None])) * m
     if name == "sun":
         n = fbm(93, 8, 6.0); g = fbm(94, 4, 40.0)
         return ramp(.6 * n + .4 * g, [(0, (220, 90, 10)), (.5, (255, 160, 40)), (1, (255, 230, 150))])

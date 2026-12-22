@@ -1,0 +1,14 @@
+{
+ "schrift": "Poppins Bold (/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf)",
+ "groesse_px": 84,
+ "max_breite_px": 980,
+ "position": "oben, Box y 225-465, Text-Mitte y 345",
+ "woerter_pro_einblendung": "2-4 (max. 20 Zeichen, neue Einblendung nach Satzzeichen)",
+ "farbe": "#FFFFFF",
+ "kontur": "10 px #090B1C",
+ "schatten": "weich (Gauss 14), 45 %",
+ "hervorhebung_helmut": "#FF8A3D (orange)",
+ "hervorhebung_oxi": "#4FBEFF (blau)",
+ "hervorgehoben": "alle Zahlen + HIGHLIGHT-Liste der Szene",
+ "einblenden": "Pop: Start 112 %, in 0.13 s auf 100 %"
+}

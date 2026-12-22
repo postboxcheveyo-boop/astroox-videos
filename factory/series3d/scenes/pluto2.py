@@ -39,7 +39,7 @@ def hook_over(img, c):
     pop(img, "pluto", 540, 640, .62, t, .35); pop(img, "fakten", 540, 850, .48, t, 1.3)
 def heart_over(img, c):
     t, E = c["t"], c["E"]
-    pop(img, "km", 540, 1240, .5, t, at(E, "heart", 1, "1'600"))
+    pop(img, "km", 400, 1080, .5, t, at(E, "heart", 1, "1'600"))
 def name_over(img, c):
     t, E = c["t"], c["E"]
     over(img, planet_sprite("pluto", 300, view=(0, 8)), 860, 640 + 8 * math.sin(t), 1.0)
