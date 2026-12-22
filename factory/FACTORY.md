@@ -4,7 +4,7 @@ Sprache: Deutsch (Schweizer Schreibweise, «ss» statt «ß»). Marke: astroox. 
 
 ## Harte Regeln
 0. **Keine KI-Bilder und keine KI-Videoclips** (creative_generate_image, creative_generate_video und ähnliche) für Videos oder Thumbnails erzeugen, solange der Nutzer das nicht ausdrücklich freigegeben hat (Entscheid 17.12.2026: «Schritt 2» frühestens Mitte Januar und nur mit seiner Einwilligung). Erlaubt sind Stimme, die Sound-Bibliothek in factory/assets und selbst gezeichnete Grafiken.
-1. Bereits geplante oder erstellte Videos (Studio-Sammlung «videos», alles bis 3.2.2027, alle Dateien im Repo-Hauptordner) **niemals** ändern, neu rendern, verschieben oder löschen.
+1. Bereits geplante oder erstellte Videos (Studio-Sammlung «videos», alles bis 3.2.2027, alle Dateien im Repo-Hauptordner) **niemals** ändern, neu rendern, verschieben oder löschen. Einzige Ausnahme: der vom Nutzer bestätigte Ersatzplan (Abschnitt «Ablauf eines Shorts in 3D»).
 2. Keine API-Schlüssel oder Passwörter speichern, ausgeben oder in Webfelder eingeben.
 3. Nichts wird gepostet, bevor der Nutzer das fertige Video im Studio freigegeben hat (stage «geplant»).
 4. Pro Lauf höchstens **ein** Video bis «freigabe» bringen (Credits und Rechenzeit). 14:37 gehört den Shorts, 21:37 dem langen Video, wenn eines in Arbeit oder freigegeben ist.
@@ -34,6 +34,12 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 **Sperre gegen Doppelarbeit:** Ein 3D-Short braucht 1–2,5 Stunden, der nächste geplante Lauf kann also starten, während noch gearbeitet wird. Wer an einem Job arbeitet, schreibt `busy` (ISO-Zeit jetzt) in den Job und erneuert es mindestens alle 30 Min. Ein anderer Lauf rührt einen Job mit `busy` jünger als 60 Min. nicht an und beginnt in dieser Zeit auch kein anderes 3D-Short (still beenden, ausser es gibt Freigaben einzuplanen). Am Ende `busy` auf "" setzen.
 
 **Qualitäts-Massstab (Wunsch des Nutzers, 22.12.2026):** «So wie die Videos jetzt sind, müssen sie bleiben, sie sind sehr gut.» Vergleich für jedes neue Short sind `pluto3d` und `filzstift` (vom Nutzer freigegeben). Nie Qualität für Tempo opfern: Fehlt ein Bild oder eine Figur, wird sie neu modelliert statt weggelassen oder durch Text ersetzt. Vor der Abgabe den eigenen Kontaktbogen neben den von `filzstift.mp4` legen: gleich dicht, gleich viele eigene Bildideen, nichts Leeres. Ist das neue Video schwächer, weiterarbeiten. Lager benutzen heisst nicht, immer dieselben Bilder zu zeigen: pro Video mindestens 3 Bildideen, die es so noch in keinem Video gab.
+
+**ERSATZPLAN (vom Nutzer am 22.12.2026 ausdrücklich bestätigt, Ausnahme zu den harten Regeln 1):** Zehn alte «7 Fakten»-Shorts werden durch neue 3D-Shorts ersetzt. Die Jobs dafür sind im Studio schon angelegt (Feld `ersatzFuer` = Sendetag um 18:00, `plannedDate` gleich). Die Zuordnung steht in `factory/posting_plan.json` (Feld `ersatz`).
+- **Welches Short als Nächstes?** Das mit dem frühesten Sendetermin: entweder der früheste Job mit `ersatzFuer`, der noch nicht auf «freigabe» oder weiter ist, oder, wenn ein früherer 12:00-Platz (ab 2.1.2027, ausser an Tagen mit langem Video) noch kein Video hat, die beste freigegebene Idee ohne Ersatz-Termin. Bei gleichem Tag zuerst der Ersatz. Ideen, die im Ersatzplan stehen, nie für 12:00 verwenden. Solange kein langes Video in Arbeit ist (Lichtreise ist pausiert), macht auch der Lauf um 21:37 ein Short.
+- **Bei der Abgabe** zusätzlich zum Üblichen in den Job schreiben: `post` = {file: "<name>.mp4", ytTitle: "<Titel> #shorts" (höchstens 100 Zeichen), caption: "<Caption mit #fy #fürdich>"}. Ohne `post` kann der Ersatz nicht gesendet werden. Ziel: mindestens 3 Tage vor dem Sendetag auf «freigabe».
+- **Nach der Freigabe** (stage «geplant», approved true) ist nichts einzuplanen: kein neues Dokument in `videos`. Nur job.status = «Ersetzt am <Datum> um 18:00 das alte Video» setzen und im bestehenden Dokument `videos/<datum>_<alter name>` title auf den neuen Titel, file auf die neue Datei und `ersetzt` auf den alten Dateinamen setzen. Das Senden übernimmt der Task «Weltall-Videos täglich posten» von selbst.
+- Ist ein Ersatz am Vortag um 18:00 nicht freigegeben, läuft automatisch das alte Video. Alte Video-Dateien nie löschen oder überschreiben.
 
 **Schon vorbereitet für freigegebene Ideen (Lager):** Apollo-13-Filter: filter_eckig, filter_rund, anschluss_rund, socke, plastiksack, handbuch, klebeband, notfilter · Venus-Landung: venera, boden_venus, Farbwelt venus · Weinen im All: wasserkugel, taschentuch, astronaut_sad · Leonov und die Wölfe: woschod, kapsel_verkohlt, fallschirm, boden_schnee, wolf, kosmonaut_*, Farbwelt schnee · Komet: philae, rosetta, boden_komet · Apollo 12: saturn5_start, gewitterwolke, blitz, schalttafel, ingenieur_* · Heissester Planet: exo_heiss, eisen_tropfen, thermometer · Mars-Sonnenuntergang: boden_mars, marsrover, Farbwelten mars und marsabend · Zwei Sonnen: stern_orange, stern_rot, exo_wueste · Ohne Magnetfeld: P.magnetfeld, P.polarlicht, regenschirm, strommast, kompass, mars_nass.
 
@@ -72,6 +78,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 
 ## Nach der Freigabe eines Shorts (stage «geplant»)
 Seit 17.12.2026 gibt es **zwei Sendeplätze pro Tag**: **18:00** (Hauptplatz) und **12:00** (Zusatzplatz). Feld `time` im Studio-Dokument («18:00» oder «12:00»; fehlt es, gilt 18:00).
+0. Hat der Job `ersatzFuer`, gilt nur der Ersatzplan (oben), nicht diese Liste.
 1. **12:00 mit Vorrat:** Sei X der früheste freie 12:00-Platz ab heute + 3 Tage. Sind alle 18:00-Plätze von X bis mindestens X+5 schon belegt (bestehender Plan oder neue Videos), dann nimm X (12:00).
 2. **Sonst 18:00:** den nächsten freien 18:00-Platz nach dem letzten belegten 18:00-Platz (frühestens 4.2.2027).
 3. Pro Tag und Platz höchstens ein Video. Tage, an denen ein langes Video (17:00) erscheint, bekommen keinen 12:00-Short.
