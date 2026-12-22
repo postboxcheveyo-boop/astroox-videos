@@ -44,7 +44,7 @@ def direct(V):
     Z = worte(V); T = V.dur; SO, ZE, RI = Z["sonne"], Z["zeit"], Z["riesen"]
     # ================================================= 8 Minuten
     nie, reihe, darum, uhr_, wie = SO("nie"), SO("Reihe"), SO("Darum"), SO("Uhr"), SO("Wie"); drei, zwz, mars, jen, steht = SO("3"), SO("22"), SO("Mars"), SO("Je"), SO("steht"); per, sieb, mon = SO("Perseverance"), SO("7"), SO("Monate"); neunz, sek, weit, sonW, erdW = SO("19"), SO("Sekunden"), SO("weit", 2), SO("Sonne"), SO("Erde")
-    A1 = SO[1] - .1; A2 = SO[2] - .12; A3 = SO[3] - .14; los = nie - .06
+    A1 = SO[1] - .1; A2 = SO[2] + .04; A3 = SO[3] - .14; los = nie - .06
     AU = 400; MX, MY, MT = 440, 735, .46      # Mars-Bild: 1 AE = 400
     mb = lambda w: 1.5237 * (1 - .0934 ** 2) / (1 + .0934 * cs(w))      # echte Ellipse, Sonnenabstand in AE
     mw = lambda t: float(track([(0, 0.12), (zwz - .16, 0.12), (zwz + .42, pi - .02, .58, "io"), (jen + .1, pi - .02), (steht + .1, 2 * pi + .55, steht - jen, "io")], t))
@@ -63,7 +63,7 @@ def direct(V):
                 if k < .02: continue
                 x1, y1 = platz(i); x, y = lerp(reihe_x[i], x1, f[i]), lerp(985, y1, f[i]) - 190 * sn(pi * f[i]) * (.6 + .05 * i); rr = r * k * lerp(1.25, 1., f[i]); Q.planet(n, x, y, rr, lon=t * 25 + i * 40, lat=14, sun=(-38, 22) if f[i] < .5 else ((-55 if x1 > SX else 55), 14))
                 if n in ("earth", "jupiter") : Q.eyes(x, y, rr, "wow" if los < t < los + 1.3 else "happy", t)
-            Q.stempel("NIE!", 1120, 1010, nie + .02, darum - .35, "rot", 120, -9); Q.tag("Echte Stellung im Dezember 2026", 640, 1110, 40, "dunkel", reihe - .25, A1 - .35)
+            Q.stempel("NIE!", 1120, 1010, nie + .02, darum - .35, "rot", 120, -9); Q.tag("Echte Stellung im Dezember 2026, Abstände nicht massstäblich", 700, 1112, 34, "dunkel", reihe - .25, A1 - .35)
             if uk > 0:      # die Sonne kippt um und ist eine Uhr
                 kp = back((t - uhr_ + .10) / .5, 1.5); X, Y, z = Q.xy(SX, SY - 8); sp = prop("stoppuhr")["spr"]; Q.halo(SX, SY, 460, (255, 190, 90), .75 * uk); Q.strahlen(SX, SY, 620, (255, 200, 110), 14, .35 * uk, 26); d_ = abs(cs(min(1, (t - uhr_ + .10) / .55) * pi * 2)); blit(P.img, sp[int(t * 60) % len(sp)], X, Y, (430 / sp[0].h) * z * max(.02, kp), 0, 1., sx=max(.08, d_)); Q.burst(SX, SY, uhr_ + .38, 36, "spark", 560, .9, 4)
             u = (t - wie + .05) / 1.25
@@ -81,7 +81,7 @@ def direct(V):
             pu = (t * 1.5) % 1; leuchten(Q, [[(X0, Y0), (X1, Y1)]], (255, 220, 130), 7, .55)
             for q, fn in sorted(da, key=lambda q: q[0]): fn()
             for j in range(3): p_ = (pu + j / 3) % 1; Q.halo(lerp(X0, X1, p_), lerp(Y0, Y1, p_), 58, (255, 244, 200), .95 * sn(p_ * pi))
-            Q.label("Erde", X0, Y0 + 82, 40, (214, 230, 255), A1 + .1); t > zwz + .4 or Q.label("Mars", X1 + 10, Y1 + 82, 40, (255, 214, 196), A1 + .15, zwz - .2)
+            Q.label("Erde", X0, Y0 + 82, 40, (214, 230, 255), A1 + .1); Q.label("Mars", X1 + 10, Y1 + 82, 40, (255, 214, 196), A1 + .15)
             z_ = f"{mi:.0f}"; Q.count(z_, 1235, 455, 300, drei - .12, None, "gold", maxw=430); Q.tag("Lichtminuten", 1235, 630, 50, "orange", drei + .05); Q.tag("ganz nah" if mi < 6 else "ganz fern" if mi > 20 else "unterwegs", 1235, 725, 44, "gruen" if mi < 6 else "rot" if mi > 20 else "blau", drei + .1); Q.tag("Abstände im echten Massstab", 330, 1105, 38, "dunkel", mars + .1)
         # 3: Perseverance landet auf dem Mars, sieben Kalenderblaetter
         Q = P.teil(A2, A3, "unten", "links")
@@ -99,7 +99,7 @@ def direct(V):
             for i in range(1, 7):
                 e = t - tk[i]
                 if 0 < e < .9: Q.p("kalenderblatt_leer", 90 - 420 * e, 640 - 300 * e + 620 * e * e, .52, None, rot=-130 * e, a=1 - ss(.55, .9, e), phase=i * .2, sh=.2)
-            Q.p("abreisskalender_tag", 90, 640, .74, A2 + .05, None, inn="drop"); Q.count(MO[n], 90, 684, 120, A2 + .3, None, "rot", maxw=300); Q.tag("2020" if n < 5 else "2021", 92, 500, 46, "rot"); Q.tag(f"Monat {n + 1}", 90, 912, 48, "blau", tk[0]); Q.word("7 MONATE", 900, 430, 200, sieb - .08, None, "gold", .025, "pop", maxw=1000); Q.tag("Licht: 3 bis 22 Minuten", 900, 580, 48, "dunkel", mon + .1)
+            Q.p("abreisskalender_tag", 90, 640, .74, A2 + .05, None, inn="drop"); Q.count(MO[n], 90, 684, 120, A2 + .3, None, "rot", maxw=300); Q.tag("2020" if n < 5 else "2021", 92, 500, 46, "rot"); Q.tag(f"Monat {n + 1}" if n else "Start: 30. Juli", 90, 912, 44, "blau", A2 + .35); Q.word("7 MONATE", 900, 430, 200, sieb - .08, None, "gold", .025, "pop", maxw=1000); Q.tag("Licht: 3 bis 22 Minuten", 900, 580, 48, "dunkel", mon + .1)
         # 4: die riesige Sonne
         Q = P.teil(A3, None, "zoom", None)
         if Q:
@@ -115,7 +115,7 @@ def direct(V):
 
     # ================================================= Zeitmaschine Sonnenlicht
     verr, genau, licht, unt, geh = ZE("verrückt"), ZE("Genau"), ZE("Sonnenlicht"), ZE("unterwegs"), ZE.ende(0) - .55; du, nie2, nur, acht, war2 = ZE[1], ZE("nie"), ZE("Nur"), ZE("8"), ZE("war", 2); erl, merk = ZE("erlöschen"), ZE("merken"); jed, all_, zur, und2, reicht, alsd = ZE[3], ZE("All"), ZE("zurück"), ZE("Und", 2), ZE("reicht"), ZE("als", 2)
-    B0 = genau - .28; B1 = unt + .30; B2 = du - .12; B3 = ZE[2] - .14; B4 = jed - .12; B5 = ZE[4] - .32; an = merk + .72
+    B0 = genau - .28; B1 = unt + .30; B2 = du - .12; B3 = ZE[2] + .06; B4 = jed - .12; B5 = ZE[4] - .32; an = merk + .72
     LX = lambda au: -120 + 1420 * au      # echte Abstaende: Sonne - Merkur - Venus - Erde
     def zeit(P, t, oxi):
         # 1: ein Lichtteilchen macht sich auf den Weg
@@ -168,7 +168,7 @@ def direct(V):
         # 6: das Fernrohr als Zeitmaschine
         Q = P.teil(B4, B5, "rechts", "links")
         if Q:
-            fx, fy, s = 170, 850, .78; ox, oy = fx + 385 * s, fy - 205 * s; k = ss(jed + .1, jed + .7, t); ST_ = [("moon", 680, 660, 46, "Mond", "1,3 s", ZE("Blick") + .15), ("sun", 860, 455, 62, "Sonne", "8 min", all_ + .05), ("stern_blau", 1050, 765, 40, "Sirius", "8,6 Jahre", und2 + .02), ("galaxie", 1290, 465, 160, "Andromeda", "2,5 Mio. Jahre", ZE("noch") + .02)]
+            fx, fy, s = 170, 850, .78; ox, oy = fx + 385 * s, fy - 205 * s; k = ss(jed + .1, jed + .7, t); ST_ = [("moon", 680, 660, 46, "Mond", "1,3 s", ZE("Blick") + .15), ("sun", 860, 455, 62, "Sonne", "8 min", all_ + .05), ("stern_blau", 1050, 765, 40, "Sirius", "8,6 Jahre", und2 + .02), ("galaxie", 1255, 465, 160, "Andromeda", "2,5 Mio. Jahre", ZE("noch") + .02)]
             if k > 0:
                 pt = np.array([Q.xy(*q)[:2] for q in ((ox - 14, oy - 40), (ox + 26, oy + 62), (lerp(ox, 2000, k), lerp(oy, 1010, k)), (lerp(ox, 1750, k), lerp(oy, 60, k)))]); ov = np.zeros((S3.H // 4, S3.W // 4, 3), np.uint8); cv2.fillPoly(ov, [np.int32(pt / 4 * 16)], (235, 190, 120), cv2.LINE_AA, 4); ov = cv2.GaussianBlur(ov, (0, 0), 7); cv2.add(P.img, cv2.resize(cv2.convertScaleAbs(ov, alpha=.26 + .04 * sn(t * 5)), (S3.W, S3.H), interpolation=cv2.INTER_LINEAR), P.img)
                 for i in range(14): v = 1 - (t * .42 + i * .618) % 1; w_ = ((i * .37) % 1 - .5); Q.halo(ox + 1500 * v, oy - 170 * v + w_ * 640 * v, 24, (200, 236, 255), .8 * v)
@@ -179,7 +179,7 @@ def direct(V):
                 elif n == "moon": Q.halo(x, y, 110, (200, 210, 255), .7); Q.planet(n, x, y, r * e, lon=0, lat=4, sun=(-30, 10))
                 else: Q.sonne(x, y, max(2, r * e), n)
                 yy = y + (r if n != "galaxie" else 92); Q.label(nm, x, yy + 36, 38, (236, 240, 255), a0 + .05); Q.tag(al_ + " alt", x, yy + 108, 42, "gold", a0 + .12)
-            Q.p("zeitfernrohr", fx, fy, s, None, frame=int(t * 34) % 30); Q.word("ZURÜCK", 780, 1010, 170, zur - .1, und2 - .12, "blau", .02, "pop", maxw=700); 
+            Q.tag("So alt ist das Licht:", 520, 420, 44, "dunkel", ZE("Blick") + .1); Q.p("zeitfernrohr", fx, fy, s, None, frame=int(t * 34) % 30); Q.word("ZURÜCK", 780, 1010, 170, zur - .1, und2 - .12, "blau", .02, "pop", maxw=700); 
             for i in range(3): e = t - zur - i * .10; 0 < e < 1.0 and leuchten(Q, [[(330 - i * 50 - 60 * e + 34, 960), (330 - i * 50 - 60 * e, 1010), (330 - i * 50 - 60 * e + 34, 1060)]], (110, 190, 255), 13, 1 - e)
             Q.p("fragezeichen", 1400, 830, .46 * (1 + .06 * sn(t * 5)), alsd, None, rot=8 * sn(t * 3)); Q.p("fragezeichen", 1265, 950, .34, alsd + .3, None, rot=-8 * sn(t * 3.4))
         # 7: Blick durchs Fernrohr, die Zeit laeuft rueckwaerts
@@ -196,15 +196,15 @@ def direct(V):
             Q, u, sx_, sy_ = LAND[0]; pt = lambda q: (lerp(sx_ - 90, OGX, q), lerp(sy_ + 50, OGY, q) - 150 * sn(pi * q))
             if u < 1: x, y = pt(u); P.trail([pt(max(0, u - .3 + .03 * i)) for i in range(11)], (120, 214, 255), 30, .9); photon(Q, x, y, 46, "happy")
             e = t - geh
-            if e > 0: Q.halo(OGX, OGY, 560, (255, 226, 130), .55 * math.exp(-e * 2.2) + .16); Q.burst(OGX, OGY, geh, 34, "spark", 760, .9, 6)
+            if e > 0: Q.halo(OGX, OGY, 560, (255, 226, 130), .34 * math.exp(-e * 2.2) + .14); Q.burst(OGX, OGY, geh, 34, "spark", 760, .9, 6)
         LAND[0] = None
     LAND = [None]; OGX, OGY = 300, 770
 
     # ================================================= 4 Stunden
     weiter, dv, jup, vorb = RI("weiter"), RI("Dreiviertelstunde"), RI("Jupiter"), RI("vorbei"); achtz, sat, ring, juno, cass, fuenf, siebn, jahre, du2, fm, lang = RI("80"), RI("Saturn"), RI("Ringen"), RI("Juno"), RI("Cassini"), RI("5"), RI("7"), RI("Jahre"), RI("Du", 3), RI("Fussballmatch"), RI("lang"); vier, nep, aeus, plan_ = RI("4"), RI("Neptun"), RI("äussersten"), RI("Planeten")
-    C1 = weiter + .42; C2 = RI[1] - .12; C3 = juno + .06; C4 = du2 - .10; C5 = RI[2] - .12; C6 = RI[3] - .22; CI = sat + .55
+    C1 = weiter + .62; C2 = RI[1] - .12; C3 = juno + .06; C4 = du2 - .10; C5 = RI[2] - .12; C6 = RI[3] - .22; CI = sat + .55
     def riesen(P, t, oxi):
-        P.kapitel(RI.a + .18, "4 STUNDEN", C1 - RI.a - .45)
+        P.kapitel(RI.a + .18, "4 STUNDEN", C1 - RI.a - .62)
         # 1: Jupiter waechst und zieht ganz nah vorbei
         if C1 - .3 < t < C2 + .02:
             k = (t - C1 + .3) / (C2 - C1 + .32); q = ss(0, 1, k); b = rad(lerp(-150, -76, ein(k, 1.5))); r = lerp(15., 2.05, eout(k, 1.7)); flug(P, "jupiter", (r * cs(b), r * sn(b), .32), (-.95 * q * sn(b) * -1, .95 * q * cs(b) * -1, .02), 40, 3 * q, (-128, 8), min(1, k * 6) * (1 - ss(C2 - .22, C2, t)), 1.0)
@@ -220,20 +220,20 @@ def direct(V):
             Q = P.teil(C2, C3, "weich", "oben")
             if Q: Q.word("SATURN", 760, 420, 200, sat - .12, ring - .15, "gold", .02, "pop", maxw=900); Q.tag("rund 80 Minuten", 760, 575, 52, "orange", RI("Minuten") - .05, ring - .1); Q.tag("Ringe aus Eis und Gestein", 760, 420, 52, "blau", ring + .0)
         # 3: Juno 5 Jahre, Cassini 7 Jahre: jedes Jahr eine Torte
-        Q = P.teil(C3, C4, "rechts", "oben")
+        Q = P.teil(C3 + .2, C4, "rechts", "oben")
         if Q:
             ex, x5, x7 = -270, 860, 1290; Q.halo(ex, 700, 300, (90, 160, 255), .6)
             for nm, y, xz, n, t0_, t1_, pl, R, col, sc, ro in (("juno", 545, x5, 5, juno, fuenf + .12, "jupiter", 124, (255, 170, 90), .30, 0), ("cassini", 900, x7, 7, cass, siebn + .16, "saturn", 82, (255, 220, 150), .29, -42)):
                 q = ss(t0_ - .1, t1_, t); xa = -140; xe = xz - (170 if pl == "jupiter" else 190); xp = lerp(xa, xe, q); f = lambda x: y - 60 * sn(pi * cl((x - xa) / (xe - xa))); leuchten(Q, [[(xa + (xe - xa) * i / 40, f(xa + (xe - xa) * i / 40) + 40) for i in range(41)]], (110, 110, 190), 6, .7); q > .01 and leuchten(Q, [[(xa + (xp - xa) * i / 30, f(xa + (xp - xa) * i / 30) + 40) for i in range(31)]], col, 9, .9)
                 Q.halo(xz, y, R * 2.2, col, .45); Q.planet(pl, xz, y, R, lon=t * 14, lat=10, sun=(-46, 14))
                 for i in range(n):
-                    xi = lerp(xa, xe, (i + .75) / n); a0 = t0_ - .1 + (t1_ - t0_ + .1) * (.5 - math.sin(math.asin(1 - 2 * (i + .75) / n) / 3)); Q.p("torte", xi, f(xi) + 96, .20 if n == 5 else .175, a0, None, sh=.3); Q.label(str(i + 1), xi, f(xi) + 190, 38, (255, 236, 200), a0 + .05)
+                    xi = lerp(xa, xe, (i + .55) / n); a0 = t0_ - .1 + (t1_ - t0_ + .1) * (.5 - math.sin(math.asin(1 - 2 * (i + .55) / n) / 3)); Q.p("torte", xi, f(xi) + 96, .20 if n == 5 else .175, a0, None, sh=.3); Q.label(str(i + 1), xi, f(xi) + 190, 38, (255, 236, 200), a0 + .05)
                 Q.p(nm, xp, f(xp) + 22 + 5 * sn(t * 3 + y), sc * (1 + .25 * math.exp(-max(0, t - t0_) * 5) * (t > t0_)), None, rot=ro + 4 * sn(t * 2), sh=.3)
             Q.planet("earth", ex, 720, 104, lon=t * 14, lat=18, sun=(-38, 22), glow=(90, 160, 255)); Q.tag("Juno", 210, 400, 48, "blau", juno - .05); Q.tag("Cassini", 20, 800, 48, "blau", cass - .05); Q.word("5 JAHRE", 1235, 520, 130, fuenf - .1, None, "gold", .02, "pop", maxw=420); Q.word("7 JAHRE", 1300, 1080, 130, siebn - .1, None, "gold", .02, "pop", maxw=340)
         # 4: nicht einmal ein Fussballmatch
         Q = P.teil(C4, C5, "unten", "rechts")
         if Q:
-            ks = .80; gx, gy = 620, 850; Q.halo(gx, 760, 900, (90, 150, 255), .45); Q.planet("saturn", -200, 520, 92, lon=t * 10, lat=14, sun=(-40, 16)); Q.p("sternenstadion", gx, gy, ks, None, sh=.3); b0 = fm - .05; u = cl((t - b0) / .55); bx, by = lerp(gx - 60, gx + 625, u), lerp(1000, 900, u) - 250 * sn(pi * u); 
+            ks = .80; gx, gy = 620, 850; Q.halo(gx, 760, 900, (90, 150, 255), .45); Q.planet("saturn", -225, 660, 74, lon=t * 10, lat=14, sun=(-40, 16)); Q.p("sternenstadion", gx, gy, ks, None, sh=.3); b0 = fm - .05; u = cl((t - b0) / .55); bx, by = lerp(gx - 60, gx + 625, u), lerp(1000, 900, u) - 250 * sn(pi * u); 
             for q in (-1, 1): Q.halo(gx + q * 640, 445, 330, (255, 244, 200), .5 + .1 * sn(t * 9 + q))
             if t > b0: P.trail([Q.fixed.xy(0, 0) and (lerp(gx - 60, gx + 625, max(0, u - .3 + .03 * i)), lerp(1000, 900, max(0, u - .3 + .03 * i)) - 250 * sn(pi * max(0, u - .3 + .03 * i))) for i in range(11)], (255, 255, 255), 14, .7 * (1 - ss(.9, 1, u)))
             Q.p("fussball", bx, by - 60 * abs(sn((t - C4) * 6)) * (t < b0), .13, None, rot=(t - b0) * 620 if t > b0 else 0); Q.burst(gx + 600, 860, b0 + .55, 60, "confetti", 620, 1.4, 5, g=260)
@@ -265,19 +265,19 @@ def direct(V):
     plan = [(0, "links", "wave", "joy", dict(zu=(540, 640))), (nie - .05, None, "shock", "wow", dict(zu=(600, 740))), (darum, "klein_links", "think", "think", dict(zu=(590, 740))), (uhr_, None, "point", "joy", dict(zu=(590, 740))), (wie, None, "shrug", "happy", dict(zu=(600, 640))),
             (A1 - .05, "klein_rechts", "sideL", "happy", dict(zu=(900, 735))), (zwz, None, "shock", "wow", dict(zu=(100, 735))), (jen, None, "think", "think", dict(zu=(440, 735))), (steht - .3, None, "shrug", "happy", dict(zu=(1000, 700))),
             (A2 - .05, (1325, 1140, .34), "up", "happy", dict(zu=(780, 500))), (per + .1, None, "hug", "joy", dict(zu=(780, 900))), (sieb - .1, None, "shock", "wow", dict(zu=(900, 430))), (mon + .3, None, "thumbs", "joy", dict(zu=(900, 700))),
-            (A3 - .12, (-60, 865, .31), "fly", "happy", dict(zu=(900, 740))), (SO("Minuten", 2), (330, 865, .31), "fly", "joy", dict(zu=(1100, 740))), (weit - .2, (520, 865, .31), "shock", "wow", dict(zu=(1300, 740))), (sonW, None, "hold", "wow", dict(zu=(1300, 740))),
+            (A3 - .12, (-60, 865, .31), "fly", "happy", dict(zu=(900, 740))), (SO("Minuten", 2), None, "fly", "joy", dict(zu=(1100, 740))), (sek + .1, None, "shock", "wow", dict(zu=(1300, 740))), (sonW, None, "hold", "wow", dict(zu=(1300, 740))),
             (ZE.a, "links", "side", "happy", dict(zu=(540, 700))), (verr - .1, None, "shock", "wow", dict(zu=(540, 640))), (B0 - .02, (60, 1010, .24), "fly", "happy", dict(zu=(500, 735))), (licht, (640, 1010, .24), "fly", "joy", dict(zu=(900, 735))), (unt - .2, (1010, 1010, .24), "up", "wow", dict(zu=(1290, 735))),
             (B1 - .1, (300, 1150, .62), "hold", "happy", dict(zu=(900, 480))), (geh - .02, None, "hug", "love", dict(zu=(700, 560))), (B2 - .05, (560, 1190, .24), "side", "think", dict(zu=(-200, 700))), (nie2, None, "shock", "wow", dict(zu=(-200, 700))), (nur, (1010, 1190, .24), "point", "think", dict(zu=(1300, 700))), (acht + .1, None, "shock", "wow", dict(zu=(1300, 700))),
             (B3 - .05, "klein_links", "side", "happy", dict(zu=(70, 660))), (erl - .22, None, "point", "joy", dict(zu=(70, 660))), (erl + .5, None, "think", "think", dict(zu=(900, 760))), (merk, None, "shock", "wow", dict(zu=(1200, 900))), (an - .16, None, "point", "joy", dict(zu=(70, 660))),
             (B4 - .02, (-215, 1140, .33), "hold", "think", dict(zu=(0, 880))), (zur, None, "shock", "wow", dict(zu=(700, 700))), (reicht, None, "point", "wow", dict(zu=(1200, 480))), (alsd, None, "think", "think", dict(zu=(1400, 700))),
-            (ZE.z - .1, "links", "side", "joy", dict(zu=(540, 640))), (C1 - .1, (-190, 1150, .34), "side", "wow", dict(zu=(900, 700))), (jup, (-60, 1010, .27), "fly", "joy", dict(zu=(1100, 700))), (C2 - .05, (-140, 1120, .36), "fly", "happy", dict(zu=(600, 700))), (sat, None, "point", "wow", dict(zu=(800, 640))), (ring - .1, (620, 1120, .36), "fly", "joy", dict(zu=(700, 600), huepf=True)),
-            (C3 - .05, (-250, 1165, .27), "think", "think", dict(zu=(400, 700))), (fuenf, None, "shock", "wow", dict(zu=(900, 600))), (C4 - .02, (-240, 1150, .34), "side", "joy", dict(zu=(600, 850))), (fm + .5, None, "up", "joy", dict(zu=(1200, 850), huepf=True)), (C5 - .05, (-220, 1140, .33), "fly", "happy", dict(zu=(700, 640))), (nep, None, "shock", "wow", dict(zu=(1080, 720))), (aeus, None, "point", "joy", dict(zu=(700, 700))),
-            (T - .52, "links", "wave", "sad", dict(zu=(640, 560)))]
-    O = oxi_plan(V, plan, start="da")
+            (ZE.z - .1, "links", "side", "joy", dict(zu=(540, 640))), (C1 - .1, (-190, 1150, .34), "side", "wow", dict(zu=(900, 700))), (jup, (-60, 1010, .27), "fly", "joy", dict(zu=(1100, 700))), (C2 - .05, (-140, 1120, .36), "fly", "happy", dict(zu=(600, 700))), (sat, None, "sideL", "happy", dict(zu=(-900, 700))), (ring + .02, (2100, 1010, .36), "fly", "happy", dict(zu=(2600, 700))),
+            (C3 - .2, (-700, 1165, .27), None, None), (C3 + .15, (-250, 1165, .27), "think", "think", dict(zu=(400, 700))), (fuenf, None, "shock", "wow", dict(zu=(900, 600))), (C4 - .02, (-240, 1150, .34), "side", "joy", dict(zu=(600, 850))), (fm + .5, None, "up", "joy", dict(zu=(1200, 850), huepf=True)), (C5 - .05, (-220, 1140, .33), "fly", "happy", dict(zu=(700, 640))), (nep, None, "shock", "wow", dict(zu=(1080, 720))), (aeus, None, "point", "joy", dict(zu=(700, 700))),
+            (RI[3] - .28, "gross_links", "talk", "sad", dict(huepf=True, zu=(660, 520))), (RI("Ringe", 2), None, "hug", "sad", dict(zu=(660, 460))), (T - .52, "links", "wave", "sad", dict(zu=(640, 560)))]
+    O = oxi_plan(V, plan, start="da"); O["pos"] = sorted(O["pos"] + [(SO("8") - .05, (640, 865, .31), sek - SO("8"), "io")], key=lambda q: q[0])      # die Kapsel fliegt genau mit der Zahl
     return dict(
         mood="upbeat", counter=None, uhr=uhr, theme=dict(sonne="deep", zeit="dusk", riesen="cold"), trans=dict(zeit="zoom", riesen="left"),
         scenes=dict(sonne=sonne, zeit=zeit, riesen=riesen), kapsel=[(0, T + 1)],
         cam=[(0, (0, 0, 1.0)), (uhr_, (0, 0, 1.0)), (A1 - .3, (0, 0, 1.05), 1.4), (A1, (0, 0, 1.), .3), (A3 - .1, (0, 0, 1.)), (ZE.a - .2, (0, 0, 1.03), 4.5), (ZE.a + .1, (0, 0, 1.), .3), (B2 - .2, (0, 0, 1.)), (B3 - .3, (0, 0, 1.03), 4.), (B3, (0, 0, 1.), .3), (B4, (0, 0, 1.)), (B5 - .3, (0, 0, 1.03), 5.), (B5, (0, 0, 1.), .3), (RI.z - .5, (0, 0, 1.))],
         shake=[(nie + .1, 14), (uhr_ + .3, 8), (per, 14), (verr, 12), (geh, 7), (nie2 + .08, 10), (erl, 14), (merk, 12), (ring + .1, 10), (fm, 8)], rumble=[(A2 - .2, per, 3), (sonW - .3, SO.z, 2.5), (jup - .4, C2, 5), (ring - .2, C3 - .1, 5)],
-        blur=[(jup, C2 + .1), (los, los + .5)], warp=[(.05, .5), (SO("Minuten", 2) - .3, 1.4), (RI.a + .1, max(1.2, C1 - RI.a + .4)), (C5 - .2, 1.6), (C6 + .3, max(1.2, T - C6 - .3)), (T - .3, .5)], flash=[(uhr_ + .02, .25), (geh, .35), (erl, .22), (an + .02, .35), (C2 + .02, .22)],
+        blur=[(jup, C2 + .1), (los, los + .5)], warp=[(.05, .5), (SO("Minuten", 2) - .3, 1.4), (RI.a + .1, max(1.2, C1 - RI.a + .4)), (C5 - .2, 1.6), (C6 + .3, max(1.2, T - C6 - .3)), (T - .3, .5)], flash=[(uhr_ + .02, .25), (geh, .14), (erl, .22), (an + .02, .35), (C2 + .02, .22)],
         oxi=O, sfx=ton("lichtreise-k2", dazu=[(los, "whoosh", .45), (nie + .08, "impact", .42), (per, "impact", .45), (geh, "sparkle", .5), (erl, "hit", .5), (merk, "impact", .4), (an, "hit", .45), (jup - .1, "whoosh", .5), (CI + .1, "whoosh", .45), (fm, "hit", .4), (fm + .55, "sparkle", .4)]))
