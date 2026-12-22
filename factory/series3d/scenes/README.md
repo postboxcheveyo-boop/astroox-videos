@@ -56,3 +56,9 @@ Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern
 - Alltag: `etui`, `etui_ohne`, `felt`, `feltcap`, `paper`, `hazelnut`, `glove`, `screwdriver`, `bolt`, `clock` (frame=0..47 = 0 bis 8 Uhr), `podium`, `gavel` (frame=0..19 = ein Schlag).
 - Achtung Farben: `P.halo` und `P.label` nehmen RGB, `P.trail` nimmt BGR.
 - Ort auf der Erde zeigen: `P.planet("earth", ..., lon=<Längengrad>, lat=<Breitengrad>)` schaut genau auf diese Stelle (USA: lon=-100).
+
+## Lager «Sonde und Rekorde» (22.12.2026, Beispiel scenes/schnellstes_objekt_3d.py)
+- Sonde: `parker`, `parker_glut` (Schild glüht). Der Schild zeigt im Bild nach oben; mit rot zur Sonne drehen. `schild_quer` (breite Trennwand heiss/kühl), `triebwerk`.
+- Orte: `grossmuenster` (Zürich), `freiheit` (New York), `baer` (Bern), `wohnzimmer`, `brunnen_schacht` (aufgeschnitten, Dinge vor den Schacht zeichnen).
+- Messen: `tacho` + `tacho_nadel` (gleiche Mitte, rot = -135 bis 135), `wippe_brett` + `wippe_fuss` (Gewicht vergleichen).
+- In der Szenen-Datei zum Kopieren: `ort(länge, breite, ...)` (Städte auf dem Globus), `route()` (Flugroute), `netz()`/`tri()` (Schwerkraft-Trichter), `kepler()` (echte Bahn mit echtem Tempo).
