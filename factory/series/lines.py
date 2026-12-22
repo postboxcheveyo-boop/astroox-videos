@@ -1175,3 +1175,24 @@ VIDEOS["schnellstes-objekt-3d"] = [
 # ---- Neue Videos: je eine eigene Datei lines.d/<name>.py mit VIDEOS["<name>"] = [...] (keine Konflikte, wenn mehrere Agenten gleichzeitig arbeiten)
 import glob as _g, os as _o
 for _f in sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "lines.d", "*.py"))): exec(compile(open(_f, encoding="utf-8").read(), _f, "exec"))
+VIDEOS["earthrise-3d"] = [     # Umbau von earthrise (22.12.2026); Helmut-Zeilen 1 und 3 sind die alten Aufnahmen
+    ('hook', 'Dieses Weihnachtsfoto ging um die Welt.', 'Dieses Weihnachtsfoto ging um die Welt.'),
+    ('hook', 'Und drei Astronauten hätten es fast verpasst!', 'Und drei Astronauten hätten es fast verpasst!'),
+    ('apollo', 'Mit Apollo acht flogen drei Astronauten als erste Menschen zum Mond.', 'Mit Apollo 8 flogen drei Astronauten als erste Menschen zum Mond.'),
+    ('apollo', 'Moment… habt ihr den Herd ausgemacht?!', 'Moment… habt ihr den Herd ausgemacht?!', 'oxi'),
+    ('orbit', 'An Heiligabend kreisten sie um den Mond.', 'An Heiligabend kreisten sie um den Mond.'),
+    ('orbit', 'Drei Runden lang sah keiner die Erde aufgehen: Die Fenster zeigten in die falsche Richtung!', 'Drei Runden lang sah keiner die Erde aufgehen: Die Fenster zeigten in die falsche Richtung!'),
+    ('rise', 'Plötzlich tauchte die Erde über dem Mondhorizont auf.', 'Plötzlich tauchte die Erde über dem Mondhorizont auf.'),
+    ('rise', 'Astronaut Bill Anders griff sofort zur Kamera.', 'Astronaut Bill Anders griff sofort zur Kamera.'),
+    ('film', 'Klick! Aber der Film war nur schwarz-weiß.', 'Klick! Aber der Film war nur schwarz-weiss.'),
+    ('film', 'Schwarz-weiß?! Aber ich bin doch bunt!', 'Schwarz-weiss?! Aber ich bin doch bunt!', 'oxi'),
+    ('suche', 'Fast eine halbe Minute lang suchten sie hektisch einen Farbfilm.', 'Fast eine halbe Minute lang suchten sie hektisch einen Farbfilm.'),
+    ('suche', 'Zu spät: Die Erde war weg!', 'Zu spät: Die Erde war weg!'),
+    ('fund', 'Da rief Jim Lovell: Hier ist sie, im anderen Fenster!', 'Da rief Jim Lovell: Hier ist sie, im anderen Fenster!'),
+    ('fund', 'Klick! In Farbe.', 'Klick! In Farbe.'),
+    ('daumen', 'Lovell hob den Daumen ans Fenster, und die ganze Erde verschwand dahinter.', 'Lovell hob den Daumen ans Fenster, und die ganze Erde verschwand dahinter.'),
+    ('daumen', 'Mit dreieinhalb Milliarden Menschen!', 'Mit dreieinhalb Milliarden Menschen!'),
+    ('daumen', 'He, wer hat das Licht ausgemacht?', 'He, wer hat das Licht ausgemacht?', 'oxi'),
+    ('schluss', 'Später sagte Anders: Wir flogen los, um den Mond zu erkunden.', 'Später sagte Anders: Wir flogen los, um den Mond zu erkunden.'),
+    ('schluss', 'Und entdeckten die Erde.', 'Und entdeckten die Erde.'),
+]
