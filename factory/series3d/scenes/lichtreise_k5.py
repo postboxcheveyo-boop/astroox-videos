@@ -49,34 +49,34 @@ def galaxienfeld(P, x, y, k, a=1., n=130, frei=None):
     global NACHB
     if NACHB is None: r = np.random.default_rng(11); NACHB = [(r.uniform(0, 6.283), 260 + 3400 * r.uniform(0, 1) ** .62, r.uniform(26, 74), ("galaxie", "galaxie_blau", "galaxie_gold", "galaxie_andromeda")[r.integers(4)], r.uniform(20, 78), r.uniform(0, 180)) for _ in range(n)]
     for w, d, R, nm, ti, ro in NACHB:
-        X, Y = x + d * k * 1.45 * cs(w), y + d * k * .9 * sn(w); r_ = max(5., R * k ** .55)
+        X, Y = x + d * k * 1.45 * cs(w), y + d * k * .9 * sn(w); r_ = max(5., R * k ** .30)
         if -500 < X < 1580 and 220 < Y < 1430: P.galaxie(nm, X, Y, r_, ti, ro, 5, a) if r_ > 9 else P.halo(X, Y, r_ * 2, (220, 215, 255), .8 * a)
 
 def direct(V):
     Z = worte(V); T = V.dur; H, G, A = Z["planet"], Z["galaxie"], Z["andromeda"]
     # ---- Zeiten
-    kreist, plan_, prox, mind, erde_ = H("kreist"), H("Planet"), H("Proxima", 2), H("Mindestens"), H("Erde"); P1 = mind - .30; P2 = H[1] - .02; nah, stern, jahr, elf = H("nah"), H("Stern"), H("Jahr"), H("11"); P3 = jahr - .55; P4 = H[2] - .02; zone, wass, doch, hef, ausb = H("Zone"), H("Wasser"), H("Doch"), H("heftige"), H("Strahlungsausbrüche"); P5 = H("in", 2) - .22; P6 = hef - .12; P7 = H[3] - .06; leb, weiss, niem = H("Leben"), H("weiss"), H("niemand"); P8 = H("Und", 2) - .08; erst, naech = H("erst"), H("nächster"); P9 = H[4] - .22; hallo, nachb, jem = H("Hallo"), H("Nachbarn"), H("Jemand")
+    kreist, plan_, prox, mind, erde_ = H("kreist"), H("Planet"), H("Proxima", 2), H("Mindestens"), H("Erde"); P1 = mind; P2 = H[1] - .02; nah, stern, jahr, elf = H("nah"), H("Stern"), H("Jahr"), H("11"); P3 = jahr - .55; P4 = H[2] - .02; zone, wass, doch, hef, ausb = H("Zone"), H("Wasser"), H("Doch"), H("heftige"), H("Strahlungsausbrüche"); P5 = H("in", 2) - .22; P6 = hef - .12; P7 = H[3] - .06; leb, weiss, niem = H("Leben"), H("weiss"), H("niemand"); P8 = H("Und", 2) - .08; erst, naech = H("erst"), H("nächster"); P9 = H[4] - .22; hallo, nachb, jem = H("Hallo"), H("Nachbarn"), H("Jemand")
     dreh, uhr_, weit, vorn, verschw = G("drehen"), G("Uhr"), G("weit"), G("vorne"), G.ende(0); G1 = uhr_ - .30; G2 = G[1] - .02; rand, and_, dq, hund = G("Rand"), G("anderen"), G("durchqueren"), G("100"); G3 = G[2] - .02; hu, mil, ste, G3b, kre = G("Hunderte"), G("Milliarden"), G("Sterne"), G("Und") - .06, G("kreisen"); G4 = G[3] - .02; seite, flog, mam = G("Seite"), G("flog"), G("Mammuts"); G5 = flog + .32
-    andr, z25, weg = A("Andromeda"), A("2,5"), A("weg"); A2 = z25 - .22; A3 = A[1] - .04; ohne, klein, fleck = A("ohne"), A("kleinen"), A("Fleck"); A4 = A[2] - .04; fl2, mensch, dich = A("flog"), A("Menschen"), A("dich"); A5 = A[3] - .04; m25, und3, deine, verr, schl = A("2,5", 2), A("Und", 2), A("deiner"), A("verrate"), A("Schluss"); A6 = A("Dabei") - .10; nab, ox2, bald = A("Nachbarschaft"), A[4], A("bald")
+    andr, z25, weg = A("Andromeda"), A("2,5"), A("weg"); A2 = z25 - .22; A3 = A[1] - .04; ohne, klein, fleck = A("ohne"), A("kleinen"), A("Fleck"); A4 = A[2] - .04; fl2, mensch, dich = A("flog"), A("Menschen"), A("dich"); A5 = A[3] - .04; m25, und3, deine, verr, schl = A("2,5", 2), A("Und", 3), A("deiner"), A("verrate"), A("Schluss"); A6 = A("Dabei") - .10; nab, ox2, bald = A("Nachbarschaft"), A[4], A("bald")
 
     # ================================================= Proxima b
     def planet(P, t, oxi):
         # 1: roter Zwerg, ein Planet zieht seine Bahn und kommt ganz nah
         Q = P.teil(-1, P1, None, "links")
         if Q:
-            sx, sy = 250, 690; k = ss(plan_ - .12, prox + .05, t); Rb = 520; w = 2 * pi * (.62 + .13 * max(0, t - .2)); bx, by = sx + Rb * cs(w), sy + Rb * .30 * sn(w); kb = back((t - kreist + .1) / .4, 1.6); x, y, R = lerp(bx, 1130, k), lerp(by, 730, k), lerp(34, 300, k) * max(0, kb)
+            sx, sy = 420, 690; k = ss(plan_ - .12, prox + .05, t); Rb = 520; w = 2 * pi * (.62 + .13 * max(0, t - .2)); bx, by = sx + Rb * cs(w), sy + Rb * .30 * sn(w); kb = back((t - kreist + .1) / .4, 1.6); x, y, R = lerp(bx, 1130, k), lerp(by, 730, k), lerp(34, 300, k) * max(0, kb)
             Q.halo(sx, sy, 900, (255, 70, 40), .40); hinten = sn(w) < 0 and k < .1
             if t > kreist - .3: Q.bahn(sx, sy, Rb, .30, (255, 170, 130), .7 * (1 - k), ss(kreist - .3, kreist + .5, t))
-            hinten and R > 2 and pb(Q, x, y, R, -1 if x > sx else 1); zwerg(Q, sx - 330 * k, sy + 20 * k, 165 + 70 * k); not hinten and R > 2 and pb(Q, x, y, R, -1 if x > sx else 1)
-            Q.tag("Proxima, roter Zwerg", sx, sy + 270, 44, "rot", H("Proxima") - .05, plan_ - .15); Q.word("PROXIMA B", 600, 420, 190, prox - .10, None, "cream", .03, "pop", maxw=1100); Q.label("Künstlerbild", 1130, 1085, 34, (255, 220, 220), prox + .2)
+            hinten and R > 2 and pb(Q, x, y, R, -1 if x > sx else 1); zwerg(Q, sx - 560 * k, sy + 20 * k, 165 + 70 * k); not hinten and R > 2 and pb(Q, x, y, R, -1 if x > sx else 1)
+            Q.tag("Proxima, roter Zwerg", sx, sy + 270, 44, "rot", H("Proxima") - .05, plan_ - .15); Q.word("PROXIMA B", 700, 430, 190, prox - .10, None, "cream", .03, "pop", maxw=1100); Q.label("Künstlerbild", 1130, 1085, 34, (255, 220, 220), prox + .2)
         # 2: Wippe: mindestens so schwer wie die Erde
         Q = P.teil(P1, P2, "rechts", "oben")
         if Q:
-            e = t - erde_ + .18; w = 11 * (1 - ss(0, .25, e)) - 8 * ss(.0, .25, e) + (5 * math.exp(-e * 3.2) * sn(e * 11) if e > 0 else 0); w = -11 if e < 0 else w * 1. if e > .25 else lerp(-11, w, e / .25); c, s = cs(math.radians(w)), sn(math.radians(w)); L = 440; mx, my = 560, 905
+            e = t - erde_ + .18; w = 12 if e < 0 else 3 + 9 * math.exp(-e * 3.4) * cs(e * 11); c, s = cs(math.radians(w)), sn(math.radians(w)); L = 440; mx, my = 560, 905
             Q.halo(560, 640, 800, (255, 120, 120), .30); f = prop("wippe_fuss")["spr"][0]; X, Y, z = Q.xy(mx, my - 20); blit(P.img, f, X, Y, .62 * z, 0, 1., f.w / 2, f.h * .19); b = prop("wippe_brett")["spr"][0]; X, Y, z = Q.xy(mx, my - 26); blit(P.img, b, X, Y, 1130 / b.w * z, w, 1.); pl = lambda d, R: (mx + d * c + (R + 24) * s, my - 26 + d * s - (R + 24) * c)
             x, y = pl(L, 170); pb(Q, x, y, 170 * back((t - P1 + .1) / .4, 1.5), 1); Q.tag("Proxima b", x, y - 250, 48, "rot", mind); fall = 0 if t > erde_ - .06 else 760 * ein((erde_ - .06 - t) / .55, 1.6)
             if t > erde_ - .62: x, y = pl(-L, 160); Q.planet("earth", x, y - fall, 160, lon=10 + 14 * t, lat=20, glow=(90, 160, 255)); Q.tag("Erde", x, y - 240, 48, "blau", erde_ + .05); Q.burst(x, y + 160, erde_ - .02, 22, "spark", 420, .6, 3)
-            Q.tag("mindestens so schwer!", 560, 405, 56, "gold", H("schwer") - .05)
+            Q.tag("mindestens\nso schwer!", 560, 600, 56, "gold", H("schwer") - .05)
         # 3: Abstaende im echten Massstab: Merkur-Sonne gegen Proxima-b (8 zu 1)
         Q = P.teil(P2, P3, "unten", "links")
         if Q:
@@ -90,14 +90,14 @@ def direct(V):
             u = ss(P3 - .05, elf + .02, t); tag_ = min(11, 1 + int(u * 10.999)); sx, sy, R = 80, 760, 370; w = -pi / 2 + 2 * pi * u + max(0, t - elf) * .5; bx, by = sx + R * cs(w), sy + R * .62 * sn(w); Q.halo(sx, sy, 700, (255, 70, 40), .35); Q.bahn(sx, sy, R, .62, (255, 150, 120), .5); leuchten(Q, [[(sx + R * cs(-pi / 2 + 2 * pi * u * j / 60), sy + R * .62 * sn(-pi / 2 + 2 * pi * u * j / 60)) for j in range(61)]], (255, 220, 120), 12, .9)
             v = sn(w) < 0; v and pb(Q, bx, by, 58, -1 if bx > sx else 1); zwerg(Q, sx, sy, 120); v or pb(Q, bx, by, 58, -1 if bx > sx else 1)
             for i in range(3): e = (t - P3) * 7.5 - i * 2.4; 0 < e < 6 and Q.p("kalenderblatt_leer", 1010 + 90 * e, 640 - 70 * e + 26 * e * e, .34, None, rot=20 * e, sh=.2, a=1 - e / 6)
-            kx = 990 - 190 * ss(elf + .10, elf + .4, t); Q.p("abreisskalender_tag", kx, 790, 1.0, None, rot=1.5 * sn(t * 30) * (1 - ss(elf, elf + .1, t)), sh=.4); Q.count(str(tag_), kx, 850, 260, P3, None, "rot", maxw=360); Q.word("1 JAHR = 11 TAGE", 700, 400, 170, elf - .06, None, "gold", .015, "pop", maxw=1150); Q.p("torte", 1270, 880, .62, elf + .22, None, inn="drop", sh=.4); Q.burst(1270, 700, elf + .45, 40, "confetti", 560, 1.2, 5, g=240)
+            kx = 990 - 190 * ss(elf + .10, elf + .4, t); Q.p("abreisskalender_tag", kx, 790, 1.0, None, rot=1.5 * sn(t * 30) * (1 - ss(elf, elf + .1, t)), sh=.4); Q.count(str(tag_), kx, 850, 260, P3, None, "rot", maxw=360); Q.word("NUR 11 TAGE!", 820, 410, 170, elf - .06, None, "gold", .015, "pop", maxw=1150); Q.p("torte", 1270, 880, .62, elf + .22, None, inn="drop", sh=.4); Q.burst(1270, 700, elf + .45, 40, "confetti", 560, 1.2, 5, g=240)
         # 5: die Zone mit fluessigem Wasser
         Q = P.teil(P4, P5, "zoom", "zoom")
         if Q:
             sx, sy = 540, 760; kz = ss(zone - .12, zone + .25, t); X, Y, z = Q.xy(sx, sy)
             for r1, col, a_ in ((900, (60, 120, 255), .30), (610, (70, 235, 130), .30 + .32 * kz * (.8 + .2 * sn(t * 8))), (330, (255, 80, 40), .55)): m = P.img.copy(); cv2.ellipse(m, (int(X), int(Y)), (int(r1 * z), int(r1 * .56 * z)), 0, 0, 360, col[::-1], -1, cv2.LINE_AA); cv2.addWeighted(m, a_, P.img, 1 - a_, 0, P.img)
             Q.bahn(sx, sy, 330, .56, (255, 150, 90), .9); Q.bahn(sx, sy, 610, .56, (150, 255, 180), .9, 1, 6); w = -.5 + .55 * (t - P4); bx, by = sx + 470 * cs(w), sy + 470 * .56 * sn(w); Q.bahn(sx, sy, 470, .56, (255, 255, 255), .5); hint = sn(w) < 0; hint and pb(Q, bx, by, 78, -1 if bx > sx else 1); zwerg(Q, sx, sy, 105); hint or pb(Q, bx, by, 78, -1 if bx > sx else 1); Q.halo(bx, by, 190, (90, 255, 150), .7 * kz)
-            Q.tag("zu heiss", 330, 830, 44, "rot", H("liegt")); Q.tag("zu kalt", -230, 850, 44, "blau", H("liegt") + .35); Q.tag("genau richtig", bx, by - 150, 50, "gruen", zone - .04); Q.label("nicht massstäblich", 1290, 1120, 32, (220, 220, 255), P4 + .3)
+            Q.tag("zu heiss", 330, 830, 44, "rot", H("liegt")); Q.tag("zu kalt", 1330, 640, 44, "blau", H("liegt") + .35); Q.tag("genau richtig", bx, by - 150, 50, "gruen", zone - .04); Q.label("nicht massstäblich", 1290, 1120, 32, (220, 220, 255), P4 + .3)
         # 6: am Ufer von Proxima b
         Q = P.teil(P5, P6, "unten", None)
         if Q:
@@ -118,27 +118,27 @@ def direct(V):
                 (B1 if i % 2 else B2).append([(x - 34 * j, yy(x - 34 * j)) for j in range(5)])
             leuchten(Q, B1, (255, 190, 110), 11, .85); leuchten(Q, B2, (255, 110, 60), 8, .85)
             for q in (-.16, .10): e = ss(ausb - .3, ausb + .25, t); leuchten(Q, [[(sx + (425 + 260 * e * sn(pi * j / 18)) * cs(q + .26 * (j / 9 - 1)), sy + (425 + 260 * e * sn(pi * j / 18)) * sn(q + .26 * (j / 9 - 1))) for j in range(19)]], (255, 225, 160), 20, e)
-            tr = ss(ausb + .2, ausb + .6, t); ru = 7 * tr * sn(t * 70); S_ = [[(px + 150 + 46 * j, py + q * (120 + 9 * j) + 12 * sn(t * 14 + j + q * 5)) for j in range(1, 11)] for q in np.linspace(-1, 1, 9)]; leuchten(Q, S_, (110, 190, 255), 12, .55 * tr, 10); pb(Q, px + ru, py, 175, -1); Q.halo(px - 130 + ru, py, 330, (255, 200, 130), .95 * tr); Q.halo(px + 150, py, 420, (90, 170, 255), .4 * tr); Q.eyes(px, py, 175, "wow" if t > ausb + .2 else "happy", t, (-1, 0))
-            Q.word("STRAHLUNGSAUSBRUCH", 600, 400, 150, ausb - .06, None, "rot", .012, "pop", maxw=1300)
+            tr = ss(ausb + .2, ausb + .6, t); ru = 7 * tr * sn(t * 70); S_ = [[(px + 150 + 46 * j, py + q * (120 + 9 * j) + 12 * sn(t * 14 + j + q * 5)) for j in range(1, 11)] for q in np.linspace(-1, 1, 9)]; leuchten(Q, S_, (110, 190, 255), 8, .34 * tr, 12); pb(Q, px + ru, py, 175, -1); Q.halo(px - 130 + ru, py, 330, (255, 200, 130), .95 * tr); Q.halo(px + 150, py, 420, (90, 170, 255), .4 * tr); Q.eyes(px, py, 175, "wow" if t > ausb + .2 else "happy", t, (-1, 0))
+            Q.word("STRAHLUNGSAUSBRUCH", 690, 415, 150, ausb - .06, None, "rot", .012, "pop", maxw=1300)
         # 8: Leben? drei Schattenrisse
         Q = P.teil(P7, P8, "rechts", "zoom")
         if Q:
             pb(Q, 560, 1500, 620, 0); Q.halo(560, 900, 900, (255, 90, 90), .25)
-            for i, (nm, x, s, tx, q) in enumerate((("fisch", 110, .60, "Fische?", H("dort") - .05), ("alien_think", 560, .84, "Nachbarn?", leb - .05), ("baum", 1010, .62, "Pflanzen?", H("möglich") - .05))):
+            for i, (nm, x, s, tx, q) in enumerate((("fisch", 110, .95, "Fische?", H("dort") - .05), ("alien_think", 560, 1.0, "Nachbarn?", leb - .05), ("baum", 1010, .95, "Pflanzen?", H("möglich") - .05))):
                 k = back((t - q) / .4, 1.8)
                 if k > .02: Q.silhouette(nm, x, 640 + 8 * sn(t * 2 + i), s * k, 0, (255, 130, 150)); Q.tag(tx, x, 900, 48, "dunkel", q + .1)
             for i, (x, y) in enumerate(((-190, 480), (330, 450), (800, 470), (1290, 500))): Q.p("fragezeichen", x, y + 10 * sn(t * 3 + i), .42, P7 + .3 + i * .28, None, rot=12 * sn(t * 3 + i * 2), sh=.3)
-            Q.stempel("WEISS NIEMAND", 560, 680, weiss + .06, None, "rot", 128, -8)
+            Q.stempel("WEISS NIEMAND", 560, 680, weiss + .06, None, "rot", 100, -8)
         # 9: Karte der Nachbarsterne (Entfernungen massstaeblich)
         Q = P.teil(P8, P9, "zoom", "links")
         if Q:
-            sx, sy, m = -190, 800, 88.; D = [("Barnards Stern", 5.96, "stern_rot", -34, 20), ("Wolf 359", 7.86, "stern_rot", 12, 17), ("Sirius", 8.6, "stern_weiss", -22, 34), ("Epsilon Eridani", 10.5, "stern_orange", 2, 26), ("Prokyon", 11.5, "stern_weiss", -14, 31), ("Tau Ceti", 11.9, "sun", 17, 26), ("Teegardens Stern", 12.5, "stern_rot", -26, 16), ("Kapteyns Stern", 12.8, "stern_rot", 9, 17), ("Lacaille 9352", 10.7, "stern_rot", -38, 18), ("Gliese 1", 14.2, "stern_rot", -8, 18), ("Van Maanens Stern", 14.1, "stern_weiss", 20, 12), ("Altair", 16.7, "stern_weiss", -19, 33), ("70 Ophiuchi", 16.7, "stern_orange", 4, 26)]
+            sx, sy, m = -190, 800, 88.; D = [("Barnards Stern", 5.96, "stern_rot", -36, 20), ("Wolf 359", 7.86, "stern_rot", 12, 17), ("Sirius", 8.6, "stern_weiss", -22, 34), ("Epsilon Eridani", 10.5, "stern_orange", 2, 26), ("Prokyon", 11.5, "stern_weiss", -14, 31), ("Tau Ceti", 11.9, "sun", 8, 26), ("Teegardens Stern", 12.5, "stern_rot", -5, 16), ("Kapteyns Stern", 12.8, "stern_rot", -17, 17), ("Lacaille 9352", 10.7, "stern_rot", 14, 18), ("Gliese 1", 14.2, "stern_rot", -8, 18), ("Van Maanens Stern", 14.1, "stern_weiss", 11, 12), ("Altair", 16.7, "stern_weiss", -13, 33), ("70 Ophiuchi", 16.7, "stern_orange", 4, 26)]
             for i, d in enumerate((4.24, 8, 12, 16)): q = P8 + .15 + i * .16; t > q and Q.bahn(sx, sy, d * m, 1., (150, 160, 255) if i else (255, 150, 110), .35 if i else .8 * (.7 + .3 * sn(t * 6)), eout((t - q) / .5), 4)
-            pw = math.radians(-14); px, py = sx + 4.24 * m * cs(pw), sy + 4.24 * m * sn(pw); Q.sonne(sx, sy, 58); Q.tag("Sonne", sx, sy + 110, 42, "gold", P8 + .1); k = eout((t - erst + .1) / .4); t > erst - .1 and leuchten(Q, [[(sx + 60, sy + 60 * math.tan(pw)), (lerp(sx + 61, px - 30, k), lerp(sy + 61 * math.tan(pw), py - 30 * math.tan(pw), k))]], (255, 220, 130), 12, 1); zwerg(Q, px, py, 30); Q.halo(px, py, 150, (255, 90, 60), .8); Q.tag("Proxima: 4,2 Lichtjahre", px + 130, py - 95, 46, "rot", erst - .02)
+            pw = math.radians(-14); px, py = sx + 4.24 * m * cs(pw), sy + 4.24 * m * sn(pw); Q.sonne(sx, sy, 58); Q.tag("Sonne", sx, sy + 110, 42, "gold", P8 + .1); k = eout((t - erst + .1) / .4); t > erst - .1 and leuchten(Q, [[(sx + 60, sy + 60 * math.tan(pw)), (lerp(sx + 61, px - 30, k), lerp(sy + 61 * math.tan(pw), py - 30 * math.tan(pw), k))]], (255, 220, 130), 12, 1); zwerg(Q, px, py, 30); Q.halo(px, py, 150, (255, 90, 60), .8); Q.tag("Proxima: 4,2 Lichtjahre", px + 130, py + 95, 46, "rot", erst - .02)
             for i, (n, d, tx, w, R) in enumerate(D):
                 q = H("unser") + .05 + i * .10; k = back((t - q) / .35, 1.8); x, y = sx + d * m * cs(math.radians(w)), sy + d * m * sn(math.radians(w)) * 1.
                 if k > .02: Q.sonne(x, y, R * k, tx); Q.label(n, x, y + R + 32, 30, (225, 228, 255), q + .15)
-            Q.word("DER NÄCHSTE!", 660, 385, 140, naech - .05, None, "gold", .015, "pop", maxw=900)
+            Q.word("DER NÄCHSTE!", 700, 385, 140, naech - .05, None, "gold", .015, "pop", maxw=900)
         # 10: Jemand zu Hause?
         if t > P9 - .35:
             Q = P.teil(P9, None, "rechts", None); himmel(Q, [(0, (30, 8, 44)), (.5, (96, 22, 70)), (1, (190, 60, 84))], 90, 9) if Q else None
@@ -173,18 +173,18 @@ def direct(V):
         Q = P.teil(G2, G3, "zoom", None)
         if Q:
             ti = lerp(86, 62, eout((t - G2) / 2.2, 2)); R = lerp(560, 860, eout((t - G2) / 2.6, 2)); Q.halo(540, 760, 1000, (110, 110, 255), .35); Q.galaxie("galaxie", 540, 760, R, ti, MR, 4); Q.halo(540, 760, 260, (255, 226, 170), .35)
-            for q, x, y, tx in ((rand, *bahnp(0), "ein Rand"), (and_, *bahnp(1), "anderer Rand")): u = (t - q) / .6; 0 < u and (Q.halo(x, y, 90, (255, 190, 90), .9), Q.tag(tx, x + (40 if q == rand else -40), y + (120 if q == rand else -110), 44, "blau", q)); 0 < u < 1 and Q.bahn(x, y, 40 + 120 * u, 1., (255, 210, 120), 1 - u)
+            for q, x, y, tx in ((rand, *bahnp(0), "ein Rand"), (and_, *bahnp(1), "anderer Rand")): u = (t - q) / .6; 0 < u and (Q.halo(x, y, 90, (255, 190, 90), .9), Q.tag(tx, x + (40 if q == rand else -30), y + (120 if q == rand else 130), 44, "blau", q)); 0 < u < 1 and Q.bahn(x, y, 40 + 120 * u, 1., (255, 210, 120), 1 - u)
             k = fahrt(t)
             if k > .005: spur(Q, [bahnp(k * j / 30) for j in range(31)], (255, 214, 120), 22, .95); Q.halo(*bahnp(k), 150, (255, 226, 150), .9)
-            Q.word("100'000 JAHRE", 600, 400, 190, hund - .08, None, "gold", .02, "pop", maxw=1150); t > hund and Q.burst(*bahnp(1), G("Jahre") - .05, 40, "star", 480, .9, 6, g=0, size=.7)
+            Q.word("100'000 JAHRE", 800, 410, 190, hund - .08, None, "gold", .02, "pop", maxw=1150); t > hund and Q.burst(*bahnp(1), G("Jahre") - .05, 40, "star", 480, .9, 6, g=0, size=.7)
         # 3: hinein ins Sternenmeer
         if G3 - .02 < t < G4 + .02:
             Q = P.teil(G3 - .3, G4, "zoom", "links") or P; e = t - G3; r = np.random.default_rng(17); vv = .30 + .5 * math.exp(-e * 1.6); weg_ = .30 * e + .5 / 1.6 * (1 - math.exp(-e * 1.6)); Q.nebel("nebel_rosa", 1150, 640, 620 + 60 * e, .35, .5); Q.nebel("nebel_blau", 0, 900, 600 + 60 * e, .35, .5); dim_ = 1 - .45 * ss(G3b - .1, G3b + .4, t); FARB = ((255, 236, 200), (190, 212, 255), (255, 170, 120), (255, 120, 90), (255, 250, 245))
             for i in range(330):
                 x, y, z0, c = r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(0, 1), FARB[r.integers(5)]; z = (z0 - weg_) % 1 + .04; X, Y = 540 + x * 520 / z, 780 + y * 330 / z
                 if -500 < X < 1580 and 240 < Y < 1420: a_ = cl((1.04 - z) * 3) * cl((z - .04) * 14); q = 3.2 / z ** .8; Q.halo(X, Y, min(120, q * 4.2), c, a_ * dim_); q > 9 and Q.halo(X, Y, min(48, q * 1.5), (255, 255, 250), a_ * dim_)
-            Q.word("HUNDERTE", 540, 560, 210, hu - .06, G3b - .12, "cream", .02, "pop", maxw=1300); Q.word("MILLIARDEN", 540, 800, 250, mil - .06, G3b - .10, "gold", .02, "pop", maxw=1450); t > mil and Q.burst(540, 800, mil, 40, "star", 900, .9, 2, g=0, size=.7)
-            for i, (st, x, y, R, mo) in enumerate((("stern_rot", -190, 830, 46, [("exo_auge", 118, 17, .30, .1), ("exo_eis", 178, 22, -.17, .5)]), ("sun", 230, 560, 60, [("exo_ozean", 140, 20, .26, .7), ("exo_ringe", 215, 26, .15, .2)]), ("stern_blau", 660, 850, 66, [("exo_lava", 135, 18, .34, .3), ("exo_rosa", 215, 36, .16, .85)]), ("stern_orange", 1060, 540, 54, [("exo_wald", 128, 19, .28, .4), ("exo_gestreift", 200, 33, .18, .95)]), ("stern_weiss", 1330, 880, 40, [("exo_diamant", 110, 16, .33, .6)]))): q = G3b + .02 + i * .20; t > q and (Q.halo(x, y, 330, (10, 6, 40), .0), Q.umlauf(x, y, st, R, mo, .40, q))
+            Q.word("HUNDERTE", 540, 540, 210, hu - .06, G3b - .12, "cream", .02, "pop", maxw=1300); Q.word("MILLIARDEN", 540, 770, 250, mil - .06, G3b - .10, "gold", .02, "pop", maxw=1450); t > mil and Q.burst(540, 800, mil, 40, "star", 900, .9, 2, g=0, size=.7)
+            for i, (st, x, y, R, mo) in enumerate((("stern_rot", -190, 830, 46, [("exo_auge", 118, 17, .30, .1), ("exo_eis", 178, 22, -.17, .5)]), ("sun", 230, 560, 60, [("exo_ozean", 140, 20, .26, .7), ("exo_ringe", 215, 26, .15, .2)]), ("stern_blau", 660, 850, 66, [("exo_lava", 135, 18, .34, .3), ("exo_rosa", 215, 36, .16, .85)]), ("stern_orange", 1060, 540, 54, [("exo_wald", 128, 19, .28, .4), ("exo_gestreift", 200, 33, .18, .95)]), ("stern_weiss", 1330, 880, 40, [("exo_diamant", 110, 16, .33, .6)]))): q = G3b + .02 + i * .20; t > q and Q.umlauf(x, y, st, R * 1.3, [(n_, a_ * 1.3, b_ * 1.35, c_, d_) for n_, a_, b_, c_, d_ in mo], .40, q)
             Q.tag("Um die meisten kreisen Planeten", 540, 1075, 52, "gruen", kre - .02)
         # 4: Licht von der anderen Seite
         Q = P.teil(G4, G5, "rechts", "zoom")
@@ -210,52 +210,55 @@ def direct(V):
         # 1: die Milchstrasse bleibt zurueck, Andromeda waechst
         Q = P.teil(-1, A2, None, "zoom")
         if Q:
-            k = ss(A.a, andr + .05, t); kk = k ** 2.2; Q.halo(lerp(700, 800, k), 740, 1000 * k + 100, (150, 130, 255), .5); g = eout((t - A.a) / 1.6, 2); Q.galaxie("galaxie", lerp(300, -300, g), lerp(900, 1230, g), lerp(620, 120, g), 60, -20, 5, 1 - .3 * g); x, y, R = lerp(1050, 760, k), lerp(520, 760, k), 14 + 800 * kk; Q.galaxie("galaxie_andromeda", x, y, R, 70, -28, 3); Q.halo(x, y, R * .5, (255, 226, 190), .4)
+            k = ss(A.a, andr + .05, t); kk = k ** 2.2; Q.halo(lerp(700, 800, k), 740, 1000 * k + 100, (150, 130, 255), .5); g = eout((t - A.a) / 1.6, 2); Q.galaxie("galaxie", lerp(300, -300, g), lerp(900, 590, g), lerp(620, 120, g), 60, -20, 5, 1 - .3 * g); x, y, R = lerp(1050, 760, k), lerp(520, 760, k), 14 + 800 * kk; Q.galaxie("galaxie_andromeda", x, y, R, 70, -28, 3); Q.halo(x, y, R * .5, (255, 226, 190), .4)
             for i in range(26): b = i * .2417 * 5 + .3; r0 = 200 + 1300 * ((t * .8 + i * .381) % 1) ** 1.5; leuchten(Q, [[(x + r0 * cs(b) * 1.3, y + r0 * sn(b)), (x + (r0 + 70) * cs(b) * 1.3, y + (r0 + 70) * sn(b))]], (190, 190, 255), 5, .30 * (1 - k)) if i % 3 == 0 and k < .95 else None
-            Q.word("ANDROMEDA", 640, 425, 230, andr - .10, None, "cream", .03, "pop", maxw=1250); t > andr - .1 and Q.burst(760, 760, andr - .05, 44, "star", 900, 1., 3, g=0, size=.8)
+            Q.word("ANDROMEDA", 810, 425, 230, andr - .10, None, "cream", .03, "pop", maxw=1250); t > andr - .1 and Q.burst(760, 760, andr - .05, 20, "star", 1000, .8, 3, g=0, size=.5)
         # 2: 25 Milchstrassen hintereinander (echter Massstab)
         Q = P.teil(A2, A3, "zoom", "links")
         if Q:
-            x0, d = -330, 69.5; y = 800; n = 25 * ss(z25 - .05, weg + .05, t); Q.halo(540, y, 1100, (110, 110, 255), .30); leuchten(Q, [[(x0, y), (x0 + d * n, y)]], (255, 214, 120), 5, .7); Q.halo(x0 + 25 * d, y, 200, (170, 150, 255), .7); Q.galaxie("galaxie_andromeda", x0 + 25 * d, y, 56, 70, -35, 4)
-            for i in range(25):
-                k = back((n - i) / .9, 1.8)
-                if k > .02: Q.galaxie("galaxie", x0 + d * i, y + (0 if i == 0 else 0), 34 * k, 50, 0, 20, 1. if i == 0 else .72)
-            Q.halo(x0, y, 130, (255, 210, 120), .6); Q.tag("Milchstrasse", x0 + 20, y + 100, 42, "blau", A2 + .1); Q.tag("Andromeda", x0 + 25 * d - 40, y + 100, 42, "lila", A2 + .25); Q.word("2,5 MILLIONEN", 600, 420, 185, z25 - .06, None, "gold", .02, "pop", maxw=1150); Q.word("LICHTJAHRE", 600, 610, 150, A("Lichtjahre") - .06, None, "cream", .02, "pop", maxw=1000); Q.tag("25 Milchstrassen hintereinander (massstäblich)", 540, y + 230, 46, "dunkel", A("weit") - .15)
+            d = 250.; y = 840; n = 25 * ss(z25 - .05, weg + .02, t) ** 1.15; vx = lerp(-240, 930, ss(0, 3, n)) - d * n; e = 1 - ss(weg - .25, weg + .1, t); Q.halo(540, y, 1100, (110, 110, 255), .30); leuchten(Q, [[(max(-480, vx), y), (vx + d * n, y)]], (255, 214, 120), 8, .8)      # Kamera faehrt mit
+            for i in range(26):
+                x = vx + d * i
+                if not -640 < x < 1720: continue
+                if i == 25: Q.halo(x, y, 420, (170, 150, 255), .6); Q.galaxie("galaxie_andromeda", x, y, 190, 66, -30, 4); continue
+                k = back((n - i + 1.2) / .9, 1.6); k > .02 and Q.galaxie("galaxie", x, y, 124 * k, 60, -14, 10, 1. if i == 0 else .62 + .38 * math.exp(-abs(x - 930) / 260))
+            Q.tag("Milchstrasse", vx + 10, y + 145, 44, "blau", A2 + .1); Q.tag("Andromeda", vx + d * 25, y + 185, 48, "lila", weg - .35); fx = vx + d * n; Q.halo(fx, y, 150, (255, 230, 150), .9 * e)
+            Q.word("2,5 MILLIONEN", 800, 410, 180, z25 - .06, None, "gold", .02, "pop", maxw=1200); Q.word("LICHTJAHRE", 800, 580, 140, A("Lichtjahre") - .06, None, "cream", .02, "pop", maxw=1000); Q.tag(f"{max(1, int(n + .02))} × so lang wie die Milchstrasse", 290, y + 250, 50, "dunkel", z25 + .1)
         # 3: Nacht auf der Alp: ein blasser Fleck
         Q = P.teil(A3, A4, "rechts", "oben")
         if Q:
-            kz = ss(klein - .3, fleck + .2, t); fx, fy = 330, 500; c = Q.cam; Q.cam = (c[0] - 90 * kz, c[1] - 110 * kz, c[2] * (1 + .16 * kz), c[3], c[4]); himmel(Q, [(0, (6, 10, 40)), (.4, (18, 34, 92)), (.7, (52, 78, 150)), (1, (52, 78, 150))], 210, 21); Q.halo(-40, 380, 900, (90, 110, 210), .22); X, Y, z = Q.xy(fx, fy); m = np.zeros((160, 240, 3), np.float32); yy, xx = np.mgrid[0:160, 0:240]; b = math.radians(-32); u = ((xx - 120) * cs(b) + (yy - 80) * sn(b)) / 62; v = (-(xx - 120) * sn(b) + (yy - 80) * cs(b)) / 20; m[:] = (np.exp(-(u * u + v * v)) * 150 + np.exp(-(u * u * 9 + v * v * 3)) * 90)[..., None] * np.array([1., .95, .92]); blit(P.img, S3.Spr(np.dstack([m, np.zeros((160, 240))]).astype(np.float32), True), X, Y, z * (1.15 + .02 * sn(t * 2)), 0, .62 + .3 * kz, add=1.)
+            kz = ss(klein - .3, fleck + .2, t); fx, fy = 330, 500; c = Q.cam; Q.cam = (c[0] - 50 * kz, c[1] - 40 * kz, c[2] * (1 + .09 * kz), c[3], c[4]); himmel(Q, [(0, (6, 10, 40)), (.4, (18, 34, 92)), (.7, (52, 78, 150)), (1, (52, 78, 150))], 210, 21); Q.halo(-40, 380, 900, (90, 110, 210), .22); X, Y, z = Q.xy(fx, fy); m = np.zeros((160, 240, 3), np.float32); yy, xx = np.mgrid[0:160, 0:240]; b = math.radians(-32); u = ((xx - 120) * cs(b) + (yy - 80) * sn(b)) / 62; v = (-(xx - 120) * sn(b) + (yy - 80) * cs(b)) / 20; m[:] = (np.exp(-(u * u + v * v)) * 150 + np.exp(-(u * u * 9 + v * v * 3)) * 90)[..., None] * np.array([1., .95, .92]); blit(P.img, S3.Spr(np.dstack([m, np.zeros((160, 240))]).astype(np.float32), True), X, Y, z * (1.15 + .02 * sn(t * 2)), 0, .62 + .3 * kz, add=1.)
             land(Q, "almnacht", 0); wx, wy = 4.0 * 168 + 540, 1040; Q.halo(1100, 985, 260, (255, 200, 110), .45); [Q.halo(1235 + 12 * sn(t * .8 + i), 720 - ((t * 60 + i * 55) % 220), 60 + 22 * i, (190, 200, 235), .16) for i in range(4)]
-            Q.p("maedchen_point", 130, 1185, .66, None, anchor="foot", sh=.35, flip=False); off = ein(cl((t - ohne - .25) / .5), 2); Q.p("telescope", 620 + 900 * off, 1090 - 260 * off, .62, None, rot=70 * off, sh=.3); t < ohne + .8 and Q.p("verbot", 620 + 900 * off, 1070 - 260 * off, .60, ohne - .08, None, rot=70 * off, sh=.2)
-            kr = ss(klein - .15, klein + .35, t); kr > 0 and Q.bahn(fx, fy, 128 + 5 * sn(t * 5), .82, (255, 210, 120), .95, kr, 7); Q.tag("Andromeda, ohne Fernrohr", fx + 440, fy - 20, 48, "gold", klein + .15)
+            Q.p("maedchen_point", 130, 1135, .66, None, anchor="foot", sh=.35, flip=False); off = ein(cl((t - ohne - .25) / .5), 2); Q.p("telescope", 620 + 900 * off, 1050 - 260 * off, .62, None, rot=70 * off, sh=.3); t < ohne + .8 and Q.p("verbot", 620 + 900 * off, 1030 - 260 * off, .60, ohne - .08, None, rot=70 * off, sh=.2)
+            kr = ss(klein - .15, klein + .35, t); kr > 0 and Q.bahn(fx, fy, 128 + 5 * sn(t * 5), .82, (255, 210, 120), .95, kr, 7); Q.tag("Andromeda, ohne Fernrohr", fx + 470, fy - 10, 48, "gold", klein + .15)
         # 4: das Licht fliegt los, auf der Erde lebt noch kein Mensch wie wir
         Q = P.teil(A4, A5, "unten", "links")
         if Q:
-            himmel(Q, [(0, (16, 12, 56)), (.3, (66, 34, 104)), (.58, (214, 96, 84)), (.72, (255, 186, 110))], 110, 14); gx, gy = -170, 470; Q.halo(gx, gy, 300, (170, 150, 255), .7); Q.galaxie("galaxie_andromeda", gx, gy, 190, 68, -28, 5); land(Q, "savanne"); u = cl((t - fl2 + .1) / (A5 - fl2 + .1)); f = lambda j: (lerp(gx + 40, 1180, j), 470 - 90 * sn(pi * j)); t > fl2 - .1 and spur(Q, [f(u * j / 24) for j in range(25)], (255, 224, 140), 13, .85); t > fl2 - .12 and photon(Q, *f(u), 36, "happy")
-            Q.p("urmensch", 420, 1185, .72, None, anchor="foot", sh=.35); Q.tag("vor 2,5 Millionen Jahren", 420, 650, 46, "gold", A("dieses"))
+            himmel(Q, [(0, (16, 12, 56)), (.3, (66, 34, 104)), (.58, (214, 96, 84)), (.72, (255, 186, 110))], 110, 14); gx, gy = 260, 450; Q.halo(gx, gy, 300, (170, 150, 255), .7); Q.galaxie("galaxie_andromeda", gx, gy, 190, 68, -28, 5); land(Q, "savanne"); u = cl((t - fl2 + .1) / (A5 - fl2 + .1)); f = lambda j: (lerp(gx + 40, 1400, j), 450 - 70 * sn(pi * j) + 60 * j); t > fl2 - .1 and spur(Q, [f(u * j / 24) for j in range(25)], (255, 224, 140), 13, .85); t > fl2 - .12 and photon(Q, *f(u), 36, "happy")
+            Q.p("urmensch", 420, 1150, .78, None, anchor="foot", sh=.35); Q.tag("vor 2,5 Millionen Jahren", 420, 600, 46, "gold", A("dieses"))
             for i, (nm, x, q) in enumerate((("frau_wave", 890, dich - .22), ("junge_wave", 1120, dich + .12))):
                 k = back((t - q) / .35, 1.7)
-                if k > .02: X, Y, z = Q.xy(x, 1185); sp = prop(nm)["spr"]; sp = sp[int(t * 30) % len(sp)]; s = .74 * z * k; Q.halo(x, 960, 270, (255, 255, 255), .35); blit(P.img, sp, X, Y, s, 0, .78, None, sp.h * .985, tint=(.22, .12, .20))
-            Q.stempel("NOCH NICHT DA", 1010, 930, A("mich") + .02, None, "rot", 78, -9)
+                if k > .02: X, Y, z = Q.xy(x, 1150); sp = prop(nm)["spr"]; sp = sp[int(t * 30) % len(sp)]; s = .96 * z * k; Q.halo(x, 930, 270, (255, 255, 255), .35); blit(P.img, sp, X, Y, s, 0, .78, None, sp.h * .985, tint=(.22, .12, .20))
+            Q.stempel("NOCH NICHT DA", 1010, 600, A("mich") + .02, None, "rot", 72, -6)
         # 5: zwei Uhren
         Q = P.teil(A5, A6, "rechts", "zoom")
         if Q:
-            g = ss(und3 - .25, und3 + .25, t); cx, cy, s = lerp(560, 60, g), 770, lerp(.78, .62, g); w = 90 * (t - A5) + 300 * max(0, t - A5 - .1) ** 1.8; Q.halo(cx, cy, 720, (90, 140, 255), .45); r = np.random.default_rng(8)
+            g = ss(und3 - .25, und3 + .25, t); cx, cy, s = lerp(560, 60, g), 810, lerp(.67, .60, g); w = 90 * (t - A5) + 300 * max(0, t - A5 - .1) ** 1.8; Q.halo(cx, cy, 720, (90, 140, 255), .45); r = np.random.default_rng(8)
             for i in range(26):      # Jahre fliegen davon
                 q = A5 + .1 + i * .155; u = (t - q) / 1.1; b = r.uniform(0, 6.283); rr = r.uniform(600, 1000)
                 if 0 < u < 1 and (t < und3 + .6): Q.p("kalenderblatt_leer", cx + rr * eout(u, 1.6) * cs(b) * 1.3, cy + rr * eout(u, 1.6) * sn(b) * .8, .22 + .16 * u, None, rot=300 * u + 60 * i, sh=.2, a=min(1, 3 * (1 - u)))
             uhrwerk(Q, cx, cy, s, w, .85, lambda: Q.planet("earth", cx, cy, 128 * s, lon=t * 160, lat=15, glow=(90, 160, 255))); Q.tag("Uhr der Erde", cx, cy + 480 * s + 20, 46, "blau", A("Uhr") - .05); Q.count(f"{2.5 * ss(A5 + .1, m25 + .45, t):.1f}".replace(".", ",") + " Mio. Jahre", lerp(640, 90, g), 390, lerp(170, 104, g), A5 + .15, None, "gold", maxw=lerp(1150, 720, g)) if g < .02 or g > .98 else Q.count("2,5 Mio. Jahre", lerp(640, 90, g), 390, lerp(170, 104, g), A5 + .15, None, "gold", maxw=lerp(1150, 720, g))
             if t > und3 - .2:
                 x = lerp(1900, 1060, eout((t - und3 + .2) / .5)); f = 0 if t < verr else min(39, int((t - verr) * 40)); ru = 6 * sn(t * 80) * math.exp(-max(0, t - verr - .55) * 8) if t > verr + .55 else 0; Q.halo(x, 760, 560, (255, 150, 80), .5); Q.p("tresor", x + ru + 60, 770, .80, None, sh=.4, frame=f); Q.tag("Deine eigene Uhr", x + 60, 1105, 46, "orange", deine - .05); t > verr + .5 and Q.burst(x + 130, 780, verr + .55, 26, "spark", 560, .6, 7)
-                Q.stempel("GEHEIM bis zum Schluss", x + 90, 470, A("Schluss") - .15, None, "rot", 60, -5)
+                Q.stempel("GEHEIM bis zum Schluss", x - 20, 400, A("Schluss") - .15, None, "rot", 60, -5)
         # 6: Zoom hinaus: Milchstrasse und Andromeda sind nur Nachbarn
         Q = P.teil(A6, None, "zoom", None)
         if Q:
-            k = ss(A6, nab + .55, t); q = 1 / (1 + 11 * k); cx, cy = 600, 730; fl = max(0, t - ox2 + .4); Q.halo(cx, cy, 1000, (255, 190, 110), .16 + .2 * k); galaxienfeld(Q, cx, cy, lerp(3.6, .36, k ** .6) * (1 + .10 * fl), ss(.05, .5, k))
+            k = ss(A6, nab + .55, t); q = 1 / (1 + 11 * k); cx, cy = 640, 730; fl = max(0, t - ox2 + .4); Q.halo(cx, cy, 1000, (255, 190, 110), .16 + .2 * k); galaxienfeld(Q, cx, cy, lerp(3.6, .36, k ** .6) * (1 + .10 * fl), ss(.05, .5, k))
             Q.galaxie("galaxie", cx - 430 * q - 26 * k, cy + 90 * q, 330 * q + 20 * k, 58, -20, 4); Q.galaxie("galaxie_andromeda", cx + 430 * q + 26 * k, cy - 90 * q, 420 * q + 24 * k, 68, -30, 4); Q.tag("Milchstrasse", cx - 430, cy + 340, 44, "blau", A6 + .02, A6 + .42); Q.tag("Andromeda", cx + 450, cy + 260, 44, "lila", A6 + .02, A6 + .42)
-            if t > nab - .1: r_ = back((t - nab + .1) / .45, 1.6); Q.bahn(cx, cy, 120 * r_, .85, (255, 220, 120), 1 - ss(T - 1.2, T - .8, t), 1, 8); Q.tag("Unsere Nachbarschaft", cx, cy - 175, 50, "gold", nab, bald + .1)
+            if t > nab - .1: r_ = back((t - nab + .1) / .45, 1.6); Q.bahn(cx, cy, 120 * r_, .85, (255, 220, 120), 1 - ss(T - 1.2, T - .8, t), 1, 8); Q.tag("Unsere Nachbarschaft", cx, cy - 175, 50, "gold", nab, ox2 - .25)
             if t > bald - .5:
-                Q.halo(1130, 650, 420, (255, 170, 80), .5 * ss(bald - .5, bald - .2, t) * (1 - ss(T - .7, T - .45, t))); Q.tag("Rand des Universums", 1130, 590, 56, "orange", bald - .35, T - .62, 2 * sn(t * 3)); Q.tag("noch ??? Lichtjahre", 1130, 715, 52, "dunkel", bald - .10, T - .62, 2 * sn(t * 3))
+                Q.halo(1080, 540, 420, (255, 170, 80), .5 * ss(bald - .5, bald - .2, t) * (1 - ss(T - .7, T - .45, t))); Q.tag("Rand des Universums", 1080, 480, 56, "orange", bald - .35, T - .62, 2 * sn(t * 3)); Q.tag("noch ??? Lichtjahre", 1080, 600, 52, "dunkel", bald - .10, T - .62, 2 * sn(t * 3))
         oxi()
 
     # ------------------------------------------------ Oxi und Uhr
@@ -265,13 +268,14 @@ def direct(V):
         if t < G2: k = cl((t - weit) / (verschw - weit)); return "4,2 Jahre" if k <= 0 else f"{tsd(int(4 + 96 * k ** 1.6))} Jahre"
         if t < G3: k = fahrt(t); return f"{tsd(int(100 + 99900 * k) // 10 * 10 if k < 1 else 100000)} Jahre"
         if t < A.a: return "100'000 Jahre"
+        if A5 - .1 < t < A6: return None
         k = ss(A.a, z25 + .55, t); return "2,5 Mio. Jahre" if k >= 1 else (f"{tsd(int(100000 + 2400000 * k) // 1000 * 1000)} Jahre" if k < .37 else f"{(100000 + 2400000 * k) / 1e6:.1f}".replace(".", ",") + " Mio. Jahre")
-    plan = [(0, "links", "side", "happy", dict(zu=(600, 700))), (plan_ - .1, None, "point", "wow", dict(zu=(1100, 700))), (P1 - .1, None, "think", "think", dict(zu=(560, 700))), (erde_ - .1, None, "shock", "wow", dict(zu=(300, 700))), (P2 + .05, (1230, 1150, .34), "pointL", "happy", dict(zu=(400, 700))), (nah + .1, None, "shock", "wow", dict(zu=(100, 880))), (P3 + .05, (560, 1172, .30), "side", "think", dict(zu=(900, 750))), (elf + .05, None, "up", "joy", dict(zu=(1000, 600), huepf=True)),
-            (P4 + .05, "klein_links", "side", "think", dict(zu=(540, 760))), (zone, None, "point", "joy", dict(zu=(900, 700))), (P5 + .05, (-130, 1150, .40), "wave", "joy", dict(zu=(540, 640))), (doch + .15, None, "think", "sad", dict(zu=(540, 640))), (P6 + .1, (1290, 1160, .32), "shock", "wow", dict(zu=(0, 740))), (ausb + .2, (1390, 1190, .30), "hug", "sad", dict(zu=(700, 740))), (P7 + .05, "klein_links", "think", "think", dict(zu=(560, 640))), (weiss, None, "shrug", "meh", dict(zu=(560, 640))), (P8 + .1, (1290, 1150, .34), "side", "happy", dict(zu=(200, 750))), (naech, None, "thumbs", "joy", dict(zu=(300, 700))),
+    plan = [(0, "links", "side", "happy", dict(zu=(600, 700))), (plan_ - .1, None, "point", "wow", dict(zu=(1100, 700))), (P1 - .1, (-275, 1165, .32), "think", "think", dict(zu=(560, 700))), (erde_ - .1, None, "shock", "wow", dict(zu=(300, 700))), (P2 + .05, (1230, 1150, .34), "pointL", "happy", dict(zu=(400, 700))), (nah + .1, None, "shock", "wow", dict(zu=(100, 880))), (P3 + .05, (560, 1172, .30), "side", "think", dict(zu=(900, 750))), (elf + .05, None, "up", "joy", dict(zu=(1000, 600), huepf=True)),
+            (P4 + .05, "klein_links", "side", "think", dict(zu=(540, 760))), (zone, None, "point", "joy", dict(zu=(900, 700))), (P5 + .05, (-130, 1150, .40), "wave", "joy", dict(zu=(540, 640))), (doch + .15, None, "think", "sad", dict(zu=(540, 640))), (P6 + .1, (1290, 1160, .32), "shock", "wow", dict(zu=(0, 740))), (ausb + .2, (1390, 1190, .30), "hug", "sad", dict(zu=(700, 740))), (P7 + .05, "klein_links", "think", "think", dict(zu=(560, 640))), (weiss, None, "shrug", "meh", dict(zu=(560, 640))), (P8 + .1, (1350, 1170, .26), "side", "happy", dict(zu=(200, 750))), (naech, None, "thumbs", "joy", dict(zu=(300, 700))),
             (P9 + .02, (180, 1165, .66), "hips", "joy", dict(zu=(900, 640))), (hallo - .14, None, "point", "joy", dict(zu=(900, 600))), (jem - .05, None, "talk", "wow", dict(zu=(900, 640))), (H.ende(4) + .05, None, "shrug", "think", dict(zu=(900, 640))),
             (G.a + .05, "links", "up", "joy", dict(zu=(540, 640))), (G1 + .1, (540, 1178, .24), "side", "think", dict(zu=(540, 640))), (weit, None, "shock", "wow", dict(zu=(540, 640))), (verschw - .8, None, "up", "wow", dict(zu=(540, 640))), (G2 + .1, (-260, 1080, .22), "side", "wow", dict(zu=(540, 700))), (rand - .25, (*unten(bahnp(0)), .13), "side", "happy", dict(zu=(1400, 700))),
-            (G3 - .05, (330, 1175, .30), "up", "wow", dict(zu=(540, 640))), (G3b, (400, 1175, .26), "point", "joy", dict(zu=(700, 700))), (G4 + .05, "klein_links", "point", "think", dict(zu=(100, 700))), (G5 + .05, (1290, 960, .28), "side", "wow", dict(zu=(400, 1000))), (mam + .1, None, "wave", "joy", dict(zu=(600, 1000))),
-            (A.a + .05, "links", "side", "wow", dict(zu=(900, 700))), (andr, None, "up", "joy", dict(zu=(760, 700))), (A2 - .05, (-330, 1190, .24), "side", "happy", dict(zu=(1400, 800))), (A3 + .05, (-250, 1165, .32), "up", "happy", dict(zu=(330, 450))), (ohne, None, "thumbs", "joy", dict(zu=(600, 900))), (klein, None, "point", "think", dict(zu=(330, 450))), (A4 + .05, (-230, 1165, .34), "side", "happy", dict(zu=(420, 900))), (mensch, None, "think", "think", dict(zu=(900, 900))), (dich + .3, None, "shrug", "wow", dict(zu=(1000, 900))),
+            (G3 - .05, (540, 1180, .22), "up", "wow", dict(zu=(540, 640))), (G3b, (1390, 1180, .22), "point", "joy", dict(zu=(700, 700))), (G4 + .05, "klein_links", "point", "think", dict(zu=(100, 700))), (G5 + .05, (1290, 960, .28), "side", "wow", dict(zu=(400, 1000))), (mam + .1, None, "wave", "joy", dict(zu=(600, 1000))),
+            (A.a + .05, "links", "side", "wow", dict(zu=(900, 700))), (andr, None, "up", "joy", dict(zu=(760, 700))), (A2 - .05, (-280, 1185, .28), "fly", "happy", dict(zu=(1400, 800))), (A3 + .05, (-250, 1165, .32), "up", "happy", dict(zu=(330, 450))), (ohne, None, "thumbs", "joy", dict(zu=(600, 900))), (klein, None, "point", "think", dict(zu=(330, 450))), (A4 + .05, (-230, 1165, .34), "side", "happy", dict(zu=(420, 900))), (mensch, None, "think", "think", dict(zu=(900, 900))), (dich + .3, None, "shrug", "wow", dict(zu=(1000, 900))),
             (A5 + .05, (1230, 1160, .38), "shock", "wow", dict(zu=(560, 760))), (und3 - .25, (560, 1165, .30), "pointL", "happy", dict(zu=(60, 760))), (deine, None, "point", "think", dict(zu=(1060, 760))), (verr + .3, None, "shrug", "sad", dict(zu=(1060, 760))), (A6 + .1, "links", "side", "wow", dict(zu=(600, 700))),
             (ox2 - .26, (130, 1160, .74), "shock", "wow", dict(zu=(700, 640), huepf=True)), (A("Sind") - .1, None, "talk", "joy", dict(zu=(800, 640))), (T - .62, "links", "side", "happy", dict(zu=(700, 640)))]
     O = oxi_plan(V, plan, start="da", hops=[zone, naech])
