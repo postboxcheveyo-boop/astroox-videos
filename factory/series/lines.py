@@ -1128,3 +1128,23 @@ VIDEOS["mond-golf"] = [
     ('museum', 'Der Schläger hängt heute in einem Golfmuseum in den USA. Die Bälle liegen noch immer auf dem Mond.', 'Der Schläger hängt heute in einem Golfmuseum in den USA. Die Bälle liegen noch immer auf dem Mond.'),
     ('end', 'Hättest du weiter als siebenunddreißig Meter geschlagen?', 'Hättest du weiter als 37 Meter geschlagen?'),
 ]
+
+VIDEOS["filzstift"] = [
+    ('hook', 'Auf dem Mond bricht der Schalter für den Heimflug ab.', 'Auf dem Mond bricht der Schalter für den Heimflug ab.'),
+    ('hook', 'Und die Rettung steckt auch in deinem Etui.', 'Und die Rettung steckt auch in deinem Etui.'),
+    ('fund', 'Juli neunzehnhundertneunundsechzig: Neil Armstrong und Buzz Aldrin kommen vom Mondspaziergang zurück.', 'Juli 1969: Neil Armstrong und Buzz Aldrin kommen vom Mondspaziergang zurück.'),
+    ('fund', 'Da sieht Aldrin etwas Schwarzes im Staub, kleiner als eine Haselnuss.', 'Da sieht Aldrin etwas Schwarzes im Staub, kleiner als eine Haselnuss.'),
+    ('fund', 'Äh… gehört der Knopf irgendwo hin?', 'Äh… gehört der Knopf irgendwo hin?', 'oxi'),
+    ('schalter', 'Und wie! Er gehört zur Sicherung fürs Triebwerk. Ohne sie kein Start.', 'Und wie! Er gehört zur Sicherung fürs Triebwerk. Ohne sie kein Start.'),
+    ('schalter', 'Vermutlich blieb in der engen Kabine einer mit dem Rucksack hängen.', 'Vermutlich blieb in der engen Kabine einer mit dem Rucksack hängen.'),
+    ('nacht', 'Stundenlang sucht Houston nach einer Lösung. Und die zwei sollen schlafen.', 'Stundenlang sucht Houston nach einer Lösung. Und die zwei sollen schlafen.'),
+    ('nacht', 'Schlafen?! Jetzt?!', 'Schlafen?! Jetzt?!', 'oxi'),
+    ('loch', 'Am Morgen: noch immer keine Lösung. Der Rest steckt in einem kleinen Loch.', 'Am Morgen: noch immer keine Lösung. Der Rest steckt in einem kleinen Loch.'),
+    ('loch', 'Finger rein? Lieber nicht, da ist Strom drauf. Etwas aus Metall? Noch schlechter.', 'Finger rein? Lieber nicht, da ist Strom drauf. Etwas aus Metall? Noch schlechter.'),
+    ('stift', 'Dann greift Aldrin in seine Schultertasche und zieht einen Filzstift heraus.', 'Dann greift Aldrin in seine Schultertasche und zieht einen Filzstift heraus.'),
+    ('stift', 'Einen Filzstift?! Im Ernst?!', 'Einen Filzstift?! Im Ernst?!', 'oxi'),
+    ('stift', 'Vorne kein Metall, und er passt ins Loch. Aldrin drückt. Klick!', 'Vorne kein Metall, und er passt ins Loch. Aldrin drückt. Klick!'),
+    ('start', 'Das Triebwerk zündet! Erst zum Mutterschiff, dann nach Hause.', 'Das Triebwerk zündet! Erst zum Mutterschiff, dann nach Hause.'),
+    ('preis', 'Zweitausendsechsundzwanzig wird der Stift samt Knopf versteigert: für über achthundertfünfzigtausend Dollar. Dabei ist er eingetrocknet!', "2026 wird der Stift samt Knopf versteigert: für über 850'000 Dollar. Dabei ist er eingetrocknet!"),
+    ('preis', 'Ich schau sofort in mein Etui!', 'Ich schau sofort in mein Etui!', 'oxi'),
+]
