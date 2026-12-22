@@ -115,9 +115,12 @@ def direct(V):
         if Q:
             tl = h("Länge"); s1 = .22 * ss(h("Füssen"), h("Kopf"), t); s2 = ss(tl - .35, h("gezogen") + .75, t); st = 1 + s1 + 1.05 * s2; yk = lerp(505, 385, s2); en = lerp(1, .40, cl(st - 1.05)); tp = h("eine") - .02; LO.loch(Q, 600, 1105, 62 * (1 - ss(tp, tp + .2, t)), 83, 1., "rot")
             if t < tp + .1:
-                for i in range(5): u = (t * .8 + i / 5) % 1; Q.trail([(600 + (200 - 170 * v) * (1 if i % 2 else -1) * (.6 + .1 * i), lerp(560, 1080, v)) for v in np.linspace(max(0, u - .16), u, 7)], (120, 150, 255), 7, .55 * sn(u * pi))
-                dehn(Q, "astronaut_shock", 600, yk, .98, st, en, 26 * s2, 2 * sn(t * 3) * (1 - s2)); pu = .5 + .5 * sn(t * 8); a1 = ss(h("Füssen") - .1, h("Füssen") + .15, t) * (1 - s2); a2 = ss(h("Kopf") - .15, h("Kopf") + .1, t) * (1 - s2)
-                Q.pfeil(880, 850, 880, 1020 + 26 * pu, 34, ROT, a1); Q.pfeil(880, 575, 880, 632 + 6 * pu, 13, FERN, a2); s2 < .3 and (Q.tag("VIEL ZUG", 880, 805, 50, "rot", h("viel") - .1, tl - .3), Q.tag("wenig Zug", 880, 527, 44, "blau", h("Kopf") - .05, tl - .3)); Q.word("AUTSCH!", 540, 310, 140, h("Länge") + .05, tp - .15, "eis", .03, "pop")
+                for i in range(12): u = (t * 1.15 + i * .381) % 1; Q.trail([(600 + (300 - 262 * v) * (1 if i % 2 else -1) * (.62 + .05 * i), lerp(430, 1085, v ** 1.5)) for v in np.linspace(max(0, u - .18), u, 8)], (120, 150, 255), 10, .8 * sn(u * pi))
+                for i, (nm, te, vx, gs) in enumerate((("badeente", .10, -1, .34), ("apfel", .75, 1, .32), ("donut", 1.4, -1, .20), ("fussball", 2.2, -1, .30))):      # Kleinkram stuerzt am Astronauten vorbei ins Loch
+                    e = (t - h.a - te) / 1.15
+                    if 0 < e < 1: g = ss(.8, 1., e); Q.p(nm, 600 + vx * lerp(300, 14, e ** 1.6), lerp(300, 1100, e ** 1.7), gs * (1 - .75 * g), rot=vx * 330 * e, a=1 - g, sh=.2)
+                dehn(Q, "astronaut_shock", 600, yk, .98, st, en, 26 * s2, 9 * sn(t * 5.2) * (1 - s2)); pu = .5 + .5 * sn(t * 8); a1 = ss(h("Füssen") - .1, h("Füssen") + .15, t) * (1 - s2); a2 = ss(h("Kopf") - .15, h("Kopf") + .1, t) * (1 - s2)
+                Q.pfeil(880, 850, 880, 1020 + 26 * pu, 34, ROT, a1); Q.pfeil(880, 575, 880, 632 + 6 * pu, 13, FERN, a2); s2 < .3 and (Q.tag("VIEL ZUG", 880, 805, 50, "rot", h("zieht") - .05, tl - .3), Q.tag("wenig Zug", 880, 527, 44, "blau", h("Kopf") - .05, tl - .3)); Q.word("AUTSCH!", 540, 310, 140, h("Länge") + .05, tp - .15, "eis", .03, "pop")
             if t > tp - .05: tell(Q, t, 570, 860, tp, 1.0, .9); Q.word("NUDEL!", 540, 330, 190, tp + .1, None, "gold", .03, "pop")
         Q = P.teil(h[2] + .12, ox - .32, "rechts", "oben")
         if Q:
@@ -231,8 +234,8 @@ def direct(V):
     H_, K_, N_, R_, U_, F_, E_ = (Z[k] for k in ("hook", "klein", "nudel", "riese", "zurueck", "freunde", "ende")); mi = (600, 700)
     return dict(
         scenes=dict(hook=hook, klein=klein, nudel=nudel, riese=riese, zurueck=zurueck, freunde=freunde, ende=ende),
-        cam=[(0, (0, 0, 1.0)), (H_[1] - .2, (0, 0, 1.05), 4., "ease"), (H_[1] + .2, (0, 0, 1.)), (K_.a, (0, 0, 1.)), (K_[1] - .2, (0, 0, 1.05), 3., "ease"), (K_[1] + .3, (0, 0, 1.)), (N_.z, (0, 0, 1.)), (T, (0, 0, 1.))],
-        shake=[(H_("schlimmer"), 16), (K_("zerreisst") + .42, 20), (N_("eine") + .25, 16), (E_("hier") + .27, 16), (K_("schwer"), 10)], rumble=[(H_("kleine"), H_.z, 3), (U_("zurück"), U_("Nicht"), 4)], blur=[], warp=[(.05, .5), (R_("mitten"), 1.3)], flash=[(K_("zerreisst") + .42, .22), (R_("Milchstrasse") + .05, .22)],
+        cam=[(0, (0, 0, 1.0)), (H_[1] - .2, (0, 0, 1.05), 4., "ease"), (H_[1] + .2, (0, 0, 1.)), (K_.a, (0, 0, 1.)), (K_[1] - .2, (0, 0, 1.05), 3., "ease"), (K_[1] + .3, (0, 0, 1.)), (N_.a, (0, 0, 1.)), (N_("Länge") - .1, (0, 0, 1.07), 4., "ease"), (N_("Länge") + .3, (0, 0, 1.)), (N_.z, (0, 0, 1.)), (T, (0, 0, 1.))],
+        shake=[(H_("schlimmer"), 16), (K_("zerreisst") + .42, 20), (N_("eine") + .25, 16), (E_("hier") + .27, 16), (K_("schwer"), 10)], rumble=[(N_("Füssen"), N_("Länge"), 4), (H_("kleine"), H_.z, 3), (U_("zurück"), U_("Nicht"), 4)], blur=[], warp=[(.05, .5), (R_("mitten"), 1.3)], flash=[(K_("zerreisst") + .42, .22), (R_("Milchstrasse") + .05, .22)],
         mood="mysterious", counter=None, theme=dict(hook="space", klein="dusk", nudel="cold", riese="deep", zurueck="teal", freunde="rose", ende="space"), trans=dict(klein="left", nudel="left", riese="up", zurueck="right", freunde="zoom", ende="left"),
         oxi=oxi_plan(V, [(H_.a, "klein_links", "shock", "wow", dict(zu=(560, 700))), (H_("Was"), None, "think", "think", dict(zu=(560, 760))), (H_[1], "klein_rechts", "point", "think", dict(zu=(690, 640))), (H_("kleine"), None, "shock", "wow", dict(zu=(285, 955), huepf=True)),
                          (K_.a, "klein_links", "up", "wow", dict(zu=(600, 400))), (K_("zerreisst") + .3, None, "hug", "sad", dict(zu=(600, 600), huepf=True)), (K_[1], None, "side", "think", dict(zu=(540, 700))), (K_("kein"), None, "shrug", "meh", dict(zu=(540, 1000))), (K_[2], (110, 1165, .34), "think", "think", dict(zu=(560, 850))), (K_("aber"), (110, 1165, .37), "side", "wow", dict(zu=(540, 900))),
