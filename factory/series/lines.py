@@ -1146,5 +1146,5 @@ VIDEOS["filzstift"] = [
     ('stift', 'Vorne kein Metall, und er passt ins Loch. Aldrin drückt. Klick!', 'Vorne kein Metall, und er passt ins Loch. Aldrin drückt. Klick!'),
     ('start', 'Das Triebwerk zündet! Erst zum Mutterschiff, dann nach Hause.', 'Das Triebwerk zündet! Erst zum Mutterschiff, dann nach Hause.'),
     ('preis', 'Zweitausendsechsundzwanzig wird der Stift samt Knopf versteigert: für über achthundertfünfzigtausend Dollar. Dabei ist er eingetrocknet!', "2026 wird der Stift samt Knopf versteigert: für über 850'000 Dollar. Dabei ist er eingetrocknet!"),
-    ('preis', 'Ich schau sofort in mein Etui!', 'Ich schau sofort in mein Etui!', 'oxi'),
+    ('etui', 'Ich schau sofort in mein Etui!', 'Ich schau sofort in mein Etui!', 'oxi'),
 ]

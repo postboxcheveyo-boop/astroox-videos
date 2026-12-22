@@ -228,7 +228,7 @@ class Pen:
         """leuchtende Spur entlang Punkten (alt -> neu)"""
         n = len(pts)
         if n < 2: return
-        q = [s.xy(*p)[:2] for p in pts]; x0, y0 = int(min(p[0] for p in q) - 40), int(min(p[1] for p in q) - 40); x1, y1 = int(max(p[0] for p in q) + 40), int(max(p[1] for p in q) + 40); x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        q = [s.xy(*p)[:2] for p in pts]; pd = int(40 + th * 2.6); x0, y0 = int(min(p[0] for p in q) - pd), int(min(p[1] for p in q) - pd); x1, y1 = int(max(p[0] for p in q) + pd), int(max(p[1] for p in q) + pd); x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
         if x1 <= x0 or y1 <= y0: return
         L = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
         for i in range(1, n): k = i / n; cv2.line(L, (int((q[i - 1][0] - x0) * 8), int((q[i - 1][1] - y0) * 8)), (int((q[i][0] - x0) * 8), int((q[i][1] - y0) * 8)), tuple(float(c * k * a) for c in col), max(1, int(th * k)), cv2.LINE_AA, 3)
