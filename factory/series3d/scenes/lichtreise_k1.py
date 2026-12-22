@@ -82,7 +82,7 @@ def direct(V):
         if Q:
             k = ss(z300 - .15, km - .12, t); zit = (2.2 * sn(t * 47) + 1.4 * sn(t * 71)) * ss(km - .2, km, t); an = math.exp(-max(0, t - km + .1) * 5) if t > km - .1 else 0; dx = 10 * an * sn(t * 80)
             Q.halo(330 + dx, 745, 560, (255, 120, 60), .25 + .35 * ss(.6, 1, k)); Q.p("tacho", 330 + dx, 735, TS, None, sh=.4, frame=0); w = -135 + 270 * k + zit; Q.p("tacho_nadel", 330 + dx, 735, TS, None, rot=w, sh=.3, frame=0); Q.burst(330 + 250 * cs(math.radians(45)), 745 + 250 * sn(math.radians(45)), km - .1, 44, "spark", 520, .9, 4)
-            n = int(round(300000 * k ** 1.6 / 100) * 100); Q.count(f"{n // 1000}'{n % 1000:03d}" if n >= 1000 else str(n), 1035, 480, 220, z300 - .1, None, "gold", maxw=860); Q.tag("Kilometer pro Sekunde", 1035, 660, 54, "orange", km - .1)
+            n = int(round(300000 * k ** 1.6 / 100) * 100); Q.count(f"{n // 1000}'{n % 1000:03d}" if n >= 1000 else str(n), 1080, 480, 205, z300 - .1, None, "gold", maxw=800); Q.tag("Kilometer pro Sekunde", 1080, 660, 54, "orange", km - .1)
             for j, q in enumerate((ined, sek, sek + .5)):      # jede Sekunde ein Lichtstrich
                 u = (t - q) / .5
                 if 0 < u < 1: x = lerp(560, 1700, eout(u, 2)); Q.lichtspur([(x - 520 + 52 * i, 800 + 62 * j) for i in range(11)], (255, 226, 150), 20, 1 - u * .6)
@@ -95,7 +95,7 @@ def direct(V):
             for i in range(1, 10): xx = lerp(X, X1, i / 10); cv2.line(P.img, (int(xx), int(Y - 14)), (int(xx), int(Y + 14)), (160, 140, 190), 3, cv2.LINE_AA)
             photon(Q, x1, y - 120 - 10 * abs(sn(t * 6)), 62); Q.tag("Licht: 300'000 km/s", x1 - 190, y + 96, 46, "gold", H3 + .15); ru = 5 * sn(t * 53) * ss(rs, rs + .3, t); Q.halo(x0 + 40, 640, 260, (255, 130, 60), .5); Q.p("parker", x0 + 30 + ru, 645, .52, None, rot=90 + 1.5 * sn(t * 41)); Q.tag("Schnellste Sonde: 192 km/s", x0 + 300, y + 96, 46, "blau", rs - .05)
             for i in range(5): u = (t * 2.2 + i / 5) % 1; Q.lichtspur([(x0 - 150 - 150 * u + 12 * j, 595 + 22 * i) for j in range(6)], (150, 200, 255), 7, (1 - u) * .7)
-            Q.count("0,06 %", 420, 560, 220, H("schafft") - .1, None, "cream"); Q.stempel("NIE!", 985, 600, nie, None, "rot", 130, -10)
+            Q.count("0,06 %", 370, 560, 205, H("schafft") - .1, None, "cream"); Q.stempel("NIE!", 990, 600, nie, None, "rot", 130, -10)
         # 6: in Gedanken steigst du ein
         if H3b - .4 < t < ein_ + .5:
             k = back((t - H3b - .05) / .5, 1.4); u = ss(ein_ - .02, ein_ + .42, t); sc = (.02 + .86 * max(0, k)) * (1 + 2.2 * u * u); P.halo(760, 690, 760, (170, 150, 255), .35 * max(0, k) * (1 - u)); X, Y, z = P.xy(770, 690); blit(P.img, prop("gedankenwolke")["spr"][0], X, Y, sc * z, 1.2 * sn(t * 1.7), 1 - u)
@@ -124,7 +124,7 @@ def direct(V):
         oxi_da = False
         Q = P.teil(TE.a, T1, None, "links")
         if Q:      # Schattenriss, die Kapsel zieht vorbei
-            k = t - TE.a; x = 860 - 46 * k - 260 * ein((t - ueb) / 2.6, 2) if t > ueb else 860 - 46 * k; Q.silhouette("voyager", x, 640 + 10 * sn(t), 1.75 - .05 * k, -8 + 3 * k, (255, 150, 90), 1.); bl = max(0, sn(t * 5.2)) ** 8; Q.halo(x + 22, 480, 90, (255, 70, 60), bl)
+            k = t - TE.a; x = 860 - 46 * k - 620 * ein((t - ueb) / 2.9, 1.7) if t > ueb else 860 - 46 * k; Q.silhouette("voyager", x, 640 + 10 * sn(t), 1.75 - .05 * k, -8 + 3 * k, (255, 150, 90), 1.); bl = max(0, sn(t * 5.2)) ** 8; Q.halo(x + 22, 480, 90, (255, 70, 60), bl)
             u = (t - ueb) / 1.0
             if 0 < u < 2.2: xx = lerp(-420, 1250, eout(u, 2.2)); Q.lichtspur([(lerp(-460, xx - 60, i / 9), 905 - 150 * ss(0, 1, eout(u, 2.2) * i / 9)) for i in range(10)], (255, 214, 120), 34, 1 - ss(1.1, 2.2, u))
         Q = P.teil(T1, T2, "rechts", "oben")
@@ -197,7 +197,7 @@ def direct(V):
         oxi()
 
     # ================================================= Mond
-    z13, zis, mo, vorb = M("1,3"), M("zischt"), M("Mond"), M("vorbei"); M1 = M[1] - .12; M2 = M[2] - .1; M3 = M[3] - .08; M4 = M[4] - .3; tp = mo + .32; ap0, tage, drei = M("Astronauten"), M("Tage"), M("3"); mal, ansch, siehst, eine_, dS = M("Mal"), M("anschaust"), M("siehst"), M("einer"), M("Denn"); weit, desto, zm = M("weiter"), M("desto"), M("Zeitmaschine")
+    z13, zis, mo, vorb = M("1,3"), M("zischt"), M("Mond"), M("vorbei"); M1 = M[1] - .12; M2 = M("jedes") + .12; M3 = M[3] - .08; M4 = M[4] - .3; tp = mo + .32; ap0, tage, drei = M("Astronauten"), M("Tage"), M("3"); mal, ansch, siehst, eine_, dS = M("Mal"), M("anschaust"), M("siehst"), M("einer"), M("Denn"); weit, desto, zm = M("weiter"), M("desto"), M("Zeitmaschine")
     def mond(P, t, oxi):
         Q = P.teil(M.a, M1, None, "links")
         if Q:      # der Mond waechst und zischt haarscharf vorbei
@@ -232,10 +232,10 @@ def direct(V):
         if Q:      # Lichtringe: je weiter draussen, desto aelter das Bild der Erde
             ex, ey = -230, 760; g = t - M3; ST_ = [(330, "handy", .44, "heute", "", weit - .55), (690, "saturn5_start", .42, "1969", "57 Lichtjahre", weit + .35), (1020, "karavelle", .50, "1492", "534 Lichtjahre", desto + .05), (1330, "dino", .50, "Dinozeit", "66 Mio. Lichtjahre", M("diese", 2) - .15)]
             r = lambda q, n=40: [(ex + q * cs(b), ey + q * sn(b)) for b in np.linspace(-1.05, 1.05, n)]; leuchten(Q, [r(((g * 210 + i * 170) % 2040) + 130) for i in range(12)], (110, 130, 255), 5, .42); leuchten(Q, [r(x - ex) for x, *_, a0 in ST_ if t > a0], (255, 200, 110), 9, .55); Q.halo(ex, ey, 330, (90, 160, 255), .7); Q.planet("earth", ex, ey, 128, lon=10 + g * 9, lat=18, sun=(-30, 20), glow=(110, 170, 255))
-            for i, (x, nm, s, j, d, a0) in enumerate(ST_): Q.halo(x, 650, 230, (255, 170, 90), .5 * ss(a0, a0 + .3, t)); Q.p(nm, x, 792, s, a0, None, anchor="foot", inn="drop", float_=5, phase=i); Q.tag(j, x, 850, 52, "gold", a0 + .10); d and Q.label(d, x, 916, 36, (226, 224, 255), a0 + .2)
+            for i, (x, nm, s, j, d, a0) in enumerate(ST_): Q.halo(x, 650, 230, (255, 170, 90), .5 * ss(a0, a0 + .3, t)); Q.p(nm, x, 792, s, a0, None, anchor="foot", inn="drop", float_=5, phase=i); Q.tag(j, x, 850, 52, "gold", a0 + .10); d and Q.label(d, x, 916, 31, (226, 224, 255), a0 + .2)
             Q.word("ZEITMASCHINE", 640, 385, 180, zm - .1, None, "gold", .02, "pop", maxw=1200)
             for i, (x, y) in enumerate(((-20, 520), (1400, 385))): Q.p("clock", x, y, .32, desto + .5 + i * .15, None, frame=int(-(t * (18 + 40 * ss(desto, zm, t)))) % 48, rot=9 * sn(t * 3 + i), sh=.3)
-            Q.burst(640, 420, zm, 30, "star", 760, 1., 5, size=.8)
+            Q.burst(640, 400, zm, 16, "star", 760, .8, 5, size=.7)
         if t > M4 - .1:      # Tschuess, Mond
             e = t - M4; k = eout(e / max(.5, T - M4), 1.4); x, y, R = lerp(900, 1260, k), lerp(700, 520, k), lerp(330, 46, k) * back((e + .1) / .4, 1.2); P.planet("earth", lerp(1380, 1330, k), lerp(420, 440, k), lerp(56, 22, k), lon=20, sun=(-36, 16), glow=(110, 170, 255)); P.halo(x, y, R * 2, (170, 185, 255), .5); P.planet("moon", x, y, R, lon=0, lat=4, sun=(-36, 16)); P.eyes(x, y, R, "wow" if t < M("Schon") else "sad", t, (-.5, 0))
             for i in range(12): b = i * .5236 + .2; r0 = 330 + 900 * ((t * 1.3 + i * .31) % 1); P.lichtspur([(1000 + (r0 - 26 * j) * cs(b) * 1.4, 620 + (r0 - 26 * j) * sn(b)) for j in range(6)], (255, 220, 170), 7, .5)
@@ -266,5 +266,5 @@ def direct(V):
         cam=[(0, (0, 0, 1.0)), (.2, (0, 0, 1.03), los), (los + .1, (0, 0, 1.0), .3), (z300, (0, 0, 1.03), 3), (H3 - .1, (0, 0, 1.), .3), (wart, (0, 0, 1.03), 2.6), (TE.a - .1, (0, 0, 1.), .3), (T2 + .3, (0, 0, 1.04), 5), (T3 - .2, (0, 0, 1.), .4), (fl1, (0, 0, 1.03), 2.5), (S2 - .1, (0, 0, 1.), .3), (M2 + .2, (0, 0, 1.03), 4.5), (M3 - .1, (0, 0, 1.), .3)],
         shake=[(los, 12), (km - .1, 16), (nie, 12), (wart, 9), (denk + .56, 18), (losT, 14), (fl1, 7), (tp, 26)], rumble=[(.35, los + .1, 3), (los, wo - .5, 6), (z300, km, 3), (TE("Uhr"), losT + .5, 3)],
         blur=[(los + .12, los + .75), (schn - .1, schn + .3), (einT - .06, einT + .28), (losT + .05, losT + .55), (fl0, fl1), (tp - .4, tp + .5), (tage + .40, tage + .75)],
-        warp=[(.05, .5), (los + .15, max(1.2, wo - los - .1)), (schn, .4), (ueb, .4), (losT + .1, SE.a - losT + .3), (SE[2] - .1, max(1.2, SE.z - SE[2])), (zis - .3, 1.5), (M4, max(1.2, T - M4)), (T - .3, .5)], flash=[(schn + .1, .35), (ein_ + .10, .55), (losT, .35), (tp + .02, .45), (siehst + .10, .6)],
+        warp=[(.05, .5), (los + .15, max(1.2, wo - los - .1)), (schn, .4), (ueb, .4), (losT + .1, SE.a - losT + .3), (SE[2] - .1, max(1.2, SE.z - SE[2])), (zis - .3, 1.5), (M4, max(1.2, T - M4)), (T - .3, .5)], flash=[(schn + .1, .35), (ein_ + .10, .28), (losT, .35), (tp + .02, .45), (siehst + .10, .6)],
         oxi=O, sfx=ton("lichtreise-k1", dazu=[(.35, "rumble", .22, 1.2), (los, "whoosh", .5), (frueh, "ding", .32), (schn - .06, "whoosh", .45), (km - .1, "impact", .42), (losT, "whoosh", .5), (einT - .05, "whoosh", .4), (tp - .25, "whoosh", .5), (siehst + .08, "pop", .4), (denk + .56, "impact", .5)]))

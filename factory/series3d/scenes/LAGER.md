@@ -43,3 +43,8 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 
 ## Vorbereitet für freigegebene Ideen
 **Schon vorbereitet für freigegebene Ideen (Lager):** Apollo-13-Filter: filter_eckig, filter_rund, anschluss_rund, socke, plastiksack, handbuch, klebeband, notfilter · Venus-Landung: venera, boden_venus, Farbwelt venus · Weinen im All: wasserkugel, taschentuch, astronaut_sad · Leonov und die Wölfe: woschod, kapsel_verkohlt, fallschirm, boden_schnee, wolf, kosmonaut_*, Farbwelt schnee · Komet: philae, rosetta, boden_komet · Apollo 12: saturn5_start, gewitterwolke, blitz, schalttafel, ingenieur_* · Heissester Planet: exo_heiss, eisen_tropfen, thermometer · Mars-Sonnenuntergang: boden_mars, marsrover, Farbwelten mars und marsabend · Zwei Sonnen: stern_orange, stern_rot, exo_wueste · Ohne Magnetfeld: P.magnetfeld, P.polarlicht, regenschirm, strommast, kompass, mars_nass.
+
+## Lager «Lichtreise k1» (22.12.2026, Beispiel scenes/lichtreise_k1.py)
+- `weltraumtor` (Tor am Rand des Universums, frame 0 = zu bis 39 = offen, dahinter Licht), `startdorf` (Dorf bei Nacht, fuellt die ganze Breite im Querformat; Helfer `dorf(P, dy)` in der Szene), `wegweiser` (Mond, Neptun, Proxima, Andromeda), `startampel` (frame 0-3: aus, rot, gelb, gruen), `gedankenwolke` (innen dunkel, Inhalt hineinzeichnen).
+- Reise: `koffer_offen`, `teddy`, `zahnbuerste`, `reisebus`, `flughafen` (Piste mit Turm), `abreisskalender_tag` (leeres Blatt, Zahl mit `P.count` darauf), `kalenderblatt_leer` (flatternd), `karavelle` (Segelschiff um 1500).
+- Helfer in der Szene: `leuchten()` (viele Lichtlinien auf einmal), `P.lichtspur` (trail in RGB), `runden(k)` (Lichtbahn raeumlich um die Erde, vorn und hinten getrennt), `leere_kapsel()`.
