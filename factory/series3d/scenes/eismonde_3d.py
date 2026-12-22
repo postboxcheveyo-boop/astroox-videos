@@ -94,19 +94,19 @@ def direct(V):
         else: methantropfen(P, x, y, s_, a * rand)
     def lakes(P, t, oxi):
         h = Z["lakes"]; see = h("Seen"); reg = h[1] - .12; zl = h("Zeitlupe"); sf = h("Schneeflocken"); ox = h[2] - .25
-        Q = P.teil(h.a, see - .05, None, "zoom")
+        Q = P.teil(h.a, see - .05, None, "oben")
         if Q: tp = h("Titan"); r = 255 + 60 * ss(h.a, see, t); Q.halo(540, 740, 520, (255, 190, 90), .6); welt(Q, "titan", 540, 740, r, "happy", (0, -.4)); Q.word("TITAN", 540, 345, 200, tp - .06, None, "gold", .03, "pop"); Q.tag("Mond des Saturn", 540, 1100, 54, "orange", tp + .12)
         boot = False
-        Q = P.teil(see - .05, reg, "zoom", "links")
+        Q = P.teil(see - .05, reg, "unten", "links")
         if Q:
             Q.halo(540, 720, 900, (255, 200, 120), .25); Q.wolken(50, 330, 560, 5, .4, 1., 2, (.55, .8, 1.05)); Q.p("titansee", 540, 1347, 1.10, None, sh=0); Q.planet("saturn", 850, 470, 78, lon=t * 8, lat=14, sun=SUN, a=.55)
             Q.word("SEEN", 330, 330, 150, see - .04, h("aber") - .15, "cream", .02, "pop"); Q.word("FLÜSSE", 700, 450, 130, h("Flüsse") - .05, h("aber") - .15, "cream", .02, "pop"); me = h("Methan"); ab = h("aber")
-            oxi(); wx = 430 + 26 * sn(t * .8); Q.p("schlauchboot", wx, 1040, .60, see + .02, sh=.35); boot = True
+            oxi(); wx = 285 + 26 * sn(t * .8); Q.p("schlauchboot", wx, 1060, .58, see + .02, sh=.35); boot = True
             if t > ab - .1:      # Wasser? Nein. Methan
-                w_ = ein((t - me + .28) / .28, 2); Q.p("tropfen", 540 + 900 * w_, 640, .72, ab - .05, inn="drop"); Q.tag("Wasser?", 540 + 900 * w_, 905, 58, "blau", ab + .10); Q.p("verbot", 540 + 900 * w_, 640, .95, h("flüssigem") - .05)
+                w_ = ein((t - me + .28) / .28, 2); Q.p("tropfen", 660 + 900 * w_, 620, .72, ab - .05, inn="drop"); Q.tag("Wasser?", 680 + 900 * w_, 880, 58, "blau", ab + .10); Q.p("verbot", 660 + 900 * w_, 620, .95, h("flüssigem") - .05)
                 Q.word("METHAN", 540, 340, 180, me - .10, None, "gold", .02, "pop")
                 for i, (x, y, s_) in enumerate(((330, 640, .60), (560, 590, .80), (790, 670, .56))): Q.p("methan", x, y + 14 * sn(t * 2 + i), s_, me - .06 + i * .09, rot=14 * sn(t * 1.3 + i * 2))
-                Q.tag("flüssiges Erdgas", 540, 860, 54, "orange", me + .22)
+                Q.tag("flüssiges Erdgas", 690, 870, 54, "orange", me + .22)
         Q = P.teil(reg, ox, "rechts", "oben")
         if Q:      # links Regen auf der Erde (9 m/s), rechts auf Titan (1,6 m/s): 190 Bildpunkte pro Meter
             PM = 190.; fl = ss(sf - .35, sf, t)
@@ -133,7 +133,7 @@ def direct(V):
         Q = P.teil(so - .05, b, "rechts", "links")
         if Q:      # ein Kubikmeter Luft auf der Wippe
             di = h("dichter"); a_ = -12 * eout((t - so - .1) / .3) * (1 - ss(di - .2, di, t)) * (t < di) + 13 * back((t - di) / .5, 1.6) * (t >= di); th = math.radians(a_); L = 300; cx, cy = 540, 960
-            Q.p("wippe_fuss", cx, 1130, .72, None, anchor="foot"); Q.p("wippe_brett", cx, cy - 24, 1.34, None, rot=a_)
+            Q.p("wippe_fuss", cx, 1130, .72, None, anchor="foot"); Q.p("wippe_brett", cx, cy - 24, 1.22, None, rot=a_)
             for s_, n, nm, kg, fb, t0 in ((-1, 2, "Erde", "1,2 kg", "blau", so), (1, 9, "Titan", "5,4 kg", "orange", so + .16)):
                 x, y = cx + s_ * L * cs(th), cy - 24 + s_ * L * sn(th); hk = 150; Q.p("luftkasten", x, y - hk, .60, t0 - .05, inn="drop", sh=.2)
                 if t > t0 + .3: [Q.p("stickstoff", x + 78 * sn(t * (1.1 + .13 * i) + i * 2.4), y - hk + 66 * cs(t * (1.3 + .11 * i) + i * 1.7), .22, None, rot=t * 80 + i * 50, sh=0) for i in range(n)]
@@ -201,7 +201,7 @@ def direct(V):
         Q = P.teil(h.a, b, None, "links")
         if Q:      # alles Wasser als Kugel; Europas Kugel hat das doppelte Volumen, also 1,26-mal so breit
             r1 = 158; r2 = r1 * 2 ** (1 / 3); sw = prop("wasserkugel")["spr"][0].w * .87
-            for n, x, r, nm, t0, R in (("europa", 300, r2, "Europa", h.a + .02, 66), ("earth", 790, r1, "Erde", al - .55, 66)):
+            for n, x, r, nm, t0, R in (("europa", 300, r2, "Europa", h.a + .02, 66), ("earth", 790, r1, "Erde", h("mehr") - .35, 66)):
                 e = ss(t0 + .25, t0 + .95, t); q = back((t - t0) / .4) if t > t0 else 0; y0 = 480; welt(Q, n, x, y0, R * q * (1 if n == "earth" else 1), "happy" if n == "europa" else ("wow" if t > al else "happy"))
                 if e > 0:
                     if e < 1: [Q.p("tropfen", x + 60 * sn(i * 2.1), lerp(y0 + 60, 800, (e * 1.6 + i / 8) % 1), .15, None, sh=0) for i in range(8)]
@@ -213,7 +213,7 @@ def direct(V):
             f = 445 / 3475; YB = 985
             for i, (n, d, nm, za, x, t0) in enumerate((("europa", 3122, "Europa", "3120 km", 290, b + .1), ("moon", 3475, "unser Mond", "3475 km", 775, h("Dabei") + .25))):
                 k = back((t - t0) / .45, 1.7) if t > t0 else 0; r = d * f / 2 * k; yy = YB - r - 28 * abs(sn((t - t0) * 7)) * math.exp(-max(0, t - t0) * 2.6); welt(Q, n, x, yy, r, "wow" if n == "europa" and t > kl else "happy", (1 if not i else -1, 0), glow=(150, 200, 255) if not i else None); Q.label(nm, x, YB + 52, 54, (255, 244, 226), t0 + .12); Q.label(za, x, YB + 108, 44, (255, 206, 120), t0 + .22)
-            Q.word("KLEINER!", 540, 300, 160, kl - .08, None, "gold", .02, "pop"); t > mo - .1 and Q.trail([(70 + 47 * i, YB - 3122 * f) for i in range(21)], (120, 220, 255), 6, .9 * ss(mo - .1, mo + .1, t))
+            Q.word("EUROPA", 540, 300, 160, b + .2, kl - .2, "eis", .02, "pop"); Q.word("KLEINER!", 540, 300, 160, kl - .08, None, "gold", .02, "pop"); t > mo - .1 and Q.trail([(70 + 47 * i, YB - 3122 * f) for i in range(21)], (120, 220, 255), 6, .9 * ss(mo - .1, mo + .1, t))
         oxi()
 
     # ================================================================ 6 ENCELADUS: das Leck
@@ -224,7 +224,7 @@ def direct(V):
         if Q:
             k = eout((t - si + .10) / .45) if t > si - .1 else 0; vor = .14 * ss(h.a + .6, si - .1, t) * (1 + .5 * sn(t * 30)); Q.planet("saturn", 760, 520, 105, lon=t * 9, lat=12, sun=SUN); Q.p("eisfeld", 540, 1347, 1.10, None, sh=0)
             for i, (x, y) in enumerate(SP): fontaene(Q, x, y, 90 + (i - 1.5) * -7, 760 if i % 2 else 660, max(vor, k * (.9 + .1 * sn(t * 9 + i))), 120, .17, i * 7, 1.3); t > si and Q.halo(x, y, 120, (120, 200, 255), .7)
-            Q.burst(540, 800, si, 60, "ice", 900, 1.3, 18); Q.word("ENCELADUS", 540, 300, 150, en - .10, si - .12, "eis", .018, "pop"); Q.tag("DAS LECK!", 300, 1085, 66, "orange", si + .12, rot=-5); Q.word("INS ALL!", 540, 300, 176, h("ins") - .06, None, "blau", .025, "pop"); Q.tag("rund 400 Meter pro Sekunde", 600, 415, 46, "dunkel", h("ins") + .35)
+            Q.burst(540, 800, si, 60, "ice", 900, 1.3, 18); Q.word("ENCELADUS", 540, 300, 150, en - .10, si - .12, "eis", .018, "pop"); Q.tag("Südpol von Enceladus", 330, 1085, 48, "dunkel", h.a + .25, si - .1); Q.tag("DAS LECK!", 300, 1085, 66, "orange", si + .12, rot=-5); Q.word("INS ALL!", 540, 300, 176, h("ins") - .06, None, "blau", .025, "pop"); Q.tag("rund 400 Meter pro Sekunde", 600, 415, 46, "dunkel", h("ins") + .35)
         Q = P.teil(b, None, "unten")
         if Q:      # Saturn (R 95), Enceladus zieht bei 3,95 Saturnradien den E-Ring
             R = 116; bn = R * 3.95; ti = .34; cx, cy = 540, 730; a0 = 2.2; u = ss(b + .1, ri + .1, t); w_ = a0 + 2 * pi * 1.06 * u + .6 * (t - b); B = np.zeros((S3.H // 2, S3.W // 2, 3), np.uint8); n = 150; bog = 2 * pi * min(1., u * 1.06)
@@ -237,7 +237,7 @@ def direct(V):
                 cv2.add(Q.img, cv2.resize(cv2.GaussianBlur(B, (0, 0), 6), (S3.W, S3.H)), Q.img)
             ex, ey = cx + bn * cs(w_), cy + bn * ti * sn(w_); E = lambda: (fontaene(Q, ex, ey + 8, -90, 120, 1., 40, .2, 3, 1.5, .8, .5), Q.planet("enceladus", ex, ey, 34 * (1 + .15 * sn(w_)), lon=0, sun=SUN), Q.label("Enceladus", cl(ex, 130, 950), ey - 64, 42, (190, 230, 255)))
             ring(False); sn(w_) <= 0 and E(); Q.planet("saturn", cx, cy, R, lon=t * 14, lat=16, sun=SUN, glow=(255, 214, 150)); ring(True); sn(w_) > 0 and E()
-            Q.word("EIN GANZER RING", 540, 300, 118, h("ganzer") - .08, None, "gold", .012, "pop"); Q.tag("der E-Ring", 540, 1040, 58, "blau", ri + .05); Q.burst(cx, cy + 60, ri + .1, 40, "ice", 620, 1.1, 19); Q.label("aus Eis von Enceladus", 540, 1112, 44, (225, 238, 255), um)
+            Q.word("EISSPUR", 540, 300, 150, h("Daraus") - .05, h("ganzer") - .2, "eis", .02, "pop"); Q.word("EIN GANZER RING", 540, 300, 118, h("ganzer") - .08, None, "gold", .012, "pop"); Q.tag("der E-Ring", 540, 1040, 58, "blau", ri + .05); Q.burst(cx, cy + 60, ri + .1, 40, "ice", 620, 1.1, 19); Q.label("aus Eis von Enceladus", 540, 1112, 44, (225, 238, 255), um)
         oxi()
 
     # ================================================================ 7 LEBEN: dunkler Ozean, zwei Sonden, Pruefliste, Haustuer
@@ -254,13 +254,13 @@ def direct(V):
             u = ss(z2, pr, t); Q.planet("jupiter", 830, 500, 150, lon=t * 16, sun=SUN, glow=(255, 190, 130)); Q.planet("earth", 150, 1040, 60, lon=t * 20 + 10, lat=40, sun=SUN, glow=(110, 170, 255)); Q.label("Jupiter", 830, 690, 44, (255, 226, 190)); Q.word("SCHON UNTERWEGS", 540, 300, 112, h("schon") - .08, None, "gold", .012, "pop")
             for n, x, y, s_, nm, an, d, t0, fb in (("clipper", 400, 640, .56, "Europa Clipper", "Ankunft 2030", 0, h("Zwei"), "orange"), ("juice", 620, 960, .54, "Juice", "Ankunft 2031", 1, h("Raumsonden") + .05, "blau")):
                 if t > t0 - .1: x += 60 * u - 700 * (1 - eout((t - t0 + .1) / .55)); y += -30 * u + 8 * sn(t * 2 + d); Q.trail([(x - 40 * j - 120, y + 20 * j + 50) for j in range(9, -1, -1)], (255, 210, 150), 8, .5); Q.p(n, x, y, s_, None, rot=-14); Q.tag(nm, x + 10, y + 132, 48, fb, t0 + .2); Q.label(an, x + 10, y + 194, 40, (255, 232, 200), t0 + .35)
-        Q = P.teil(pr, ox, "rechts", "unten")
+        Q = P.teil(pr, ox, "rechts", "links")
         if Q:      # Pruefliste: Wasser, Energie, Bausteine
             ju = h("Jupiters"); mm = (("europa", 270, 105, "Europa"), ("ganymede", 540, 126, "Ganymed"), ("callisto", 815, 118, "Kallisto")); u = cl((t - ju + .3) / (ox - .4 - ju + .3)); lx = lerp(230, 830, ss(0, 1, u))
             for i, (n, x, r, nm) in enumerate(mm): k = back((t - pr - .02 - i * .1) / .4) if t > pr + i * .1 else 0; nah = max(0, 1 - abs(lx - x) / 170); welt(Q, n, x, 620, r * k * (1 + .12 * nah), "wow" if nah > .5 else "happy"); Q.label(nm, x, 778, 44, (235, 240, 255), pr + .2 + i * .1)
             Q.p("lupe", lx + 52, 668, .74, h("prüfen") - .1, rot=5 * sn(t * 3), sh=.2); Q.word("TAUGEN SIE?", 540, 300, 146, h("prüfen") - .05, None, "cream", .015, "pop")
             for i, (tx, w0) in enumerate((("Wasser?", h("Jupiters")), ("Energie?", h("Eismonde")), ("Bausteine?", h("dafür")))): Q.tag(tx, (345, 590, 850)[i], 895 + (i % 2) * 92, 52, ("blau", "orange", "gruen")[i], w0 - .05, rot=(-3, 2, -2)[i])
-        Q = P.teil(ox, None, "oben")
+        Q = P.teil(ox, None, "rechts")
         if Q:      # Oxi klingelt beim Eismond
             kl = [h("Hallo") + .02, h("Hallo") + .22, h("jemand"), h("Hause")]; w_ = sum(9 * math.exp(-(t - a) * 9) * sn((t - a) * 46) for a in kl if t > a); Q.planet("jupiter", 200, 470, 110, lon=t * 16, sun=SUN); Q.p("eisfeld", 540, 1347, 1.10, None, sh=0); Q.p("haustuer", 700 + w_ * .8, 1010, 1.02, ox + .05, anchor="foot", inn="drop", rot=w_ * .22)
             for i, a in enumerate(kl[:3]): Q.word("KLOPF", (560, 850, 660)[i], (440, 370, 300)[i], (92, 92, 110)[i], a, a + .75, "cream", .0, "pop")
@@ -289,7 +289,7 @@ def direct(V):
         cam=[(0, (0, 0, 1.0))], shake=[(H("undicht") + .3, 14), (H[1] - .28, 18), (Y("schiessen"), 22), (A("Wasser") + .24, 12), (N("undicht") + .06, 24)], blur=[], warp=[(.05, .5)], flash=[],
         oxi=oxi_plan(V, [
             (H.a, "links", "shock", "wow", dict(zu=(600, 520))), (H("undicht") + .15, None, "point", "joy", dict(zu=(640, 540), huepf=True)), (H[1] - .2, None, "shock", "wow", dict(zu=(640, 500))), (H("über"), (100, 1165, .29), "wave", "joy"), (H("Leck") - .1, "links", "think", "think", dict(zu=(560, 760))), (H("kurz"), None, "side", "happy", dict(zu=(560, 1050))),
-            (L_.a, "rechts", "up", "wow", dict(zu=(540, 740))), (L_("Seen") - .1, (430, 1068, .34), "wave", "joy", dict(zu=(600, 600))), (L_("aber"), None, "shrug", "think", dict(zu=(540, 640))), (L_("Methan") + .1, None, "shock", "wow", dict(zu=(560, 620))), (L_[1] - .2, (540, 1175, .40), "up", "happy", dict(zu=(300, 700))), (L_("langsam") - .1, None, "side", "wow", dict(zu=(800, 700))), (L_[2] - .25, "gross", "talk", "joy", dict(huepf=True, roll=8)), (L_("gar") - .1, None, "cheer" if False else "fly", "joy", dict(roll=-10, legs="fly")), (L_("nass") + .22, None, "shock", "wow", dict(zu=(540, 300))),
+            (L_.a, "rechts", "up", "wow", dict(zu=(540, 740))), (L_("Seen") - .1, (285, 1088, .34), "wave", "joy", dict(zu=(600, 600))), (L_("aber"), None, "shrug", "think", dict(zu=(540, 640))), (L_("Methan") + .1, None, "shock", "wow", dict(zu=(560, 620))), (L_[1] - .2, (540, 1175, .40), "up", "happy", dict(zu=(300, 700))), (L_("langsam") - .1, None, "side", "wow", dict(zu=(800, 700))), (L_[2] - .25, "gross", "talk", "joy", dict(huepf=True, roll=8)), (L_("gar") - .1, None, "cheer" if False else "fly", "joy", dict(roll=-10, legs="fly")), (L_("nass") + .22, None, "shock", "wow", dict(zu=(540, 300))),
             (A.a, "links", "side", "happy", dict(zu=(540, 730))), (A("dicke"), None, "hold", "wow", dict(zu=(560, 640))), (A("sogar"), (540, 1175, .30), "up", "think", dict(zu=(300, 700))), (A("dichter"), None, "shock", "wow", dict(zu=(860, 900))),
             (A[1] - .2, (bx(-1.32), by(2.13), .24), "hips", "joy", dict(zu=(600, 700))), (wa - .42, (bx(-.62), by(2.9), .24), "fly", "wow", dict(legs="fly", roll=20)), (wa - .02, (bx(-.45), by(-.2), .26), "fly", "wow", dict(roll=120, legs="fly")), (wa + .40, (bx(.25), by(-1.90), .30), "shock", "meh", dict(zu=(560, 500))), (A("Grund") + .3, None, "hug", "sad", dict(zu=(700, 700), tilt=6)),
             (G.a, (960, 1165, .34), "sideL", "happy", dict(zu=(300, 560))), (G("grösste"), None, "cheer" if False else "wave", "joy", dict(zu=(285, 540))), (G("hat") - .1, "links", "think", "think", dict(zu=(540, 740))), (G("Magnetfeld"), None, "shock", "wow", dict(zu=(540, 740), huepf=True)), (G("Polarlichter") - .1, None, "up", "love", dict(zu=(540, 560))), (G("Die") - .25, (540, 1175, .40), "think", "think", dict(zu=(800, 700), roll=0)), (G("kaum"), None, "shrug", "meh", dict(zu=(800, 700))), (G("verrät"), "links", "point", "wow", dict(zu=(540, 700))), (G("Ozean"), None, "thumbs", "joy", dict(zu=(700, 850))),
