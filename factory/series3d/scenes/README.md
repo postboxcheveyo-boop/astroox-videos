@@ -62,3 +62,7 @@ Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern
 - Orte: `grossmuenster` (Zürich), `freiheit` (New York), `baer` (Bern), `wohnzimmer`, `brunnen_schacht` (aufgeschnitten, Dinge vor den Schacht zeichnen).
 - Messen: `tacho` + `tacho_nadel` (gleiche Mitte, rot = -135 bis 135), `wippe_brett` + `wippe_fuss` (Gewicht vergleichen).
 - In der Szenen-Datei zum Kopieren: `ort(länge, breite, ...)` (Städte auf dem Globus), `route()` (Flugroute), `netz()`/`tri()` (Schwerkraft-Trichter), `kepler()` (echte Bahn mit echtem Tempo).
+
+## Lager «Apollo 8» (22.12.2026, Beispiel scenes/earthrise_3d.py)
+- Besatzung im weissen Bordanzug ohne Helm: `bill_*` (wave, shock, sad, cheer, kamera), `jim_*` (wave, float, point), `frank_*` (wave, float, shock); weitere Bewegungen in blender/lager/g_apollo8.py anmelden.
+- `fensterwand`, `fensterwand_rund` (Kabinenwand mit Loch, füllt das Bild; Fenstermitte 295 px über der Bildmitte), `telekamera`, `film_farbe`, `film_sw`, `rahmen_weihnacht` (Bilderrahmen mit Öffnung), `herd` (Topf kocht über), `taschenlampe`, `daumen_hand` (Daumen hoch, blosse Hand).

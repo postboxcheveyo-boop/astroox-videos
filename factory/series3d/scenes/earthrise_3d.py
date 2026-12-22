@@ -57,6 +57,10 @@ def direct(V):
             for sy in (-1, 1): px, py = x + sx * w_ / 2, y + sy * h_ / 2; q = [P.xy(*p)[:2] for p in ((px - sx * 70, py), (px, py), (px, py - sy * 70))]; cv2.polylines(P.img, [np.int32(np.array(q) * 16)], False, tuple(int(c * a) for c in col[::-1]), 11, cv2.LINE_AA, 4)
     def grau(P, k):
         if k > .01: g = cv2.cvtColor(P.img, cv2.COLOR_BGR2GRAY); P.img[:] = cv2.addWeighted(P.img, 1 - k, cv2.merge([g, g, g]), k, 0)
+    def lupe(P, x, y, sc, t):     # Lupe mit klarem Glas: darin der Mond stark vergroessert
+        sp = prop("lupe")["spr"][0]; P.p("lupe", x, y, sc, None, frame=0); X, Y, z = P.xy(x - 66 * sc, y - 94 * sc); R = 136 * sc * z; n = int(R * 2)
+        if n < 8: return
+        m = prop("moonfloor")["spr"][0].m[0]; h = n // 2; k_ = 1.40; e_ = int(n * k_); y0, x0 = 925 - e_ // 2 + int(30 * cs((t - 1) * 5)), 960 - e_ // 2 + int(46 * sn(t * 5)); f = cv2.resize(m[y0:y0 + e_, x0:x0 + e_], (n, n), interpolation=cv2.INTER_AREA).astype(np.float32); yy, xx = np.mgrid[0:n, 0:n]; a = np.clip(h - np.hypot(xx - h, yy - h), 0, 1)[..., None]; f[..., :3] = np.clip((f[..., :3] - 160) * 2.0 * [.9, .97, 1.0] + 135, 0, 255); f[..., 3] = 255; blit(P.img, Spr(f * a, True), X, Y, 1.); P.halo(x - 110 * sc, y - 145 * sc, 60 * sc, (255, 255, 255), .5)
     CREW = (("frank", "Frank", 275, .0), ("jim", "Jim", 575, .24), ("bill", "Bill", 875, .48))
 
     # ------------------------------------------------ Hook: Weihnachtsrahmen -> Foto umrundet die Welt -> Erde faellt aus dem Bild
@@ -75,18 +79,18 @@ def direct(V):
         k = 1 - q
         if k > .03: b = 1 + .05 * math.exp(-max(0, t - vo) * 6) * (t > vo); rahmen(P, FX, FY, FS * k * b, "farbe" if t < vo else "leer", 1.3 * sn(t * 1.7) + 14 * q + 3 * sn((t - vo) * 26) * math.exp(-max(0, t - vo) * 5) * (t > vo))
         P.word("24.12.1968", 540, 236, 150, -3 if t < ging else 99, ging - .1, "cream", .0, shine=.7); P.word("UM DIE WELT!", 540, 262, 134, w("hook", 0, "um") - .12, und - .15, "gold", .025, "pop"); P.word("FAST VERPASST!", 540, 236, 122, fast - .12, None, "gold", .025, "pop")
-        for i, x in enumerate((300, 540, 780)): P.word("?", x, 700, 190, verp + .34 + i * .10, None, "cream", 0, "pop", wave=14) if i != 1 else None
-        for i, (wer, x) in enumerate((("frank", 455), ("jim", 635), ("bill", 815))):     # drei Astronauten tauchen vor dem Rahmen auf
+        P.word("?", 500, 712, 230, verp + .42, None, "cream", 0, "pop", wave=14)
+        for i, (wer, x) in enumerate((("frank", 400), ("jim", 570), ("bill", 905))):     # drei Astronauten tauchen vor dem Rahmen auf
             t0 = w("hook", 1, "drei") + .05 + i * .18; P.p(f"{wer}_{('float' if wer != 'bill' else 'wave') if t < vo else ('shock' if wer != 'jim' else 'float')}", x, 1165 - (60 * abs(sn((t - vo) * 9)) * math.exp(-(t - vo) * 2) if t > vo else 0), .52, t0, None, anchor="foot", inn="drop", fps=30, sh=.4)
         if t > vo:     # die Erde purzelt aus dem Rahmen
-            u = t - vo; x = 556 + 210 * u; y = 716 - 460 * u + 1500 * u * u; r = 92 + 40 * u; P.halo(x, y, r * 2.2, EB, .7); P.planet("earth", x, y, r, lon=-25 + 260 * u, lat=-8, sun=SUN); P.eyes(x, y, r, "wow", t); P.burst(556, 716, vo, 40, "spark", 560, .8, 2); P.burst(556, 716, vo, 14, "star", 480, .9, 3, size=.8)
+            u = t - vo; x = 556 + 330 * eout(u / .55, 2) * .56; y = 716 - 460 * u + 1500 * u * u; r = 92 + 40 * u; P.halo(x, y, r * 2.2, EB, .7); P.planet("earth", x, y, r, lon=-25 + 260 * u, lat=-8, sun=SUN); P.eyes(x, y, r, "wow", t); P.burst(556, 716, vo, 40, "spark", 560, .8, 2)
         oxi()
 
     # ------------------------------------------------ Apollo 8: Start, Besatzung, Flug zum Mond, Herd
     def apollo(P, t, oxi):
         s = s0["apollo"]
         if t < erste + .2:
-            up = ein((t - flog + .05) / 1.0, 2.0); P.planet("earth", 540, 1960, 960, lon=-80 + (t - s) * 2, lat=27, sun=(-30, 34), glow=(110, 170, 255)); P.p("startrampe", 720, 1130 + 900 * ein((t - drei + .35) / .45, 2), .86, None, anchor="foot", sh=.2, frame=30); R = np.random.default_rng(3); on = ss(apo - .1, apo + .1, t)
+            up = ein((t - flog + .05) / 1.0, 2.0); P.planet("earth", 540, 1960, 960, lon=-80 + (t - s) * 2, lat=27, sun=(-30, 34), glow=(110, 170, 255)); P.p("startrampe", 720, 1130 + 900 * ein((t - drei + .35) / .45, 2), .86, None, drei + .08, anchor="foot", sh=.2, frame=30); R = np.random.default_rng(3); on = ss(apo - .1, apo + .1, t)
             for i in range(26): u = ((t - apo) * R.uniform(.5, .9) + R.random()) % 1; b = R.uniform(-1, 1); P.halo(530 + b * 330 * eout(u, 2), 1110 - 90 * u * abs(b) + 20 * sn(i), 70 + 130 * u, (235, 226, 232), .34 * (1 - u) * on)
             y = 1150 - 1500 * up; P.halo(530, y - 40, 260 + 20 * sn(t * 50), (255, 170, 70), .9 * on); P.p("saturn5_start" if t > apo - .05 else "saturn5", 530 + 4 * sn(t * 70) * on, y + (185 if t > apo - .05 else 0), .86, None, anchor="foot", sh=.2, frame=None if t > apo - .05 else 0)
             P.word("APOLLO 8", 540, 250, 180, apo - .12, erste - .1, "gold", .03, "pop"); P.burst(530, 1090, apo, 50, "spark", 620, .9, 5)
@@ -116,17 +120,16 @@ def direct(V):
             g = ss(rund + .1, rund + .6, t); up = g * (.80 + .20 * sn((t - rund) * 2 * pi / 1.0)); P.planet("earth", MX + 205, MY - 120 - 190 * up, 82, lon=-20 + t * 10, lat=6, sun=(-38, 24), glow=EB) if g > .01 else None; P.eyes(MX + 205, MY - 120 - 190 * up, 82, "happy" if t < aufg else "sad", t, a=g) if g > .3 else None
             ship = lambda: (P.trail([(MX + 425 * cs(b - .11 * j), MY + 120 * sn(b - .11 * j) - 55 * cs(b - .11 * j)) for j in range(9, 0, -1)], (90, 200, 255), 15), P.p("csm", cx, cy, (.34 if vorn else .25), None, fps=20, flip=not vorn, rot=-8 if vorn else 8))
             if not vorn: ship()
-            P.planet("moon", MX, MY, MR * back((t - s) / .5, 1.2), lon=t * 14, lat=6, sun=(-38, 24), glow=(180, 195, 255))
+            P.planet("moon", MX, MY, MR * (.7 + .3 * back((t - s) / .5, 1.2)), lon=t * 14, lat=6, sun=(-38, 24), glow=(180, 195, 255))
             if vorn: ship()
             P.p("tannenbaum", MX - 40, MY - MR + 24, .46, heil - .1, rund + .1, anchor="foot", inn="drop", rot=-6 + 2 * sn(t * 3)); P.burst(MX - 40, MY - MR - 205, heil + .25, 24, "star", 330, 1., 4, size=.7); P.word("HEILIGABEND", 540, 236, 126, heil - .12, rund - .15, "gold", .025)
             for i, tt in enumerate(r3): P.tag(f"Runde {i + 1}", 235 + 305 * i, 268, 56, ("blau", "lila", "orange")[i], tt, fen - .1)
             P.blase("Hallo?", 905, 395, 54, keiner, fen - .15, seite=-1)
         if t > fen - .4:
-            X = CX; P.planet("moon", X + 300, 1610, 640, lon=t * 6, lat=8, sun=(-38, 24), glow=(180, 195, 255)); sx, sy = X + 372, 625 + 8 * sn(t * 2); k = ss(fen, zeig + .15, t)
-            for i, wb in enumerate((-.55, 0., .55)):     # Blickkegel nach unten auf den Mond
-                L_ = 430 * k; bx = sx + 40 + 60 * i; q = [P.xy(*p)[:2] for p in ((bx, sy + 60), (bx + L_ * sn(-wb - .16), sy + 60 + L_ * cs(wb)), (bx + L_ * sn(-wb + .16), sy + 60 + L_ * cs(wb)))]; lay = np.zeros((480, 270, 3), np.uint8); cv2.fillPoly(lay, [np.int32(np.array(q) / 4 * 16)], (40, 120, 165), cv2.LINE_AA, 4); cv2.add(P.img, cv2.resize(cv2.GaussianBlur(lay, (0, 0), 2), (1080, 1920)), P.img)
-            P.p("csm", sx, sy, .74, None, fps=20, sh=.35); ex, ey = X + 865, 520 + 12 * sn(t * 3); P.planet("earth", ex, ey, 128, lon=-20 + t * 6, lat=6, sun=(-38, 24), glow=EB); P.eyes(ex, ey, 128, "sad", t, look=(-1, 0)); P.blase("Hier bin ich!", X + 815, 318, 46, fen + .15, None, seite=1)
-            P.word("FALSCHE", X + 325, 262, 104, falsch - .12, None, "rot", .02, "pop"); P.word("RICHTUNG", X + 325, 372, 96, w("orbit", 1, "Richtung") - .12, None, "rot", .02, "pop"); P.p("kreuz", X + 480, 900, .40, w("orbit", 1, "Richtung") + .05, sh=.3)
+            X = CX; P.planet("moon", X + 300 + 620 * (1 - ss(fen - .4, fen - .08, t)), 1610, 640, lon=t * 6, lat=8, sun=(-38, 24), glow=(180, 195, 255)); sx, sy = X + 372, 625 + 8 * sn(t * 2); k = ss(fen, zeig + .15, t)
+            q = [P.xy(*p)[:2] for p in ((sx - 112, sy - 34), (sx - 330 * k, sy - 34 + 600 * k), (sx + 40 * k, sy - 34 + 600 * k))]; lay = np.zeros((480, 270, 3), np.uint8); cv2.fillPoly(lay, [np.int32(np.array(q) / 4 * 16)], (70, 170, 215), cv2.LINE_AA, 4); yk = np.clip(1.15 - (np.arange(480) - q[0][1] / 4) / 150, 0, 1)[:, None, None]; strahl = cv2.resize((cv2.GaussianBlur(lay, (0, 0), 3) * yk).astype(np.uint8), (1080, 1920))
+            P.p("csm", sx, sy, .74, None, fps=20, sh=.35); cv2.add(P.img, strahl, P.img); P.halo(sx - 112, sy - 34, 70, (255, 230, 150), .9 * k); P.tag("nur Mond!", X + 560, 1000, 50, "grau", zeig); ex, ey = X + 865, 520 + 12 * sn(t * 3); P.planet("earth", ex, ey, 128, lon=-20 + t * 6, lat=6, sun=(-38, 24), glow=EB); P.eyes(ex, ey, 128, "sad", t, look=(-1, 0)); P.blase("Hier bin ich!", X + 815, 318, 46, fen + .15, None, seite=1)
+            P.word("FALSCHE", X + 325, 262, 104, falsch - .12, None, "rot", .02, "pop"); P.word("RICHTUNG", X + 325, 372, 96, w("orbit", 1, "Richtung") - .12, None, "rot", .02, "pop"); P.p("kreuz", X + 560, 890, .28, w("orbit", 1, "Richtung") + .05, sh=.3)
         oxi()
 
     # ------------------------------------------------ Erdaufgang im Fenster
@@ -164,18 +167,18 @@ def direct(V):
             for nm, sc, i in DINGE:
                 if nm == "schraubenzieher": nm = "screwdriver"
                 v = R.uniform(.28, .5) * (1 if i % 2 else -1); u = ((t - s) * abs(v) + i * .37) % 1.0; x = lerp(-180, 1260, u if v > 0 else 1 - u); y = 420 + (i * 173) % 640 + 70 * sn(t * 1.6 + i * 2); P.p(nm, x, y + (1000 if i % 2 else -1300) * fort, sc, None, rot=(t * 110 * (1 if i % 2 else -1) + i * 50), sh=.3)
-            a = ein(ruhig, 2) * 900; P.p("frank_float", 250 + 150 * sn(t * 2.9), 900 + 50 * sn(t * 4.1) + a, .84, None, rot=26 * sn(t * 2.3), fps=48, sh=.35); P.p("bill_shock", 560 + 60 * sn(t * 3.4 + 2), 1130 + 20 * sn(t * 5) + a, .84, None, anchor="foot", fps=40, rot=9 * sn(t * 4), sh=.35)
-            if t < farb: P.p("jim_float", 800 + 110 * sn(t * 2.5 + 3), 770 + 60 * sn(t * 3.7) + a, .84, None, rot=-30 * sn(t * 2.1), fps=48, sh=.35)
+            a = ein(ruhig, 2) * 900; P.p("frank_float", 215 + 45 * sn(t * 2.9), 850 + 50 * sn(t * 4.1) + a, .84, None, rot=26 * sn(t * 2.3), fps=48, sh=.35); P.p("bill_shock", 500 + 40 * sn(t * 3.4 + 2), 1150 + 20 * sn(t * 5) + a, .84, None, anchor="foot", fps=40, rot=9 * sn(t * 4), sh=.35)
+            if t < farb: P.p("jim_float", 790 + 60 * sn(t * 2.5 + 3), 720 + 60 * sn(t * 3.7) + a, .84, None, rot=-30 * sn(t * 2.1), fps=48, sh=.35)
             P.p("stoppuhr", 175, 290, .40, halb - .1, zus - .15, rot=8 * sn(t * 30) * .5, fps=60); n = int(27 * cl((t - halb) / (farb - halb))); P.count(f"{n} s", 590, 285, 210, halb, zus - .15, "cream")
-            if t >= farb - .05: P.halo(660, 690, 480, (255, 200, 90), .3 * (1 - ruhig)); P.p("jim_float", 660, 800 + a, .95, None, fps=30, sh=.35); P.p("film_farbe", 860, 560 + a, .66, farb - .05, None, rot=10 * sn(t * 4)); P.burst(860, 560, farb, 40, "confetti", 520, 1.2, 8); P.burst(860, 560, farb, 16, "star", 460, .9, 9)
-        if t > zus - .2: P.word("ZU SPÄT!", 540, 246, 196, zus - .10, None, "rot", .025, "pop"); P.p("bill_sad", 800, 1155, .92, zus + .15, anchor="foot", inn="drop"); P.word("?", 540, cy - 40, 170, weg - .05, None, "cream", 0, "pop", wave=10)
+            if t >= farb - .05: P.halo(600, 560, 330, (255, 200, 90), .3 * (1 - ruhig)); P.p("jim_float", 780, 850 + a, .95, None, fps=30, sh=.35); P.p("film_farbe", 600, 560 + a, .66, farb - .05, None, rot=10 * sn(t * 4)); P.burst(600, 560, farb, 40, "confetti", 520, 1.2, 8); P.burst(600, 560, farb, 16, "star", 460, .9, 9)
+        if t > zus - .2: P.word("ZU SPÄT!", 540, 246, 196, zus - .10, s1["suche"] - .40, "rot", .025, "pop"); P.p("bill_sad", 800, 1155, .92, zus + .15, s1["suche"] - .32, anchor="foot", inn="drop"); P.word("?", 540, cy - 40, 170, weg - .05, s1["suche"] - .40, "cream", 0, "pop", wave=10)
         oxi()
 
     # ------------------------------------------------ Jim findet sie im anderen Fenster, Farbfoto
     def fund(P, t, oxi):
         s = s0["fund"]; ph = kl2 + .05
         if t < ph + .05:
-            fenster(P, 540, "eckig", (1.02, .94, .98), None, leer=1 - ss(jim, jim + .3, t)); cy = fenster(P, 540 + CX, "rund", (1.08, 1.06, .84), (0, 120 - 150 * ss(jim, hier, t), 112), horizont=170, mood="love" if t > hier else "happy"); X = CX
+            q = ss(s, s + .45, t); fenster(P, 540, "eckig", (lerp(.86, 1.02, q), lerp(.88, .94, q), lerp(1.12, .98, q)), None, leer=1 - ss(jim, jim + .3, t)); cy = fenster(P, 540 + CX, "rund", (1.08, 1.06, .84), (0, 120 - 150 * ss(jim, hier, t), 112), horizont=170, mood="love" if t > hier else "happy"); X = CX
             P.halo(X + 540, cy - 30, 560, (140, 190, 255), .14 + .05 * sn(t * 6)); P.p("jim_point", X + 185, 1150, .98, None, anchor="foot", sh=.35, fps=36); P.tag("Jim Lovell", X + 250, 268, 58, "orange", jim - .05); P.word("DA!", X + 740, 262, 180, hier - .06, None, "gold", .03, "pop"); P.burst(X + 540, cy - 30, hier, 14, "heart", 560, 1.1, 5, g=-80); P.burst(X + 540, cy - 30, hier + .05, 10, "star", 600, .9, 6)
             a = ss(andf, andf + .2, t); sucher(P, X + 540, cy - 30, lerp(640, 440, a), lerp(560, 380, a), a)
         else:
@@ -188,15 +191,16 @@ def direct(V):
     # ------------------------------------------------ Daumen verdeckt die Erde samt 3,5 Milliarden Menschen; Licht aus
     LEUTE = ("maedchen_wave", "bauer_cheer", "oma_wave", "koenig_wave", "forscherin_cheer", "mann_wave", "junge_cheer", "aerztin_wave", "polizist_wave", "frau_cheer")
     def daumen(P, t, oxi):
-        zu = ss(ganz, versch + .22, t); cy = fenster(P, 540, "eckig", (1.10, .92, 1.0), (0, -20, 66), horizont=None, sc=1.12, mood="happy" if t < ganz else "wow"); ey = cy - 22
-        P.halo(540, ey, 420, (140, 190, 255), .14 * (1 - zu)); tx, ty = track([(0, (900., 1500.)), (hob - .1, (430., 470.), .7, "back"), (ganz, (98., 262.), .72)], t); wk = 3 * sn(t * 2.6)
-        if t > hob - .15: P.p("daumen_haut", 540 + tx, ey + ty + 4 * sn(t * 3), 1.0, None, rot=wk * (1 - zu) * 2 + (1 - zu) * 10, fps=24, sh=.5)
+        zu = ss(ganz, versch + .22, t); cy = fenster(P, 540, "eckig", (1.10, .92, 1.0), (0, -20, 66), horizont=None, sc=1.12, mood="happy" if t < ganz else "wow") if t < ox3 - .15 else fenster(P, 540, "eckig", (1.10, .92, 1.0), None, horizont=None, sc=1.12); ey = cy - 22
+        P.halo(540, ey, 420, (140, 190, 255), .14 * (1 - zu)); dk = ss(ox3 - .12, ox3 + .08, t)
+        fx, fy = track([(0, (900., 1500.)), (hob - .1, (330., 150.), .7, "back"), (ganz, (0., 0.), .72)], t); rr = -13 + 2 * sn(t * 2.6) + 12 * (1 - zu); q = math.radians(rr); ox, oy = -167 * cs(q) + 225 * sn(q), -167 * sn(q) - 225 * cs(q)     # (ox, oy) = breite Stelle des Daumens relativ zur Bildmitte
+        if t > hob - .15 and dk < .98: P.p("daumen_hand", 540 + fx - ox, ey + fy - oy + 4 * sn(t * 3), 1.15, None, rot=rr, fps=24, sh=.5, a=1 - dk)
         P.word("DIE GANZE ERDE", 540, 232, 112, ganz - .1, versch - .05, "cream", .02, "pop"); P.word("WEG!", 540, 236, 190, versch + .20, mit_ - .1, "gold", .03, "pop"); P.burst(540, ey, versch + .22, 30, "spark", 460, .8, 8)
         if t > mit_ - .1:
             v = 3.5e9 * eout((t - mill + .1) / 1.2, 2.2); q = int(v); tx_ = f"{q:,}".replace(",", "'"); P.count(tx_, 540, 236, 150, mill - .15, None, "gold", maxw=980) if t > mill - .15 else None
             for i, nm in enumerate(LEUTE): x = 66 + 105 * i; P.p(nm, x, 1150 - 26 * (i % 2), .40, mit_ + .05 + i * .09, anchor="foot", inn="drop", phase=i * .17, sh=.3)
         oxi()
-        dk = ss(ox3 - .12, ox3 + .08, t)
+        dk = ss(ox3 - .12, ox3 + .08, t) * (1 - ss(s1["daumen"] - .34, s1["daumen"] - .06, t))
         if dk > 0:     # Licht aus: nur noch Oxi im Schein, dann Taschenlampe
             an = ss(licht - .05, licht + .06, t); m = np.full((480, 270), .17, np.float32); yy, xx = np.mgrid[0:480, 0:270].astype(np.float32); m += .80 * np.clip(1 - np.hypot((xx - 200) / 78, (yy - 232) / 92), 0, 1) ** .6; lx, ly = 137., 232.; dx, dy = lx - xx, yy - ly; wb = np.arctan2(dy + (dx * .42), np.maximum(dx, .1)); m += an * 1.0 * np.exp(-(wb / .36) ** 4) * (dx > 0) * np.clip(1.15 - dx / 260, 0, 1); m = cv2.resize(np.clip(m, 0, 1.05), (1080, 1920), interpolation=cv2.INTER_LINEAR)[..., None]; P.img[:] = np.clip(P.img * (1 - dk + dk * m), 0, 255).astype(np.uint8)
             if an > 0:     # Lichtstrahl
@@ -212,11 +216,11 @@ def direct(V):
             bx = 540 - 300 * ss(wir - .3, wir + .1, t) - 900 * x2; P.p("bill_wave" if t < wir - .1 else "bill_cheer", bx, 1150, 1.10 - .16 * ss(wir - .3, wir + .1, t), s + .03, anchor="foot", inn="drop"); P.tag("Bill Anders", bx, 480 if t < wir - .2 else 560, 58, "blau", and_ - .25, wir - .25)
             P.word("SPÄTER", 540, 262, 170, w("schluss", 0, "Später") - .1, wir - .2, "cream", .03); P.word("ZIEL: MOND", 540, 262, 140, los, und2 - .12, "cream", .025, "pop")
             if t > wir - .1:
-                q = ss(wir, mond + .1, t); pt = lambda v: (lerp(430, 650, v), lerp(860, 650, v) - 170 * sn(pi * v)); a, b = pt(q), pt(max(0, q - .04)); P.trail([(pt(max(0, q - .30 + .03 * i))[0] + 1000 * x2, pt(max(0, q - .30 + .03 * i))[1]) for i in range(11)], (90, 200, 255), 15, 1 - ss(mond, erk, t)); P.p("csm", a[0] + 1000 * x2, a[1], .50 * (1 - .5 * q), wir - .1, mond + .15, flip=True, fps=20, rot=math.degrees(math.atan2(a[1] - b[1], a[0] - b[0])) if q > .04 else -50)
-            if t > erk - .3: g = 26 * sn((t - erk) * 5); P.p("lupe", 790 + g + 1000 * x2, 640 + 18 * cs((t - erk) * 5), .86, erk - .25, rot=-4)
+                q = ss(wir, mond + .1, t); pt = lambda v: (lerp(430, 650, v), lerp(860, 650, v) - 170 * sn(pi * v)); a, b = pt(q), pt(max(0, q - .04)); P.trail([(pt(max(0, q - .30 + .03 * i))[0] + 1000 * x2, pt(max(0, q - .30 + .03 * i))[1]) for i in range(11)], (90, 200, 255), 15, 1 - ss(mond, erk, t)); P.p("csm", a[0] + 1000 * x2, a[1], .50 * (1 - .5 * q), wir - .1, mond - .08, flip=True, fps=20, rot=math.degrees(math.atan2(a[1] - b[1], a[0] - b[0])) if q > .04 else -50)
+            if t > erk - .3: g = 26 * sn((t - erk) * 5); lupe(P, 790 + g + 1000 * x2, 640 + 18 * cs((t - erk) * 5), .98 * back((t - erk + .25) / .4, 1.5), t)
         if t > und2 - .1:
             k = back((t - und2) / .7, 1.25) if t < fr else 1.; q = ss(fr - .1, fr + .42, t); x, y, R = lerp(540, FX + 16 * FS, q), lerp(700, FY + 23.5 * FS - 98 * FS, q), lerp(318 + 14 * sn(t * 3), 112 * FS, q)
-            P.halo(540, 700, 800, (255, 190, 120), .55); P.strahlen(540, 720, 820, (255, 200, 130), 14, .45, 8)
+            q0 = ss(und2 - .1, und2 + .3, t); P.halo(540, 700, 800, (255, 190, 120), .55 * q0); P.strahlen(540, 720, 820, (255, 200, 130), 14, .45 * q0, 8)
             P.burst(540, 700, erde2, 34, "heart", 900, 1.3, 14, g=-90); P.burst(540, 700, ent, 34, "star", 860, 1.1, 15)
             if t > fr - .1: X, Y, z = P.xy(FX, FY + 23.5 * FS); blit(P.img, foto("leer", False), X, Y, FS * z * lerp(1.6, 1, q), 0, cl(q * 1.6))
             if q < 1 and k > .01: P.planet("earth", x, y, R * max(0, k), lon=-25 - 22 * (1 - q), lat=8 - 16 * q, sun=SUN, glow=(120, 180, 255)); P.eyes(x, y, R * max(0, k), "love" if t > erde2 - .2 else "happy", t, a=1 - q)
@@ -229,9 +233,9 @@ def direct(V):
     A = lambda **k: k; fr = T - 1.35
     return dict(
         counter=None, mood="warm", theme=dict(hook="rose", apollo="space", orbit="deep", rise="space", film="teal", suche="space", fund="dusk", daumen="cold", schluss="rose"),
-        trans=dict(apollo="up", orbit="zoom", rise="left", film="none", suche="left", fund="none", daumen="zoom", schluss="left"),
+        trans=dict(apollo="up", orbit="right", rise="left", film="zoom", suche="left", fund="none", daumen="right", schluss="left"),
         scenes=dict(hook=hook, apollo=apollo, orbit=orbit, rise=rise, film=film, suche=suche, fund=fund, daumen=daumen, schluss=schluss),
-        cam=[(0, (0, 0, 1.0)), (verp, (0, 0, 1.05), .4), (s0["apollo"], (0, 0, 1.0), .001), (erste - .25, (CX, 0, 1.0), .6), (herd - .1, (CX, 0, 1.05), .5), (s0["orbit"], (0, 0, 1.0), .001), (rund, (0, 0, 1.05), 1.2), (fen - .28, (CX, 0, 1.0), .55), (falsch, (CX, 0, 1.05), .6), (s0["rise"], (0, 0, 1.0), .001), (erd, (0, -10, 1.10), 1.6), (bill - .3, (0, 0, 1.0), .5), (kam - .1, (-10, -40, 1.12), .6), (s0["film"], (0, 0, 1.0), .001), (s0["suche"], (0, 0, 1.03), .001), (zus - .1, (0, 0, 1.0), .3), (weg - .3, (0, -30, 1.10), .7), (s0["fund"], (0, 0, 1.0), .001), (jim - .15, (CX, 0, 1.0), .65), (andf, (CX, -20, 1.08), .7), (kl2 + .05, (0, 0, 1.0), .001), (s0["daumen"], (0, 0, 1.0), .001), (ganz, (0, -30, 1.08), .9), (mit_ - .1, (0, 0, 1.0), .4), (s0["schluss"], (0, 0, 1.0), .001)],
+        cam=[(0, (0, 0, 1.0)), (verp, (0, 0, 1.05), .4), (s0["apollo"], (0, 0, 1.0), .001), (erste - .25, (CX, 0, 1.0), .6), (herd - .1, (CX, 0, 1.05), .5), (s0["orbit"], (0, 0, 1.0), .001), (rund, (0, 0, 1.05), 1.2), (fen - .28, (CX, 0, 1.0), .55), (falsch, (CX, 0, 1.05), .6), (s0["rise"], (0, 0, 1.0), .001), (erd, (0, -10, 1.10), 1.6), (bill - .3, (0, 0, 1.0), .5), (kam - .1, (-10, -40, 1.12), .6), (s0["film"], (0, 0, 1.0), .001), (s0["suche"], (0, 0, 1.03), .001), (zus - .1, (0, 0, 1.0), .3), (weg - .3, (0, -30, 1.10), .7), (s1["suche"] - .45, (0, 0, 1.0), .42), (jim - .15, (CX, 0, 1.0), .65), (andf, (CX, -20, 1.08), .7), (kl2 + .05, (0, 0, 1.0), .001), (s0["daumen"], (0, 0, 1.0), .001), (ganz, (0, -30, 1.08), .9), (mit_ - .1, (0, 0, 1.0), .4), (s0["schluss"], (0, 0, 1.0), .001)],
         blur=[(erste - .22, erste + .18), (fen - .25, fen + .12), (jim - .1, jim + .3)], warp=[(.02, .5), (flog, 1.2), (erste - .2, .4), (fen - .25, .3), (und2, .5)],
         shake=[(verp + .1, 20), (apo, 10), (herd + .22, 16), (falsch, 9), (w("orbit", 1, "Richtung"), 9), (kl1, 14), (sw, 7), (farb, 10), (zus, 18), (kl2, 18), (versch + .22, 12), (ox3, 9), (ent, 9), (fr + .45, 7)], rumble=[(apo, erste - .1, 11), (such - .2, farb, 7)],
         flash=[(kl1, .85), (kl2, .9), (apo, .10), (licht, .10)],

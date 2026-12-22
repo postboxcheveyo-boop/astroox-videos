@@ -58,9 +58,15 @@ def _(J):     # Kuechenherd, Topf kocht ueber
         w = 2*math.pi*u; ROOT.rotation_euler = (0, 0, rad(-14+4*sn(w))); T.rotation_euler = (0, rad(2.5*sn(6*w)), 0); L.location = (0, 0, .64+.07*abs(sn(5*w))); L.rotation_euler = (0, rad(9*sn(5*w)), 0)
         for i, o in enumerate(S_): v = (u*2+i/9) % 1; q = 1.5*(.5+v)*math.sin(math.pi*min(1, v*1.02+.02))**.6; o.location = (.16*sn(i*2.4)*(1+1.2*v)+.10*sn(w+v*5), 0, 1.12+.85*v); o.scale = (q, q, q)
     return an
-@M('daumen_haut', (2.4, 3.3, 0, -.12), 4, amp=7, px=900)
-def _(J):     # blosse Hand, Daumen hoch, weisser Aermel
-    s_ = mat('f6c3a0', .5, coat=.12, sss=.12); nail = mat('ffe0d0', .3, coat=.7); sph(.62, s_, None, (.02, .05, -.42), (1.02, .75, .95)); tube([(-.20, -.08, -.40), (-.26, -.12, .10), (-.22, -.12, .42), (-.34, -.10, .72)], .37, s_); sph(.40, s_, None, (-.36, -.12, .80), (1, .92, 1.10), (0, rad(-16), 0)); sph(.25, nail, None, (-.38, -.43, .88), (1, .30, 1.2), (0, rad(-16), 0)); torus(.215, .02, mat('e8a888', .6, coat=0), None, (-.38, -.42, .87), (rad(90), 0, 0), (1.05, 1.22, 1))
-    [tube([(.52, .05, -.06-.27*i), (.38, -.42, -.05-.27*i), (-.12, -.50, -.07-.27*i), (-.24, -.36, -.09-.27*i)], .165, s_) for i in range(4)]; W = mat('f1f2f6', .6, coat=.12, bump=.22, bscale=7); cyl(.52, .75, W, None, (.03, .05, -1.35), bev=.08); torus(.53, .075, _c('3f6fd8', .4), None, (.03, .05, -.98))
+@M('daumen_hand', (2.9, 3.3, 0, -.12), 4, amp=6, px=900)
+def _(J):     # blosse Hand mit Armbanduhr: Daumen verjuengt sich, Gelenkfalten, klarer Nagel, getrennte Finger
+    s_ = mat('f2bd98', .55, coat=.08, sss=.12); f_ = mat('c98a68', .7, coat=0); nail = mat('fff1ea', .18, coat=1); nt = mat('ffffff', .3, coat=.6); K_ = _c('23263a', .4, .6); S_ = _c('c9cedb', .2, .8, metal=.6)
+    def fin_(pts, r, rr): o = tube(pts, r, s_); [setattr(b, 'radius', q) for b, q in zip(o.data.splines[0].bezier_points, rr)]; return o
+    sph(.66, s_, None, (.12, .08, -.40), (1.10, .70, .92)); fin_([(-.10, -.02, -.55), (-.38, -.10, -.12), (-.46, -.12, .32), (-.52, -.10, .74), (-.60, -.08, 1.02)], .34, (1.15, 1.05, .92, .80, .58)); sph(.20, s_, None, (-.605, -.08, 1.03), (.98, .95, .9))
+    e = empty(None, (-.565, -.335, .88)); e.rotation_euler = (rad(-4), rad(-13), 0); outline(rrect(.29, .40, .13), .07, nail, e, (0, 0, 0), .03); outline(rrect(.27, .09, .045), .075, nt, e, (0, -.006, .165), .02)
+    [tube([(-.66+.03*k, -.33, .44+.075*k), (-.47, -.425, .47+.075*k), (-.28+.02*k, -.35, .47+.075*k)], .013, f_) for k in (0, 1)]
+    for i in range(4):
+        z = -.02-.29*i; q = 1-.05*i; fin_([(.78, .10, z), (.70, -.34, z), (.28, -.56, z-.01), (-.12, -.50, z-.03), (-.20, -.34, z-.04)], .15*q, (1, 1.04, 1, .96, .80)); tube([(.36, -.705, z+.09), (.37, -.72, z), (.36, -.705, z-.10)], .011, f_)
+    cyl(.40, .5, s_, None, (.10, .06, -1.12), bev=.05); torus(.42, .10, K_, None, (.10, .06, -1.16), scale=(1, .95, 1)); cyl(.24, .12, S_, None, (.10, -.44, -1.16), (rad(90), 0, 0), bev=.03); cyl(.19, .03, _c('1c1e2c', .2, 1), None, (.10, -.51, -1.16), (rad(90), 0, 0), bev=0); box((.02, .02, .13), nt, None, (.10, -.53, -1.11), bev=0); box((.10, .02, .02), nt, None, (.14, -.53, -1.16), bev=0); cyl(.58, .55, mat('f1f2f6', .6, coat=.12, bump=.22, bscale=7), None, (.10, .06, -1.62), bev=.08)
 @M('taschenlampe', (2.6, 1.2, 0, 0), 6, amp=10)
 def _(J): O_ = _c('ff7a26', .3, .8); r = (0, rad(90), 0); cyl(.24, 1.25, O_, None, (-.35, 0, 0), r, bev=.05); [torus(.245, .02, _c('23263a'), None, (x, 0, 0), r) for x in (-.75, -.6, -.45)]; cone(.24, .44, .45, _c('23263a', .3, .8), None, (.48, 0, 0), r); cyl(.45, .14, _c('c9cedb', .25, .7, metal=.5), None, (.74, 0, 0), r, bev=.03); cyl(.38, .05, mat('fff3b0', .2, emit=2.2), None, (.81, 0, 0), r); box((.22, .10, .10), _c('e8453f'), None, (-.10, -.05, .25), bev=.03)

@@ -162,3 +162,11 @@ Nächstes Mal besser:
 - Zeitfresser war die 3D-Vorarbeit (32 neue Requisiten, rund 50 Min.). Nie zwei Blender-Läufe gleichzeitig starten, beide werden dabei mehr als doppelt so langsam. Lange Renderläufe mit `setsid nohup … < /dev/null &` starten, sonst beendet ein Befehl, der ins Zeitlimit läuft, auch den Render.
 - Der unabhängige Bildprüfer fand echte Fehler: Werkzeug halb ausserhalb des Bildes, helle Schrift auf Wolken, Triebwerkslicht unter der falschen Raketenstufe. Diese Prüfung immer machen.
 - Eine Szene hat genau eine Farbwelt: Soll der letzte Satz anders aussehen, in lines.py einen eigenen Szenen-Schlüssel geben (kostet keine Credits, vo_split.py neu laufen lassen).
+
+## Umbau 1: earthrise-3d (22.12.2026, Produktions-Agent 2)
+- Aus 35 s altem Text wurden 65,7 s: 4 alte Helmut-Zeilen, 12 neue plus 3 Oxi-Rufe (353 Credits). `takes/earthrise-3d/mischen.py` setzt alte und neue Aufnahmen in Skript-Reihenfolge zu einem Take samt Wortzeiten zusammen, danach läuft vo_split.py normal (Vorlage für alle Umbauten).
+- Der NASA-Bordfunk (Apollo Flight Journal) ist die beste Quelle für Apollo-Geschichten: echte Sätze mit Sekunden (27 s Filmsuche) geben Tempo und sind belegt.
+- Neue Bildideen mit wenig Aufwand: `fenster()` (Kabinenwand mit echtem Durchblick), `foto()` (eigenes Foto aus Requisiten), Welt wird schwarz-weiss, Licht aus mit Taschenlampe, `lupe()` mit klarem Glas. Alles in scenes/earthrise_3d.py.
+- Der Bildprüfer fand, dass der erste Daumen (`daumen_haut`) ungewollt anzüglich wirkte: für Hände `daumen_hand` nehmen (schräg, Gelenkfalten, Uhr).
+- check3d «harte Sprünge» entstehen, wenn eine Wand das ganze Bild füllt und mit «zoom»/«none» gewechselt wird oder ein Objekt mit einem Schlag erscheint: «left»/«right» nehmen und Halos einblenden.
+- pack_library.py kodiert auch entpackte Lager-Teile neu. Nur eigene Teile über einen Ordner mit Links übergeben, sonst mit `git checkout` zurücksetzen.
