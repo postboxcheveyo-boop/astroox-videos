@@ -46,5 +46,5 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 
 ## Lager «Lichtreise k1» (22.12.2026, Beispiel scenes/lichtreise_k1.py)
 - `weltraumtor` (Tor am Rand des Universums, frame 0 = zu bis 39 = offen, dahinter Licht), `startdorf` (Dorf bei Nacht, fuellt die ganze Breite im Querformat; Helfer `dorf(P, dy)` in der Szene), `wegweiser` (Mond, Neptun, Proxima, Andromeda), `startampel` (frame 0-3: aus, rot, gelb, gruen), `gedankenwolke` (innen dunkel, Inhalt hineinzeichnen).
-- Reise: `koffer_offen`, `teddy`, `zahnbuerste`, `reisebus`, `flughafen` (Piste mit Turm), `abreisskalender_tag` (leeres Blatt, Zahl mit `P.count` darauf), `kalenderblatt_leer` (flatternd), `karavelle` (Segelschiff um 1500).
+- Reise: `wecker_sieben` (Wecker, 7 Uhr), `koffer_offen`, `teddy`, `zahnbuerste`, `reisebus`, `flughafen` (Piste mit Turm), `abreisskalender_tag` (leeres Blatt, Zahl mit `P.count` darauf), `kalenderblatt_leer` (flatternd), `karavelle` (Segelschiff um 1500).
 - Helfer in der Szene: `leuchten()` (viele Lichtlinien auf einmal), `P.lichtspur` (trail in RGB), `runden(k)` (Lichtbahn raeumlich um die Erde, vorn und hinten getrennt), `leere_kapsel()`.

@@ -93,3 +93,9 @@ def _(J):
         cyl(.045, h_, H2, None, (x, 0, -.25+h_/2)); cyl(.045, .6, H2, None, (x, 0, -.45)); n = 20; v = [(x+(i/n-.5)*w_*(1-.12*j/n), -.10-.26*sn(math.pi*j/n)*(.6+.4*sn(math.pi*i/n)), -.25+h_*.36+h_*.52*j/n) for j in range(n+1) for i in range(n+1)]; fa = [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(n) for i in range(n)]; me = bpy.data.meshes.new('b'); me.from_pydata(v, [], fa); o = bpy.data.objects.new('b', me); C.objects.link(o); fin(o, Se); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .03
         [cyl(.03, w_*1.08, H2, None, (x, -.06, -.25+h_*z), (0, rad(90), 0), bev=.01) for z in (.36, .88)]; outline([(x, 0), (x+.34, -.07), (x, -.16)][::-1], .03, Ro, None, (0, 0, -.25+h_+.02), .005); w_ > 1 and [box(q, Ro, None, (x, -.36, .92), (rad(4), 0, 0), bev=.01) for q in ((.13, .05, .62), (.50, .05, .13))]
     cyl(.035, .9, H2, None, (1.55, 0, .05), (0, rad(62), 0), bev=.01)
+@M('wecker_sieben', (2.5, 2.8, 0, .06), 3, anim='sway', amp=10, px=600)
+def _(J):
+    """Wecker zeigt 7 Uhr"""
+    O, W_, D = _k('ff7a26', .3, .8), _k('fffaf0', .4), _k('2b2f45', .4); cyl(1.0, .34, O, None, (0, 0, 0), (rad(90), 0, 0), bev=.08); cyl(.86, .06, W_, None, (0, -.17, 0), (rad(90), 0, 0), bev=.01); [box((.05 if i % 3 else .08, .03, .12 if i % 3 else .2), D, None, (.70*sn(a), -.21, .70*cs(a)), (0, a, 0), bev=.005) for i, a in [(i, i*math.pi/6) for i in range(12)]]
+    for a, l, w_, y in ((0, .60, .07, -.23), (math.pi*7/6, .42, .10, -.26)): e = empty(None, (0, y, 0)); e.rotation_euler.y = a; box((w_, .03, l), D, e, (0, 0, l*.40), bev=.02)
+    cyl(.08, .07, O, None, (0, -.28, 0), (rad(90), 0, 0)); [sph(.28, _k('ffc531', .2, .9, metal=.2), None, (s*.55, 0, .97), (1, .85, .75), (0, rad(s*32), 0)) for s in (-1, 1)]; box((.07, .1, .24), D, None, (0, 0, 1.14), bev=.03); [tube([(s*.55, 0, -.82), (s*.78, 0, -1.18)], .09, O) for s in (-1, 1)]
