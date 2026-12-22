@@ -212,7 +212,7 @@ def direct(V):
     def ende(P, t, oxi):
         s = s0["ende"]
         if t < ox4 - .02:
-            g = ss(gen - .35, gen + .15, t); q = 1 - ein((t - ox4 + .35) / .3, 2); zx, zy, R = lerp(660, 610, g), lerp(690, 735, g), lerp(92, 160, g) * q * eout((t - s) / .35 + .2); A_ = lerp(270, 330, g) * q; M = ((t - T0) / PER) % 1; M -= M > .5
+            g = ss(gen - .35, gen + .15, t); q = 1 - ein((t - ox4 + .35) / .3, 2); zx, zy, R = lerp(660, 610, g), lerp(690, 735, g), lerp(92, 160, g) * q * eout((t - s) / .35 + .2); A_ = max(1., lerp(270, 330, g) * q); M = ((t - T0) / PER) % 1; M -= M > .5
             wi = math.radians(-34); f_ = 1.75
             def pt(M_): r, n, _ = kepler(M_); r = (r - RP) / (1 - RP); d = R * 1.72 / A_ + r; px, py = -d * A_ * cs(n), d * A_ * sn(n) * .88; return zx + 0 - (px * cs(wi) - py * sn(wi)), zy + (px * sn(wi) + py * cs(wi)) * 1.0
             R > 2 and (P.trail([pt(.5 * (i / 50 - 1) ** 3) for i in range(101)], (170, 130, 100), 6, .8 * q), P.sonne(zx, zy, R), P.eyes(zx, zy, R, "wow" if g > .5 and abs(M) < .16 else "happy", t)); x, y = pt(M); S_ = np.cbrt(2 * M); S0 = max(-1, S_ - .55); P.trail([pt(.5 * lerp(S0, S_, i / 24) ** 3) for i in range(25)], GOLD, 38, q); P.halo(x, y, 190, (255, 225, 160), .8 * q); q > .1 and sonde(P, x, y, lerp(.30, .42, g) * q, zx, zy)

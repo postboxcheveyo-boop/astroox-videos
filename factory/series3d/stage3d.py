@@ -194,7 +194,7 @@ class Pen:
         for q in (-1, 1): blit(s.img, A, X + q * (h - aw * .85) * z, Y, hs * z, 0, a, sx=q)
     def eyes(s, x, y, R, mood, t, look=(0, 0), a=1.):
         """niedliches Gesicht auf einen Planeten: happy, sad, love, wow, sleep; glaenzende Knopfaugen"""
-        if a < .02: return
+        if a < .02 or R < 4: return     # winzige Planeten beim Ein-/Ausblenden
         X, Y, z = s.xy(x, y); r = R * z; S = 3; n = int(r * 1.5); c = np.zeros((n * 2, int(n * 2), 4), np.uint8); L = np.zeros_like(c); ln = lambda im, pts, th, col: cv2.polylines(im, [np.int32(np.array(pts) * 16)], False, col, max(1, int(th)), cv2.LINE_AA, 4); m = n
         dk = (38, 22, 34, 255); bl = blink_at(t, 11)
         for q in (-1, 1):
