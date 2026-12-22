@@ -130,8 +130,8 @@ def direct(V):
         Q = P.teil(T1, T2, "rechts", "oben")
         if Q:      # gleiche Strecke: 49 Jahre gegen 1 Tag
             q = ss(si, jah + .35, t); xv = lerp(-110, 1130, q); ya, yb = 545, 880; Q.planet("earth", -290, 712, 118, lon=10 + t * 12, lat=18, sun=(-38, 22), glow=(90, 160, 255)); leuchten(Q, [[(-150, ya + 92), (1420, ya + 92)], [(-150, yb + 78), (1420, yb + 78)]], (120, 110, 190), 6, .8); leuchten(Q, [[(-150, ya + 92), (xv, ya + 92)]], (120, 180, 255), 10, .9)
-            for i in range(7):      # Kalenderblaetter fallen hinter der Sonde herab
-                a0 = si + .15 + i * .24; e = t - a0; x_ = lerp(-110, 1130, ss(si, jah + .35, a0))
+            for i in range(14):      # Kalenderblaetter fallen hinter der Sonde herab
+                a0 = si + .15 + i * .15; e = t - a0; x_ = lerp(-110, 1130, ss(si, jah + .35, a0))
                 if 0 < e < 1.1: Q.p("kalenderblatt_leer", x_ - 40 - 60 * e, ya - 20 - 70 * e + 330 * e * e, .27, None, rot=70 * e * (-1) ** i, a=1 - ss(.75, 1.1, e), phase=i * .3, sh=.2)
             sp = prop("voyager")["spr"]; X, Y, z = Q.xy(xv, ya + 6 * sn(t * 2)); Q.halo(xv, ya, 170, (255, 160, 100), .75); blit(P.img, sp[int(t * 30) % len(sp)], X, Y, .62 * z, 0, 1., tint=(.12, .06, .08)); Q.tag(str(int(1977 + 49 * q)), xv + 6, ya - 128, 46, "blau", si - .05); Q.tag("Raumsonde", 60, 695, 38, "dunkel", T1 + .15); Q.tag("Du", 120, 1012, 38, "dunkel", T1 + .3); Q.word("49 JAHRE", 560, 740, 150, jah - .32, None, "weiss", .02, "pop"); 
             u = (t - einT + .05) / .30
@@ -142,6 +142,8 @@ def direct(V):
             if Q:
                 gz = float(track([(0, .10), (T2 - .1, .30, 1.5, "io"), (frage - .35, .80, 1.1, "io"), (rand - .2, .88, 1.6)], t)); auf = float(track([(0, 0.), (ant + .02, 17., .9, "io"), (denk - .1, 23., .5), (denk + .42, 0., .16, "in")], t)); of = auf / 23; ry = 14 * math.exp(-max(0, t - denk - .56) * 7) * sn(t * 70) if t > denk + .56 else 0
                 Q.nebel("nebel_rosa", 540, 700, 760, .30); Q.galaxie("galaxie_blau", -180, 560, 210, 60, -25, 9, .95); Q.galaxie("galaxie_gold", 1290, 500, 230, 66, 24, -8, .95); Q.galaxie("galaxie", 1180, 1000, 150, 58, 60, 12, .8); Q.galaxie("galaxie_andromeda", 180, 400, 90, 60, 10, 10, .7)
+                for i in range(22):      # Sternenlicht stroemt spiralfoermig zum Tor
+                    ph = (t * .42 + i * .381) % 1; b = i * 2.399 + 1.5 * ph; rr = lambda q: 1180 * (1 - q) ** 1.25 + 120; Q.lichtspur([(540 + 1.15 * rr(min(1, ph + .012 * j)) * cs(b + .02 * j), 730 + .72 * rr(min(1, ph + .012 * j)) * sn(b + .02 * j)) for j in range(9)], (255, 226, 190) if i % 3 else (190, 210, 255), 9, .85 * sn(pi * ph) * min(1, gz * 1.6))
                 Q.halo(540, 730, 900 * gz, (190, 130, 255), .5 + .4 * of); of > .02 and Q.strahlen(540, 720, 1050 * of + 260, (225, 200, 255), 16, .75 * of, 22); Q.p("weltraumtor", 540 + ry, 742, gz * 1.0, None, sh=.4, frame=int(round(auf)))
                 if gz > .5:
                     fr = eout((t - frage + .02) / .3); weg = 1 - ss(selt - .1, selt + .15, t); pu = 1 + .07 * sn(t * 5.5)
@@ -171,7 +173,9 @@ def direct(V):
             k = eout((t - fl0) / (fl1 - fl0), 1.25); vo, hi = runden(max(.004, k)); Q.halo(GX, GY, 520, (80, 150, 255), .35); leuchten(Q, hi, (235, 130, 40), 7, .50); Q.planet("earth", GX, GY, GR, lon=-20 + 26 * (t - S1), lat=16, sun=(-40, 22), glow=(110, 170, 255)); leuchten(Q, vo, (255, 176, 60), 8, .75)
             x, y, z = runde(7.5 * k)
             if t > fl0 - .1 and (z > 0 or math.hypot(x - GX, y - GY) > GR): Q.halo(x, y, 150, (255, 240, 190), 1.); Q.halo(x, y, 60, (255, 255, 250), 1.)
-            Q.count(zahl(7.5 * k), 1095, 480, 330, fl0 - .1, None, "gold", maxw=620); Q.word("MAL UM DIE ERDE", 1100, 690, 110, um - .12, None, "cream", .015, "pop", maxw=620); Q.tag("7,5 x 40'000 km = 300'000 km", 1095, 850, 40, "orange", erde + .1); Q.label("So lang ist deine Strecke, aufgewickelt", 1095, 940, 37, (214, 226, 255), reicht); Q.burst(1095, 480, fl1, 34, "spark", 520, .9, 6)
+            for j in range(5 if t > fl1 else 0):      # danach jagen Lichtpunkte weiter ueber die Spule
+                x, y, z = runde(7.5 * ((t * .34 + j / 5) % 1)); (z > 0 or math.hypot(x - GX, y - GY) > GR) and (Q.halo(x, y, 95, (255, 236, 180), .9), Q.halo(x, y, 34, (255, 255, 250), 1.))
+            Q.count(zahl(7.5 * k), 1095, 480, 330, fl0 - .1, None, "gold", maxw=620); Q.word("MAL UM DIE ERDE", 1100, 690, 110, um - .12, None, "cream", .015, "pop", maxw=620); Q.tag("7,5 x 40'000 km = 300'000 km", 1095, 850, 40, "orange", erde + .1); Q.label("So lang ist deine Strecke, aufgewickelt", 1085, 940, 33, (214, 226, 255), reicht); Q.burst(1095, 480, fl1, 34, "spark", 520, .9, 6)
         P.kapitel(SE.a + .30, "1 SEKUNDE", S1 - SE.a - .70)      # Schrift vor der Erde
         Q = P.teil(S2, S3_, "rechts", "oben")
         if Q:      # Linienflugzeug, Tage vergehen, keine Zwischenlandung
