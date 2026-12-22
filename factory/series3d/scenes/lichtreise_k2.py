@@ -99,7 +99,7 @@ def direct(V):
             for i in range(1, 7):
                 e = t - tk[i]
                 if 0 < e < .9: Q.p("kalenderblatt_leer", 90 - 420 * e, 640 - 300 * e + 620 * e * e, .52, None, rot=-130 * e, a=1 - ss(.55, .9, e), phase=i * .2, sh=.2)
-            Q.p("abreisskalender_tag", 90, 640, .74, A2 + .05, None, inn="drop"); Q.count(MO[n], 90, 684, 120, A2 + .3, None, "rot", maxw=300); Q.tag("2020" if n < 5 else "2021", 92, 428, 46, "rot"); Q.tag(f"Monat {n + 1}", 90, 912, 48, "blau", tk[0]); Q.word("7 MONATE", 900, 430, 200, sieb - .08, None, "gold", .025, "pop", maxw=1000); Q.tag("Licht: 3 bis 22 Minuten", 900, 580, 48, "dunkel", mon + .1)
+            Q.p("abreisskalender_tag", 90, 640, .74, A2 + .05, None, inn="drop"); Q.count(MO[n], 90, 684, 120, A2 + .3, None, "rot", maxw=300); Q.tag("2020" if n < 5 else "2021", 92, 500, 46, "rot"); Q.tag(f"Monat {n + 1}", 90, 912, 48, "blau", tk[0]); Q.word("7 MONATE", 900, 430, 200, sieb - .08, None, "gold", .025, "pop", maxw=1000); Q.tag("Licht: 3 bis 22 Minuten", 900, 580, 48, "dunkel", mon + .1)
         # 4: die riesige Sonne
         Q = P.teil(A3, None, "zoom", None)
         if Q:
@@ -108,7 +108,7 @@ def direct(V):
                 b = pi * (.62 + .095 * i); a0 = (t * .55 + i * .37) % 1; h = R * (.10 + .16 * sn(a0 * pi)); w_ = .10; leuchten(Q, [[(x + (R * .985 + h * sn(pi * j / 12)) * cs(b + w_ * (j / 6 - 1)), 740 + (R * .985 + h * sn(pi * j / 12)) * sn(b + w_ * (j / 6 - 1))) for j in range(13)]], (255, 150, 60), 11, .75 * sn(a0 * pi)) if i % 2 == 0 else None
             for i in range(16): u = (t * .5 + i * .618) % 1; b = pi + (i / 15 - .5) * 1.5; r0 = R * 1.04 + 900 * u; Q.halo(x + r0 * cs(b), 740 + r0 * sn(b) * .8, 26, (255, 210, 130), .7 * (1 - u))
             Q.planet("earth", -270, 690, 78, lon=t * 14, lat=18, sun=(62, 12), glow=(90, 160, 255)); Q.label("Erde", -270, 815, 42, (214, 230, 255), A3 + .1)
-            v = 499 * ss(SO("8") - .1, sek - .02, t); Q.count(f"{int(v) // 60}:{int(v) % 60:02d}", 330, 440, 250, A3 + .02, None, "gold", maxw=620); Q.tag("Minuten", 330, 590, 50, "orange", A3 + .2)
+            v = 499 * ss(SO("8") - .1, sek - .02, t); Q.count(f"{int(v) // 60}:{int(v) % 60:02d}", 300, 420, 220, A3 + .02, None, "gold", maxw=620); Q.tag("Minuten", 680, 440, 50, "orange", A3 + .2)
             u = ss(A3 + .1, sek + .1, t); xk = lerp(-160, 640, u)
             Q.dim(-180, x - R - 14, 915, weit - .1, None, 1.1); Q.tag("149,6 Millionen Kilometer", 330, 985, 50, "gold", weit + .15); P.extrem("hitze", .34 * ss(sonW - .2, erdW + .3, t))
         oxi()
@@ -229,7 +229,7 @@ def direct(V):
                 for i in range(n):
                     xi = lerp(xa, xe, (i + .75) / n); a0 = t0_ - .1 + (t1_ - t0_ + .1) * (.5 - math.sin(math.asin(1 - 2 * (i + .75) / n) / 3)); Q.p("torte", xi, f(xi) + 96, .20 if n == 5 else .175, a0, None, sh=.3); Q.label(str(i + 1), xi, f(xi) + 190, 38, (255, 236, 200), a0 + .05)
                 Q.p(nm, xp, f(xp) + 22 + 5 * sn(t * 3 + y), sc * (1 + .25 * math.exp(-max(0, t - t0_) * 5) * (t > t0_)), None, rot=ro + 4 * sn(t * 2), sh=.3)
-            Q.planet("earth", ex, 720, 104, lon=t * 14, lat=18, sun=(-38, 22), glow=(90, 160, 255)); Q.tag("Juno", 210, 400, 48, "blau", juno - .05); Q.tag("Cassini", 210, 742, 48, "blau", cass - .05); Q.word("5 JAHRE", 1235, 520, 130, fuenf - .1, None, "gold", .02, "pop", maxw=420); Q.word("7 JAHRE", 1300, 1080, 130, siebn - .1, None, "gold", .02, "pop", maxw=340)
+            Q.planet("earth", ex, 720, 104, lon=t * 14, lat=18, sun=(-38, 22), glow=(90, 160, 255)); Q.tag("Juno", 210, 400, 48, "blau", juno - .05); Q.tag("Cassini", 20, 800, 48, "blau", cass - .05); Q.word("5 JAHRE", 1235, 520, 130, fuenf - .1, None, "gold", .02, "pop", maxw=420); Q.word("7 JAHRE", 1300, 1080, 130, siebn - .1, None, "gold", .02, "pop", maxw=340)
         # 4: nicht einmal ein Fussballmatch
         Q = P.teil(C4, C5, "unten", "rechts")
         if Q:
@@ -249,7 +249,7 @@ def direct(V):
             Q.halo(nx, ny, R * 1.9, (70, 130, 255), .55); Q.planet("neptune", nx, ny, R, lon=t * 9, lat=10, sun=(-46, 10)); R > 200 and Q.eyes(nx, ny, R, "happy" if t < C6 or t > C6 + 1.6 else "wow", t, (-.4, .2), ss(200, 290, R))
             Q.word("NEPTUN", 470, 420, 220, nep - .12, C6 - .05, "blau", .02, "pop", maxw=900) if False else Q.word("NEPTUN", 500, 420, 200, nep - .12, C6 - .05, "cream", .02, "pop", maxw=900); Q.tag("4 Stunden 10 Minuten", 470, 990, 52, "orange", vier - .05, C6 - .1)
             if t > C6 - .1:      # Saturn bleibt zurueck und winkt mit den Ringen
-                e = t - C6 + .1; g = back(e / .5, 1.5); xs, ys, rs = lerp(625, 670, weg), lerp(520, 440, weg), 105 * g * (1 - .72 * weg); Q.halo(xs, ys, rs * 2.6, (255, 210, 130), .5); Q.planet("saturn", xs, ys, max(2, rs), lon=t * 9, lat=16, sun=(-40, 16)); Q.eyes(xs, ys + 0, rs * .98, "sad", t, (-.6, .4)); Q.blase("Tschüss!", xs + 60 + rs * .8, ys - rs - 50, 46, RI("Ringe", 2) - .3, None, -1)
+                e = t - C6 + .1; g = back(e / .5, 1.5); xs, ys, rs = lerp(625, 670, weg), lerp(520, 440, weg), 105 * g * (1 - .6 * weg); Q.halo(xs, ys, rs * 2.6, (255, 210, 130), .5); Q.planet("saturn", xs, ys, max(2, rs), lon=t * 9, lat=16, sun=(-40, 16)); Q.eyes(xs, ys + 0, rs * .98, "sad", t, (-.6, .4)); Q.blase("Tschüss!", xs + 60 + rs * .8, ys - rs - 50, 46, RI("Ringe", 2) - .3, None, -1)
         oxi()
 
     # ------------------------------------------------ Uhr und Oxi
