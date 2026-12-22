@@ -1,1 +1,2 @@
-00:25 23.12.2026
+k6 gestartet: 2026-12-23 00:25 CET
+Dieser Lauf beendet 2026-12-23 00:27:18: k6 baut der Lauf mit Commit bef2a04 (session_01BRCyx2U9DzzWe66mN7bqJF, Oxi rendert seit 23:54), er macht weiter und gibt ab. An k6 wurde hier nichts geaendert.
