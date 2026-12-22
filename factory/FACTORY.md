@@ -4,10 +4,10 @@ Sprache: Deutsch (Schweizer Schreibweise, «ss» statt «ß»). Marke: astroox. 
 
 ## Harte Regeln
 0. **Keine KI-Bilder und keine KI-Videoclips** (creative_generate_image, creative_generate_video und ähnliche) für Videos oder Thumbnails erzeugen, solange der Nutzer das nicht ausdrücklich freigegeben hat (Entscheid 17.12.2026: «Schritt 2» frühestens Mitte Januar und nur mit seiner Einwilligung). Erlaubt sind Stimme, die Sound-Bibliothek in factory/assets und selbst gezeichnete Grafiken.
-1. Bereits geplante oder erstellte Videos (Studio-Sammlung «videos», alles bis 3.2.2027, alle Dateien im Repo-Hauptordner) **niemals** ändern, neu rendern, verschieben oder löschen. Einzige Ausnahme: der vom Nutzer bestätigte Ersatzplan (Abschnitt «Ablauf eines Shorts in 3D»).
+1. Bereits geplante oder erstellte Videos (Studio-Sammlung «videos», alle Dateien im Repo-Hauptordner) **niemals** ändern, verschieben oder löschen. Einzige Ausnahme: die vom Nutzer bestätigte 3D-Umstellung (Abschnitt «3D-UMSTELLUNG»); auch dort entsteht immer eine neue Datei `<name>-3d.mp4`, die alte bleibt.
 2. Keine API-Schlüssel oder Passwörter speichern, ausgeben oder in Webfelder eingeben.
 3. Nichts wird gepostet, bevor der Nutzer das fertige Video im Studio freigegeben hat (stage «geplant»).
-4. Pro Lauf höchstens **ein** Video bis «freigabe» bringen (Credits und Rechenzeit). 14:37 gehört den Shorts, 21:37 dem langen Video, wenn eines in Arbeit oder freigegeben ist.
+4. Pro Lauf höchstens **ein** Video bis «freigabe» bringen (Credits und Rechenzeit). Bis die 3D-Umstellung fertig ist, haben die Shorts in jedem Lauf Vorrang; lange Videos pausieren.
 5. Jede Zahl im Skript braucht eine Quelle und wird nachgerechnet.
 
 ## Studio (Datenbank)
@@ -31,15 +31,29 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 ## Ablauf eines Shorts in 3D (Standard für ALLE neuen Shorts seit 22.12.2026)
 **Der Nutzer will jedes neue Short genau so wie `Pluto 3D neu` (scenes/pluto3d.py): gleich dicht, gleich flüssig, gleicher Look.** Der alte 2D-Weg («Look 2.0», `vid_<name>.py`, render_new.py) ist nur noch für das Überarbeiten alter Jobs da, die schon so gebaut wurden.
 
-**Sperre gegen Doppelarbeit:** Ein 3D-Short braucht 1–2,5 Stunden, der nächste geplante Lauf kann also starten, während noch gearbeitet wird. Wer an einem Job arbeitet, schreibt `busy` (ISO-Zeit jetzt) in den Job und erneuert es mindestens alle 30 Min. Ein anderer Lauf rührt einen Job mit `busy` jünger als 60 Min. nicht an und beginnt in dieser Zeit auch kein anderes 3D-Short (still beenden, ausser es gibt Freigaben einzuplanen). Am Ende `busy` auf "" setzen.
+**Mehrere Agenten gleichzeitig (seit 22.12.2026, Wunsch des Nutzers):** Drei Produktions-Agenten (1, 2, 3) und manchmal Claude im Chat arbeiten parallel, jeder in seiner eigenen Umgebung an einem **anderen** Video. So wird Doppelarbeit verhindert:
+- **Reservieren:** Job lesen, dann `busy` = ISO-Zeit jetzt und `agent` = dein Name per db_write mit ifVersion schreiben. Schlägt das wegen der Version fehl, hat ein anderer Agent ihn genommen: neu lesen, den nächsten Job nehmen. Erst nach erfolgreicher Reservierung anfangen.
+- `busy` mindestens alle 30 Min. erneuern. Einen Job mit `busy` jünger als 60 Min. nie anfassen. Ist `busy` älter und die Station noch nicht «freigabe», ist der Lauf abgebrochen: übernehmen und mit dem weitermachen, was im Repo liegt. Am Ende `busy` auf "" setzen.
+- **Repo:** nur eigene Dateien ändern (Szene, Skript, Aufnahmen, Thumbnail, neue Requisiten). Gemeinsame Dateien (`stage3d.py`, `bausteine.py`, `props3d.py`, `lines.py`, `LERNEN.md`) nur ergänzen, nie umbauen. Klein und oft committen: `git pull --rebase`, dann push, bei Ablehnung wiederholen. Konflikt in einer Liste: **beide** Seiten behalten. Nie force-push.
+- Neue Requisiten: vorher `git pull`, vielleicht hat ein anderer Agent sie gerade gebaut. Eindeutige Namen verwenden.
 
 **Qualitäts-Massstab (Wunsch des Nutzers, 22.12.2026):** «So wie die Videos jetzt sind, müssen sie bleiben, sie sind sehr gut.» Vergleich für jedes neue Short sind `pluto3d` und `filzstift` (vom Nutzer freigegeben). Nie Qualität für Tempo opfern: Fehlt ein Bild oder eine Figur, wird sie neu modelliert statt weggelassen oder durch Text ersetzt. Vor der Abgabe den eigenen Kontaktbogen neben den von `filzstift.mp4` legen: gleich dicht, gleich viele eigene Bildideen, nichts Leeres. Ist das neue Video schwächer, weiterarbeiten. Lager benutzen heisst nicht, immer dieselben Bilder zu zeigen: pro Video mindestens 3 Bildideen, die es so noch in keinem Video gab.
 
-**ERSATZPLAN (vom Nutzer am 22.12.2026 ausdrücklich bestätigt, Ausnahme zu den harten Regeln 1):** Zehn alte «7 Fakten»-Shorts werden durch neue 3D-Shorts ersetzt. Die Jobs dafür sind im Studio schon angelegt (Feld `ersatzFuer` = Sendetag um 18:00, `plannedDate` gleich). Die Zuordnung steht in `factory/posting_plan.json` (Feld `ersatz`).
-- **Welches Short als Nächstes?** Das mit dem frühesten Sendetermin: entweder der früheste Job mit `ersatzFuer`, der noch nicht auf «freigabe» oder weiter ist, oder, wenn ein früherer 12:00-Platz (ab 2.1.2027, ausser an Tagen mit langem Video) noch kein Video hat, die beste freigegebene Idee ohne Ersatz-Termin. Bei gleichem Tag zuerst der Ersatz. Ideen, die im Ersatzplan stehen, nie für 12:00 verwenden. Solange kein langes Video in Arbeit ist (Lichtreise ist pausiert), macht auch der Lauf um 21:37 ein Short.
-- **Bei der Abgabe** zusätzlich zum Üblichen in den Job schreiben: `post` = {file: "<name>.mp4", ytTitle: "<Titel> #shorts" (höchstens 100 Zeichen), caption: "<Caption mit #fy #fürdich>"}. Ohne `post` kann der Ersatz nicht gesendet werden. Ziel: mindestens 3 Tage vor dem Sendetag auf «freigabe».
-- **Nach der Freigabe** (stage «geplant», approved true) ist nichts einzuplanen: kein neues Dokument in `videos`. Nur job.status = «Ersetzt am <Datum> um 18:00 das alte Video» setzen und im bestehenden Dokument `videos/<datum>_<alter name>` title auf den neuen Titel, file auf die neue Datei und `ersetzt` auf den alten Dateinamen setzen. Das Senden übernimmt der Task «Weltall-Videos täglich posten» von selbst.
-- Ist ein Ersatz am Vortag um 18:00 nicht freigegeben, läuft automatisch das alte Video. Alte Video-Dateien nie löschen oder überschreiben.
+**3D-UMSTELLUNG (vom Nutzer am 22.12.2026 ausdrücklich bestätigt):** Ab 26.12.2026 erscheint **ein Short pro Tag um 18:00, nur noch im 3D-Look**. Den 12:00-Platz gibt es ab dann nicht mehr. Der Plan bis 5.2.2027 steht in `factory/posting_plan.json`; zu jedem Tag mit Feld `ersatz` gehört ein Job im Studio (`ersatzFuer` = Sendetag, `plannedDate` gleich). Zwei Arten:
+- `art` «neu» (oder kein Feld `art`): neue Geschichte aus der Idee mit gleicher id, ganze Kette (Skript, Prüfer, Stimme, 3D).
+- `art` «umbau»: ein vorhandenes Video (`quelle`) wird in 3D neu gebaut, siehe «Umbau» unten.
+
+*Welches als Nächstes?* Immer der nicht reservierte Job mit dem **frühesten** `ersatzFuer`, der noch nicht auf «freigabe», «geplant» oder «gepostet» steht. Ziel: mindestens 3 Tage vor dem Sendetag auf «freigabe». Schaffst du einen Job sicher nicht mehr bis 17:00 am Vortag, überspringe ihn (status sagt es) und nimm den nächsten. Erst wenn alle Jobs mit `ersatzFuer` fertig sind, kommen freigegebene Ideen ohne Job dran (Sendetage ab 6.2.2027).
+
+*Umbau:* Neuer Name `<quelle>-3d` (z. B. `urknall-3d`), Szene `scenes/<quelle>_3d.py`, Eintrag `VIDEOS["<quelle>-3d"]` in lines.py, Skript `scripts/<quelle>-3d.md`.
+  1. Text aus `VIDEOS["<quelle>"]` (steht er dort nicht direkt: lines.py nach dem Namen durchsuchen, sonst die Aufnahme transkribieren) übernehmen. Helmuts Aufnahmen aus `takes/<quelle>/` **wiederverwenden**, keine neuen Credits dafür. In `takes/<quelle>-3d/` kopieren.
+  2. **Oxi einheitlich mit der neuen Stimme** (`pZAYVvMsEfWO2GZq8aRA`): alle Oxi-Zeilen einmal in einem Take neu aufnehmen (rund 40–60 Credits), 3–4 kurze, lustige Zeilen. Hat das alte Video keine, welche schreiben.
+  3. Text nur ändern, wenn nötig: falsche oder veraltete Aussage (z. B. «mein erstes langes Video» oder «Heute um 17 Uhr»: ganz weglassen), Länge unter 61 s (1–3 Sätze mit Quelle ergänzen) oder über 80 s (schwächste Sätze weglassen), schwacher Anfang (ersten Satz neu schreiben, wenn er nicht in 2 s neugierig macht). Kommentarfrage am Schluss weglassen, der letzte Satz ist die Pointe. Geänderte Helmut-Zeilen einzeln aufnehmen. Der Prüfer schaut nur, wenn mehr als zwei Sätze neu sind; Fakten aber immer nachprüfen.
+  4. Bild komplett neu nach diesem Ablauf (Punkt 4 bis 8 unten), gleicher Massstab wie `pluto3d` und `filzstift`. Bei «7 Fakten» der Zähler «FAKT 1/7», sonst keiner.
+
+*Bei der Abgabe (beide Arten)* zusätzlich in den Job schreiben: `post` = {file: "<name>.mp4", ytTitle: "<Titel> #shorts" (höchstens 100 Zeichen), caption: "<Caption mit #fy #fürdich>"}. Beim Umbau Titel und Caption aus posting_plan.json übernehmen und nur korrigieren, was nicht mehr stimmt. Ohne `post` kann das Video nicht gesendet werden.
+*Nach der Freigabe* (stage «geplant», approved true) ist nichts einzuplanen und kein neues Dokument anzulegen: nur job.status = «Eingeplant für <Datum> um 18:00» setzen und im bestehenden `videos`-Dokument dieses Datums (Feld `ersatzJob` = Job-id) title auf den neuen Titel, file auf die neue Datei und `ersetzt` auf den alten Dateinamen setzen. Das Senden übernehmen die Sende-Tasks.
+*Sicherheitsnetz:* Ist ein Video am Vortag um 18:00 nicht freigegeben, läuft das alte Video. Alte Dateien nie löschen oder überschreiben.
 
 **Schon vorbereitet für freigegebene Ideen (Lager):** Apollo-13-Filter: filter_eckig, filter_rund, anschluss_rund, socke, plastiksack, handbuch, klebeband, notfilter · Venus-Landung: venera, boden_venus, Farbwelt venus · Weinen im All: wasserkugel, taschentuch, astronaut_sad · Leonov und die Wölfe: woschod, kapsel_verkohlt, fallschirm, boden_schnee, wolf, kosmonaut_*, Farbwelt schnee · Komet: philae, rosetta, boden_komet · Apollo 12: saturn5_start, gewitterwolke, blitz, schalttafel, ingenieur_* · Heissester Planet: exo_heiss, eisen_tropfen, thermometer · Mars-Sonnenuntergang: boden_mars, marsrover, Farbwelten mars und marsabend · Zwei Sonnen: stern_orange, stern_rot, exo_wueste · Ohne Magnetfeld: P.magnetfeld, P.polarlicht, regenschirm, strommast, kompass, mars_nass.
 
@@ -77,14 +91,11 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 7. Lerneintrag: 1–3 Zeilen in `factory/docs/LERNEN.md` (was gut lief, was nicht), mit committen.
 
 ## Nach der Freigabe eines Shorts (stage «geplant»)
-Seit 17.12.2026 gibt es **zwei Sendeplätze pro Tag**: **18:00** (Hauptplatz) und **12:00** (Zusatzplatz). Feld `time` im Studio-Dokument («18:00» oder «12:00»; fehlt es, gilt 18:00).
-0. Hat der Job `ersatzFuer`, gilt nur der Ersatzplan (oben), nicht diese Liste.
-1. **12:00 mit Vorrat:** Sei X der früheste freie 12:00-Platz ab heute + 3 Tage. Sind alle 18:00-Plätze von X bis mindestens X+5 schon belegt (bestehender Plan oder neue Videos), dann nimm X (12:00).
-2. **Sonst 18:00:** den nächsten freien 18:00-Platz nach dem letzten belegten 18:00-Platz (frühestens 4.2.2027).
-3. Pro Tag und Platz höchstens ein Video. Tage, an denen ein langes Video (17:00) erscheint, bekommen keinen 12:00-Short.
-4. Dokument `videos/<datum>_<name>` anlegen (kind «neu», time, ig/tt/yt false), job.plannedDate (und job.plannedTime) setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen.
-5. Wer postet: 18:00-Videos postet der Posting-Agent (Instagram, YouTube über Windsor). 12:00-Videos plant der Buffer-Agent auf allen drei Plattformen ein (Instagram, YouTube Shorts, TikTok), weil Windsor-YouTube nur 1 Upload pro Tag erlaubt. TikTok geht für alle Videos über Buffer.
-   **YouTube-24-Stunden-Regel (21.12.2026):** Buffer lässt höchstens 2 YouTube-Videos pro 24 Stunden zu und zählt dabei alle Videos des Kanals (auch Windsor-Uploads und lange Videos). Am Montag nach einem langen Video oder nach einem Buffer-Ersatz-Short schiebt der Buffer-Agent darum nur den YouTube-Teil des 12:00-Shorts auf den nächsten freien Tag (12:00). Instagram und TikTok bleiben pünktlich.
+Seit 26.12.2026 gibt es **einen Sendeplatz pro Tag: 18:00**. (Der 12:00-Platz läuft am 25.12.2026 aus; dort nichts mehr einplanen.)
+0. Hat der Job `ersatzFuer`, gilt «3D-UMSTELLUNG» oben, nicht diese Liste.
+1. Sonst: der nächste freie 18:00-Platz nach dem letzten belegten, frühestens **6.2.2027**. Pro Tag höchstens ein Short, auch an Tagen mit langem Video (17:00).
+2. Dokument `videos/<datum>_<name>` anlegen (kind «neu», time «18:00», ig/tt/yt false), job.plannedDate und job.plannedTime setzen, Caption + Hashtags in `factory/scripts/<name>.md` ergänzen.
+3. Wer postet: bis 5.2.2027 der Task «Weltall-Videos täglich posten», danach der Posting-Agent (Instagram, YouTube über Windsor). TikTok geht über den Buffer-Agenten.
 
 ## Ablauf eines langen Videos (8–10 Min., nur YouTube, seit 17.12.2026)
 Gilt für Jobs mit format «Langes Video». `<name>` nur aus a–z, 0–9 und «-»; der Projektordner heisst gleich: `factory/long/<name>/`.
