@@ -62,7 +62,7 @@ def direct(V):
     def hook(P, t, oxi):
         if t < cut + .12:
             u = .10 + .12 * max(0, sn(t * 5)) + .85 * ss(rest - .35, urk + .25, t); z = 1 + 3.2 * ein((t - cut + .32) / .40, 3); x, y, s = 610, 790, .74; sx, sy = x - 120 * s, y + 93 * s; f = lambda X, Y: (sx + (X - sx) * z, sy + (Y - sy) * z); tx, ty = f(x, y)
-            P.word("URKNALL", 540, 315, 190, -.6, cut - .25, "gold", .02, shine=1.0); P.p("kommode", *f(610, 1236), .80 * z, None, sh=0) if z < 1.6 else None
+            P.word("URKNALL", 540, 328, 185, -.6, cut - .25, "gold", .02, shine=1.0); P.p("kommode", *f(610, 1236), .80 * z, None, sh=0) if z < 1.6 else None
             tv(P, tx, ty, s * z, ur=u, rot=1.2 * sn(t * 17) * math.exp(-max(0, t - rau) * 2.2) * (t > rau - .1))
             k = ss(rest - .2, urk + .2, t); P.halo(sx, sy, (330 + 60 * sn(t * 9)) * k * z, (255, 150, 60), .95 * k); P.strahlen(sx, sy, 700 * k, (255, 180, 80), 14, .50 * k, 22) if k > .05 else None
             for i in range(14): q = (t - urk + .25) / .9 - i * .05; b = i * 2.4 + 1; 0 < q < 1 and ball(P, sx + cs(b) * 560 * q, sy + sn(b) * 470 * q, 8 + 22 * q, ((255, 190, 80), (255, 110, 70), (130, 180, 255))[i % 3], 1 - ss(.7, 1, q), .8)
@@ -189,7 +189,7 @@ def direct(V):
         if t > und - .15:      # Fernseher; die goldenen Punkte sind das alte Licht
             m = ss(ox2 - .3, ox2 + .15, t); yo = 1200 * (1 - eout((t - und + .15) / .5)); x, y, sc = lerp(600, 700, m), lerp(780, 740, m) + yo, lerp(.80, .64, m); g = ss(rsc - .05, gen + .1, t); sx, sy = x - 120 * sc, y + 93 * sc
             m > .3 and P.halo(sx, sy, 640 * m, (255, 150, 60), .7 * m); tv(P, x, y, sc, gold=g * (1 - m), ur=.95 * m * (.85 + .15 * sn(t * 7)), rot=1.2 * sn(t * 15) * (1 - g))
-            P.word("RAUSCHEN", 540, 305, 135, rsc - .1, gen - .1, "weiss", .015, "pop"); P.word("UND DARIN:", 540, 305, 130, tei - .2, rsc - .15, "cream", .015, "pop"); P.word("UR-LICHT!", 540, 310, 140, dli - .1, ox2 - .1, "gold", .02, "pop")
+            P.word("RAUSCHEN", 540, 330, 130, rsc - .1, gen - .1, "weiss", .015, "pop"); P.word("UND DARIN:", 540, 305, 130, tei - .2, rsc - .15, "cream", .015, "pop"); P.word("UR-LICHT!", 540, 345, 130, dli - .1, ox2 - .1, "gold", .02, "pop")
             q = P.lupe_auf(gen - .15, sx + 90, sy + 30, 150, ox2 - .25) if False else back((t - gen + .15) / .45, 1.5) * (1 - ein((t - ox2 + .3) / .25, 2)) if t > gen - .15 else 0
             if q > .05: lx, ly = sx + 110 + 300 * (1 - min(1, q)), sy + 40 + 250 * (1 - min(1, q)); R = 150 * q; ball(P, lx - 0, ly, R * .98, (52, 40, 92)); photon(P, lx, ly + 4 * sn(t * 9), 74 * q, "love"); P.p("lupe", lx + R * .16, ly + R * .22, 2.55 * R / prop("lupe")["spr"][0].w, None, rot=0) if False else P.bahn(lx, ly, R * 1.05, 1., (255, 140, 50), 1., 1., 18); P.p("shaft", lx + R * 1.22, ly + R * 1.22, .30 * q, None, rot=45)
             P.p("popcorn", 480, 1070, .62, ox2 + .15, anchor=None, inn="drop", rot=-6 + 3 * sn(t * 5)); [P.p("kugel", 480 + 120 * sn(i * 2.1) * e, 930 - 420 * e + 620 * e * e, .06 + .02 * (i % 2), None, rot=t * 300) for i in range(8) for e in [(t - urg + .1 - i * .06) / .9] if 0 < e < 1]
@@ -204,7 +204,7 @@ def direct(V):
             R = r * 640 * k; X, Y = 540 + cs(b) * R, 690 + sn(b) * R * 1.0
             if abs(X - 540) < 800 and abs(Y - 700) < 760: v = min(1, d * .5); P.trail([(540 + cs(b) * R * (1 - .30 * v * j / 6), 690 + sn(b) * R * (1 - .30 * v * j / 6)) for j in range(6, -1, -1)], (255, 190, 150), 20, .7 * v * (1 - wk)); P.galaxie(GX[i % 4], X, Y, 84 * back((e - i * .03) / .4, 1.5), tilt=48, rot=i * 40, dreh=16)
         if wk < 1:
-            P.planet("earth", 540, 690, 62 * (1 - wk) * back(e / .4, 1.5), lon=t * 40, lat=12, sun=(-35, 22), glow=(110, 170, 255)); P.word("ES WÄCHST", 540, 320, 140, deh - .1, imm - .15, "cream", .015, "pop"); P.word("IMMER", 540, 300, 130, imm - .05, war - .25, "cream", .02, "pop"); P.word("SCHNELLER!", 540, 415, 165, schn - .1, war - .25, "gold", .015, "pop")
+            P.planet("earth", 540, 690, 62 * (1 - wk) * back(e / .4, 1.5), lon=t * 40, lat=12, sun=(-35, 22), glow=(110, 170, 255)); P.word("ES WÄCHST", 540, 320, 140, deh - .1, imm - .15, "cream", .015, "pop"); P.word("IMMER", 540, 325, 120, imm - .05, war - .25, "cream", .02, "pop"); P.word("SCHNELLER!", 540, 440, 150, schn - .1, war - .25, "gold", .015, "pop")
             K = back((t - heut) / .45, 1.4) * (1 - wk); P.p("tacho", 850, 1000, .34 * K, None) if t > heut else None; t > heut and P.p("tacho_nadel", 850, 1000, .34 * K, None, rot=-120 + 245 * ss(imm - .4, war - .3, t) + 4 * sn(t * 40))
         if t > war - .2:
             q = 1 + .05 * sn(t * 6); P.halo(540, 640, 560, (150, 110, 255), .75); P.strahlen(540, 640, 700, (160, 130, 255), 12, .4, 20); P.p("fragezeichen", 540, 610, 1.15 * q, war - .12, rot=7 * sn(t * 3)); P.word("WARUM?", 540, 310, 160, war - .05, None, "cream", .025, "pop")
@@ -234,7 +234,7 @@ def direct(V):
                 for i in range(3): e = (t - sitz - .1 - i * .16) / .8; 0 < e < 1 and P.bahn(420, 720, 60 + 470 * e, .45, (255, 170, 80), .9 * (1 - e), 1., 8)
                 P.burst(420, 720, sitz + .1, 50, "spark", 620, 1., 75); P.burst(520, 620, sofa, 46, "confetti", 700, 1.3, 76, g=560); P.burst(520, 620, sofa, 26, "spark", 700, .9, 77)
                 x, y, sc = lerp(850, 610, en), lerp(500, 790, en), lerp(.38, .74, en) * back((t - sitz - .25) / .45, 1.4); en > .5 and P.p("kommode", 610, 1236 + 500 * (1 - ss(T - 1.0, T - .75, t)), .80, None, sh=0); t > sitz + .25 and tv(P, x, y, sc, ur=.15 + .8 * ss(sofa - .1, sofa + .2, t) * (1 - en) + .10 * en)
-                P.word("URKNALL", 540, 315, 190, T - .95, None, "gold", .02, shine=T)
+                P.word("URKNALL", 540, 328, 185, T - .95, None, "gold", .02, shine=T)
         oxi()
 
     return dict(
