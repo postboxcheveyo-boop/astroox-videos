@@ -57,7 +57,7 @@ def direct(V):
             for sy in (-1, 1): px, py = x + sx * w_ / 2, y + sy * h_ / 2; q = [P.xy(*p)[:2] for p in ((px - sx * 70, py), (px, py), (px, py - sy * 70))]; cv2.polylines(P.img, [np.int32(np.array(q) * 16)], False, tuple(int(c * a) for c in col[::-1]), 11, cv2.LINE_AA, 4)
     def grau(P, k):
         if k > .01: g = cv2.cvtColor(P.img, cv2.COLOR_BGR2GRAY); P.img[:] = cv2.addWeighted(P.img, 1 - k, cv2.merge([g, g, g]), k, 0)
-    CREW = (("frank", "Frank", 215, .0), ("jim", "Jim", 540, .24), ("bill", "Bill", 865, .48))
+    CREW = (("frank", "Frank", 275, .0), ("jim", "Jim", 575, .24), ("bill", "Bill", 875, .48))
 
     # ------------------------------------------------ Hook: Weihnachtsrahmen -> Foto umrundet die Welt -> Erde faellt aus dem Bild
     FX, FY, FS = 540, 752, .82
@@ -76,6 +76,8 @@ def direct(V):
         if k > .03: b = 1 + .05 * math.exp(-max(0, t - vo) * 6) * (t > vo); rahmen(P, FX, FY, FS * k * b, "farbe" if t < vo else "leer", 1.3 * sn(t * 1.7) + 14 * q + 3 * sn((t - vo) * 26) * math.exp(-max(0, t - vo) * 5) * (t > vo))
         P.word("24.12.1968", 540, 236, 150, -3 if t < ging else 99, ging - .1, "cream", .0, shine=.7); P.word("UM DIE WELT!", 540, 262, 134, w("hook", 0, "um") - .12, und - .15, "gold", .025, "pop"); P.word("FAST VERPASST!", 540, 236, 122, fast - .12, None, "gold", .025, "pop")
         for i, x in enumerate((300, 540, 780)): P.word("?", x, 700, 190, verp + .34 + i * .10, None, "cream", 0, "pop", wave=14) if i != 1 else None
+        for i, (wer, x) in enumerate((("frank", 455), ("jim", 635), ("bill", 815))):     # drei Astronauten tauchen vor dem Rahmen auf
+            t0 = w("hook", 1, "drei") + .05 + i * .18; P.p(f"{wer}_{('float' if wer != 'bill' else 'wave') if t < vo else ('shock' if wer != 'jim' else 'float')}", x, 1165 - (60 * abs(sn((t - vo) * 9)) * math.exp(-(t - vo) * 2) if t > vo else 0), .52, t0, None, anchor="foot", inn="drop", fps=30, sh=.4)
         if t > vo:     # die Erde purzelt aus dem Rahmen
             u = t - vo; x = 556 + 210 * u; y = 716 - 460 * u + 1500 * u * u; r = 92 + 40 * u; P.halo(x, y, r * 2.2, EB, .7); P.planet("earth", x, y, r, lon=-25 + 260 * u, lat=-8, sun=SUN); P.eyes(x, y, r, "wow", t); P.burst(556, 716, vo, 40, "spark", 560, .8, 2); P.burst(556, 716, vo, 14, "star", 480, .9, 3, size=.8)
         oxi()
@@ -97,7 +99,7 @@ def direct(V):
             for i in range(n): v = i / (n - 1); a = ss(erste - .1 + v * .5, erste + .1 + v * .5, t); cx, cy, z = P.xy(*pt(v)); cv2.circle(P.img, (int(cx * 16), int(cy * 16)), int(5.5 * z * 16), tuple(int(c * a) for c in ((90, 190, 255) if v < q else (170, 150, 150))), -1, cv2.LINE_AA, 4) if a > .05 else None
             a, b = pt(q), pt(max(0, q - .03)); wi = math.degrees(math.atan2(a[1] - b[1], a[0] - b[0])) if q > .03 else 215
             P.trail([pt(max(0, q - .20 + .02 * i)) for i in range(11)], (90, 200, 255), 16, 1 - hd); P.p("csm", a[0], a[1], .42, None, rot=wi - 180, fps=20)
-            P.word("ZUM MOND!", X + 540, 242, 150, zum - .12, ox1 - .1, "cream", .025, "pop"); P.tag("noch nie war jemand so weit weg", X + 540, 368, 40, "lila", w("apollo", 0, "Menschen"), ox1 - .1)
+            P.word("ZUM MOND!", X + 540, 242, 150, zum - .12, ox1 - .1, "cream", .025, "pop"); P.tag("noch nie war jemand so weit weg", X + 540, 368, 44, "lila", w("apollo", 0, "Menschen"), ox1 - .1)
             if t > herd - .15:     # Oxis Gedanke: der Herd zuhause
                 hx, hy = X + 330, 1130; P.halo(hx, 760, 560, (255, 130, 60), .7 * ss(herd - .1, herd + .2, t)); P.p("herd", hx, hy, 1.22, herd - .12, anchor="foot", inn="drop", fps=36); P.burst(hx, 700, herd + .22, 30, "spark", 460, .8, 7)
                 for i in range(5): u = ((t - herd) * .9 + i / 5) % 1; P.p("feuer", hx - 170 + 85 * i, 1120, .20 + .07 * sn(t * 17 + i * 2), aus - .1 + i * .06, anchor="foot", sh=0, phase=i * .2)
@@ -132,7 +134,7 @@ def direct(V):
     def rise(P, t, oxi):
         g = ss(tau - .15, w("rise", 0, "auf") + .1, t); cy = fenster(P, 540, "eckig", (1.16, .98, .86), (18, 210 - 300 * g, 100), mood="happy" if t > erd + .9 else None)
         P.halo(558, cy + 210 - 300 * g, 520, (140, 190, 255), .14 * g); P.word("ERDAUFGANG", 540, 240, 122, erd - .1, bill - .25, "gold", .03); P.burst(558, cy - 90, w("rise", 0, "Mondhorizont") + .5, 26, "star", 520, 1., 9, size=.8)
-        bx = lerp(1300, 850, eout((t - pl + .1) / .5)); hk = back((t - griff + .05) / .4, 1.6) if t > griff - .05 else 0; P.p("bill_shock" if t < griff else "bill_kamera", bx - 110 * hk * 0, 1150, .86 + .16 * hk, None, anchor="foot", sh=.35, flip=t >= griff, rot=2 * sn(t * 2)); P.tag("Bill Anders", 800, 268, 58, "blau", bill - .1, None)
+        bx = lerp(1300, 850, eout((t - pl + .1) / .5)); hk = back((t - griff + .05) / .4, 1.6) if t > griff - .05 else 0; P.p("bill_shock" if t < griff else "bill_kamera", bx - 35 * hk, 1150, .86 + .16 * hk, None, anchor="foot", sh=.35, flip=t >= griff, rot=2 * sn(t * 2)); P.tag("Bill Anders", 800, 268, 58, "blau", bill - .1, None)
         a = ss(kam - .1, kam + .08, t); sucher(P, 545, cy - 60, lerp(700, 420, a), lerp(560, 360, a), a); P.halo(545, cy - 60, 40, (255, 60, 50), a * (sn(t * 16) > 0))
         oxi()
 
@@ -210,7 +212,7 @@ def direct(V):
             bx = 540 - 300 * ss(wir - .3, wir + .1, t) - 900 * x2; P.p("bill_wave" if t < wir - .1 else "bill_cheer", bx, 1150, 1.10 - .16 * ss(wir - .3, wir + .1, t), s + .03, anchor="foot", inn="drop"); P.tag("Bill Anders", bx, 480 if t < wir - .2 else 560, 58, "blau", and_ - .25, wir - .25)
             P.word("SPÄTER", 540, 262, 170, w("schluss", 0, "Später") - .1, wir - .2, "cream", .03); P.word("ZIEL: MOND", 540, 262, 140, los, und2 - .12, "cream", .025, "pop")
             if t > wir - .1:
-                q = ss(wir, mond + .1, t); pt = lambda v: (lerp(180, 640, v), lerp(820, 640, v) - 210 * sn(pi * v)); a, b = pt(q), pt(max(0, q - .04)); P.trail([(pt(max(0, q - .30 + .03 * i))[0] + 1000 * x2, pt(max(0, q - .30 + .03 * i))[1]) for i in range(11)], (90, 200, 255), 15, 1 - ss(mond, erk, t)); P.p("csm", a[0] + 1000 * x2, a[1], .50 * (1 - .5 * q), wir - .1, mond + .15, flip=True, fps=20, rot=math.degrees(math.atan2(a[1] - b[1], a[0] - b[0])) if q > .04 else -50)
+                q = ss(wir, mond + .1, t); pt = lambda v: (lerp(430, 650, v), lerp(860, 650, v) - 170 * sn(pi * v)); a, b = pt(q), pt(max(0, q - .04)); P.trail([(pt(max(0, q - .30 + .03 * i))[0] + 1000 * x2, pt(max(0, q - .30 + .03 * i))[1]) for i in range(11)], (90, 200, 255), 15, 1 - ss(mond, erk, t)); P.p("csm", a[0] + 1000 * x2, a[1], .50 * (1 - .5 * q), wir - .1, mond + .15, flip=True, fps=20, rot=math.degrees(math.atan2(a[1] - b[1], a[0] - b[0])) if q > .04 else -50)
             if t > erk - .3: g = 26 * sn((t - erk) * 5); P.p("lupe", 790 + g + 1000 * x2, 640 + 18 * cs((t - erk) * 5), .86, erk - .25, rot=-4)
         if t > und2 - .1:
             k = back((t - und2) / .7, 1.25) if t < fr else 1.; q = ss(fr - .1, fr + .42, t); x, y, R = lerp(540, FX + 16 * FS, q), lerp(700, FY + 23.5 * FS - 98 * FS, q), lerp(318 + 14 * sn(t * 3), 112 * FS, q)

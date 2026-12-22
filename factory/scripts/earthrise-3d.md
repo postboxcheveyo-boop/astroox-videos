@@ -36,3 +36,7 @@ Geschichte ohne Fakten-Zähler, Ziel 65–78 s. «alt» = vorhandene Aufnahme, �
 - https://science.nasa.gov/missions/landsat/remembering-bill-anders/
 
 Prüfer: Runde 1 7.7, Runde 2 **8.1** (Hook und «Zu spät» danach noch nach seinem Vorschlag geschärft).
+
+## Posting (Fr 25.12.2026, 18:00)
+- **YouTube-Titel:** An Heiligabend 1968 entstand das berühmteste Foto der Erde 🌍 #shorts
+- **Caption:** An Heiligabend 1968 entstand das berühmteste Foto der Erde 🌍 Frohe Weihnachten von astroox! #earthrise #apollo8 #weihnachten #weltall #fakten #wissen #fy #fürdich
