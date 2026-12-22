@@ -3,12 +3,31 @@
 **Vorlage: `pluto3d.py`.** Jedes neue 3D-Short soll so dicht und flüssig sein wie dieses. Die alte `engine.py` und `pluto2.py` sind überholt.
 
 ## Ablauf
-1. Skript, Prüfer, Stimmen, Wortzeiten wie bisher (`lines.py`, `vo_split.py`, `word_times.py`). Pausen kurz: `pace.json` = `[0.25, 0.25, 0.2, 0.3]`, `end.txt` = 1.2, mindestens 61 s (sonst Zusatzsätze statt Pausen).
-2. Regie-Datei `scenes/<name>.py` mit `direct(V)` schreiben (Kopie von `pluto3d.py`).
-3. Fehlende Requisiten rendern: `python3 ../blender/props3d.py /home/claude/props3d '<json>' 12`, danach ablegen: `python3 ../blender/pack_library.py props /home/claude/props3d`.
-4. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `--preview 1.0,4.0,...` (Bilder ansehen!).
-5. Oxis ganze Animation: `nohup python3 stage3d.py <name> --oxi &` (ca. 60 Min. ohne andere Last, zwischengespeichert; nur geänderte Bilder werden neu gerendert).
-6. Bewegung prüfen: `--range 4 8` (kurzer Clip mit Ton), dann das ganze Video: `nohup python3 stage3d.py <name> &` (ca. 25 Min.) → `<name>-3d.mp4`.
+1. Skript, Prüfer, Stimmen, Wortzeiten (`lines.py`, `vo_split.py`, `word_times.py`), dann `python3 mk3d.py <name>` (Länge 61–80 s, alle Wortzeiten).
+2. `python3 new3d.py <name>` (bei Fakten-Videos mit `--fakten`): schreibt `scenes/<name>.py` als lauffähiges Gerüst mit Wortzeiten, Oxi-Grundregie, Farben, Übergängen und Geräuschen.
+3. **Lager ansehen** (Bilder öffnen!): `katalog_bausteine.jpg` (fertige Bildideen), `katalog_figuren*.jpg`, `katalog_requisiten*.jpg`, `katalog_planeten.jpg`. Dann die Szenen füllen: pro Szene 2–4 Bildideen, möglichst aus Bausteinen.
+4. Fehlt etwas: Modell in `../blender/lager/*.py` anmelden (eine Funktion mit `@M(...)`, Beispiele stehen dort), mit `TESTF=0 python3 ../blender/props3d.py /tmp/test lager 7 <name>` ein Probebild rendern und ansehen, dann `python3 ../blender/props3d.py /home/claude/props3d lager 7 <name>` (rund 1 Min.) und ablegen: `python3 ../blender/pack_library.py props /home/claude/props3d`.
+   Jede **Figur** gibt es in 12 Bewegungen: `<rolle>_<bewegung>`, z. B. `forscherin_think`. Fehlende Kombination: gleicher Befehl mit diesem Namen. Neue Rolle: eine Zeile in `lager/a_figuren.py`.
+5. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `--preview 1.0,4.0,...` (Bilder ansehen!).
+6. Oxis ganze Animation: `nohup python3 stage3d.py <name> --oxi &` (ca. 40 Min. ohne andere Last, zwischengespeichert). Nichts anderes nebenher rendern.
+7. Bewegung prüfen: `--range 4 8`, dann das ganze Video: `nohup python3 stage3d.py <name> &` (ca. 10 Min.) und `python3 check3d.py <name>`.
+
+## Bausteine (`import bausteine`, alles am Stift `P`; genaue Parameter in bausteine.py)
+| Zweck | Aufruf |
+|---|---|
+| Grössen im echten Massstab | `P.vergleich(t0, [(planet, durchmesser, "Name", "Zahl"), ...])` |
+| Zahlen vergleichen | `P.balken(t0, werte, texte, namen)` · `P.skala(t0, [(anteil, "Text")], zeiger)` · `P.fuellen(t0, x, y, R, n, "earth")` («passt 1300-mal hinein») |
+| Zeit | `P.zeitstrahl(t0, [(t, "Jahr", "Text", requisite, grösse)])` · `P.countdown(t0, 10, 1., ende="START!")` |
+| Bewegung im Raum | `P.umlauf(x, y, "sun", R, [(planet, bahn, grösse, tempo, phase)])` · `P.reise(t0, t1, von, nach, "rakete_flug")` · `P.bahn(...)` |
+| Zwei Dinge gegeneinander | `P.gegen(t0, ("Text", "blau"), ("Text", "orange"))` |
+| Menschen und Dialog | `P.figur("astronaut_talk", x, y, 1., t0, t1, boden="boden_mond")` · `P.blase("Text", x, y, t0=..)` |
+| Beliebiger Text ohne Blender | `P.tag("Text", x, y, 54, "gruen", t0, t1)` (9 Farben) · `P.stempel("GEHEIM", x, y, t0)` · `P.word`, `P.count`, `P.label` |
+| Bild im Bild, Betonung | `P.bildschirm(t0, x, y, w, h, lambda P: ...)` · `P.strahlen(x, y, r)` · `P.regen("muenze", t0, t1)` · `P.lupe_auf(...)` |
+| Himmel | `P.sonne(x, y, R, "stern_blau")` · `P.pulsar` · `P.galaxie("galaxie", x, y, R)` · `P.nebel("nebel_rosa", x, y, R)` · `P.p("schwarzes_loch", x, y, 1.1, sh=0)` · `P.ablauf("nova", x, y, 1.1, t0)` · `P.p("wurmloch", ...)` · `P.komet` · `P.eintritt` · `P.magnetfeld` · `P.polarlicht` |
+| Innerer Aufbau | `P.p("schnitt_erde", ...)` (auch mars, mond, jupiter, saturn, sonne, eismond) |
+
+Böden für Szenen am Ort: `boden_mond`, `boden_mars`, `boden_eis`, `boden_lava`, `boden_wiese`, `boden_wueste`, `boden_metall`.
+Namen und Rohdaten: Exoplaneten (`exo_*`) und Sterne sind Künstlerbilder, nie als echtes Foto ausgeben. Echte Personen nur als allgemeine Figur zeigen, nie ein Gesicht nachbauen.
 
 ## Regeln für gute 3D-Shorts
 - **Alle 1–2,5 Sekunden passiert etwas Neues**, genau auf dem Wort (`V.wt(key, zeile, "Wort")`). Keine Szene steht still. Lange Szenen in 2–4 Bildideen aufteilen (Kamerafahrt, neue Figur, Zähler, Reaktion).
@@ -25,6 +44,8 @@
 Stift `P`: `P.p(requisite, x, y, grösse, auftritt, abgang, anchor="foot", inn="drop|pop")`, `P.planet(name, x, y, radius, lon, lat)`, `P.eyes(x, y, radius, "happy|sad|love|wow", t)` (Gesicht auf Planeten), `P.word(text, x, y, grösse, auftritt, abgang, "cream|gold", versatz, "drop|pop")`, `P.count(...)` (laufender Zähler), `P.dim(x0, x1, y, t)` (Massband), `P.strike`, `P.burst(x, y, t, anzahl, "spark|heart|star|confetti|ice")`, `P.trail(punkte)`, `P.halo`, `P.label`. `P.fixed` = Stift ohne Kameraschwenk.
 
 Oxi-Posen: down wave point pointL side sideL up talk hug shock sad think shrug thumbs fly salute hold hips. Gesichter: happy joy wow talk think sad meh love.
-Requisiten: siehe `assets/3d/library.json` (Bereich props) und `kind` in `props3d.py`. Figuren: venetia (Mädchen), grandpa, clyde (Mann mit Brille); neue Figuren in `person()` ergänzen.
+Requisiten und Figuren: `katalog_*.jpg` (Namen stehen auf den Bildern), Dateien in `assets/3d/props`. Figuren-Rollen: astronaut, astronautin, astronaut_visier, kosmonaut, ingenieur, ingenieurin, forscherin, forscher, professor, junge, maedchen, frau, mann, oma, chef, praesident, reporterin, polizist, bauer, richter, pilot, galilei, koenig, aerztin, sportler, alien, alien_blau. Bewegungen: talk, wave, cheer, shock, think, point, sad, walk, hold, laugh, float, idle.
+
+**Zähler:** `counter="FAKT"` (Fakt 1 / 7), ein anderes Wort oder `None` (Geschichten). **Grösse:** Requisiten sind 520 Bildpunkte gross, Figuren stehen gut mit 0.9–1.1; über 1.4 werden sie weich.
 
 Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern.

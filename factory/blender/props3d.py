@@ -361,7 +361,7 @@ def stage(view='Khronos PBR Neutral', expo=0.0):
         else: d.size = size
         L = bpy.data.objects.new(kind, d); C.objects.link(L); L.location = loc; L.rotation_euler = (-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     light('SUN', 3.0, 'fff1dc', (-6, -8, 7)); light('AREA', 260, '7fa2ff', (5, 3, 4), 4); light('AREA', 170, 'ff9a55', (5, -2, -3), 3); light('AREA', 130, 'ffffff', (-4, -7, 3), 3)
-    r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+    r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'FAST'
     cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3; r.use_persistent_data = True; r.film_transparent = True
     r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.compression = 15
     S.view_settings.view_transform = view; S.view_settings.exposure = expo
@@ -374,6 +374,16 @@ FR = {'heart': (2.6, 2.4, 0, .05), 'star': (2.4, 2.4, 0, 0), 'probe': (3.7, 2.7,
       'person': (2.3, 3.2, 0, .27), 'vbar': (1.0, 3.6, 0, 0), 'arrowhead': (1.1, 1.3, .37, 0), 'shaft': (3.6, .4, 0, 0), 'strike': (3.8, .6, 0, 0), 'flag': (2.4, 2.5, 0, 0), 'rocket': (1.6, 2.6, 0, .1)}
 PITCH = {'platform': 16, 'probe': 14, 'observatory': 10, 'telescope': 6, 'person': 5, 'urn': 14}
 for k_, (_, f_, p_) in NEW.items(): FR[k_] = f_; PITCH[k_] = p_
+def zwischen(d, n, step):
+    """Zwischenbilder einer Schleife per optischem Fluss (beide Richtungen gemischt)"""
+    import cv2, numpy as np; D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); L = {}
+    def lade(i):
+        if i not in L: a = cv2.imread(f'{d}/{i:04d}.png', -1).astype(np.float32); a[..., :3] *= a[..., 3:]/255; L[i] = (a, cv2.cvtColor(np.clip(a[..., :3]*.8+a[..., 3:]*.2, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY))
+        return L[i]
+    for i in range(0, n, step):
+        (a, ga), (b, gb) = lade(i), lade((i+step) % n); f, r = D.calc(ga, gb, None), D.calc(gb, ga, None); h, w = ga.shape; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        for j in range(1, step):
+            q = j/step; wa = cv2.remap(a, xx-f[..., 0]*q, yy-f[..., 1]*q, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); wb = cv2.remap(b, xx-r[..., 0]*(1-q), yy-r[..., 1]*(1-q), cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); c = np.clip(wa*(1-q)+wb*q, 0, 255); c[..., :3] = np.clip(c[..., :3]*255/np.maximum(c[..., 3:], 1), 0, 255); cv2.imwrite(f'{d}/{i+j:04d}.png', (c+.5).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 3])
 TESTF = [int(x) for x in os.environ['TESTF'].split(',')] if os.environ.get('TESTF') else None     # nur einzelne Bilder (zum Ansehen)
 REG = {}
 def M(name, fr, pitch=0, anim='sway', **kw):
@@ -403,6 +413,7 @@ for J in JOBS:
     if k == 'bubble': cz = -.12
     if 'frame' in J: w, h, cx, cz = J['frame']     # eigener Ausschnitt
     px = J.get('px', 640)/max(w, h); stage(); camera(w, h, px, cx, cz, REG[k][2] if reg else PITCH.get(k, 0)); A = J.get('anim', 'still'); n = J.get('frames', 60) if A != 'still' else 1; amp = J.get('amp', 16); y0 = J.get('yaw', 0)
+    STEP = 1 if n < 40 or n % 2 or not LAGER else J.get('step', 2)     # Lager: jedes 2. Bild rendern, Zwischenbilder aus der Bewegung berechnen
     for i in range(n):
         u = i/n
         if A == 'still_an': pass
@@ -410,6 +421,8 @@ for J in JOBS:
         elif A == 'spin': ROOT.rotation_euler = (rad(J.get('tilt', 0)), 0, 2*math.pi*u)
         else: ROOT.rotation_euler = (0, 0, rad(y0))
         if TESTF is not None and i not in TESTF: continue
+        if TESTF is None and i % STEP: continue
         if an: an(u)
         if not os.path.exists(f'{d}/{i:04d}.png'): shoot(f'{d}/{i:04d}.png')
+    if STEP > 1 and TESTF is None: zwischen(d, n, STEP)
     json.dump(dict(kind=k, frames=n, px=px, size=[S.render.resolution_x, S.render.resolution_y]), open(f'{d}/meta.json', 'w')); print('PROP', J['id'], n, flush=True)

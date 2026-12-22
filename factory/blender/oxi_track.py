@@ -67,7 +67,7 @@ def apply(s):
     for i, o in enumerate(FL): o.scale = (1, 1, 1.4+2.2*s['fl']); o.location.z = -.55-.09*s['fl']
     on = dict(s['props'])
     for nm, o in PROPS.items(): k = on.get(nm, 0); o.hide_render = k < .02; o.scale = (max(k, .001),)*3
-r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'FAST'
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3; cy.blur_glossy = 1
 r.resolution_x, r.resolution_y, r.resolution_percentage = RW, RH, 100; r.use_persistent_data = True; r.film_transparent = True; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = .35
 r.image_settings.file_format = 'PNG'; r.image_settings.compression = 15; r.image_settings.color_mode = 'RGBA'
@@ -75,12 +75,24 @@ RXg, RZg = RX*.92, RZ*.9; GRID = [(x, z) for z in [RZg*(1-2*j/6) for j in range(
 from bpy_extras.object_utils import world_to_camera_view as w2c
 import time
 def rnd_(x): return [rnd_(y) for y in x] if isinstance(x, (list, tuple)) else round(x, 3) if isinstance(x, float) else x
-idx = {}; t00 = time.time(); todo = 0
+idx = {}; t00 = time.time(); todo = 0; ZW = []; HS = {}
+def mitte(p, m, q):     # liegt m wirklich in der Mitte? (Huepfer, Landungen und Richtungswechsel nicht)
+    v = lambda s: [x for a in s['arms'] for x in a]; d = lambda A, M_, B: max(abs((x+y)/2-z) for x, z, y in zip(A, M_, B)); return d(v(p), v(m), v(q)) < .012 and d(p['rot']+p['hd'], m['rot']+m['hd'], q['rot']+q['hd']) < .7 and abs((p['sq']+q['sq'])/2-m['sq']) < .004 and abs(p['sq']-q['sq']) < .03
+def nah(p, q):     # ruhige Bewegung zwischen zwei Zustaenden? Dann darf das Bild dazwischen berechnet werden
+    v = lambda s: [x for a in s['arms'] for x in a]; return max(abs(x-y) for x, y in zip(v(p), v(q))) < .11 and max(abs(x-y) for x, y in zip(p['rot']+p['hd'], q['rot']+q['hd'])) < 7 and abs(p['tuck']-q['tuck']) < .12 and [n_ for n_, _ in p['props']] == [n_ for n_, _ in q['props']] and not p['props']
 for f in (ONLY or range(NF)):
-    s = state(f/FPSX); h = hashlib.md5(('v4'+str(RH)+str(SPP)+json.dumps({k: rnd_(v) for k, v in s.items()}, sort_keys=True)).encode()).hexdigest()[:14]; p = f'{OUT}/{h}.png'; apply(s); bpy.context.view_layer.update()
+    s = state(f/FPSX); h = hashlib.md5(('v4'+str(RH)+str(SPP)+json.dumps({k: rnd_(v) for k, v in s.items()}, sort_keys=True)).encode()).hexdigest()[:14]; p = f'{OUT}/{h}.png'; HS[f] = h; apply(s); bpy.context.view_layer.update()
     pr = lambda q: [round(q.x*RW, 1), round((1-q.y)*RH, 1)]; mw = head.matrix_world; nr = (mw.to_3x3() @ Vector((0, -1, 0))).normalized()
     idx[f] = dict(img=h+'.png', grid=[pr(w2c(S, cam, mw @ Vector(onv(x, z)))) for x, z in GRID], facing=round(nr.dot((cam.location-mw.translation).normalized()), 3), foot=pr(w2c(S, cam, root.matrix_world @ Vector((0, 0, -1.25)))), hand=pr(w2c(S, cam, HAND[1].matrix_world.translation)))
-    if not os.path.exists(p): r.filepath = p; bpy.ops.render.render(write_still=True); todo += 1
+    if not os.path.exists(p):
+        if not ONLY and f % 2 and f+1 < NF and nah(state((f-1)/FPSX), state((f+1)/FPSX)) and mitte(state((f-1)/FPSX), s, state((f+1)/FPSX)): ZW.append(f)
+        else: r.filepath = p; bpy.ops.render.render(write_still=True); todo += 1
     if f % 100 == 0 or ONLY: print('OXI', f, '/', NF, round(time.time()-t00), 's', flush=True)
+if ZW:
+    import cv2, numpy as np; D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); print('OXI Zwischenbilder', len(ZW), flush=True)
+    def lade(f): a = cv2.imread(f'{OUT}/{HS[f]}.png', -1).astype(np.float32); a[..., :3] *= a[..., 3:]/255; return a, cv2.cvtColor(np.clip(a[..., :3]*.8+a[..., 3:]*.2, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY)
+    yy, xx = np.mgrid[0:RH, 0:RW].astype(np.float32)
+    for f in ZW:
+        (a, ga), (b, gb) = lade(f-1), lade(f+1); u, v = D.calc(ga, gb, None)*.5, D.calc(gb, ga, None)*.5; c = np.clip((cv2.remap(a, xx-u[..., 0], yy-u[..., 1], cv2.INTER_CUBIC)+cv2.remap(b, xx-v[..., 0], yy-v[..., 1], cv2.INTER_CUBIC))/2, 0, 255); c[..., :3] = c[..., :3]*255/np.maximum(c[..., 3:], 1); cv2.imwrite(f'{OUT}/{HS[f]}.png', np.clip(c+.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 3])
 idx['h'] = RH
 json.dump(idx, open(f"{OUT}/{'index' if not ONLY else 'test'}.json", 'w')); print('OXIDONE', todo, round(time.time()-t00), 's', flush=True)

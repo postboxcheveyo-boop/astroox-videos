@@ -8,7 +8,7 @@ prozedural erzeugt (keine KI, keine fremden Bilder) und in factory/assets/3d/pla
 Der Sternenhimmel kommt aus sky.npy (aus factory/blender/textures/sky.exr, siehe README).
 """
 import os; os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
-import os, math, ctypes, subprocess
+import os, sys, math, ctypes, subprocess
 import numpy as np, cv2
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
@@ -141,6 +141,9 @@ PLANETS = {  # atmosphere colour, strength, flattening, rings, emissive
     "pluto": dict(atm=(.4, .55, 1.0), a=.15, e=.5), "oxi": dict(atm=(1.0, .6, .3), a=.4, e=.5), "sun": dict(atm=(1.6, .9, .3), a=1.4, emit=1.25),
 }
 
+import planets_neu as PN
+PLANETS.update(PN.NEU)
+
 _tex = {}
 def texture(name):
     if name in _tex: return _tex[name]
@@ -152,7 +155,7 @@ def texture(name):
         _tex[name] = (day, ngt, cld, wat, top); return _tex[name]
     os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, f"{name}.jpg")
     if not os.path.exists(f):
-        make.h = None; craters.h = None; im = make(name); Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(f, quality=92); h = make.h if make.h is not None else craters.h
+        make.h = None; craters.h = None; im, make.h = (make(name), make.h) if name not in PN.NEU else PN.make(name, sys.modules[__name__]); Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(f, quality=92); h = make.h if make.h is not None else craters.h
         if h is not None: cv2.imwrite(os.path.join(CACHE, f"{name}_h.png"), np.clip(cv2.GaussianBlur(h.astype(np.float32), (0, 0), .8) * 60 + 128, 0, 255).astype(np.uint8))
     day = c_(np.array(Image.open(f).convert("RGB")))
     gray = cv2.cvtColor(day, cv2.COLOR_RGB2GRAY); hf = os.path.join(CACHE, f"{name}_h.png"); top = c_(cv2.imread(hf, 0)) if os.path.exists(hf) else c_(cv2.GaussianBlur(gray, (0, 0), 1.5))

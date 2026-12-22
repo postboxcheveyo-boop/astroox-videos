@@ -69,7 +69,7 @@ def _(J):
     return an
 @M('wolke', (2.8, 1.8, 0, 0), 0, anim='sway', amp=8)
 def _(J): W_ = _c('ffffff', .7, .15); [sph(r_, W_, None, (x, 0, z)) for x, z, r_ in ((-.75, -.15, .42), (-.25, .1, .55), (.35, .05, .5), (.82, -.18, .36), (0, -.25, .45))]
-@M('gewitterwolke', (3.0, 3.0, 0, -.28), 0, anim='still_an')
+@M('gewitterwolke', (3.0, 3.0, 0, -.28), 0, anim='still_an', step=1)
 def _(J):
     W_ = _c('6a6f8a', .7, .15); [sph(r_, W_, None, (x, 0, z)) for x, z, r_ in ((-.75, .25, .42), (-.25, .5, .55), (.35, .45, .5), (.82, .22, .36), (0, .15, .45))]; B_ = outline([(.05, .1), (-.38, -.62), (-.05, -.62), (-.22, -1.4), (.42, -.42), (.08, -.42), (.32, .1)], .18, mat('ffd21e', .3, emit=1.0), None, (0, -.1, 0), .04)
     def an(u): B_.hide_render = not (u % .5 < .10 or .16 < u % .5 < .34)
@@ -144,7 +144,7 @@ def _(J):
     m_ = _c('d9b48a', .5, .4, bump=.25, bscale=8); b_ = empty(None); [sph(.45-.03*abs(i-1.5), m_, b_, (-.55+.38*i, 0, .05), (1, 1, 1)) for i in range(4)]; H_ = empty(b_, (-.95, 0, .02)); sph(.33, m_, H_); cyl(.1, .18, _c('b8845a'), H_, (-.32, 0, -.03), (0, rad(90), 0)); [sph(.05, _c('16161e', .1, 1), H_, (-.2, s*.24, .12)) for s in (-1, 1)]; L_ = [(sph(.13, m_, b_, (-.6+.38*i, s*.32, -.42), (.8, .8, 1.3)), i, s) for i in range(4) for s in (-1, 1)]
     def an(u): w = 2*math.pi*u; b_.rotation_euler = (0, 0, rad(28+4*sn(w))); H_.rotation_euler.y = rad(8*sn(w)); [setattr(o.location, 'x', -.6+.38*i+.07*sn(2*w+i*1.6+s)) for o, i, s in L_]
     return an
-@M('vogel', (2.6, 2.0, 0, 0), 4, anim='still_an')
+@M('vogel', (2.6, 2.0, 0, 0), 4, anim='still_an', step=1)
 def _(J):
     m_ = _c('2fa7ff', .5, .4); b_ = empty(None); sph(.42, m_, b_, (0, 0, 0), (.85, 1.2, .85)); sph(.3, m_, b_, (0, -.42, .26)); cone(.09, .0, .24, _c('ffb52e'), b_, (0, -.78, .22), (rad(90), 0, 0)); [sph(.05, _c('16161e', .1, 1), b_, (s*.14, -.66, .34)) for s in (-1, 1)]; sph(.3, _c('ffffff'), b_, (0, -.12, -.12), (.85, 1, .8)); F_ = [empty(b_, (s*.3, 0, .1)) for s in (-1, 1)]; [sph(.42, _c('1f7fd8', .5, .4), e, (s*.42, .05, 0), (1.05, .62, .14)) for e, s in zip(F_, (-1, 1))]; box((.3, .4, .06), m_, b_, (0, .6, .05), bev=.02)
     def an(u): q = sn(2*math.pi*u*4); F_[0].rotation_euler.y = rad(34*q); F_[1].rotation_euler.y = rad(-34*q); b_.location.z = -.07*q; b_.rotation_euler = (rad(4), 0, rad(-20))

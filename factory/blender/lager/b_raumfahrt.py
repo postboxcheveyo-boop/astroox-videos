@@ -80,7 +80,7 @@ def _(J):
     cyl(.05, .85, F['G'], None, (.5, -.1, .5)); H_ = empty(None, (.5, -.1, 1.0)); box((.52, .28, .28), F['W'], H_, bev=.08); [(sph(.1, F['K'], H_, (s*.12, -.13, .0), (1, .6, 1)), sph(.035, mat('ffffff', .2, emit=1), H_, (s*.12-.03, -.19, .04))) for s in (-1, 1)]; tube([(-.7, -.4, 0), (-1.05, -.75, .35), (-1.2, -.95, -.05)], .05, F['G']); cyl(.12, .16, F['D'], None, (-1.2, -.95, -.12)); box((.35, .3, .3), F['D'], None, (-.8, .1, .22), bev=.04)
     def an(u): H_.rotation_euler = (rad(4*sn(4*math.pi*u)), 0, rad(26*sn(2*math.pi*u)))
     return an
-@M('marsheli', (3.6, 2.4, 0, 0), 10, anim='still_an', px=560)
+@M('marsheli', (3.6, 2.4, 0, 0), 10, anim='still_an', px=560, step=1)
 def _(J):
     F = _farben(); box((.42, .42, .36), F['go'], None, (0, 0, -.2), bev=.05); cyl(.03, .9, F['G'], None, (0, 0, .4)); _panel(None, (0, 0, .86), .4, .3, F, (rad(90), 0, 0), 2, 1); sph(.09, F['K'], None, (0, -.22, -.2)); _leg4(lambda a: tube([(cs(a)*.15, sn(a)*.15, -.1), (cs(a)*.6, sn(a)*.6, -.55), (cs(a)*.85, sn(a)*.85, -1.0)], .022, F['G'])); RO = [empty(None, (0, 0, z)) for z in (.32, .54)]; [box((1.6, .16, .025), F['W'], e, (s*.82, 0, 0), (rad(10*s), 0, 0), bev=.01) for e in RO for s in (-1, 1)]
     def an(u): RO[0].rotation_euler.z = 2*math.pi*u*7+.3; RO[1].rotation_euler.z = -2*math.pi*u*7

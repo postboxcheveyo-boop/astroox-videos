@@ -17,7 +17,7 @@ BEWEGUNG = ('talk', 'wave', 'cheer', 'shock', 'think', 'point', 'sad', 'walk', '
 def capmesh(r, cut, m, parent, loc, scale=(1, 1, 1), thick=.07, sub=1):
     """Kugelschale (Haare, Helm, Muetze): cut(v)->True wird weggeschnitten"""
     import bmesh; bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=96, ring_count=48); o = bpy.context.object; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if cut(v.co)], context='VERTS'); bm.to_mesh(o.data); bm.free()
-    fin(o, m, parent, loc, scale=scale); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = thick; q.offset = -1; q = o.modifiers.new('ss', 'SUBSURF'); q.levels = q.render_levels = sub; return o
+    fin(o, m, parent, loc, scale=scale); q = o.modifiers.new('g', 'SMOOTH'); q.factor = .5; q.iterations = 9; q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = thick; q.offset = -1; q = o.modifiers.new('ss', 'SUBSURF'); q.levels = q.render_levels = sub; return o
 def human(R, A):
     raum = R['out'] == 'raum'; sc = SK.get(R['skin'], R['skin']); skin = mat(sc, .5, coat=.1, sss=.12 if R['skin'] not in ('gruen', 'blau') else 0); hair = mat(R['hair'], .55, coat=.25, bump=.25, bscale=14)
     tc = R.get('anzug') or R['top']; top = mat(tc, .62, coat=.08 if not raum else .25, bump=.18, bscale=26); leg = mat(R['leg'], .6, coat=.05, bump=.1); shoe = mat(R['shoe'], .35, coat=.5); dark = mat('241a22', .2, coat=1); white = mat('ffffff', .3, coat=.4); pink = mat('ff8f86', .6, coat=0) if R['skin'] != 'dunkel' else mat('b8604a', .6, coat=0); mouthm = mat('4d1220', .5, coat=0); g = R.get
