@@ -223,7 +223,7 @@ def direct(V):
             if of < 1.6:
                 sx = lerp(1., .22, cl(of)) if t > str_ - .2 else .22; sp = prop("vorhang")["spr"][0]; X_ = (.98 - .49 * sx) * 262 * f; wb = 1 + .02 * sn(t * 5 + i); [S3.blit(P.img, sp, *P.xy(x + sd * X_, y + 24 * f)[:2], .92 * f * P.xy(x, y)[2], 0, 1., sx=sx * wb * (-1 if sd > 0 else 1)) for sd in (-1, 1)]
             P.tag(f"TEAM {i + 1}", x, y - 262 * f, 38, "weiss", tt + .12); zu > .8 and not on and P.p("schloss", x, y + 30, .24, get - .05 + i * .06, all4 - .15, rot=8 * sn(t * 6 + i)); P.burst(x, y, all4 + .12 + i * .11, 22, "spark", 380, .8, 20 + i)
-        P.stempel("ABSCHREIBEN VERBOTEN", 540, 705, abs_ - .2, all4 - .2, "rot", 62, -6); P.stempel("4x DERSELBE RING", 540, 705, rin - .15, None, "orange", 68, 4)
+        P.stempel("ABSCHREIBEN VERBOTEN", 540, 700, abs_ - .2, all4 - .2, "rot", 54, -3); P.stempel("4x DERSELBE RING", 540, 700, rin - .15, None, "orange", 56, 3)
         oxi()
 
     # ---------------------------------------------------------------- April 2019: die ganze Welt schaut
@@ -247,13 +247,13 @@ def direct(V):
             d = ss(da2 - .1, dun + .15, t); d > .02 and P.bahn(X, Y, R * .76, 1., (150, 130, 255), .85 * d * (.7 + .3 * sn(t * 8)), 1., 7)
             for i in range(9):      # Licht faellt hinein und kommt nicht mehr heraus
                 v = ((t - da2) * .95 + i / 9) % 1; b = i * 2.39996 + 2.2 * v; q = lambda u: (X + lerp(R * 2.0, 0, u ** .8) * cs(i * 2.39996 + 2.2 * u), Y + lerp(R * 2.0, 0, u ** .8) * sn(i * 2.39996 + 2.2 * u)); t > da2 and P.trail([q(max(0, v - .14 + .02 * j)) for j in range(8)], (255, 225, 190), 11, d * sn(pi * min(1, v * 1.08)) * (1 - ss(.72, .95, v)))
-            P.word("DER SCHATTEN", 540, 300, 142, sch - .12, z4 - .15, "lila", .02, "pop"); P.word("?", X, Y + 10, 200, dun - .1, sch - .15, "lila", 0, "pop", wave=10)
+            P.word("DER SCHATTEN", 540, 300, 126, sch - .12, z4 - .15, "lila", .02, "pop"); P.word("?", X, Y + 10, 200, dun - .1, sch - .15, "lila", 0, "pop", wave=10)
         else:
             RS = R * .82; rk = 2 * RS / 11 / 2; u = ss(meh - .35, meh + .10, t); a0 = back((t - z4 - .05) / .5, 1.4)
             if t < zeh + .1: x, y = lerp(X, X - RS + rk, u), Y; sonnsys(P, x, y, lerp(270, rk, u) * a0)
             n = 1
             for i in range(1, 11):
-                tt = meh + .12 + i * max(.05, (neb + .25 - meh - .12) / 11); e = back((t - tt) / .28, 2.2) if t > tt else 0; n += t > tt; e > .02 and sonnsys(P, X - RS + rk * (2 * i + 1), Y - 60 * (1 - min(1, e)), rk * e)
+                tt = meh + .12 + i * max(.05, (zeh + .55 - meh - .12) / 11); e = back((t - tt) / .28, 2.2) if t > tt else 0; n += t > tt; e > .02 and sonnsys(P, X - RS + rk * (2 * i + 1), Y - 60 * (1 - min(1, e)), rk * e)
             if t >= zeh + .1: sonnsys(P, X - RS + rk, Y, rk)
             P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 368, 128, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 340, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(X, Y, hin, 60, "spark", 820, 1., 41)
         oxi()
@@ -305,5 +305,5 @@ def direct(V):
              (apr - .1, "pop", .26), (pas - .1, "whoosh", .28), (ueb, "sparkle", .28), (wet - .15, "correct", .26), (vie - .2, "whoosh", .28)] + [(vie - .1 + i * .15, "pop", .24) for i in range(4)] + [(rei - .15, "ding", .30), (s0["daten"] + .1, "tick_loop", .18, 1.2), (dat - .1, "hit", .22), (rie, "hit", .26), (fpl - .3, "rocket", .32), (per - .1, "pop", .26), (fst + .16, "impact", .50), (fst + .2, "crack", .20), (ton, "ding", .24), (ox2 - .1, "oxi_blip", .22), (ema + .02, "wrong", .34), (ema + .04, "hit", .30),
              (s0["pol"] + .1, "space_ambience_loop", .20, 2.6), (spo - .1, "hit", .26), (ach - .05, "tick_loop", .24, spa - ach + .2), (spa + .1, "ding", .30), (dor - .05, "rocket", .24), (wtr - .1, "sparkle", .22), (kfl + .02, "wrong", .32), (kfl + .1, "whoosh", .32), (flz - .1, "pop", .24),
              (s0["teams"] + .15, "pop", .24), (rec - .05, "tick_loop", .14, .9), (str_ - .12, "whoosh", .36), (get, "hit", .30), (kns, "boing", .16), (abs_ - .2, "impact", .40), (all4 - .9, "drumroll", .22, .9), (all4, "whoosh", .34), (all4 + .15, "sparkle", .34), (rin - .15, "impact", .38), (rin, "correct", .28),
-             (s0["bild"] + .2, "impact", .44), (s0["bild"] + .3, "sparkle", .32), (sah - .1, "pop", .28), (wlt - .05, "correct", .32), (leu - .1, "whoosh", .22), (hei, "rocket", .16), (da2 - .1, "rumble", .30), (sch - .1, "sting", .28), (z4 + .1, "pop", .28), (n88 - .05, "ding", .24), (meh - .3, "whoosh", .28), (meh + .1, "tick_loop", .24, neb + .2 - meh), (hin, "impact", .42),
+             (s0["bild"] + .2, "impact", .44), (s0["bild"] + .3, "sparkle", .32), (sah - .1, "pop", .28), (wlt - .05, "correct", .32), (leu - .1, "whoosh", .22), (hei, "rocket", .16), (da2 - .1, "rumble", .30), (sch - .1, "sting", .28), (z4 + .1, "pop", .28), (n88 - .05, "ding", .24), (meh - .3, "whoosh", .28), (meh + .1, "tick_loop", .24, zeh + .55 - meh), (hin, "impact", .42),
              (hif - .3, "whoosh", .32), (hif + .1, "whoosh", .26), (nie - .1, "impact", .40), (ox3 - .1, "oxi_blip", .22), (ox3 + .05, "pop", .30), (ess + .05, "riser", .20), (nit + .5, "boing", .30), (T - 1.0, "whoosh", .30), (T - .55, "hit", .26)])
