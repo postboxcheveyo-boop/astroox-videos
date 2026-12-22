@@ -11,6 +11,6 @@ for i, L in enumerate(VIDEOS[N]):
     if X and len(L) < 4: t0 = X[0]["start"] - .08; wd = [[w, (x["start"] - t0) / 1.1, (x["end"] - t0) / 1.1] for w, x in zip(sh, X)]
     else:
         t = .05; wd = []
-        for w in sh: d = .065 * len(z(w)) + .06; wd.append([w, t, t + d]); t += d + (.04 if w[-1] not in ".,:?!" else .28)
+        for w in sh: d = .056 * len(z(w)) + .05; wd.append([w, t, t + d]); t += d + (.04 if w[-1] not in ".,:?!" else .28)
     k = c.get(L[0], 0); c[L[0]] = k + 1; dur = wd[-1][2] + .12; f = f"{O}/{i}.wav"; sf.write(f, .05 * np.sin(np.arange(int(dur * 44100)) * .02), 44100); M.append(dict(idx=i, key=L[0], line=k, file=f, raw=f, dur=dur, shown=L[2], score=0, hyp="", speaker=L[3] if len(L) > 3 else "helmut", words=[[a, round(b, 3), round(e, 3)] for a, b, e in wd]))
 json.dump(M, open(O + "/meta.json", "w"), indent=1, ensure_ascii=False)

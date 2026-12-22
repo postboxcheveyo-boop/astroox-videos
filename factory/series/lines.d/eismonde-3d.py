@@ -18,5 +18,5 @@ VIDEOS["eismonde-3d"] = [
     ('life', 'Zwei Raumsonden sind schon unterwegs.', 'Zwei Raumsonden sind schon unterwegs.'),
     ('life', 'Sie prüfen, ob Jupiters Eismonde dafür taugen.', 'Sie prüfen, ob Jupiters Eismonde dafür taugen.'),
     ('life', 'Hallo? Ist da jemand zu Hause?', 'Hallo? Ist da jemand zu Hause?', 'oxi'),
-    ('ende', 'Bei Enceladus müssten wir nicht einmal bohren. Der ist ja undicht.', 'Bei Enceladus müssten wir nicht einmal bohren. Der ist ja undicht.'),
+    ('end', 'Bei Enceladus müssten wir nicht einmal bohren. Der ist ja undicht.', 'Bei Enceladus müssten wir nicht einmal bohren. Der ist ja undicht.'),
 ]

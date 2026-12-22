@@ -70,3 +70,6 @@ def _(J):     # Bohrturm mit drehender Schnecke
 def _(J):     # Haustuer mit Klingel und Fussmatte
     R_ = _c('e8483c', .35, .8); W_ = _c('fff6ea', .45, .5); go = _c('ffc62e', .25, .9, metal=.5); D_ = _c('b8302a', .4, .7); box((1.62, .30, 2.70), W_, None, (0, .05, -.02), bev=.06); box((1.30, .30, 2.50), R_, None, (0, -.06, -.09), bev=.05); [outline(rrect(.46, .70, .07), .06, D_, None, (x, -.22, z), .025) for x in (-.30, .30) for z in (-.72,)]; outline(_kreis(.36, 40), .06, W_, None, (0, -.22, .58), .025); outline(_kreis(.28, 40), .07, mat('7fd0ff', .08, emit=.5, coat=1), None, (0, -.24, .58), .02); [box(q, W_, None, (0, -.285, .58), bev=.01) for q in ((.56, .02, .04), (.04, .02, .56))]
     sph(.085, go, None, (.48, -.30, -.12)); box((.18, .05, .28), go, None, (.94, -.12, .10), bev=.03); sph(.055, _c('ffffff', .2, 1, emit=.3), None, (.94, -.16, .12)); box((1.5, .7, .07), _c('8a5a34', .95, 0, bump=.8, bscale=40), None, (0, -.45, -1.38), bev=.02); text('7', .26, go, None, (0, -.24, 1.06), .03)
+SCHICHT['ganymed'] = ('ganymede', [(1, 'cfe0ec', 0), (.985, 'b9d8ee', .04), (.94, '1f7fe0', .35), (.90, '9fc0dc', .05), (.70, '8a6a5a', 0), (.27, 'ffb04a', .4)])     # Eis, Ozean (Schema), Hochdruckeis, Gestein, Eisenkern
+@M('schnitt_ganymed', (2.2, 2.2, 0, 0), 0, anim='sway', amp=9, px=760)
+def _(J): _schnitt('ganymed', 'ganymede')
