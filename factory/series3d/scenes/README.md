@@ -5,7 +5,7 @@
 ## Ablauf
 1. Skript, Prüfer, Stimmen, Wortzeiten (`lines.py`, `vo_split.py`, `word_times.py`), dann `python3 mk3d.py <name>` (Länge 61–80 s, alle Wortzeiten).
 2. `python3 new3d.py <name>` (bei Fakten-Videos mit `--fakten`): schreibt `scenes/<name>.py` als lauffähiges Gerüst mit Abschnitten, Wortzeiten, Oxi-Grundregie, Farben, Übergängen und Ton. Mit den Szenen-Schlüsseln «Extremtest» oder «Unglaublich, aber wahr» (Kopf von new3d.py) ist der Ablauf schon vorbereitet.
-3. **Lager:** `katalog_ablaeufe.jpg`, `katalog_bausteine.jpg`, `katalog_requisiten.jpg` ansehen, alles weitere mit `python3 suche.py <wort> …` und `suche.py --bild <teil> …` finden. Dann die Szenen füllen: pro Szene 2–4 Bildideen, möglichst aus Bausteinen.
+3. **Lager:** `katalog_ablaeufe.jpg` und `katalog_bausteine.jpg` ansehen, alles weitere mit `python3 suche.py <wort> …` und `suche.py --bild <teil> …` finden. Dann die Szenen füllen: pro Szene 2–4 Bildideen, möglichst aus Bausteinen.
 4. Fehlt etwas: Modell in `../blender/lager/*.py` anmelden (eine Funktion mit `@M(...)`, Beispiele stehen dort), mit `TESTF=0 python3 ../blender/props3d.py /tmp/test lager 7 <name>` ein Probebild rendern und ansehen, dann `python3 ../blender/props3d.py /home/claude/props3d lager 7 <name>` (rund 1 Min.) und ablegen: `python3 ../blender/pack_library.py props /home/claude/props3d`.
    Jede **Figur** gibt es in 12 Bewegungen: `<rolle>_<bewegung>`, z. B. `forscherin_think`. Fehlende Kombination: gleicher Befehl mit diesem Namen. Neue Rolle: eine Zeile in `lager/a_figuren.py`.
 5. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `python3 fertig.py <name> --bilder 1,4,7,...` (Bogen ansehen!). Dann `python3 ablaeufe.py ton <name>`.
