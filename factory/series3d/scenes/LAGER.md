@@ -48,3 +48,6 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 - `weltraumtor` (Tor am Rand des Universums, frame 0 = zu bis 39 = offen, dahinter Licht), `startdorf` (Dorf bei Nacht, fuellt die ganze Breite im Querformat; Helfer `dorf(P, dy)` in der Szene), `wegweiser` (Mond, Neptun, Proxima, Andromeda), `startampel` (frame 0-3: aus, rot, gelb, gruen), `gedankenwolke` (innen dunkel, Inhalt hineinzeichnen).
 - Reise: `wecker_sieben` (Wecker, 7 Uhr), `koffer_offen`, `teddy`, `zahnbuerste`, `reisebus`, `flughafen` (Piste mit Turm), `abreisskalender_tag` (leeres Blatt, Zahl mit `P.count` darauf), `kalenderblatt_leer` (flatternd), `karavelle` (Segelschiff um 1500).
 - Helfer in der Szene: `leuchten()` (viele Lichtlinien auf einmal), `P.lichtspur` (trail in RGB), `runden(k)` (Lichtbahn raeumlich um die Erde, vorn und hinten getrennt), `leere_kapsel()`.
+
+## Lager «Lichtreise k6» (23.12.2026, Beispiel scenes/lichtreise_k6.py)
+- `rolltreppe` (steigt nach rechts, Stufen laufen nach links unten; frame 0..11 = eine Stufe, also `frame=weg*12`), `uhr_kapsel` und `uhr_erde` ohne Zeiger, dazu `zeiger_gross` und `zeiger_klein` (gleiche Mitte, mit `rot` drehen), `mauerstein`, `mauerstein_b` (einzeln, Mauer aus Code), `znacht_alt` (Rösti unter Spinnweben), `eiswand` (Gletscherfront).
