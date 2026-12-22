@@ -23,12 +23,12 @@ Umbau von `urknall` in den 3D-Look (22.12.2026), 78,8 s · Sendetag 29.12.2026, 
 | expand | Helmut | Warum, weiss niemand genau. | Forscherin und Professor ratlos |
 | center | Helmut | Der Urknall hat kein Zentrum. Er geschah überall gleichzeitig. | Pin «HIER?» durchgestrichen, dann blitzt es überall |
 | center | Helmut | Also auch genau dort, wo du gerade sitzt. | Zoom Erde, Haus, Sofa |
-| center | Oxi | Waaas?! Auf meinem Sofa?! | Oxi auf dem Sofa, Bild wie am Anfang |
+| center | Oxi | Waaas?! Auf meinem Sofa?! | Oxi hüpft aufs Sofa, dann Bild wie am Anfang |
 
 ## Fakten
 - Fernsehrauschen: Ein kleiner Teil des Rauschens alter Analogfernseher ist die kosmische Hintergrundstrahlung (University of Chicago; NASA, zitiert in Wikipedia «Noise (video)»: «part of the static you will see is the afterglow of the big bang»).
 - Alter 13,8 Mrd. Jahre (NASA). Mensch (Homo sapiens) seit rund 300'000 Jahren (Smithsonian): 300'000 / 13,8 Mrd. × 525'960 min = 11,4 min → «rund elf Minuten vor Mitternacht», Uhr im Bild 23:49.
-- Billionen Grad in den ersten Mikrosekunden (Quark-Gluon-Plasma; Labor RHIC 3,3 Bio. °C = 220'000-mal heisser als der Sonnenkern, Scientific American). Sonnenkern rund 15 Mio. °C.
+- Billionen Grad in den ersten Mikrosekunden (Quark-Gluon-Plasma; Labor RHIC 3,3 Bio. °C = 220'000-mal heisser als der Sonnenkern, Scientific American). Sonnenkern rund 15 Mio. °C. Einblendung «über 60'000-mal heisser»: 1 Bio. / 15 Mio. = 66'667.
 - Erste Atome nach rund 380'000 Jahren, danach freier Weg für das Licht (NASA; University of Chicago).
 - Beschleunigte Ausdehnung, Ursache («Dunkle Energie») ungeklärt (NASA). Neuere DESI-Daten lassen offen, ob sie nachlässt.
 - Keine Explosion im Raum, kein Zentrum, überall gleichzeitig (phys.org «Five myths about the Big Bang»; Scientific American «Misconceptions about the Big Bang»).
