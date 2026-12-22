@@ -133,7 +133,7 @@ def direct(V):
             for i in range(7):      # Kalenderblaetter fallen hinter der Sonde herab
                 a0 = si + .15 + i * .24; e = t - a0; x_ = lerp(-110, 1130, ss(si, jah + .35, a0))
                 if 0 < e < 1.1: Q.p("kalenderblatt_leer", x_ - 40 - 60 * e, ya - 20 - 70 * e + 330 * e * e, .27, None, rot=70 * e * (-1) ** i, a=1 - ss(.75, 1.1, e), phase=i * .3, sh=.2)
-            sp = prop("voyager")["spr"]; X, Y, z = Q.xy(xv, ya + 6 * sn(t * 2)); Q.halo(xv, ya, 170, (255, 160, 100), .75); blit(P.img, sp[int(t * 30) % len(sp)], X, Y, .62 * z, 0, 1., tint=(.12, .06, .08)); Q.tag(str(int(1977 + 49 * q)), xv + 6, ya - 128, 46, "blau", si - .05); Q.tag("Raumsonde", 60, 695, 38, "dunkel", T1 + .15); Q.tag("Du", 120, 1012, 38, "dunkel", T1 + .3); Q.word("49 JAHRE", 560, 740, 150, jah - .32, None, "blau", .02, "pop"); 
+            sp = prop("voyager")["spr"]; X, Y, z = Q.xy(xv, ya + 6 * sn(t * 2)); Q.halo(xv, ya, 170, (255, 160, 100), .75); blit(P.img, sp[int(t * 30) % len(sp)], X, Y, .62 * z, 0, 1., tint=(.12, .06, .08)); Q.tag(str(int(1977 + 49 * q)), xv + 6, ya - 128, 46, "blau", si - .05); Q.tag("Raumsonde", 60, 695, 38, "dunkel", T1 + .15); Q.tag("Du", 120, 1012, 38, "dunkel", T1 + .3); Q.word("49 JAHRE", 560, 740, 150, jah - .32, None, "weiss", .02, "pop"); 
             u = (t - einT + .05) / .30
             if u > 0: xx = lerp(-140, 1260, eout(u, 1.6)); Q.lichtspur([(lerp(-150, xx, i / 9), yb) for i in range(10)], (255, 226, 150), 44, 1 - .55 * ss(1, 4, u)); Q.word("1 TAG", 560, 1040, 190, einT + .18, None, "gold", .03, "pop"); Q.burst(1290, yb, einT + .22, 40, "spark", 480, .9, 5)
         # Tor am Rand des Universums
@@ -166,13 +166,13 @@ def direct(V):
     eins, gesch, um, erde, reicht = SE("1"), SE("geschafft"), SE("um"), SE("Erde"), SE("reicht"); S1 = SE("hast") - .1; S2 = SE[1] - .1; linie_, zwei, woch, ohne, einz, zwi = SE("Linien"), SE("2"), SE("Wochen"), SE("Ohne"), SE("einzige"), SE("Zwischen"); S2b = ohne - .06; S3_ = SE[2] - .22; sieb = SE("7,5")
     fl0, fl1 = S1 + .30, sieb + .85      # 7,5 Runden
     def sekunde(P, t, oxi):
-        P.kapitel(SE.a + .30, "1 SEKUNDE", S1 - SE.a - .55)
         Q = P.teil(S1, S2, "zoom", "links")
         if Q:
             k = eout((t - fl0) / (fl1 - fl0), 1.25); vo, hi = runden(max(.004, k)); Q.halo(GX, GY, 520, (80, 150, 255), .35); leuchten(Q, hi, (235, 130, 40), 7, .50); Q.planet("earth", GX, GY, GR, lon=-20 + 26 * (t - S1), lat=16, sun=(-40, 22), glow=(110, 170, 255)); leuchten(Q, vo, (255, 176, 60), 8, .75)
             x, y, z = runde(7.5 * k)
             if t > fl0 - .1 and (z > 0 or math.hypot(x - GX, y - GY) > GR): Q.halo(x, y, 150, (255, 240, 190), 1.); Q.halo(x, y, 60, (255, 255, 250), 1.)
-            Q.count(zahl(7.5 * k), 1140, 480, 330, fl0 - .1, None, "gold", maxw=620); Q.word("MAL UM DIE ERDE", 1140, 690, 110, um - .12, None, "cream", .015, "pop", maxw=620); Q.tag("7,5 x 40'000 km = 300'000 km", 1130, 850, 40, "orange", erde + .1); Q.label("So lang ist deine Strecke, aufgewickelt", 1130, 935, 32, (214, 226, 255), reicht); Q.burst(1140, 480, fl1, 34, "spark", 520, .9, 6)
+            Q.count(zahl(7.5 * k), 1095, 480, 330, fl0 - .1, None, "gold", maxw=620); Q.word("MAL UM DIE ERDE", 1100, 690, 110, um - .12, None, "cream", .015, "pop", maxw=620); Q.tag("7,5 x 40'000 km = 300'000 km", 1095, 850, 40, "orange", erde + .1); Q.label("So lang ist deine Strecke, aufgewickelt", 1095, 940, 37, (214, 226, 255), reicht); Q.burst(1095, 480, fl1, 34, "spark", 520, .9, 6)
+        P.kapitel(SE.a + .30, "1 SEKUNDE", S1 - SE.a - .70)      # Schrift vor der Erde
         Q = P.teil(S2, S3_, "rechts", "oben")
         if Q:      # Linienflugzeug, Tage vergehen, keine Zwischenlandung
             k = ss(linie_, woch - .05, t); tg = 1 + 13 * k; ph = 2 * pi * 4 * k + 1.2 + .5 * (t - S2); hell = .5 + .5 * sn(ph); schleier(P, (96, 170, 240), .42 * hell * min(1, max(0, (t - S2 + .1) * 3)) * (1 - ss(S3_ - .3, S3_, t)))
@@ -205,12 +205,12 @@ def direct(V):
                 d = max(0, tp - t) * .95; R = 330 / (d + .27); f = max(0, t - tp); x = 560 + R * .82 + 7200 * f; y = 690 - R * .10; Q.planet("moon", x, y, R, lon=-30 + 9 * (t - M.a) + 46 * math.exp(-d * 2.2), lat=4, sun=(-50, 18), glow=(170, 180, 230) if R < 500 else None)
                 for i in range(10):      # Fahrtwind aus Licht
                     b = i * .628 + .3; r0 = 260 + 700 * ((t * 1.9 + i * .37) % 1); Q.lichtspur([(540 + (r0 + 22 * j) * cs(b) * 1.5, 720 + (r0 + 22 * j) * sn(b)) for j in range(6)], (255, 220, 170), 8, .55 * ss(zis - .6, zis, t))
-            Q.word("1,3 SEKUNDEN", 560, 425, 180, z13 - .1, zis + .30, "gold", .02, "pop", maxw=1100)
+            Q.word("1,3 SEKUNDEN", 560, 425, 180, z13 - .1, zis + .02, "gold", .02, "pop", maxw=1100)
             if t > tp + .28: k = eout((t - tp - .28) / 1.0, 2); Q.planet("moon", lerp(1700, 1080, k), lerp(560, 600, k), lerp(420, 118, k), lon=160, lat=4, sun=(-40, 14), glow=(170, 180, 230)); Q.planet("earth", 660, 520, 20 * k + 2, lon=20, sun=(-40, 14)); Q.halo(660, 520, 70, (110, 170, 255), .7 * k)
         Q = P.teil(M1, M2, "rechts", "oben")
         if Q:      # Erde und Mond im echten Massstab (Abstand = 30 Erddurchmesser)
             xe, xm, y = -290, 1360, 820; D_ = xm - xe; re = D_ / 384400 * 6371; rm = D_ / 384400 * 1737; q = ss(ap0 - .1, tage + .1, t); b = lambda u: (lerp(xe + re, xm - rm - 6, u), y - 210 * 4 * u * (1 - u) * .8); leuchten(Q, [[b(i / 60) for i in range(61)]], (120, 110, 190), 5, .8); leuchten(Q, [[b(q * i / 40) for i in range(41)]], (255, 190, 100), 9, .9) if q > .02 else None
-            Q.halo(xe, y, 110, (90, 160, 255), .9); Q.planet("earth", xe, y, re, lon=10, lat=20, sun=(-40, 20)); Q.halo(xm, y, 70, (220, 220, 255), .9); Q.planet("moon", xm, y, rm, lon=0, sun=(-40, 20)); Q.label("Erde", xe, y + 74, 42, (220, 232, 255), M1 + .1); Q.label("Mond", xm, y + 60, 42, (230, 230, 245), M1 + .2); Q.tag("Erde und Mond im echten Massstab", 540, y + 78, 38, "dunkel", M1 + .25, drei - .15)
+            Q.halo(xe, y, 110, (90, 160, 255), .9); Q.planet("earth", xe, y, re, lon=10, lat=20, sun=(-40, 20)); Q.halo(xm, y, 70, (220, 220, 255), .9); Q.planet("moon", xm, y, rm, lon=0, sun=(-40, 20)); Q.label("Erde", xe, y + 92, 42, (220, 232, 255), M1 + .1); Q.label("Mond", xm, y + 92, 42, (230, 230, 245), M1 + .2); Q.tag("Erde, Mond und Abstand im echten Massstab", 540, y + 78, 38, "dunkel", M1 + .25, drei - .15)
             x_, y_ = b(q); x2, y2 = b(min(1, q + .02)); wi = math.degrees(math.atan2(y2 - y_, x2 - x_)) if q < .97 else 40
             for i, u in enumerate((1 / 3, 2 / 3, 1.)):
                 bx, by = b(u); a0 = ap0 - .1 + (tage + .2 - ap0) * (.5 - math.sin(math.asin(max(-1, min(1, 1 - 2 * u))) / 3)); Q.tag(f"Tag {i + 1}", bx + (20 if i == 2 else 0), by - (225 if i == 2 else 74), 42, "blau", a0 - (.12 if i == 2 else 0))
@@ -230,10 +230,10 @@ def direct(V):
                 c = math.radians(-5); dy = 79 * s; Q.p("sofortbild", mx + dy * -sn(c) * -1, my + dy * cs(c), s, None, rot=-5, a=min(1, k * 1.6), sh=.45); Q.planet("moon", mx, my, mr, lon=0, lat=4, sun=(-24, 10)); Q.halo(mx, my, 800, (255, 255, 255), .5 * math.exp(-max(0, t - siehst - .10) * 9) if t > siehst + .08 else 0); Q.tag("vor 1,3 Sekunden", mx, my + 262, 46, "rot", M("vor", 2) - .1, None, -5)
         Q = P.teil(M3, M4, "rechts", "links")
         if Q:      # Lichtringe: je weiter draussen, desto aelter das Bild der Erde
-            ex, ey = -230, 760; g = t - M3; ST_ = [(330, "handy", .44, "heute", "", weit - .55), (690, "saturn5_start", .37, "1969", "57 Lichtjahre", weit + .35), (1020, "karavelle", .50, "1492", "534 Lichtjahre", desto + .05), (1330, "dino", .50, "Dinozeit", "66 Mio. Lichtjahre", M("diese", 2) - .15)]
+            ex, ey = -230, 760; g = t - M3; ST_ = [(330, "handy", .44, "heute", "", weit - .55), (680, "saturn5_start", .37, "1969", "57 Lichtjahre", weit + .35), (1005, "karavelle", .50, "1492", "534 Lichtjahre", desto + .05), (1300, "dino", .50, "Dinozeit", "66 Mio. Lichtjahre", M("diese", 2) - .15)]
             r = lambda q, n=40: [(ex + q * cs(b), ey + q * sn(b)) for b in np.linspace(-1.05, 1.05, n)]; leuchten(Q, [r(((g * 210 + i * 170) % 2040) + 130) for i in range(12)], (110, 130, 255), 5, .42); leuchten(Q, [r(x - ex) for x, *_, a0 in ST_ if t > a0], (255, 200, 110), 9, .55); Q.halo(ex, ey, 330, (90, 160, 255), .7); Q.planet("earth", ex, ey, 128, lon=10 + g * 9, lat=18, sun=(-30, 20), glow=(110, 170, 255))
             for i, (x, nm, s, j, d, a0) in enumerate(ST_): Q.halo(x, 615, 230, (255, 170, 90), .5 * ss(a0, a0 + .3, t)); Q.p(nm, x, 756, s, a0, None, anchor="foot", inn="drop", float_=5, phase=i); Q.tag(j, x, 812, 52, "gold", a0 + .10); [Q.label(z_, x, 888 + 40 * j_, 37, (236, 234, 255), a0 + .2) for j_, z_ in enumerate(d.rsplit(" ", 1) if d else ["direkt", "vor der Tür"])]
-            Q.tag("So alt ist das Licht der Erde hier draussen", 640, 385, 46, "dunkel", weit - .1, zm - .28); Q.label("nicht massstäblich", ex + 50, 960, 32, (170, 176, 226), weit)
+            Q.tag("Diese Erde siehst du von hier draussen", 640, 385, 46, "dunkel", weit - .1, zm - .28); Q.label("nicht massstäblich", ex + 60, 960, 37, (170, 176, 226), weit)
             Q.word("ZEITMASCHINE", 640, 385, 180, zm - .1, None, "gold", .02, "pop", maxw=1200)
             for i, (x, y) in enumerate(((-20, 520), (1400, 385))): Q.p("clock", x, y, .32, desto + .5 + i * .15, None, frame=int(-(t * (18 + 40 * ss(desto, zm, t)))) % 48, rot=9 * sn(t * 3 + i), sh=.3)
             Q.burst(640, 400, zm, 16, "star", 760, .8, 5, size=.7)
@@ -244,11 +244,10 @@ def direct(V):
 
     # ------------------------------------------------ Oxi
     def uhr(t):
-        if t < null - .05: return None
-        if t < losT: return "0,0 s"
+        if t < losT: return None      # die grosse Uhr in der Mitte zeigt die Null
         if t < eins: return zahl(min(.9, .9 * (t - losT) / max(.1, SE.a - losT))) + " s"
         if t < M("Nach"): return "1,0 s"
-        if M3 - .15 < t < M4 - .05: return None      # Zeitmaschine: Vorschau, die Uhr ruht
+        if M2 - .05 < t < M4 - .05: return None      # Dorf und Zeitmaschine: Einschub, die Uhr ruht
         if t < M4: return zahl(1 + .3 * ss(M("Nach"), z13 + .15, t)) + " s"
         return zahl(1.3 + 6.2 * ((t - M4) / (T - M4)) ** 1.3) + " s"
     plan = [(0, (540, 1110, .50), "hold", "joy", dict(zu=(540, 700))), (los - .02, None, "up", "wow", dict(legs="tuck", zu=(540, 300))), (licht, (540, 975, .44), "fly", "wow", dict(zu=(540, 300))), (wo - .15, "links", "think", "think", dict(zu=(900, 600))), (frueh, None, "shrug", "wow", dict(zu=(330, 650))),
