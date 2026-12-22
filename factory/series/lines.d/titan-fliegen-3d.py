@@ -6,7 +6,7 @@ VIDEOS["titan-fliegen-3d"] = [
     ('schwer', 'Trick zwei: Die Schwerkraft ist nur ein Siebtel so stark.', 'Trick zwei: Die Schwerkraft ist nur ein Siebtel so stark.'),
     ('schwer', 'Wiegst du hier siebzig Kilo, fühlst du dich dort an wie zehn. So schwer wie ein voller Putzeimer.', 'Wiegst du hier 70 Kilo, fühlst du dich dort an wie 10. So schwer wie ein voller Putzeimer.'),
     ('schwer', 'Ich wiege dort ja fast nichts!', 'Ich wiege dort ja fast nichts!', 'oxi'),
-    ('flug', 'Studenten aus Lester haben nachgerechnet: Mit einem Flügelanzug reichen vierzig Kilometer pro Stunde Anlauf.', 'Studenten aus Leicester haben nachgerechnet: Mit einem Flügelanzug reichen 40 km/h Anlauf.'),
+    ('studenten', 'Studenten aus Lester haben nachgerechnet: Mit einem Flügelanzug reichen vierzig Kilometer pro Stunde Anlauf.', 'Studenten aus Leicester haben nachgerechnet: Mit einem Flügelanzug reichen 40 km/h Anlauf.'),
     ('flug', 'So schnell sprintet Jusehn Bolt. Mit dreimal größeren Flügeln reichen gut zwanzig Kilometer pro Stunde. Dann hebst du ab und gleitest.', 'So schnell sprintet Usain Bolt. Mit dreimal grösseren Flügeln reichen gut 20 km/h. Dann hebst du ab und gleitest.'),
     ('flug', 'Anlauf nehmen… und abheben!', 'Anlauf nehmen… und abheben!', 'oxi'),
     ('haken', 'Aber auf Titan ist es minus hundertneunundsiebzig Grad kalt.', 'Aber auf Titan ist es minus 179 Grad kalt.'),

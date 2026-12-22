@@ -12,7 +12,7 @@ def _tfluegel(par, s, gr=1., col='2f8fff', rand='fff3dc'):
 def _tflieger(gr=1., rolle='astronaut', heiz=False):
     R_ = dict(ROLLEN[rolle]); J_ = 'idle'; globals()['A'] = J_; an = human(R_, J_); T_ = _tteile(an); b = T_['b']; F_ = [_tfluegel(b, s, gr) for s in (-1, 1)]
     if heiz:
-        G_ = mat('ff6a18', .4, emit=2.2, coat=0); [tube([(s*(.10+.0*i), -.40, .20), (s*.36, -.30, .12), (s*.14, -.455, -.10), (s*.38, -.27, -.18), (s*.13, -.43, -.44)], .030, G_, b) for s in (-1, 1) for i in (0,)]; [tube([(s*.10, -.17, -.58), (s*.26, -.17, -.68), (s*.10, -.18, -.78), (s*.26, -.17, -.88)], .028, G_, b) for s in (-1, 1)]; torus(.44, .028, G_, b, (0, 0, .02), scale=(1, .92, 1))
+        G_ = mat('ff4a08', .4, emit=.9, coat=0); [tube([(s*(.10+.0*i), -.40, .20), (s*.36, -.30, .12), (s*.14, -.455, -.10), (s*.38, -.27, -.18), (s*.13, -.43, -.44)], .030, G_, b) for s in (-1, 1) for i in (0,)]; [tube([(s*.10, -.17, -.58), (s*.26, -.17, -.68), (s*.10, -.18, -.78), (s*.26, -.17, -.88)], .028, G_, b) for s in (-1, 1)]; torus(.44, .028, G_, b, (0, 0, .02), scale=(1, .92, 1))
     def fl(f, zur=0., vor=0.):      # f = Schlagwinkel in Grad (positiv = oben), zur = nach hinten gepfeilt
         L = []
         for s, e in zip((-1, 1), F_):
@@ -47,11 +47,11 @@ def _(J): return _tlauf(1.73)
 def _tflug(gr):
     an, T_, fl, be = _tflieger(gr)
     def f(u):
-        an(.1); w = 2*math.pi*u; T_['b'].location = (-.05, 0, .05*sn(w)+.25); T_['b'].rotation_euler = (rad(68+4*sn(w)), rad(-7*sn(w+1)), rad(57+3*sn(w))); T_['H'].rotation_euler = (rad(-46+3*sn(w)), rad(4*sn(w)), rad(-26)); fl(9+13*sn(2*w), 10); be(.10*sn(3*w), .02, 1.); _tmund(T_, .85)
+        an(.1); w = 2*math.pi*u; T_['b'].location = (-.05, 0, .05*sn(w)+.25); T_['b'].rotation_euler = (rad(54+4*sn(w)), rad(-9+6*sn(w+1)), rad(40+3*sn(w))); T_['H'].rotation_euler = (rad(-44+3*sn(w)), rad(4*sn(w)), rad(-16)); fl(14+13*sn(2*w), 4); be(.10*sn(3*w), .02, 1.); _tmund(T_, .85)
     return f
-@M('flieger_flug', (4.6, 3.6, 0, .22), 22, anim='still_an', px=900, step=2)
+@M('flieger_flug', (4.6, 3.6, 0, .30), 6, anim='still_an', px=900, step=2)
 def _(J): return _tflug(1.)
-@M('flieger_flug_gross', (6.6, 4.8, 0, .22), 22, anim='still_an', px=1080, step=2)
+@M('flieger_flug_gross', (6.6, 4.8, 0, .22), 6, anim='still_an', px=1080, step=2)
 def _(J): return _tflug(1.73)
 @M('flieger_vorn', (4.6, 3.2, 0, .30), 4, anim='still_an', px=1000, step=2)
 def _(J):     # fliegt auf die Kamera zu
@@ -97,7 +97,7 @@ def _(J):
     F = _farben(); W_ = _c('4fb0ff', .25, .9); lathe([(0, -1.0), (.36, -1.0), (.42, -.92), (.42, .48), (.34, .74), (.16, .86), (0, .88)], W_, None, sy=1); torus(.42, .035, F['W'], None, (0, 0, -.62)); torus(.42, .035, F['W'], None, (0, 0, .40)); cyl(.09, .22, F['G'], None, (0, 0, .94)); cyl(.17, .07, F['R'], None, (0, 0, 1.09), v=8); cyl(.12, .07, F['W'], None, (.22, -.10, .92), (rad(90), 0, rad(20))); tube([(0, 0, .93), (.12, -.04, .93), (.24, -.08, .92)], .035, F['G']); text('O2', .42, F['W'], None, (0, -.435, -.12), .015)
 @M('gasflasche', (1.7, 2.4, 0, 0), 8, amp=14, px=520)
 def _(J):
-    F = _farben(); W_ = _c('e8453f', .3, .8); lathe([(0, -.86), (.50, -.86), (.58, -.76), (.58, .30), (.46, .56), (.2, .66), (0, .67)], W_, None, sy=1); cyl(.40, .16, _c('a8282c', .4), None, (0, 0, -.92)); torus(.30, .05, W_, None, (0, 0, .92)); [tube([(cs(a)*.30, sn(a)*.30, .55), (cs(a)*.30, sn(a)*.30, .92)], .045, W_) for a in (.5, 2.1, 3.7, 5.2)]; cyl(.10, .3, F['go'], None, (0, 0, .74)); cyl(.13, .06, F['K'], None, (0, 0, .88), v=8); outline([(-.20, -.34), (.20, -.34), (.31, -.08), (.17, .06), (.13, .30), (-.03, .12), (-.14, .20), (-.30, -.06)], .06, F['W'], None, (0, -.58, -.15), .025)
+    F = _farben(); W_ = _c('e8453f', .3, .8); lathe([(0, -.86), (.50, -.86), (.58, -.76), (.58, .30), (.46, .56), (.2, .66), (0, .67)], W_, None, sy=1); cyl(.40, .16, _c('a8282c', .4), None, (0, 0, -.92)); torus(.30, .05, W_, None, (0, 0, .92)); [tube([(cs(a)*.30, sn(a)*.30, .55), (cs(a)*.30, sn(a)*.30, .92)], .045, W_) for a in (.5, 2.1, 3.7, 5.2)]; cyl(.10, .3, F['go'], None, (0, 0, .74)); cyl(.13, .06, F['K'], None, (0, 0, .88), v=8); outline([((.30*sn(q))*(1 if cs(q) < 0 else (1-cs(q))**.8*1.0+.0), -.12-.24*cs(q+math.pi) if cs(q) < 0 else -.12+.52*cs(q)) for q in [2*math.pi*i/48 for i in range(48)]], .06, F['W'], None, (0, -.58, -.15), .02)
 # ------------------------------------------------ Molekuele (Farben wie im Chemiebuch: C dunkel, H weiss, N blau)
 def _tmol(C_, H_, bo): [sph(.40, _c('3a3f55', .2, 1), None, p) for p in C_]; [sph(.25, _c('fbfaf5', .2, 1), None, p) for p in H_]; [tube([a, tuple((x+y)/2 for x, y in zip(a, b)), b], .075, _c('b4b9cc', .3)) for a, b in bo]
 @M('methan', (2.1, 2.1, 0, 0), 8, amp=38, px=520)
@@ -124,18 +124,30 @@ def _(J): Y_ = _c('ffd23e', .22, 1); K = _c('241a22', .1, 1); O_ = _c('ff7a26', 
 # ------------------------------------------------ Landschaft: Eiskiesel, Duenen, Seen
 def _tboden(seed, see, col):
     from random import Random; import numpy as np
-    R_ = Random(seed); RR = 7.0; bpy.ops.mesh.primitive_uv_sphere_add(radius=RR, segments=720, ring_count=360); o = bpy.context.object; me = o.data; n = len(me.vertices); co = np.empty(n*3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); u_ = co/RR; h = np.zeros(n)
-    for i in np.nonzero(co[:, 2] > 1.5)[0]:
-        v = Vector(u_[i]); g = noise.noise(v*2.6+Vector((seed*.37, .2, 0))); du = abs(sn(v.x*26+4*noise.noise(v*4)))
-        h[i] = .035*noise.noise(v*10)+.012*noise.noise(v*36)+(.26*g+.06 if see else .13*g+.05*du**2)
+    R_ = Random(seed); RR = 7.0; bpy.ops.mesh.primitive_uv_sphere_add(radius=RR, segments=720, ring_count=360); o = bpy.context.object; me = o.data; n = len(me.vertices); co = np.empty(n*3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); u_ = co/RR; h = np.full(n, .07 if see else .05)
+    def ho(v):
+        g = noise.noise(v*2.6+Vector((seed*.37, .2, 0)))
+        if not see: return .13*g+.05*abs(sn(v.x*26+4*noise.noise(v*4)))**2
+        d = math.hypot(v.x/.31, (math.atan2(-v.y, v.z)-.27)/.15)*(1+.55*noise.noise(v*5)); return -.10+.17*min(1, max(0, (d-.82)/.5))+.04*g      # See in der Mitte, unregelmaessiges Ufer
+    for i in np.nonzero(co[:, 2] > 3.8)[0]: v = Vector(u_[i]); h[i] = ho(v)+.025*noise.noise(v*10)+.010*noise.noise(v*36)
     co += u_*h[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update(); fin(o, _c(col, .95, 0, bump=.45, bscale=24), None, (0, 0, -RR))
-    if see: sph(RR+.005, mat('3a2430', .06, metal=.25, coat=1), None, (0, 0, -RR), seg=360)
+    if see: sph(RR+.002, mat('5a2f18', .55, coat=0, emit=.14), None, (0, 0, -RR), seg=360)
     KS = [_c(c, .75, .15, bump=.3, bscale=12) for c in ('b98a5c', 'a3764e', 'cfa574')]
-    for i in range(150 if not see else 60):
-        a = R_.uniform(-.40, .40); t = R_.uniform(.08, .62); d_ = Vector((sn(a)*sn(t)*1.0, -cs(a)*sn(t), cs(t))); r_ = R_.uniform(.025, .095)*(1.7 if t > .4 else 1); g = noise.noise(d_*2.6+Vector((seed*.37, .2, 0))); hh = .26*g+.06 if see else .13*g+.02
-        if see and hh < .03: continue
-        sph(r_, KS[i % 3], None, tuple(d_*(RR+hh+r_*.25)-Vector((0, 0, RR))), (1.25, 1, .72), (0, 0, a*9), seg=20)
+    for i in range(230):
+        x = R_.uniform(-.40, .40); t = R_.uniform(.04, .60); d_ = Vector((x, -sn(t)*(1-x*x)**.5, cs(t)*(1-x*x)**.5)); r_ = R_.choice((.03, .04, .05, .07, .10))*(1+t); hh = ho(d_)
+        if see and hh < .03 or not see and R_.random() < .35: continue
+        sph(r_, KS[i % 3], None, tuple(d_*(RR+hh+r_*.25)-Vector((0, 0, RR))), (1.25, 1, .72), (0, 0, i*.7), seg=20)
 @M('titanboden', (5.4, 4.2, 0, -1.6), 9, anim='still', px=1500)
 def _(J): _tboden(5, False, 'b5702c')
 @M('titansee', (5.4, 4.2, 0, -1.6), 11, anim='still', px=1500)
 def _(J): _tboden(9, True, 'a8652c')
+# ------------------------------------------------ Trick-Motiv und Kleines
+@M('zauberhut', (2.5, 2.5, 0, .05), 14, amp=10, px=560)
+def _(J):     # umgedrehter Zylinder: daraus steigt etwas auf
+    K = _c('2a2140', .35, .7); S_ = _c('7a4ad8', .4, .6); lathe([(0, -.95), (.60, -.95), (.66, -.90), (.70, -.2), (.74, .42), (1.10, .46), (1.16, .52), (1.08, .57), (.72, .54), (.66, .40), (.62, 0), (0, 0)], K, None, sy=1); cyl(.735, .22, S_, None, (0, 0, .24), bev=.02); cyl(.64, .02, mat('0c0818', .9, coat=0), None, (0, 0, .30), bev=0)
+    go = _c('ffd23e', .3, .8, emit=.35); [outline([(r_*(1 if i % 2 == 0 else .45)*sn(i*math.pi/5), r_*(1 if i % 2 == 0 else .45)*cs(i*math.pi/5)) for i in range(10)], .06, go, None, (x, -.70*(1-x*x)**.5-.02, z), .02, (0, 0, rad(50*x))) for x, z, r_ in ((-.25, -.20, .17), (.22, -.55, .13), (.40, -.02, .10))]
+@M('boden_titan', (3.9, 2.0, 0, -.25), 18, anim='still', px=620)
+def _(J):
+    _boden('b5702c', '7a4218', 7, 0, .12); from random import Random; R_ = Random(6); [sph(R_.uniform(.05, .13), _c(R_.choice(('b98a5c', 'a3764e', 'cfa574')), .75, .15), None, (r_*cs(a), r_*sn(a)*.95, .10), (1.25, 1, .7), seg=20) for r_, a in [(R_.uniform(.7, 1.55), R_.uniform(0, 6.28)) for _ in range(22)]]
+@M('feder', (1.3, 2.3, 0, 0), 0, amp=34, px=420)
+def _(J): W_ = _c('fbfaf5', .6, .2); L_ = [(.05, -.62), (.26, -.40), (.36, 0), (.33, .45), (.18, .85), (.02, 1.0)]; outline(L_+[(-x*.9, z) for x, z in L_[::-1]], .06, W_, None, (0, 0, 0), .025); tube([(0, -.02, -1.0), (.02, -.04, -.2), (0, -.03, .85)], .028, _c('9fc4f5', .4)); [outline([(s*.40, z), (s*.12, z-.10), (s*.42, z-.06)][::s], .09, _c('8f86b8', .8), None, (0, 0, 0), .001) for s, z in ()]

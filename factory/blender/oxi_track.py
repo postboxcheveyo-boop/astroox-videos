@@ -19,6 +19,17 @@ P3 = open(HERE+'/props3d.py').read(); ns = {'bpy': bpy, 'math': math, 'Vector': 
 def _fin(o, m, parent=None, loc=(0, 0, 0), **k): return finish(o, m, parent, loc)
 ns['fin'] = _fin; exec(P3[P3.index('def heart_mesh'):P3.index('# ------------------------------------------------------------------ Figuren')], ns)
 PROPS = {'heart': ns['heart_mesh'](mat('hrt', 'ff2f55', .18, coat=1), body, (0, -.80, .02), .42)}
+# «fluegel»: Oxis Stofffluegel zum Umschnallen (mehrere Teile, darum eine kleine Gruppe)   ["fluegel", t0, t1]
+ns['rad'] = math.radians; exec(P3[P3.index('def tube('):P3.index('def lathe(')], ns); exec(P3[P3.index('def outline('):P3.index('def rrect(')], ns)
+class Gruppe:
+    def __init__(s, e, teile): s.__dict__.update(e=e, teile=teile)
+    def __setattr__(s, k, v): [setattr(o, k, v) for o in s.teile] if k == 'hide_render' else setattr(s.e, k, v)
+def _oxifluegel():
+    e = bpy.data.objects.new('fl', None); C.objects.link(e); e.parent = body; e.location = (0, .46, .10); B_, R_ = mat('flb', '2f8fff', .5, coat=.3), mat('flr', 'fff3dc', .45, coat=.4); T = []; q = math.radians(24); c_, s_ = math.cos(q), math.sin(q); dr = lambda x, z: (x*c_-z*s_, x*s_+z*c_)
+    for s in (-1, 1):
+        L = [dr(x*.92, z*.92) for x, z in ((.10, .12), (.62, .18), (1.08, .20), (1.36, .12), (1.50, -.06), (1.32, -.26), (1.16, -.46), (.96, -.38), (.82, -.66), (.60, -.56), (.42, -.84), (.10, -.72))]; L = [(s*x, z) for x, z in L]; T.append(ns['outline'](L if s > 0 else L[::-1], .08, B_, e, (0, 0, 0), .035)); T.append(ns['tube']([(x, -.02, z) for x, z in L[:5]], .055, R_, e)); T += [ns['tube']([(L[0][0], -.05, L[0][1]-.05), (L[i][0], -.05, L[i][1])], .026, R_, e) for i in (6, 8, 10)]
+    return Gruppe(e, T)
+PROPS['fluegel'] = _oxifluegel()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
