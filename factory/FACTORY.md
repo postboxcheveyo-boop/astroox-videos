@@ -25,10 +25,24 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 ## Umgebung einrichten (jeder Lauf)
 1. Repo anhängen: Tool `add_repo` mit owner `postboxcheveyo-boop`, repo `astroox-videos`, access `push`; dann so klonen, wie das Tool es sagt, aber schlank:
    `git clone --depth 1 --filter=blob:none --sparse <url> astroox-videos && cd astroox-videos && git sparse-checkout set factory`
-2. `bash factory/setup.sh` → muss «factory ready» ausgeben.
+2. `bash factory/setup.sh` → muss «factory ready» ausgeben; für 3D-Shorts danach `bash factory/setup3d.sh` → «3D ready».
 3. Arbeitsordner der Shorts: `/home/claude/fx/series` (= factory/series). Lies dort zuerst `../docs/MONETARISIERUNG.md`, `../docs/LERNEN.md`, `../docs/OXI.md`, `../docs/VIRALITAET.md`.
 
-## Ablauf eines Shorts
+## Ablauf eines Shorts in 3D (Standard für ALLE neuen Shorts seit 22.12.2026)
+**Der Nutzer will jedes neue Short genau so wie `Pluto 3D neu` (scenes/pluto3d.py): gleich dicht, gleich flüssig, gleicher Look.** Der alte 2D-Weg («Look 2.0», `vid_<name>.py`, render_new.py) ist nur noch für das Überarbeiten alter Jobs da, die schon so gebaut wurden.
+
+**Sperre gegen Doppelarbeit:** Ein 3D-Short braucht 1,5–3 Stunden, der nächste geplante Lauf kann also starten, während noch gearbeitet wird. Wer an einem Job arbeitet, schreibt `busy` (ISO-Zeit jetzt) in den Job und erneuert es mindestens alle 30 Min. Ein anderer Lauf rührt einen Job mit `busy` jünger als 60 Min. nicht an und beginnt in dieser Zeit auch kein anderes 3D-Short (still beenden, ausser es gibt Freigaben einzuplanen). Am Ende `busy` auf "" setzen.
+
+1. **Umgebung:** `bash factory/setup.sh && bash factory/setup3d.sh` → «factory ready» und «3D ready». Danach `series3d/scenes/README.md` ganz lesen und die Bilder `series3d/scenes/katalog_*.jpg` ansehen: Das ist das Lager mit allen fertigen Figuren, Requisiten, Planeten und Szenen-Bausteinen. **Zuerst nehmen, was da ist.**
+2. **Skript:** wie unten (Zeilen, Prüfer, Score ≥ 8.0), aber 61–80 s lang: 13–17 Sätze, davon 3–4 Oxi-Zwischenrufe. Kurze Sätze, in jedem Satz etwas, das man zeigen kann. Szenen: `hook`, dann 5–7 Szenen. Kein `end` mit Kommentarfrage; der letzte Satz ist die Pointe und passt zum Anfang. Bei Geschichten kein Fakten-Zähler (`counter=None` in `direct`).
+3. **Stimme:** wie unten (vo_split.py, word_times.py, Aufnahmen sofort sichern). Statt mkdur.py: `python3 series3d/mk3d.py <name>` → zeigt Länge (Pflicht 61–80 s) und alle Wortzeiten.
+4. **Regie:** `python3 series3d/new3d.py <name>` legt `scenes/<name>.py` als Gerüst mit allen Szenen und Wortzeiten an (falls das Werkzeug da ist, sonst pluto3d.py kopieren). Dann die Szenen mit Bausteinen und Requisiten füllen: 2–4 Bildideen pro Szene, alle 1–2,5 s etwas Neues. Fehlt etwas im Lager: in `blender/props3d.py` modellieren, rendern, mit pack_library.py ablegen und mit committen (das Lager wächst mit jedem Video). `<name>` ist auch ein Python-Name: nur a–z, 0–9 und «-»; die Datei heisst mit «_».
+5. **Vorschau:** Oxi-Testposen (`--oxi --only`) und mindestens 2 Bilder pro Szene (`--preview`) **ansehen**: nichts verdeckt, nichts leer, Oxi schaut zum Wichtigen, Text lesbar. Korrigieren, bis es so gut ist wie Pluto.
+6. **Rendern:** `nohup python3 stage3d.py <name> --oxi > /tmp/oxi.log 2>&1 &` (rund 60 Min.), danach `nohup python3 stage3d.py <name> > /tmp/render.log 2>&1 &` (rund 10 Min.). Ein Befehl darf höchstens 10 Min. dauern: mit `sleep` warten und das Log prüfen, den Lauf nie beenden, solange etwas läuft. Vorher Regie, Skript und Aufnahmen committen und pushen.
+7. **Qualität:** `python3 check3d.py <name>` muss «ALLES OK» melden (jeden gemeldeten Punkt ansehen und beheben), dann den Kontaktbogen und 6 grosse Standbilder ansehen. Ein separater Sub-Agent bekommt nur Kontaktbogen, Standbilder und Skript und nennt die 3 schwächsten Stellen; diese verbessern (Oxi-Bilder sind zwischengespeichert, ein zweiter Render dauert 10 Min.).
+8. **Abgabe:** wie unten Punkt 6 (`<name>-3d.mp4` als `<name>.mp4`), dazu `scenes/<name>.py`, neue Requisiten und ein Lerneintrag.
+
+## Ablauf eines Shorts (Skript, Stimme, Abgabe gelten auch für 3D; Punkt 4 nur für alte 2D-Jobs)
 1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
    `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Frage an Zuschauer). **Schluss kurz (seit 17.12.2026):** Die Kommentarfrage höchstens 8 Wörter, danach kein weiterer Satz. Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
 2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.

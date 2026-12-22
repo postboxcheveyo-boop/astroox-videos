@@ -13,3 +13,4 @@ long/*/prev/
 long/*/vo_piper/
 long/*/*.log
 lang/selftest/
+*.so

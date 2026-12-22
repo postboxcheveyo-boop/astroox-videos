@@ -18,9 +18,8 @@ import planets as PL, soundlib as SL
 from face import draw_face, blink_at
 W, H, FPS = 1080, 1920, 30
 BASE = "/home/claude/fx/series"; PROPS = "/home/claude/props3d"; PLIB = os.path.join(REPO, "factory", "assets", "3d", "props"); BL = os.path.join(REPO, "factory", "blender")
-SO = os.path.join(HERE, "c", "fx.so")
-if not os.path.exists(SO): subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", os.path.join(HERE, "c", "fx.c"), "-o", SO, "-lm"], check=True)
-FX = ctypes.CDLL(SO); _p = lambda a: a.ctypes.data_as(ctypes.c_void_p); _f = ctypes.c_float
+from cbuild import lib
+FX = ctypes.CDLL(lib("fx")); _p = lambda a: a.ctypes.data_as(ctypes.c_void_p); _f = ctypes.c_float
 
 # ------------------------------------------------------------------ Kurven
 def cl(x, a=0., b=1.): return a if x < a else b if x > b else x
@@ -318,10 +317,11 @@ class Stage:
             q = s.V.S(key); x = x0 + i * (sw + gap); v = cl((t - q["start"]) / (q["end"] - q["start"])); cv2.line(ov, (int(x) + 4, 20), (int(x + sw) - 4, 20), (150, 130, 150), 8, cv2.LINE_AA)
             if v > 0: cv2.line(ov, (int(x) + 4, 20), (int(x + 4 + (sw - 8) * v), 20), (90, 180, 255) if v < 1 else (255, 255, 255), 8, cv2.LINE_AA)
         img[70:112] = cv2.addWeighted(img[70:112], .15, ov, .85, 0)
-        if c["key"] in s.facts:
+        cnt = s.D.get("counter", "FAKT")     # "FAKT" = «FAKT 2 / 7», anderes Wort moeglich (z. B. "KAPITEL"), None = kein Zaehler (Geschichten)
+        if cnt and c["key"] in s.facts:
             i = s.facts.index(c["key"]) + 1; key = ("fp", i)
             if key not in _lab:
-                w, h = 330, 100; S = 3; im = Image.new("RGBA", (w * S, h * S)); d = ImageDraw.Draw(im); d.rounded_rectangle([20 * S, 18 * S, (w - 20) * S, (h - 12) * S], 34 * S, fill=(170, 160, 190, 255)); d.rounded_rectangle([20 * S, 12 * S, (w - 20) * S, (h - 20) * S], 34 * S, fill=(255, 255, 255, 255)); im = im.resize((w, h), Image.LANCZOS); d = ImageDraw.Draw(im); a, b = "FAKT ", f"{i}"; r = f" / {n}"; lw = F(42).getlength(a + b + r); x = w / 2 - lw / 2
+                w, h = 330, 100; S = 3; im = Image.new("RGBA", (w * S, h * S)); d = ImageDraw.Draw(im); d.rounded_rectangle([20 * S, 18 * S, (w - 20) * S, (h - 12) * S], 34 * S, fill=(170, 160, 190, 255)); d.rounded_rectangle([20 * S, 12 * S, (w - 20) * S, (h - 20) * S], 34 * S, fill=(255, 255, 255, 255)); im = im.resize((w, h), Image.LANCZOS); d = ImageDraw.Draw(im); a, b = cnt + " ", f"{i}"; r = f" / {n}"; lw = F(42).getlength(a + b + r); x = w / 2 - lw / 2
                 for tx, co in ((a, (40, 22, 52)), (b, (240, 96, 16)), (r, (40, 22, 52))): d.text((x, 46), tx, font=F(42), anchor="lm", fill=co); x += F(42).getlength(tx)
                 _lab[key] = Spr(np.array(im)[..., [2, 1, 0, 3]].copy())
             e = t - c["start"] - .12; k = back(e / .35, 2.2); blit(img, _lab[key], 540, 180, max(0, k), 0, 1.);

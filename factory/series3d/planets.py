@@ -15,10 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 TEX = os.path.join(REPO, "factory", "blender", "textures")
 CACHE = os.path.join(REPO, "factory", "assets", "3d", "planets")
-SO = os.path.join(HERE, "c", "planet.so")
-if not os.path.exists(SO):
-    subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", os.path.join(HERE, "c", "planet.c"), "-o", SO, "-lm"], check=True)
-L = ctypes.CDLL(SO)
+from cbuild import lib
+L = ctypes.CDLL(lib("planet"))
 c_ = np.ascontiguousarray
 
 _sky = None
