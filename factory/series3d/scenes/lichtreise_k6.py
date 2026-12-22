@@ -167,7 +167,7 @@ def direct(V):
             Q.tag("Deine Uhr", Xk, 955, 50, "blau", R3 + .25); Q.tag("Uhr auf der Erde", Xe, 955, 50, "gruen", R3 + .4)
             if t > R("näher") - .3:      # Tempo-Balken
                 x0, x1, yb = 130, 1180, 1066; k = eout((t - R("näher") + .3) / .4); leuchten(Q, [[(x0, yb), (lerp(x0, x1, k), yb)]], (110, 100, 180), 14, .9); xx = lerp(x0, x1, v ** 3 if v < 1 else 1); xx > x0 + 4 and leuchten(Q, [[(x0, yb), (xx, yb)]], (255, 190, 80), 18, 1.); photon(Q, xx, yb, 34, "happy" if v < .99 else "wow"); tx = "100" if v >= .99995 else f"{v * 100:.1f}".replace(".", ",") if v > .99 else f"{v * 100:.0f}"; Q.count(tx + " %", 655, 430, 150, R("näher") - .2, None, "gold", maxw=430); Q.label("der Lichtgeschwindigkeit", 655, 520, 36, (255, 240, 220), R("näher"))
-                if v > .3: Q.label("tickt langsamer" if v < .99995 else "", Xk + 260, 958, 34, (190, 220, 255), R("langsamer"), R("genau"))
+                if v > .3: Q.tag("tickt langsamer", Xk + 300, 835, 40, "blau", R("langsamer"), R("genau"), 3)
             if t > steht - .1: Q.stempel("STEHT STILL", Xk + 235, 835, steht - .02, None, "rot", 62, -5); Q.burst(Xk, y, steht, 46, "ice", 620, 1.2, 4)
             t > R("sogar") and Q.tag("schafft nur das Licht selbst", 655, 600, 34, "dunkel", R("sogar"))
         Q = P.teil(R4, R5, "rechts", "oben")
