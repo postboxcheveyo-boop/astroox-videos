@@ -110,7 +110,7 @@ def direct(V):
         # 7: Oxi hat noch nicht gepackt
         if t > H4 - .1:
             e = t - H4; K = back(e / .45, 1.7); P.halo(960, 800, 620, (255, 150, 80), .32 * min(1, max(0, K)))
-            D = [("socke", 610, 530, .56, -30), ("teddy", 880, 505, .66, 14), ("zahnbuerste", 1190, 590, .80, 24), ("badeente", 1385, 760, .50, -12), ("tasse", 600, 840, .42, 26), ("uhr", 1390, 1010, .42, 12), ("handbuch", 1370, 450, .44, -18), ("socke", 430, 400, .46, 60)]
+            D = [("socke", 610, 530, .56, -30), ("teddy", 880, 530, .66, 14), ("zahnbuerste", 1150, 600, .80, 24), ("badeente", 1325, 790, .48, -12), ("tasse", 600, 840, .42, 26), ("uhr", 1330, 1040, .40, 12), ("handbuch", 1335, 495, .44, -18), ("socke", 425, 470, .44, 60)]
             hinten = [q for i, q in enumerate(D) if i % 2]; vorn = [q for i, q in enumerate(D) if not i % 2]
             def ding(q, i):
                 nm, x, y, s, r = q; a0 = wart + .02 + i * .10; u = eout((t - a0) / .7, 3)
@@ -220,9 +220,9 @@ def direct(V):
             if u > 0: Q.lichtspur([(lerp(xe, lerp(xe, xm, eout(u, 1.5)), i / 9), y) for i in range(10)], (255, 236, 170), 34, 1 - ss(1, 2.6, u)); Q.burst(xm, y, tage + .38, 18, "spark", 300, .7, 3)
         Q = P.teil(M2, M3, "unten", "links")
         if Q:      # der Mond am Nachthimmel ist ein Bild von vor 1,3 Sekunden
-            mx, my, mr = 1090, 560, 132; Q.halo(mx, my, 430, (170, 185, 255), .55); dorf(Q, 150, .90); ax, ay = 268, 905; u = (t - mal) / 1.3      # echte 1,3 Sekunden
+            mx, my, mr = 1090, 560, 132; Q.halo(mx, my, 430, (170, 185, 255), .55); dorf(Q, 150, .90); ax, ay = 540, 912; u = (t - mal) / 1.3      # echte 1,3 Sekunden
             k = eout((t - siehst + .04) / .24); s = .485 * (1 + .9 * (1 - k)); Q.planet("moon", mx, my, mr, lon=0, lat=4, sun=(-24, 10))
-            Q.p("junge_point" if t < siehst else "junge_cheer", 235, 1190, .86, None, anchor="foot", sh=.35)
+            Q.p("junge_point" if t < siehst else "junge_cheer", 507, 1194, .86, None, anchor="foot", sh=.35)
             if -.05 < u: q = cl(u); p0, p1 = (mx - 120, my + 60), (ax, ay); pt = lambda w: (lerp(p0[0], p1[0], w), lerp(p0[1], p1[1], w)); q > .01 and leuchten(Q, [[pt(q * i / 20) for i in range(21)]], (255, 222, 130), 8, .75 * (1 - ss(1.25, 1.7, u)))
             if -.05 < u < 1.08: x, y = pt(q); photon(Q, x, y, 40, "happy"); Q.tag(zahl(1.3 * q) + " s", x + 20, y + 92, 46, "gold", mal - .05)
             if u >= 1: Q.halo(ax, ay - 10, 230, (255, 226, 150), .9 * math.exp(-(u - 1) * 3)); Q.burst(ax, ay, mal + 1.3, 26, "star", 330, .8, 4, size=.6)
