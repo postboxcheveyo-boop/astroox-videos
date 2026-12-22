@@ -151,3 +151,10 @@ Nächstes Mal besser:
 - Prüfer Runde 1 7.9: «Für dich 2,5 Mio. Jahre» ist bei Lichtgeschwindigkeits-Reisen physikalisch falsch (Zeitdilatation) → Reise-Uhr ausdrücklich als «Uhr der Erde» benennen. Gleiches Muster «Sonde brauchte X Jahre» höchstens 2–3-mal, sonst ermüdet es.
 - Oxis Stimme «Tibble Tink» (kWMPlWxejKeWQl1yXPc7) ist eine fremde Profi-Stimme aus der Bibliothek und wurde am 21.12. vom Besitzer deaktiviert (Generierung schlägt fehl, keine Credits). Fehlgeschlagene Takes kosten nichts; Helmut-Takes trotzdem sofort sichern. make_vo_el.py braucht alle Oxi-Zeilen: Für einen reinen Helmut-Check eine Kopie des Projekts mit leisen Platzhaltern (el/line_<idx>.mp3) nehmen und danach löschen.
 - 21.12.2026: Neue Oxi-Stimme «Oxi (astroox)» (pZAYVvMsEfWO2GZq8aRA), eigene Design-Stimme im Konto, kann nicht mehr von Dritten abgeschaltet werden. Sie ist mittelhoch (wie die alte, ~210–280 Hz), nicht piepsig: Oxi-Sätze weiterhin kurz und klar halten.
+
+## Fabrik-Short 15: filzstift (22.12.2026, erstes Fabrik-Short in 3D)
+- 146 Helmut-Wörter plus 4 Oxi-Sätze ergaben 75,6 s (553 Credits). ElevenLabs lieferte die Wortzeiten diesmal auch für den 65-Sekunden-Take direkt mit. Prüfer: Runde 1 7.98 (Oberstufe fliegt zum Mutterschiff, nicht nach Hause), Runde 2 8.5.
+- Lösung im Hook nur andeuten: Etui mit einer Lücke zwischen den Stiften zeigen, am Schluss steckt der Filzstift darin. So bleibt die Frage offen, und der Schluss passt zum Anfang.
+- Zeitfresser war die 3D-Vorarbeit (32 neue Requisiten, rund 50 Min.). Nie zwei Blender-Läufe gleichzeitig starten, beide werden dabei mehr als doppelt so langsam. Lange Renderläufe mit `setsid nohup … < /dev/null &` starten, sonst beendet ein Befehl, der ins Zeitlimit läuft, auch den Render.
+- Der unabhängige Bildprüfer fand echte Fehler: Werkzeug halb ausserhalb des Bildes, helle Schrift auf Wolken, Triebwerkslicht unter der falschen Raketenstufe. Diese Prüfung immer machen.
+- Eine Szene hat genau eine Farbwelt: Soll der letzte Satz anders aussehen, in lines.py einen eigenen Szenen-Schlüssel geben (kostet keine Credits, vo_split.py neu laufen lassen).

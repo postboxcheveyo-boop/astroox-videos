@@ -41,3 +41,7 @@
 - https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/
 
 Prüfer: Runde 1 7.98, Runde 2 **8.5**.
+
+## Posting (Termin folgt nach der Freigabe)
+- **YouTube-Titel:** Der abgebrochene Schalter auf dem Mond 🌕🔧
+- **Caption:** 1969 bricht auf dem Mond der Schalter für den Rückflug ab. Die Lösung steckt wohl auch in deinem Etui ✏️🌕 Das Teil wurde 2026 für 857'600 Dollar versteigert. #apollo11 #mond #mondlandung #nasa #weltall #space #fakten #wissen #fy #fürdich

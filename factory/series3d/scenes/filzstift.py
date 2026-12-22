@@ -1,5 +1,6 @@
 """Der abgebrochene Schalter auf dem Mond (Apollo 11, 22.12.2026): erstes Fabrik-Short in 3D, eine Geschichte ohne Fakten-Zaehler."""
 import math, cv2, numpy as np
+import bausteine
 from stage3d import ss, back, eout, ein, lerp, track, cl, prop
 sn, cs = math.sin, math.cos
 HA = (-15, -17)      # Loch im Bild panel_apollo relativ zur Mitte (Pixel bei Groesse 1)
@@ -94,7 +95,7 @@ def direct(V):
             P.planet("moon", 850, 420, 128, lon=t * 6, lat=6, sun=(-38, 24), glow=(200, 210, 255)); P.planet("earth", 500, 1720, 900, lon=-100 + (t - s) * 2, lat=22, sun=(-30, 34), glow=(110, 170, 255)); P.p("dish", 230, 1010, .66, s + .05, anchor="foot", fps=14, inn="drop"); P.p("clyde", 850, 1090, .62, s + .25, anchor="foot", inn="drop")
             for i in range(4):
                 u = ((t - s) * .75 + i / 4) % 1; x, y = lerp(270, 780, u), lerp(700, 470, u); r = 26 + 40 * sn(math.pi * u); P.trail([(x + r * cs(a), y + r * sn(a)) for a in np.linspace(-1.35, .55, 12)], (255, 215, 130), 9, sn(math.pi * u))
-            P.p("clock", 265, 375 + 6 * sn(t * 2), .56 * (1 + .03 * sn(t * 19)), std - .05, fps=20, inn="pop"); P.label("Houston, Texas", 245, 1118, 46, (255, 226, 190), hou - .1, zwei - .1)
+            P.p("clock", 265, 375 + 6 * sn(t * 2), .56 * (1 + .03 * sn(t * 19)), std - .05, fps=20, inn="pop"); bausteine.tag(P, "Houston, Texas", 245, 1112, 40, "blau", hou - .1, zwei - .1)
             for i, (dx, dy) in enumerate(((760, 690), (880, 610), (985, 700))): P.word("?", dx, dy, 120, loes - .7 + i * .22, zwei - .1, "gold", 0, "pop", wave=10)
         if t > zwei - .5:
             P.p("wall", X, 640, .80, None, sh=.3); P.p("cabin", X, 1050, .98, None, sh=.3); o = ss(ox2 - .15, ox2 + .3, t)
@@ -107,7 +108,7 @@ def direct(V):
 
     # ------------------------------------------------ Loch: keine Loesung, Finger und Metall scheiden aus
     def loch_(P, t, oxi):
-        s = s0["loch"]; HX, HY = 700, 700
+        s = s0["loch"]; HX, HY = 800, 650
         if t < rest + .3:
             q = 1 - ein((t - rest + .1) / .35, 2) if t > rest - .1 else 1; P.p("clock", 540, 610, .92 * q, s + .02, frame=15, sh=.4); P.word("Am Morgen", 540, 268, 140, mor - .12, rest - .2, "cream", .03, "pop"); P.p("strike", 540, 1040, .001, None)
             P.word("keine Lösung", 610, 985, 118, noch - .05, rest - .15, "gold", .025, "pop", maxw=760)
@@ -116,11 +117,11 @@ def direct(V):
             P.halo(x, y, 640, (90, 190, 255), .28); P.p("panel_rund", x + j, y, z, None, rot=.8 * sn(t * 1.6))
             if t < fin: b = 1 + .08 * sn(t * 7); P.trail([(hx + 105 * b * cs(a), hy + 105 * b * sn(a)) for a in np.linspace(0, 6.4, 40)], (90, 210, 255), 12, ss(loch - .5, loch - .2, t)); P.word("Rest vom Knopf", 540, 262, 112, rest + .1, fin - .3, "cream", .02, "pop")
             P.halo(hx, hy, 150 + 20 * sn(t * 30), (255, 225, 90), .55 * ss(strom - .3, strom, t))
-            for nm, a, b, bang, ln, sc, yo in (("glove", fin - .05, etw - .12, strom, 262, .92, -29), ("screwdriver", etw - .05, 99, metall + .12, 352, .92, 0)):
+            for nm, a, b, bang, ln, sc, yo in (("glove", fin - .05, etw - .12, strom, 242, .85, -27), ("screwdriver", etw - .05, 99, metall + .12, 275, .72, 0)):
                 if a < t < b + .4:
-                    gx = track([(0, (-420.,)), (a, (hx - 200 - ln,), .55, "back"), (bang - .28, (hx - 20 - ln,), .24), (bang + .06, (hx - 330 - ln,), .3, "out"), (b, (-700.,), .35, "in")], t)[0]; e = max(0, t - bang) if t > bang else 9; P.p(nm, gx + 10 * sn(t * 70) * math.exp(-e * 5), hy - yo * 1.0 + 6 * sn(t * 3), sc, None, rot=-10 * math.exp(-e * 3) if e < 9 else 0)
+                    gx = track([(0, (-420.,)), (a, (hx - 200 - ln,), .55, "back"), (bang - .28, (hx - 20 - ln,), .24), (bang + .06, (hx - 190 - ln,), .3, "out"), (b, (-700.,), .35, "in")], t)[0]; e = max(0, t - bang) if t > bang else 9; P.p(nm, gx + 10 * sn(t * 70) * math.exp(-e * 5), hy - yo * 1.0 + 6 * sn(t * 3), sc, None, rot=-10 * math.exp(-e * 3) if e < 9 else 0)
             spark(P, hx, hy, strom, 4, 1); spark(P, hx, hy, metall + .12, 5, 2)
-            P.word("STROM!", 540, 245, 160, strom - .05, etw - .1, "gold", .025, "pop"); P.strike(320, 750, 420, -24, w("loch", 1, "nicht") + .1, etw - .1); P.word("ERST RECHT NICHT!", 540, 245, 112, schlecht - .05, None, "cream", .02, "pop"); P.strike(330, 700, 520, -24, schlecht + .1)
+            P.word("STROM!", 540, 245, 160, strom - .05, etw - .1, "gold", .025, "pop"); [P.strike(330, 655, 480, q, strom + .45 + i * .12, etw - .1) for i, q in enumerate((-32, 32))]; P.word("ERST RECHT NICHT!", 540, 245, 112, schlecht - .05, None, "cream", .02, "pop"); [P.strike(310, 630, 500, q, schlecht + .35 + i * .12) for i, q in enumerate((-32, 32))]
         oxi()
 
     # ------------------------------------------------ Stift: Schultertasche -> Filzstift -> Klick
@@ -141,7 +142,7 @@ def direct(V):
             P.halo(hx, hy, 220, (90, 255, 140), .9 * on * (.75 + .25 * sn(t * 9)))
             rr = -22; dst = track([(0, (900.,)), (vorn + .05, (330.,), .5, "back"), (passt - .05, (55.,), .5), (drk + .1, (-8.,), .28), (klick - .06, (-26.,), .10)], t)[0]; c, s_ = cs(math.radians(rr)), sn(math.radians(rr)); tx, ty = hx + dst * c, hy + dst * s_ + 5 * sn(t * 3) * (dst > 40); z = track([(0, (1.05,)), (passt - .1, (.92,), .5)], t)[0]; P.p("felt", tx - TIP * z * c, ty - TIP * z * s_, z, None, rot=rr)
             if met - .2 < t < passt + .3: P.trail([(tx + 74 * cs(a), ty + 74 * sn(a)) for a in np.linspace(0, 6.4, 40)], (90, 215, 255), 10, ss(met - .2, met, t) * (1 - ss(passt, passt + .3, t)))
-            P.word("vorne nur Filz", 540, 285, 118, met - .15, drk - .1, "cream", .02, "pop"); P.word("KLICK!", 540, 285, 230, klick - .04, None, "gold", .02, "pop"); P.burst(hx, hy, klick, 60, "spark", 640, .9, 19); P.burst(hx, hy, klick, 16, "star", 560, 1., 20, size=.8)
+            P.word("vorne nur Filz", 485, 285, 104, met - .15, drk - .1, "cream", .02, "pop"); P.word("KLICK!", 540, 285, 230, klick - .04, None, "gold", .02, "pop"); P.burst(hx, hy, klick, 60, "spark", 640, .9, 19); P.burst(hx, hy, klick, 16, "star", 560, 1., 20, size=.8)
         oxi()
 
     # ------------------------------------------------ Start: Aufstieg, Mutterschiff, Erde
@@ -152,11 +153,11 @@ def direct(V):
             P.p("pill_spaeter", 540, 250, .95, s + .08, zu - .15) ; P.label("nach 21 Std. 36 Min. auf dem Mond", 540, 352, 50, (255, 232, 200), s + .3, zu - .1)
             if fl > 0:
                 flame(P, ax, ay + 88, 60 + 160 * up, 44, fl); R = np.random.default_rng(6)
-                for i in range(16): u = (t - zu) * R.uniform(.7, 1.3); a = R.uniform(0, math.pi * 2); r = 520 * eout(u, 2) * R.uniform(.4, 1); P.halo(540 + r * cs(a), 960 + dn + r * sn(a) * .28 - 60 * u, 60 + 90 * u, (200, 195, 215), .20 * (1 - ss(.4, 1.3, u)) * (u > 0))
-            P.p("ascent", ax, ay, .74 * .97, None, fps=0, frame=0, sh=0); P.burst(540, 900, zu, 60, "spark", 760, .8, 22) if t > zu else None; P.word("START!", 540, 300, 220, zu, erst - .35, "gold", .02, "pop") if t > zu else None
+                for i in range(16): u = (t - zu) * R.uniform(.7, 1.3); a = R.uniform(0, math.pi * 2); r = 270 * eout(u, 2) * R.uniform(.4, 1); P.halo(540 + r * cs(a), 838 + dn + r * sn(a) * .22 - 20 * u, 60 + 90 * u, (200, 195, 215), .20 * (1 - ss(.4, 1.3, u)) * (u > 0))
+            P.p("ascent", ax, ay, .74 * .97, None, fps=0, frame=0, sh=0); P.burst(540, 840, zu, 60, "spark", 760, .8, 22) if t > zu else None; P.word("START!", 540, 300, 220, zu, erst - .35, "gold", .02, "pop") if t > zu else None
         else:
             m = mut + .36; e = ein((t - haus) / 1.1, 1.6); P.planet("earth", 250 - 40 * e, 480 + 60 * e, 90 + 260 * e, lon=t * 14 + 10, lat=14, sun=(-38, 24), glow=(120, 180, 255)); P.planet("moon", 760, 1560, 520, lon=t * 9, lat=8, sun=(-38, 24), glow=(180, 190, 235))
-            cx, cy, cz = track([(0, (1500, 720, .78)), (erst - .05, (720, 720, .78), .85, "out"), (haus - .05, (330, 560, .16), 1.25, "in")], t); ax, ay, az = track([(0, (-250, 900, .62)), (erst - .05, (255, 735, .62), .85, "out"), (haus - .05, (120, 1350, .55), 1.1)], t)
+            cx, cy, cz = track([(0, (1500, 720, .78)), (erst - .05, (720, 720, .78), .85, "out"), (haus - .05, (330, 560, .16), 1.25, "in")], t); ax, ay, az = track([(0, (-250, 900, .62)), (erst - .05, (255, 735, .62), .85, "out"), (haus - .05, (-190, 1000, .55), 1.1)], t)
             P.trail([(cx + 300 * cz + k * 60, cy + k * 26) for k in (5, 4, 3, 2, 1, 0)], (90, 190, 255), 40 * cz + 4, ss(haus - .1, haus + .1, t)); P.p("ascent", ax, ay, az, None, rot=90 + 60 * e, fps=0, frame=0, sh=.3); P.p("csm", cx, cy + 6 * sn(t * 2), cz, None, fps=20, rot=-14 * ss(haus, haus + .4, t), sh=.3)
             P.p("pill_mutter", 560, 1010, .80, mut - .1, haus + .1); P.burst(420, 720, m, 16, "heart", 420, 1., 23, g=-60); P.burst(420, 720, m, 24, "spark", 380, .7, 24); P.word("HEIMFLUG!", 540, 262, 170, haus - .1, None, "gold", .025, "pop")
         oxi()
