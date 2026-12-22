@@ -31,11 +31,17 @@ _R = np.random.default_rng(5); STN = [(x, y, s, p) for x, y, s, p in zip(_R.unif
 def sterne(P, k, y1=900):
     if k < .05: return
     for x, y, s, p in STN:
-        if y < y1: a = k * (.55 + .45 * sn(P.t * 3 + p)) * (1 - (y / y1) ** 3); cv2.circle(P.img, (int(x * 16), int(y * 16)), int(s * 16), tuple(float(v) for v in (190 + 65 * a, 190 + 65 * a, 180 + 70 * a)) if a > .5 else (150 * a + 60, 140 * a + 50, 130 * a + 40), -1, cv2.LINE_AA, 4)
+        if y < y1:
+            a = min(1, k * (.55 + .45 * sn(P.t * 3 + p)) * (1 - (y / y1) ** 3)); q = P.img[int(y), int(x)].astype(float)
+            if a > .05: cv2.circle(P.img, (int(x * 16), int(y * 16)), int(s * 16), tuple(float(v * (1 - a) + 250 * a) for v in q), -1, cv2.LINE_AA, 4)
+def pn(P, name, x, y, sc, k, foot=False, sh=0., flip=False, a=1.):
+    """Requisite im Licht der Finsternis: k = 0 Tag, 1 Totalitaet (dunkel, Hintergrund bleibt frei)"""
+    if k < .01: return P.p(name, x, y, sc, None, anchor="foot" if foot else None, sh=sh, flip=flip, a=a)
+    q = prop(name); sp = q["spr"][int(P.t * 30) % q["n"]]; X, Y, z = P.xy(x, y); S3.blit(P.img, sp, X, Y, sc * z, 0, a, None, sp.h * .985 if foot else None, -1 if flip else 1, tint=(lerp(1, .50, k), lerp(1, .30, k), lerp(1, .33, k)))
 def _korona():
     n = 720; y, x = (np.mgrid[0:n, 0:n].astype(np.float32) - n / 2 + .5) / (n / 8); r = np.hypot(x, y); th = np.arctan2(y, x); g = np.random.default_rng(9); q = np.zeros_like(r)
     for k_, a in ((3, .5), (5, .42), (9, .34), (17, .22), (31, .14), (57, .08)): q += a * np.cos(k_ * th + g.uniform(0, 6.28) + .22 * k_ ** .5 * np.log(np.maximum(r, .5)))
-    e = 1 + .30 * np.cos(2 * (th - .35)) + .55 * q; I = np.where(r > 1, np.exp(-(r - 1) / (.34 * np.clip(e, .28, 3))) * .95 + .55 * np.exp(-(r - 1) / .09), 1) * np.clip((4 - r) / 1.2, 0, 1); C = np.stack([I * 1.0, I * .96, I * .92], -1); pr = sum(np.exp(-((np.angle(np.exp(1j * (th - a)))) / .07) ** 2) * np.exp(-((r - 1.03) / .05) ** 2) for a in (.7, 2.3, -1.9, -.4)); C += pr[..., None] * np.array([.55, .18, 1.0]); C = 1 - np.exp(-1.5 * C); return Spr(np.dstack([C * 255, np.zeros((n, n))]), True)
+    e = 1 + .30 * np.cos(2 * (th - .35)) + .55 * q; I = np.where(r > 1, np.exp(-(r - 1) / (.46 * np.clip(e, .28, 3))) * .95 + .55 * np.exp(-(r - 1) / .09), 1) * np.clip((4 - r) / 1.2, 0, 1); C = np.stack([I * 1.0, I * .96, I * .92], -1); pr = sum(np.exp(-((np.angle(np.exp(1j * (th - a)))) / .07) ** 2) * np.exp(-((r - 1.03) / .05) ** 2) for a in (.7, 2.3, -1.9, -.4)); C += pr[..., None] * np.array([.55, .18, 1.0]); C = 1 - np.exp(-1.5 * C); return Spr(np.dstack([C * 255, np.zeros((n, n))]), True)
 def korona(P, x, y, R, a=1.):
     """schwarze Sonne mit Strahlenkranz; R = Radius der Mondscheibe"""
     if a < .02 or R < 2: return
@@ -52,7 +58,7 @@ def lichter(P, name, x, y, sc, k):
     """Fenster des Nachtbildes leuchten lassen (Unterschied Nacht minus Tag)"""
     if k < .02: return
     if name not in _gr:
-        a, b = prop(name + "_nacht")["spr"][0].m[0].astype(np.float32), prop(name)["spr"][0].m[0].astype(np.float32); d = a - b; m = np.clip((np.abs(d[..., :3]).max(-1) - 26) / 30, 0, 1) * (a[..., 2] > 150) * (a[..., 2] > a[..., 0] + 12); m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3))), (0, 0), 1.2); c = m[..., None] * np.array([70, 165, 255], np.float32); g = cv2.GaussianBlur(c, (0, 0), 14) * 1.6; _gr[name] = Spr(np.dstack([np.clip(c + g, 0, 255), np.zeros(m.shape)]), True)
+        a, b = prop(name + "_nacht")["spr"][0].m[0].astype(np.float32), prop(name)["spr"][0].m[0].astype(np.float32); d = a - b; m = np.clip((np.abs(d[..., :3]).max(-1) - 26) / 30, 0, 1) * (a[..., 2] > 150) * (a[..., 2] > a[..., 0] + 12); m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3))), (0, 0), 1.2); c = m[..., None] * np.array([26, 120, 215], np.float32); g = cv2.GaussianBlur(c, (0, 0), 16) * 1.1; _gr[name] = Spr(np.dstack([np.clip(c + g, 0, 255), np.zeros(m.shape)]), True)
     X, Y, z = P.xy(x, y); S3.blit(P.img, _gr[name], X, Y, sc * z, 0, k, add=1.)
 
 # ---------------------------------------------------------------- Globus mit echtem Schatten
@@ -62,7 +68,7 @@ def globus(P, x, y, R, lo, la, m, k=1., halb=.62):
     if k < .02: return
     n = 360; v, u = np.mgrid[0:n, 0:n].astype(np.float32); u = (u + .5) / n * 2 - 1; v = 1 - (v + .5) / n * 2; q = u * u + v * v; w = np.sqrt(np.clip(1 - q, 0, 1)); f = math.radians; vek = lambda bb, ll: np.array([cs(f(bb)) * sn(f(ll - lo)), sn(f(bb)) * cs(f(la)) - cs(f(bb)) * cs(f(ll - lo)) * sn(f(la)), sn(f(bb)) * sn(f(la)) + cs(f(bb)) * cs(f(ll - lo)) * cs(f(la))])
     p0, s = vek(b, l), vek(17.8, sl); D = [u - p0[0], v - p0[1], w - p0[2]]; h = D[0] * s[0] + D[1] * s[1] + D[2] * s[2]; d = np.sqrt(np.maximum(0, D[0] ** 2 + D[1] ** 2 + D[2] ** 2 - h * h)) * 6371; tag = u * s[0] + v * s[1] + w * s[2]
-    A = np.clip(1 - d / 3450, 0, 1) ** 1.35 * halb * .82 + np.clip((175 - d) / 60, 0, 1) * .95; A = np.clip(A, 0, .97) * np.clip(tag * 8, 0, 1) * np.clip((1 - np.sqrt(q)) * r / 2, 0, 1) * k; S3.blit(P.img, Spr(np.dstack([np.zeros((n, n, 3), np.float32) + np.array([18, 6, 6], np.float32) * A[..., None], A * 255]), True), X, Y, 2 * r / n)
+    A = np.clip(1 - d / 3450, 0, 1) ** 1.1 * halb * .86 + np.clip((175 - d) / 60, 0, 1) * .95; A = np.clip(A, 0, .97) * np.clip(tag * 8, 0, 1) * np.clip((1 - np.sqrt(q)) * r / 2, 0, 1) * k; S3.blit(P.img, Spr(np.dstack([np.zeros((n, n, 3), np.float32) + np.array([18, 6, 6], np.float32) * A[..., None], A * 255]), True), X, Y, 2 * r / n)
 def gort(P, lo_, la_, G, h=1.): return ort(lo_, la_, G[0], G[1], G[2], G[3], G[4], h)
 
 # ---------------------------------------------------------------- Abreisskalender
@@ -98,6 +104,9 @@ def oxibrille(P, k=1.):
     X, Y, z = PO.xy(x, y, .35); sc *= z * 900 / st.oxi.get("h", 900); fx, fy = d["foot"]; g = np.array(d["grid"], float).reshape(7, 9, -1)[..., :2]; m = g[2, 4] * .75 + g[3, 4] * .25; e = g[3, 7] - g[3, 1]; b = float(np.hypot(*e)); rot = math.degrees(math.atan2(e[1], e[0])); sp = prop("finsternisbrille_front")["spr"][0]; hoch = float(np.hypot(*(g[5, 4] - g[1, 4]))); s = hoch * 1.02 / sp.h * sc
     S3.blit(P.img, sp, X + (m[0] - fx) * sc, Y + (m[1] - fy) * sc - 160 * (1 - k), s, rot, min(1, k * 2), sx=b * 1.42 * sc / (sp.w * s))
 
+def S3_bl(C, sp, x, y, sc):      # Sprite in ein kleines Bild setzen
+    im = cv2.resize(sp.m[0], None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA).astype(np.float32); h, w = im.shape[:2]; x0, y0 = int(x - w / 2), int(y - h / 2); a, b = max(0, x0), min(C.shape[1], x0 + w); c, d = max(0, y0), min(C.shape[0], y0 + h)
+    if b > a and d > c: q = im[c - y0:d - y0, a - x0:b - x0]; C[c:d, a:b] = np.clip(C[c:d, a:b] * (1 - q[..., 3:] / 255) + q[..., :3], 0, 255).astype(np.uint8)
 def direct(V):
     Z = worte(V); T = V.dur
     _st = st.stars; HELL = ("hook", "mond", "zeit", "sichel", "rekord", "venus", "warten", "ende"); st.stars = lambda img, t, cx, cy: None if V.at(t)["key"] in HELL else _st(img, t, cx, cy)
@@ -106,23 +115,22 @@ def direct(V):
         h = Z["hook"]; na = h("Nacht"); au = h("Auch"); Q = P.teil(h.a, au - .05, None, "links")
         if Q:      # spanische Kueste: Mond schiebt sich vor die Sonne, es wird Nacht
             x, y, R = 540, 505, 128; q = ss(-1.2, na + .02, t); dx = lerp(2.5, 0, q) * R; dy = -lerp(.9, 0, q) * R; c = bedeckt(math.hypot(dx, dy) / R); k = ss(na - .42, na + .12, t); hell = 1 - .9 * k
-            Q.sonne(x, y, R, a=1.) if k < .99 else None; ablaeufe.wolken(Q, 40, 640, 760, 5, .55); Q.p("kuestendorf", 540, 905, .84, None, sh=0); nacht(Q, .30 * ss(.4, .95, c) * (1 - k) + k)
-            sterne(Q, k, 760); lichter(Q, "kuestendorf", 540, 905, .84, k)
+            Q.sonne(x, y, R, a=1.) if k < .99 else None; ablaeufe.wolken(Q, 40, 640, 760, 5, .55); kk = .30 * ss(.4, .95, c) * (1 - k) + k; nacht(Q, kk, ss(.3, 1, k)); sterne(Q, k, 760); pn(Q, "kuestendorf", 540, 905, .84, kk); lichter(Q, "kuestendorf", 540, 905, .84, k)
             if k > .3:
                 w = t * 1.6; X, Y = 540 + (1.52) * 200 * .84, 905 - (1.32 - .45) * 200 * .82; L = np.zeros((480, 270, 3), np.uint8); a_ = Q.xy(X, Y)
                 for s_ in (0, pi): b = w + s_; e = cs(b); cv2.fillPoly(L, [np.int32([(a_[0] / 4 * 16, a_[1] / 4 * 16), ((a_[0] + 900 * e) / 4 * 16, (a_[1] - 40 - 90 * abs(e)) / 4 * 16), ((a_[0] + 900 * e) / 4 * 16, (a_[1] + 40 + 40 * abs(e)) / 4 * 16)])], (70, 120, 150), cv2.LINE_AA, 4)
-                P.img[:] = cv2.add(P.img, (cv2.resize(cv2.GaussianBlur(L, (0, 0), 5), (W, H)) * float(.62 * k)).astype(np.uint8))
+                yy, xx = np.mgrid[0:480, 0:270]; f_ = np.clip(1 - np.hypot(xx - a_[0] / 4, yy - a_[1] / 4) / 205, 0, 1) ** 1.3; P.img[:] = cv2.add(P.img, (cv2.resize(cv2.GaussianBlur(L, (0, 0), 5) * f_[..., None].astype(np.float32), (W, H)) * float(.95 * k)).astype(np.uint8))
             if k > .5: korona(Q, x, y, R * 1.03, ss(.5, .85, k))
             else: neumond(Q, x + dx, y + dy, R * 1.075)
             ring_blitz(Q, x, y, R, 2.6, math.exp(-((t - na - .02) / .16) ** 2)); Q.burst(x, y, na + .02, 34, "spark", 700, .9, 3)
             Q.word("DIESES JAHR", 540, 262, 128, -.6, h("wird") - .1, "cream", .02, shine=.35); Q.word("DER TAG", 540, 262, 150, h("wird") + .02, na - .16, "gold", .02, "pop"); Q.word("WIRD NACHT", 540, 262, 140, na - .06, None, "eis", .015, "pop")
         Q = P.teil(au - .05, h[1] - .12, "rechts", "unten")
         if Q:      # auch bei uns?
-            e = ss(au - .2, h[1], t); G = (540, 730, lerp(330, 400, e), lerp(16, 9, e), 43); nacht(Q, .55, 0); Q.halo(540, 730, 760, (110, 160, 255), .6); globus(Q, *G, 60, .0); x, y = gort(Q, 8.2, 46.8, G); Q.halo(x, y, 130, (255, 210, 110), .9); Q.p("flagge_ch", x + 26, y + 6, .62, au + .05, anchor="foot", inn="drop"); Q.p("fragezeichen", x + 235, y - 170, .55, au + .32, rot=10 * sn(t * 5)); Q.word("AUCH BEI UNS?", 540, 262, 128, au - .02, None, "cream", .02, "pop"); Q.burst(x, y, au + .36, 22, "spark", 330, .7, 5)
+            e = ss(au - .2, h[1], t); G = (540, 730, lerp(330, 400, e), lerp(16, 9, e), 43); t > au - .05 and nacht(Q, lerp(1, .55, ss(au - .05, au + .35, t)) if t < h[1] - .12 else 0, 0); Q.halo(540, 730, 760, (110, 160, 255), .6); globus(Q, *G, 60, .0); x, y = gort(Q, 8.2, 46.8, G); Q.halo(x, y, 130, (255, 210, 110), .9); Q.p("flagge_ch", x + 26, y + 6, .62, au + .05, anchor="foot", inn="drop"); Q.p("fragezeichen", x + 235, y - 170, .55, au + .32, rot=10 * sn(t * 5)); Q.word("AUCH BEI UNS?", 540, 262, 128, au - .02, None, "cream", .02, "pop"); Q.burst(x, y, au + .36, 22, "spark", 330, .7, 5)
         if t > h[1] - .40:      # Abreisskalender: von Januar bis zum 2. August
             Q = P.teil(h[1] - .12, None, "oben"); t0 = h[1] + .22; mo = h("Montag"); zw = h("2")
             if Q:
-                u = cl((t - t0) / (zw - .12 - t0)); n = 213 if u >= 1 else int(213 * (.42 * u + .58 * u ** 3)); f = t > zw - .12; wa = 5 * sn(t * 30) * math.exp(-max(0, t - zw + .12) * 6) * f; nacht(Q, .30, 0); Q.strahlen(540, 720, 900, (255, 190, 100), 14, .55, 12)
+                u = cl((t - t0) / (zw - .12 - t0)); n = 213 if u >= 1 else int(213 * (.42 * u + .58 * u ** 3)); f = t > zw - .12; wa = 5 * sn(t * 30) * math.exp(-max(0, t - zw + .12) * 6) * f; t >= h[1] - .12 and nacht(Q, lerp(.55, .22, ss(h[1] - .12, h[1] + .4, t)), 0); Q.strahlen(540, 720, 900, (255, 190, 100), 14, .55, 12)
                 for i in range(11):      # wegfliegende Blaetter
                     v = (t - t0 + .02 - i * .155); D_ = 1.0
                     while v > D_ * 1.7 and t < zw: v -= D_ * 1.7
@@ -133,9 +141,9 @@ def direct(V):
 
     def mond(P, t, oxi):
         h = Z["mond"]; o1 = h[1]; m = ss(o1 - .35, o1 + .15, t); vor = h("vor"); x, y, R = lerp(430, 735, m), lerp(610, 470, m), lerp(225, 165, m); q = ss(h("schiebt") - .25, h("Sonne") + .15, t); dx = lerp(2.75, .62, q) * R; dy = -lerp(.75, .18, q) * R - 8 * abs(sn(t * 9)) * (0 < q < 1); c = bedeckt(math.hypot(dx, dy) / R)
-        ablaeufe.wolken(P, 50, 330, 900, 6, .60, 1.1); P.p("boden_wiese", 540, 1190, 1.10, None, sh=0); P.p("kuh", 830, 1092, .44, None, anchor="foot", flip=True); P.p("baum", 905 - 620 * (1 - m) * 0, 1075, .50, None, anchor="foot") if False else None; P.p("haus", 610, 1078, .50, None, anchor="foot")
+        ablaeufe.wolken(P, 50, 330, 900, 6, .60, 1.1); P.p("boden_wiese", 540, 1190, 1.10, None, sh=0); P.p("kuh", 830, 1092, .44, None, anchor="foot", flip=True); P.p("haus", 610, 1078, .50, None, anchor="foot")
         P.sonne(x, y, R); P.eyes(x - R * .10, y, R, "happy" if t < vor else "wow", t, (.6, -.2)); nacht(P, .20 * c, 0); neumond(P, x + dx, y + dy, R * 1.075, 1, .62); P.eyes(x + dx, y + dy, R * 1.05, "happy" if t < h("Licht") else "wow", t, (-.8, .4 * m)); [P.trail([(x + dx + R * 1.2 + 60 + 50 * i, y + dy - 70 + 70 * i), (x + dx + R * 1.12 + 10, y + dy - 70 + 70 * i)], (255, 255, 255), 9, .7 * (0 < q < 1) * (t < o1)) for i in range(3)]
-        P.p("uhr", 185, 335, .42, h.a + .25, t1=o1 - .3, frame=57 + 60 * 0); P.word("VORMITTAG", 610, 285, 112, h("Vormittag") - .1, vor - .25, "cream", .02, "pop"); P.word("LICHT AUS?", 540, 285, 120, vor - .05, o1 - .3, "gold", .02, "pop"); P.burst(x + dx - R, y + dy, h("Sonne") + .1, 24, "spark", 460, .8, 6)
+        P.p("uhr", 150, 345, .40, h.a + .25, t1=o1 - .3, frame=57); P.word("VORMITTAG", 610, 285, 112, h("Vormittag") - .1, vor - .25, "cream", .02, "pop"); P.word("LICHT AUS?", 620, 285, 112, vor - .05, o1 - .3, "gold", .02, "pop"); P.burst(x + dx - R, y + dy, h("Sonne") + .1, 24, "spark", 460, .8, 6)
         if t > o1 - .2: P.blase("Ups!", 460, 330, 74, h("Licht") - .02, None, 1); P.burst(735, 470, o1 + .1, 18, "star", 420, .9, 7)
         oxi()
 
@@ -143,7 +151,7 @@ def direct(V):
         h = Z["trick"]; ab = h("aber"); n1 = h("400"); n2 = h("400", 2)
         Q = P.teil(h.a, ab - .05, None, "links")
         if Q:      # 400 Monde nebeneinander, echter Massstab: Kamera faehrt zurueck
-            u = ss(h("Sonne") - .1, n1 + .75, t); r = 150 * (1 / 150) ** u; n = min(400, max(1, int(400 ** (ss(h("Sonne") - .1, n1 + .62, t)) + .5))); xl, y0 = 140, 690; R = 400 * r; X, Y, z = Q.xy(xl + R, y0)
+            u = ss(h("Sonne") - .1, n1 + .75, t); r = 150 * (.82 / 150) ** u; n = min(400, max(1, int(400 ** (ss(h("Sonne") - .1, n1 + .62, t)) + .5))); xl, y0 = lerp(150, 212, u), lerp(690, 770, u); R = 400 * r; X, Y, z = Q.xy(xl + R, y0)
             if R > 545:
                 yy, xx = np.mgrid[0:H:2, 0:W:2].astype(np.float32); d = R * z - np.hypot(xx - X, yy - Y); a = np.clip(d / 2 + .5, 0, 1); g = np.exp(-np.maximum(0, -d) / 90) * (1 - a) * .7; kern = np.clip(d / (R * z) * 5, 0, 1) ** .5; C = np.stack([20 + 46 * kern, 128 + 82 * kern, 250 + 5 * kern], -1); tex = .88 + .24 * cv2.resize(S3.N1, (W // 2, H // 2))[..., None]; q = P.img[::2, ::2] * (1 - a[..., None]) + C * tex * a[..., None] + g[..., None] * np.array([40, 120, 235]); q = cv2.resize(np.clip(q, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_LINEAR); P.img[:] = q
             else: Q.sonne(xl + R, y0, R)
@@ -152,38 +160,44 @@ def direct(V):
                 if x > 1180: break
                 if r > 9: Q.planet("moon", x, y0, r * .98, lon=20, lat=8, sun=(-40, 24))
                 else: a_ = Q.xy(x, y0); cv2.circle(P.img, (int(a_[0] * 16), int(a_[1] * 16)), max(20, int(r * a_[2] * 16)), (214, 206, 210) if i % 2 or r < 3 else (170, 160, 168), -1, cv2.LINE_AA, 4)
-            if u > .9: ss_ = ss(.9, 1, u); Q.halo(540, y0, 520, (200, 220, 255), .15 * ss_); Q.dim(140, 940, y0 + 80, n1 + .75)
-            Q.count(f"{n}-mal", 540, 270, 200, h("rund") - .15, None, "gold"); Q.word("SO BREIT", 540, 410, 112, h("breit") - .1, None, "cream", .02, "pop") if R < 420 else None; Q.tag("Sonne", 850, 1090, 52, "orange", h("Sonne")); Q.tag("Mond", 290 if r > 30 else 235, 905 if r > 30 else y0 - 62, 48, "weiss", h("Mond") - 1.6 if False else h.a + .15); Q.burst(540, y0, n1 + .72, 40, "spark", 760, .9, 9)
+            if u > .9: ss_ = ss(.9, 1, u); Q.halo(540, y0, 520, (200, 220, 255), .15 * ss_); Q.dim(212, 868, y0 + 90, n1 + .75)
+            Q.count(f"{n}-mal", 540, 262, 185, h("rund") - .15, None, "gold"); Q.word("SO BREIT", 540, 388, 104, h("breit") - .1, None, "cream", .02, "pop") if R < 420 else None; Q.tag("Sonne", 640, 1088, 52, "orange", h("Sonne")); Q.tag("Mond", 300, 905, 48, "weiss", h.a + .15, h("ist") + .15); Q.burst(540, y0, n1 + .72, 40, "spark", 760, .9, 9); lr = 108 * (back((t - n1 - .95) / .4, 1.5) if t > n1 + .95 else 0)
+            if lr > 9:      # Lupe: jeder Punkt ist ein Mond
+                x = lerp(330, 640, ss(n1 + 1., ab, t)); Q.p("lupe", x + 62 * lr / 124, y0 + 88 * lr / 124, lr / 124, None, frame=0); X, Y, z = Q.xy(x, y0); rr = lr * z; S_ = int(rr) + 2; x0, y1_ = int(X) - S_, int(Y) - S_; al = P.img[max(0, y1_):y1_ + 2 * S_, max(0, x0):x0 + 2 * S_].copy(); al[:] = (52, 176, 252)
+                C = np.zeros((2 * S_, 2 * S_, 3), np.uint8); C[:] = (46, 168, 250); D_ = 70; o = -(x * 3.1) % D_
+                for i in range(-3, 5): sp = S3.planet_img("moon", 40, 20, 8, (-40, 24)); S3_bl(C, sp, S_ + (i - .5) * D_ + o, S_, 36 / sp.R)
+                M_ = np.zeros((2 * S_, 2 * S_), np.uint8); cv2.circle(M_, (S_, S_), int(rr), 255, -1, cv2.LINE_AA); rg = P.img[y1_:y1_ + 2 * S_, x0:x0 + 2 * S_]
+                if rg.shape == C.shape: m_ = M_[..., None] / 255.; rg[:] = (rg * (1 - m_) + C * m_).astype(np.uint8)
         Q = P.teil(ab - .05, h[1] - .08, "rechts", "oben")
         if Q:      # 400 Mondabstaende
             u = ss(ab + .05, n2 + .72, t); D = 600 * (1.95 / 600) ** u; n = min(400, max(1, int(400 ** ss(ab + .05, n2 + .6, t) + .5))); xe, y0 = 130, 760; xs = xe + 400 * D; Q.trail([(xe + (min(1250, xs) - xe) * i / 20, y0) for i in range(21)], (235, 190, 120), 9, .8)
             if D > 5: [Q.trail([(xe + D * i, y0 - 26), (xe + D * i, y0 + 26)], (255, 255, 255), 7, .8 * ss(5, 12, D)) for i in range(1, int(1050 / D) + 1)]
             Re, Rm = lerp(105, 34, ss(0, .8, u)), lerp(46, 6, ss(0, .9, u)); xs < 1500 and Q.sonne(xs, y0, lerp(150, 116, ss(.8, 1, u))); Q.planet("earth", xe, y0, Re, lon=t * 14, lat=16, glow=(110, 170, 255)); Q.planet("moon", xe + max(D, Re + Rm * 1.3), y0, Rm, lon=20, lat=8)
-            Q.count(f"{n}-mal", 540, 270, 200, h("rund", 2) - .15, None, "gold"); Q.word("SO WEIT WEG", 540, 410, 112, h("weit") - .1, None, "cream", .02, "pop"); Q.tag("Erde", xe + 10, y0 + 165, 46, "blau", ab + .1); Q.tag("Mond", max(xe + D, 0), y0 - 105, 44, "weiss", ab + .2, n2 - .1) if D > 150 else None; Q.tag("Sonne", 905, y0 + 190, 48, "orange", n2 + .5); Q.burst(910, y0, n2 + .7, 40, "spark", 560, .9, 10)
+            Q.count(f"{n}-mal", 540, 270, 200, h("rund", 2) - .15, None, "gold"); Q.word("SO WEIT WEG", 540, 410, 112, h("weit") - .1, None, "cream", .02, "pop"); Q.tag("Erde", xe + 15, y0 - 160, 46, "blau", ab + .1); Q.tag("Mond", max(xe + D, 0), y0 - 105, 44, "weiss", ab + .2, n2 - .1) if D > 150 else None; Q.tag("Sonne", 905, y0 + 190, 48, "orange", n2 + .5); Q.burst(910, y0, n2 + .7, 40, "spark", 560, .9, 10)
         Q = P.teil(h[1] - .08, None, "unten")
         if Q:      # Blick durch Mond und Sonne: gleicher Winkel -> verdeckt
             g = h("ganz") - .05; a = 1 - ss(g - .1, g + .15, t); q = ss(h[1] + .1, h("sie"), t); ax, ay = 540, 1065
             if a > .02:
                 ym = 750; ys = 440; Rs = 150; Rm = Rs * (ay - ym) / (ay - ys) * 1.05; mx = 540 + lerp(330, 0, q); Q.sonne(540, ys, Rs, a=a); f = math.asin(Rs / (ay - ys)); L = Rs * 0 + (ay - ys) * cs(f)
                 for s_ in (-1, 1): Q.trail([(ax + s_ * sn(f) * L * i / 12, ay - cs(f) * L * i / 12) for i in range(12, -1, -1)], (120, 220, 255), 8, .9 * a * ss(h[1], h[1] + .4, t))
-                Q.planet("moon", mx, ym, Rm, lon=20, lat=8, sun=(-40, 24), a=a); Q.p("fb_junge_cheer", ax, 1190, .42 * max(.02, a), None, anchor="foot"); Q.tag("Mond: klein, nah", 300, ym + 95, 42, "weiss", h[1] + .25, g - .15); Q.tag("Sonne: gross, fern", 540, 262, 46, "orange", h[1] + .1, g - .15)
+                Q.planet("moon", mx, ym, Rm, lon=20, lat=8, sun=(-40, 24), a=a); Q.p("fb_junge_cheer", ax, 1188, .50 * max(.02, a), None, anchor="foot"); Q.tag("Mond: klein, nah", 300, ym + 95, 42, "weiss", h[1] + .25, g - .15); Q.tag("Sonne: gross, fern", 540, 262, 46, "orange", h[1] + .1, g - .15)
             if a < .98:
-                k = back((t - g) / .45, 1.4); nacht(Q, .5 * (1 - a), 0); korona(Q, 540, 690, 205 * k, 1 - a); ring_blitz(Q, 540, 690, 205, -.7, math.exp(-((t - g - .12) / .16) ** 2)); Q.word("GANZ", 540, 285, 190, g, None, "gold", .02, "pop"); Q.word("VERDECKT", 540, 1090, 140, h("verdecken") - .1, None, "eis", .02, "pop"); Q.burst(540, 690, g + .05, 50, "spark", 860, 1., 11)
+                k = back((t - g) / .45, 1.4); nacht(Q, .5 * (1 - a), 0); korona(Q, 540, 690, 205 * k, 1 - a); ring_blitz(Q, 540, 690, 205, -.7, math.exp(-((t - g - .12) / .16) ** 2)); Q.word("GANZ", 540, 285, 190, g, None, "gold", .02, "pop"); Q.word("VERDECKT", 610, 1080, 128, h("verdecken") - .1, None, "eis", .02, "pop"); Q.burst(540, 690, g + .05, 50, "spark", 860, 1., 11)
         oxi()
 
     def zeit(P, t, oxi):
         h = Z["zeit"]; Q = P.teil(h.a, h[1] - .08, None, "oben")
         if Q:      # Halbschatten ueber Europa
-            e = ss(h.a, h[1], t); G = (540, 745, lerp(330, 430, eout(e)), lerp(2, 10, e), 40); nacht(Q, .60, 0); Q.halo(540, 745, 800, (110, 160, 255), .5); globus(Q, *G, lerp(48, 67, e), 1., .75); x, y = gort(Q, 8.2, 46.8, G); s_ = h("Schweiz"); Q.halo(x, y, 150, (255, 210, 110), .9 * ss(s_ - .2, s_, t)); Q.p("flagge_ch", x + 30, y + 6, .74, s_ - .18, anchor="foot", inn="drop"); Q.p("haken", x + 270, y - 190, .52, h("sieht") - .05); Q.word("SCHWEIZ", 540, 262, 150, s_ - .1, None, "cream", .02, "pop"); Q.tag("Halbschatten des Mondes", 540, 1075, 46, "dunkel", h("Sonnenfinsternis")); Q.burst(x, y, s_ + .14, 26, "spark", 380, .8, 12)
+            e = ss(h.a, h[1], t); G = (540, 745, lerp(330, 430, eout(e)), lerp(2, 10, e), 53); nacht(Q, .60, 0); Q.halo(540, 745, 800, (110, 160, 255), .5); globus(Q, *G, lerp(40, 67, e), 1., 1.); x, y = gort(Q, 8.2, 46.8, G); s_ = h("Schweiz"); Q.halo(x, y, 150, (255, 210, 110), .9 * ss(s_ - .2, s_, t)); Q.p("flagge_ch", x + 30, y + 6, .74, s_ - .18, anchor="foot", inn="drop"); Q.p("haken", x + 270, y - 190, .52, h("sieht") - .05); Q.word("SCHWEIZ", 540, 262, 150, s_ - .1, None, "cream", .02, "pop"); Q.tag("Halbschatten des Mondes", 540, 1075, 46, "dunkel", h("Sonnenfinsternis")); Q.burst(x, y, s_ + .14, 26, "spark", 380, .8, 12)
         Q = P.teil(h[1] - .08, None, "unten")
         if Q:      # Zuerich: Blick durch den Filter, echte Bahn
             m = lerp(4.2, 67.5, ss(h[2] - .25, h("Hälfte") - .1, t)); dx, dy = zh(m); c = bedeckt(math.hypot(dx, dy)); x, y, R = 540, 610, 150; ablaeufe.wolken(Q, 40, 820, 960, 4, .5); Q.p("boden_wiese", 540, 1215, 1.12, None, sh=0); Q.p("grossmuenster", 262, 1140, .56, None, anchor="foot"); Q.p("haus", 455, 1130, .36, None, anchor="foot"); Q.p("fb_frau_cheer", 800, 1168, .46, None, anchor="foot"); Q.p("fb_mann_idle", 925, 1158, .46, None, anchor="foot"); nacht(Q, .16 * c / .55, 0)
             X, Y, z = Q.xy(x, y); k = back((t - h[1] + .05) / .5, 1.3); r_ = 268 * z * k; Q.halo(x, y, 430, (255, 180, 80), .5)
             for rr, co in ((r_ + 26, (20, 90, 200)), (r_ + 20, (40, 145, 255)), (r_ + 5, (24, 70, 150)), (r_, (14, 8, 12))): cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(max(1, rr) * 16), co, -1, cv2.LINE_AA, 4)
             if k > .8:
-                Q.halo(x, y, R * 1.75, (255, 130, 30), .55); s = S3.planet_img("sun", R, t * 5, 5); S3.blit(P.img, s, X, Y, R * z / s.R, 0, 1, tint=(.42, .74, 1.0)); mx, my = X + dx * R * z, Y - dy * R * z; im = np.zeros((int(R * 2.4) * 2, int(R * 2.4) * 2), np.uint8); n_ = im.shape[0] // 2; cv2.circle(im, (n_ * 16, n_ * 16), int(R * 1.03 * z * 16), 255, -1, cv2.LINE_AA, 4); cv2.circle(P.img, (int(mx * 16), int(my * 16)), int(1.075 * R * z * 16), (14, 8, 12), -1, cv2.LINE_AA, 4)
+                Q.halo(x, y, R * 1.75, (255, 130, 30), .55); s = S3.planet_img("sun", R, t * 5, 5); S3.blit(P.img, s, X, Y, R * z / s.R, 0, 1, tint=(.42, .74, 1.0)); mx, my = X + dx * R * z, Y - dy * R * z; S_ = int(r_); x0, y1_ = int(X) - S_, int(Y) - S_; rg = P.img[y1_:y1_ + 2 * S_, x0:x0 + 2 * S_]; N_ = rg.copy(); cv2.circle(N_, (int((mx - x0) * 16), int((my - y1_) * 16)), int(1.075 * R * z * 16), (14, 8, 12), -1, cv2.LINE_AA, 4); M_ = np.zeros(rg.shape[:2], np.uint8); cv2.circle(M_, (S_, S_), S_ - 2, 255, -1, cv2.LINE_AA); m_ = M_[..., None] / 255.; rg[:] = (rg * (1 - m_) + N_ * m_).astype(np.uint8)
                 for i in range(40): b = i * pi / 20 + t * .5; px, py = dx * R + 1.075 * R * cs(b), -dy * R + 1.075 * R * sn(b); math.hypot(px, py) > R * 1.02 and math.hypot(px, py) < 258 and cv2.circle(P.img, (int((X + px * z) * 8), int((Y + py * z) * 8)), 22, (150, 120, 120), -1, cv2.LINE_AA, 3)
-            hh, mm = 10 + int(m // 60), int(m % 60); Q.count(f"{hh}:{mm:02d}", 540, 232, 170, h[1] - .02, None, "cream"); Q.tag("Zürich", 262, 858, 50, "blau", h("Zürich") - .05); Q.tag("Start", 865, 440, 50, "gruen", h("beginnt") - .05, h[2] - .1); t > h[2] - .1 and Q.tag(f"{int(round(100 * c))} % verdeckt", 830, 905, 54, "orange", h[2] - .1); Q.burst(x, y, h("Hälfte"), 40, "spark", 620, .9, 13); Q.p("ausrufezeichen", 875, 470, .50, h("mehr") - .05, rot=8 * sn(t * 6))
+            hh, mm = 10 + int(m // 60), int(m % 60); Q.count(f"{hh}:{mm:02d}", 540, 232, 170, h[1] - .02, None, "cream"); Q.tag("Zürich", 440, 960, 50, "blau", h("Zürich") - .05); Q.tag("Start", 865, 440, 50, "gruen", h("beginnt") - .05, h[2] - .1); t > h[2] - .1 and Q.tag(f"{int(round(100 * c))} % verdeckt", 850, 838, 54, "orange", h[2] - .1); Q.burst(x, y, h("Hälfte"), 40, "spark", 620, .9, 13); Q.p("ausrufezeichen", 875, 470, .50, h("mehr") - .05, rot=8 * sn(t * 6))
         oxi()
 
     # Lichtflecken unter dem Laub: Bilder der Sonne, seitenverkehrt wie in jeder Lochkamera
@@ -199,14 +213,14 @@ def direct(V):
         for i, (x, y, s_, p_) in enumerate(FL): a = (13 + 34 * (y - 690) / 640) * s_; fx, fy, z_ = P.xy(x + 7 * sn(t * 1.6 + p_), y + 3 * sn(t * 1.3 + p_)); fleck(L, fx / 2, fy / 2, a * z_ / 2, .62, dx, dy, int(215 + 40 * sn(t * 4 + p_)))
         g = cv2.GaussianBlur(L, (0, 0), 1.0); g2 = cv2.GaussianBlur(L, (0, 0), 9); M = cv2.resize(cv2.addWeighted(g, .80, g2, .42, 0), (W, H)); M[:Y0] = 0; P.img[:] = cv2.add(P.img, cv2.merge([(M * .55).astype(np.uint8), (M * .80).astype(np.uint8), (M * .92).astype(np.uint8)]))
         P.p("maedchen_point", 800, 1105, .62, None, anchor="foot", flip=False); P.p("hund", 610, 1035, .40, None, anchor="foot"); X, Y, z = P.xy(540, 330); S3.blit(P.img, prop("laubdach")["spr"][0], X + 10 * sn(t * 1.3), Y - 30, 1.0 * z, 1.0 * sn(t * 1.1), 1)
-        k = h("kleine"); lr = 165 * (back((t - k + .12) / .4, 1.5) if t > k - .12 else 0)
+        k = h("kleine"); lr = 140 * (back((t - k + .12) / .4, 1.5) if t > k - .12 else 0)
         if lr > 8:      # Lupe: ein Fleck ganz gross
-            x, y = 500, 850; X, Y, z = P.xy(x, y); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(lr * z * 16), (62, 88, 106), -1, cv2.LINE_AA, 4); L = np.zeros((400, 400), np.uint8); fleck(L, 200, 200, 112, 1., dx, dy, 255); q = cv2.GaussianBlur(L, (0, 0), 3).astype(np.float32); g = cv2.GaussianBlur(q, (0, 0), 22) * .5; S3.blit(P.img, Spr(np.dstack([np.clip(q * .72 + g * .4, 0, 255), np.clip(q * .94 + g * .7, 0, 255), np.clip(q + g, 0, 255), q * 0]), True), X, Y, lr * z / 165, 0, 1, add=1.); P.p("lupe", x + 26, y + 17, 2.55 * lr / prop("lupe")["spr"][0].w, None)
+            x, y = 500, 850; X, Y, z = P.xy(x, y); P.p("lupe", x + 62 * lr / 124, y + 88 * lr / 124, lr / 124, None, frame=0); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(lr * z * 16), (62, 88, 106), -1, cv2.LINE_AA, 4); L = np.zeros((400, 400), np.uint8); fleck(L, 200, 200, 112, 1., dx, dy, 255); q = cv2.GaussianBlur(L, (0, 0), 3).astype(np.float32); g = cv2.GaussianBlur(q, (0, 0), 22) * .5; yy, xx = np.mgrid[0:400, 0:400]; k_ = np.clip((165 - np.hypot(xx - 200, yy - 200)) / 6, 0, 1); S3.blit(P.img, Spr(np.dstack([np.clip(q * .72 + g * .4, 0, 255) * k_, np.clip(q * .94 + g * .7, 0, 255) * k_, np.clip(q + g, 0, 255) * k_, q * 0]), True), X, Y, lr * z / 165, 0, 1, add=1.)
         P.word("SICHELN", 540, 300, 178, h("Sicheln") - .22, None, "gold", .025, "pop"); P.tag("jede Lücke im Laub: eine Lochkamera", 540, 505, 40, "dunkel", h("dann") + .1); P.burst(500, 850, k + .1, 22, "spark", 380, .7, 14)
         oxi()
 
     def total(P, t, oxi):
-        h = Z["total"]; m = track([(0, 38), (h.a, 50, h("Nordafrika") - h.a - .1), (h("Nordafrika") - .1, 112, h.z - h("Nordafrika") - .1)], t); m = float(np.ravel(m)[0]); e = ss(h.a, h.z, t); G = (540, 735, 415, lerp(-2, 22, e), 27); globus(P, *G, m, 1., .8); q = []
+        h = Z["total"]; m = track([(0, 38), (h.a, 50, h("Nordafrika") - h.a - .1), (h("Nordafrika") - .1, 112, h.z - h("Nordafrika") - .1)], t); m = float(np.ravel(m)[0]); e = ss(h.a, h.z, t); G = (540, 735, 415, lerp(-2, 22, e), 27); globus(P, *G, m, 1., .92); q = []
         for i in range(60):
             b, l, _ = schatten(26 + i * 2.4); (26 + i * 2.4 <= m and abs(l - G[3]) < 74) and q.append(gort(P, l, b, G))
         len(q) > 1 and P.trail(q, (70, 200, 255), 17, .85); b, l, _ = schatten(m); x, y = gort(P, l, b, G); X, Y, z = P.xy(x, y); cv2.ellipse(P.img, (int(X * 16), int(Y * 16)), (int((13 + 1.5 * sn(t * 9)) * 16), int(12 * 16)), 0, 0, 360, (12, 4, 6), -1, cv2.LINE_AA, 4); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int((30 + 10 * ((t * 1.6) % 1)) * 16), (120, 225, 255), 4, cv2.LINE_AA, 4)
@@ -214,13 +228,13 @@ def direct(V):
         oxi()
 
     def aegypten(P, t, k, sx, sy, R, t1=None):
-        P.p("tempel", 540, 925, .82, None, sh=0); P.p("kamel_brille", 815, 1178, .52, None, anchor="foot"); nacht(P, k); sterne(P, k, 760); lichter(P, "tempel", 540, 925, .82, k)
+        nacht(P, k); sterne(P, k, 760); pn(P, "tempel", 540, 925, .82, k); pn(P, "kamel_brille", 835, 1165, .60, k * .8, True); lichter(P, "tempel", 540, 925, .82, k)
         if k < .5: P.sonne(sx, sy, R)
         korona(P, sx, sy, R * 1.03, ss(.5, .85, k))
     def rekord(P, t, oxi):
         h = Z["rekord"]; k = ss(h.a + .15, h("Ägypten") + .25, t); aegypten(P, t, k, 585, 470, 74); ring_blitz(P, 585, 470, 74, 2.4, math.exp(-((t - h("Ägypten") - .05) / .15) ** 2)); o1 = h[1]
         u = ss(h("6") - .2, h("lang") - .05, t); s = int(383 * u); P.tag("Ägypten", 540, 1105, 52, "gold", h("Ägypten") - .05, h("6") - .15)
-        P.count(f"{s // 60}:{s % 60:02d}", 540, 280, 230, h("6") - .25, o1 - .1, "gold"); P.p("stoppuhr", 180, 440, .50, h("bis") - .1, o1 - .1, frame=int(60 * ((383 * u / 60) % 1))); P.tag("Minuten : Sekunden", 545, 405, 40, "dunkel", h("Minuten"), o1 - .1) if False else None; P.burst(540, 290, h("lang"), 30, "spark", 620, .9, 16)
+        P.count(f"{s // 60}:{s % 60:02d}", 540, 280, 230, h("6") - .25, o1 - .1, "gold"); P.p("stoppuhr", 180, 440, .50, h("bis") - .1, o1 - .1, frame=int(60 * ((383 * u / 60) % 1))); P.burst(540, 290, h("lang"), 30, "spark", 620, .9, 16)
         if t > o1 - .15:      # Augen im Dunkeln
             P.word("UNHEIMLICH", 560, 290, 128, h("Unheimlich") - .1, None, "lila", .02, "pop")
             for i, (x, y, r, d) in enumerate(((640, 640, 105, .1), (930, 735, 80, .35), (745, 905, 88, .6), (965, 545, 66, .85), (560, 800, 62, 1.05), (905, 930, 70, 1.25))):
@@ -230,9 +244,9 @@ def direct(V):
         oxi()
 
     def balken_(P, t, oxi):
-        h = Z["balken"]; P.halo(790, 620, 620, (255, 190, 90), .5 * ss(h("jede"), h("Finsternis"), t)); L = ((268, 230, .0), (315, 510, .22), (383, 790, .44)); hoch = 560; P.balken(h.a + .18, [q[0] for q in L], ["4:28", "5:15", "6:23"], ["Mexiko", "Libyen", "Ägypten"], y=1030, hoehe=hoch, x0=90, x1=930, breite=165)
+        h = Z["balken"]; P.halo(828, 700, 620, (255, 190, 90), .5 * ss(h("jede"), h("Finsternis"), t)); L = ((268, 302, .0), (315, 565, .22), (383, 828, .44)); hoch = 450; P.balken(h.a + .18, [q[0] for q in L], ["4:28", "5:15", "6:23"], ["Mexiko", "Libyen", "Ägypten"], y=1030, hoehe=hoch, x0=170, x1=960, breite=160)
         for (w, x, d), j in zip(L, ("2024", "2060", "2027")): y = 1030 - hoch * w / 383 * back((t - h.a - .18 - d) / .8, 1.2) if t > h.a + .18 + d else 2000; P.tag(j, x, 985, 44, "dunkel", h.a + .5 + d); y < 1100 and korona(P, x + 18, y - 190, 40 * back((t - h.a - .5 - d) / .4, 1.8) if t > h.a + .5 + d else 0)
-        P.word("REKORD", 420, 285, 160, h("Länger") - .05, None, "gold", .025, "pop"); P.p("pokal", 215, 640, .52, h("Jahrhunderts") - .1, inn="drop"); P.tag("Höhepunkt über Land", 330, 415, 44, "gruen", h("Höhepunkt") - .05); P.burst(790, 470, h("Finsternis"), 44, "star", 520, 1.2, 17); P.burst(215, 640, h("Jahrhunderts") + .2, 34, "confetti", 420, 1.3, 18, g=480)
+        P.word("REKORD", 390, 262, 150, h("Länger") - .05, None, "gold", .025, "pop"); P.p("pokal", 832, 800, .46, h("Jahrhunderts") - .1, inn="drop"); P.tag("Höhepunkt über Land", 285, 372, 40, "gruen", h("Höhepunkt") - .05); P.burst(828, 430, h("Finsternis"), 44, "star", 520, 1.2, 17); P.burst(832, 780, h("Jahrhunderts") + .2, 34, "confetti", 420, 1.3, 18, g=480)
         oxi()
 
     def venus(P, t, oxi):
@@ -246,22 +260,21 @@ def direct(V):
 
     def warten(P, t, oxi):
         h = Z["warten"]; g = h("Ganz"); e = h("2081"); u = ss(g - .05, e - .1, t); J = int(round(lerp(2027, 2081, u))); lauf = (t - g) * 1.9 if t > g else 0; k = ss(e - .22, e + .16, t); ta = (.5 + lauf) % 1 if t < e - .30 else .5; wi = pi * (1 - ta); x, y = 540 + 620 * cs(wi) * (1 if t < e - .3 else 0), 900 - 380 * sn(wi); x, y = (x, y) if t < e - .3 else (540, 520); R = 100
-        k < .95 and P.sonne(x, y, R); ablaeufe.wolken(P, 60 + 900 * (g < t < e - .2), 640, 800, 5, .5); P.p("boden_wiese", 540, 1200, 1.14, None, sh=0); P.p("grossmuenster", 235, 1120, .62, None, anchor="foot"); P.p("baum", 960, 1105, .54, None, anchor="foot"); P.p("parkbank", 640, 1085, .74, None, sh=.3)
+        k < .95 and P.sonne(x, y, R); ablaeufe.wolken(P, 60 + 900 * (g < t < e - .2), 640, 800, 5, .5); nacht(P, k); sterne(P, k, 760); pn(P, "boden_wiese", 540, 1200, 1.14, k); pn(P, "grossmuenster", 235, 1120, .62, k, True); pn(P, "baum", 960, 1105, .54, k, True); pn(P, "parkbank", 640, 1085, .74, k)
         A, B = g + (e - g) * .34, g + (e - g) * .74
-        for nm, t0, t1, s_ in (("maedchen_wave", None, A, .52), ("frau_think" if True else "", A, B, .58), ("fb_oma_cheer", B, None, .55)):
-            if (t0 is None or t >= t0) and (t1 is None or t < t1): kk = 1 if t0 is None else .75 + .25 * back((t - t0) / .3, 2.4); P.p(nm, 640, 1140, s_ * kk, None, anchor="foot")
-        for q in (A, B): P.burst(640, 960, q, 22, "star", 300, .8, int(q * 7))
-        nacht(P, k); sterne(P, k, 760); k > .4 and korona(P, 540, 520, R * 1.03, ss(.4, .8, k)); ring_blitz(P, 540, 520, R, .6, math.exp(-((t - e + .02) / .15) ** 2))
+        for nm, t0, t1, s_ in (("maedchen_wave", None, A, .52), ("frau_think", A, B, .58), ("fb_oma_cheer", B, None, .55)):
+            if (t0 is None or t >= t0) and (t1 is None or t < t1): kk = 1 if t0 is None else .75 + .25 * back((t - t0) / .3, 2.4); pn(P, nm, 640, 1168, s_ * kk * 1.06, k * .8, True)
+        for q in (A, B): P.burst(640, 960, q, 24, "spark", 330, .7, int(q * 7))
+        k > .4 and korona(P, 540, 520, R * 1.03, ss(.4, .8, k)); ring_blitz(P, 540, 520, R, .6, math.exp(-((t - e + .02) / .15) ** 2))
         P.word("UND ZÜRICH?", 540, 280, 138, h("Zürich") - .15, g - .2, "cream", .02, "pop"); P.count(str(J), 540, 280, 240, g - .1, None, "gold" if t < e - .1 else "eis"); P.burst(540, 520, e, 44, "spark", 760, 1., 21); P.tag("3. September 2081", 540, 735, 50, "dunkel", e + .18); oxi()
 
     def ende(P, t, oxi):
         h = Z["ende"]; o1 = h[1]; Q = P.teil(h.a, o1 - .12, None, "links"); br = h("Sonnenfinsternis"); nu = h("nur")
         if Q:
-            x, y, R = 800, 420, 120; Q.sonne(x, y, R); neumond(Q, x + .5 * R, y - .28 * R, R * 1.075); Q.p("boden_wiese", 540, 1225, 1.10, None, sh=0); Q.p("warnung", 235, 400, .60, h.a + .05, rot=5 * sn(t * 7)); Q.word("WICHTIG", 350 if t > 99 else 420, 262, 1, t + 9) if False else None
-            s_ = 1 if t < br - .2 else 1 - .45 * ss(br - .2, br + .1, t); q = ss(br - .2, br + .1, t); Q.p("sonnenbrille", lerp(540, 250, q), lerp(760, 690, q), .92 * s_, h("Schau") - .1); Q.p("kreuz", lerp(540, 250, q), lerp(760, 690, q), .72 * s_, nu - .05); Q.tag("Sonnenbrille reicht nicht", lerp(540, 330, q), lerp(985, 815, q), 44, "rot", nu + .05, br + .05)
-            Q.p("finsternisbrille", 610, 735, 1.05, br - .05, inn="drop"); Q.p("haken", 890, 620, .50, h("Brille") + .35 if False else br + .75); Q.burst(610, 735, br + .25, 40, "confetti", 620, 1.3, 22, g=480)
-            for nm, x_, d in (("fb_maedchen_cheer", 340, 0), ("fb_junge_cheer", 560, .12), ("fb_oma_cheer", 780, .24)): Q.p(nm, x_, 1175, .46, h("die") - .15 + d, anchor="foot", inn="drop")
-        else: pass
+            x, y, R = 800, 420, 120; Q.sonne(x, y, R); neumond(Q, x + .5 * R, y - .28 * R, R * 1.075); Q.p("boden_wiese", 540, 1225, 1.10, None, sh=0); Q.p("warnung", 235, 400, .60, h.a + .05, rot=5 * sn(t * 7));
+            s_ = 1 if t < br - .2 else 1 - .45 * ss(br - .2, br + .1, t); q = ss(br - .2, br + .1, t); Q.p("sonnenbrille", lerp(540, 215, q), lerp(700, 650, q), .92 * s_, h("Schau") - .1); Q.p("kreuz", lerp(540, 215, q), lerp(700, 650, q), .72 * s_, nu - .05); Q.tag("Sonnenbrille reicht nicht", 540, 885, 44, "rot", nu + .05, br + .05)
+            Q.p("finsternisbrille", 660, 725, .92, br - .05, inn="drop"); Q.p("haken", 930, 610, .46, br + .55); Q.burst(610, 735, br + .25, 40, "confetti", 620, 1.3, 22, g=480)
+            for nm, x_, d in (("fb_maedchen_cheer", 340, 0), ("fb_junge_cheer", 560, .12), ("fb_oma_cheer", 780, .24)): Q.p(nm, x_, 1175, .46, h("Schau") - .1 + d, anchor="foot", inn="drop")
         Q = P.teil(o1 - .12, None, "rechts")
         if Q:
             ka = h("Kalender"); x, y, R = 790, 430, 105; Q.sonne(x, y, R); neumond(Q, x + .62 * R, y - .2 * R, R * 1.075); Q.p("boden_wiese", 540, 1235, 1.10, None, sh=0); Q.strahlen(770, 780, 620, (255, 190, 100), 14, .5 * ss(ka - .3, ka, t), 12)

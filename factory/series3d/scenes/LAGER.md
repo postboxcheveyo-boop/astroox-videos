@@ -35,6 +35,11 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 - `radioteleskop` (schwenkt), `riesenschuessel` (Drahtschüssel, Erde liegt darin), `suedpolstation`, `polstab`, `skiflugzeug` (Nase links), `kabine` + `vorhang` (zwei Hälften, mit `S3.blit(sx=...)` auf- und zuziehen).
 - Mondphasen zeigen: `P.planet("moon", ..., sun=(Phasenwinkel, 4))`, 0 = Vollmond, positiv = zunehmend.
 
+## Lager «Sonnenfinsternis» (22.12.2026, Beispiel scenes/finsternis2027_3d.py)
+- `finsternisbrille` (Kartonbrille), `finsternisbrille_front` (flach, mit `oxibrille(P, k)` auf Oxis Visier), `sonnenbrille`, Zuschauer mit Finsternis-Brille: `fb_maedchen_cheer`, `fb_junge_cheer`, `fb_frau_cheer`, `fb_oma_cheer`, `fb_mann_idle`, `kamel_brille` (Dromedar).
+- Orte: `kuestendorf` und `tempel` (Ägypten), je auch `_nacht`; `lichter(P, name, ...)` lässt nur die Fenster leuchten. `parkbank`, `laubdach` (Laub von oben ins Bild), `flagge_ch`, `abreisskalender` + `kalenderblatt` mit `kalender(P, x, y, s, "AUGUST", "2", "Montag", kreis=1)`.
+- In der Szenen-Datei: `nacht(P, k)` (Nacht am Tag, vor den Requisiten), `pn(...)` (Requisite im Dunkeln), `korona(P, x, y, R)`, `neumond()`, `ring_blitz()`, `globus()` mit echt gerechnetem Halb- und Kernschatten, `fleck()` (Sonnensicheln am Boden).
+
 
 ## Vorbereitet für freigegebene Ideen
 **Schon vorbereitet für freigegebene Ideen (Lager):** Apollo-13-Filter: filter_eckig, filter_rund, anschluss_rund, socke, plastiksack, handbuch, klebeband, notfilter · Venus-Landung: venera, boden_venus, Farbwelt venus · Weinen im All: wasserkugel, taschentuch, astronaut_sad · Leonov und die Wölfe: woschod, kapsel_verkohlt, fallschirm, boden_schnee, wolf, kosmonaut_*, Farbwelt schnee · Komet: philae, rosetta, boden_komet · Apollo 12: saturn5_start, gewitterwolke, blitz, schalttafel, ingenieur_* · Heissester Planet: exo_heiss, eisen_tropfen, thermometer · Mars-Sonnenuntergang: boden_mars, marsrover, Farbwelten mars und marsabend · Zwei Sonnen: stern_orange, stern_rot, exo_wueste · Ohne Magnetfeld: P.magnetfeld, P.polarlicht, regenschirm, strommast, kompass, mars_nass.
