@@ -6,10 +6,9 @@ Die Strahlen werden pro Blickwinkel einmal gerechnet (rund 20 s) und in /home/cl
 import os, math, numpy as np, cv2, stage3d as S
 from stage3d import Spr, blit, W, H
 HW = 9.6; RI, RA = 3.0, 8.6; BS = 2.598       # Bildhaelfte, Scheibe innen/aussen, Schatten (in Horizontradien)
-_k, _tx, _bild = {}, None, {}
+_tx, _bild = None, {}
 def karte(neig, n):
-    k = (round(neig), n)
-    if k in _k: return _k[k]
+    k = (83 if neig > 76 else round(neig), n)      # nahe beieinander liegende Winkel teilen sich eine Karte (Speicher)
     f = f"/home/claude/v2/loch_{k[0]}_{n}.npz"
     if not os.path.exists(f):
         D = 26.; i = math.radians(neig); cam = np.array([0, -D * math.sin(i), D * math.cos(i)], np.float64); vor = -cam / D; re = np.array([1., 0, 0]); ob = np.cross(re, vor); u = (np.arange(n) + .5) / n * 2 - 1; X, Y = np.meshgrid(u * HW, -u * HW); d = vor[None] * D + X.reshape(-1, 1) * re[None] + Y.reshape(-1, 1) * ob[None]; d /= np.linalg.norm(d, axis=1, keepdims=True); p = np.repeat(cam[None], n * n, 0); v = d.copy(); h2 = (np.cross(p, v) ** 2).sum(1); N = n * n; tref = np.zeros(N, np.int8); L = np.full((3, N, 3), np.nan, np.float32); tot = np.zeros(N, bool); idx = np.arange(N)
@@ -22,7 +21,7 @@ def karte(neig, n):
             p[idx], v[idx] = qn, wn; rn = np.linalg.norm(qn, axis=1); tot[idx[rn < 1.02]] = True; idx = idx[(rn >= 1.02) & (rn < 34)]
             if not len(idx): break
         np.savez(f, L=L.reshape(3, n, n, 3), tot=tot.reshape(n, n))
-    z = np.load(f); _k[k] = (z["L"], cv2.GaussianBlur(z["tot"].astype(np.float32), (0, 0), .8)); return _k[k]
+    z = np.load(f); return z["L"], cv2.GaussianBlur(z["tot"].astype(np.float32), (0, 0), .8)
 def _tex():      # Gasfaeden: Richtung lang, quer fein
     global _tx
     if _tx is None:
@@ -32,15 +31,15 @@ def _tex():      # Gasfaeden: Richtung lang, quer fein
     return _tx
 FARB = dict(gold=((255, 236, 196), (255, 164, 62), (196, 64, 14)), rot=((255, 214, 190), (255, 92, 44), (150, 16, 14)), blau=((236, 246, 255), (104, 176, 255), (30, 60, 190)), rosa=((255, 232, 250), (255, 112, 190), (130, 26, 130)), weiss=((255, 255, 255), (226, 226, 246), (120, 120, 170)))
 def bild(t, neig, n, farbe="gold", scheibe=1., glut=1., tempo=1.):
-    L, tot = karte(neig, n); T = _tex(); k = (id(L), farbe); c0, c1, c2 = (np.array(c, np.float32) for c in FARB[farbe]); out = np.zeros((n, n, 3), np.float32); al = np.zeros((n, n), np.float32)
+    T = _tex(); k = (83 if neig > 76 else round(neig), n); c0, c1, c2 = (np.array(c, np.float32) for c in FARB[farbe]); out = np.zeros((n, n, 3), np.float32); al = np.zeros((n, n), np.float32)
     if k not in _bild:
-        Z = []
+        L, tot = karte(neig, n); Z = []
         for o in range(3):
-            r, ph, dop = L[o, ..., 0], L[o, ..., 1], L[o, ..., 2]; g = np.isfinite(r); r = np.where(g, r, RA); ph = np.where(g, ph, 0); dop = np.where(g, dop, 1); s = (r - RI) / (RA - RI); E = np.clip(s / .06, 0, 1) * np.clip((1 - s) / .55, 0, 1) ** 1.2 * (RI / r) ** 1.15 * np.clip(dop, .3, 1.9) ** 1.9 * g; Z.append((s * 255, ph / (2 * math.pi), E.astype(np.float32), 1.9 * r ** -1.5, cv2.GaussianBlur(g.astype(np.float32), (0, 0), .7) * np.clip((1 - s) / .35, 0, 1)))
-        _bild[k] = Z
-    PER = 5.0
+            r, ph, dop = L[o, ..., 0], L[o, ..., 1], L[o, ..., 2]; g = np.isfinite(r); r = np.where(g, r, RA); ph = np.where(g, ph, 0); dop = np.where(g, dop, 1); s = (r - RI) / (RA - RI); E = np.clip(s / .06, 0, 1) * np.clip((1 - s) / .55, 0, 1) ** 1.2 * (RI / r) ** 1.15 * np.clip(dop, .3, 1.9) ** 1.9 * g; Z.append(tuple(q.astype(np.float32) for q in (s * 255, ph / (2 * math.pi), E, 1.9 * r ** -1.5, cv2.GaussianBlur(g.astype(np.float32), (0, 0), .7) * np.clip((1 - s) / .35, 0, 1))))
+        _bild[k] = (Z, tot)
+    PER = 5.0; Z, tot = _bild[k]
     for o in (2, 1, 0):
-        yy, ph, E, om, g = _bild[k][o]; I = 0
+        yy, ph, E, om, g = Z[o]; I = 0
         for b in (0, 1):
             u = (t * tempo / PER + b * .5) % 1; w_ = 1 - abs(2 * u - 1); X = ((ph - om * (u - .5) * PER * .9 + b * .37) % 1) * 2047; I = I + w_ * cv2.remap(T, X.astype(np.float32), yy.astype(np.float32), cv2.INTER_LINEAR)
         I = np.clip((I - .28) * 2.0, 0, 1.4) * .85 + .20; h = E * I * 2.1 * scheibe * glut; h3 = h[..., None]; col = np.where(h3 < .5, c2 + (c1 - c2) * np.clip(h3 / .5, 0, 1), c1 + (c0 - c1) * np.clip((h3 - .5) / .65, 0, 1)) * np.clip(h3 * 2.2, 0, 1); a = np.clip(g * np.clip(h * 2.4, 0, 1) * scheibe, 0, 1); out = out * (1 - a[..., None] * .82) + col; al = al * (1 - a) + a
