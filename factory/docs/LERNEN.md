@@ -1,156 +1,33 @@
-# Lernnotizen astroox (lange Videos)
+# Lernnotizen astroox: 3D-Shorts und alles Aktuelle
+Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.md`. Alte 2D-Shorts: `LERNEN_ALT2D.md`.
 
-## Video 1: Schwarzes Loch (14.12.2026)
-Neu ausprobiert:
-- Echt berechnetes Schwarzes Loch (Raytracer in C, Schwarzschild-Metrik): Linseneffekt, Bogen der Scheibenrückseite, Doppler-Helligkeit. Pro Kameraposition eine "Linsenkarte", danach pro Bild nur Texturverschiebung → schnell.
-- Filmischer Soundtrack statt Short-Beat: Klangflächen, Hall (Faltung), Swells vor Kapiteln, echte Stille beim Horizont.
-- Kapitelkarten + YouTube-Kapitel, dezente Untertitel unten, Endbildschirm-Layout eingebaut.
-- Physikalisch korrekte Lichtstrahlen im Diagramm (gleiche Bahngleichung wie der Raytracer).
-Gelernt:
-- Whisper-Prüfung kappt kurze Sätze (Token-Limit) → hohe Fehlerquote ist oft ein Messfehler, nicht die Stimme. Echte Fehler: "fährst" statt "fällst", "ihr" statt "dir" → umformulieren hilft.
-- ß im Sprechtext behalten (Füße, groß), im Untertitel ss.
-- Skript mit ~1000 Wörtern ergibt mit Pausen nur ~7:30 → für 8+ Minuten ~1100 Wörter planen.
-- Stark gedehnte Figur mit Hautton-Tönung wirkt komisch → Anzug weiss lassen, roter Schein dahinter.
-- Bei 2 Kernen: Teile parallel rendern; Szenen mit zwei Schwarzloch-Ansichten sind am langsamsten.
-Nächstes Mal besser:
-- Echte Aufnahmen (ESA/ESO/NASA, CC-Lizenz) einbinden, wo erlaubt.
-- Bessere Stimme prüfen (z. B. eigene Aufnahme oder lizenzierte KI-Stimme) – bei langen Videos fällt die Computerstimme stärker auf.
-- 3D-Kamerafahrt durch mehrere Linsenkarten (echte Annäherung statt Zoom).
-- Nach 48 h: Bindungskurve ansehen und hier eintragen, wo Zuschauer aussteigen.
+## Kurz-Regeln aus den ersten 15 Shorts (gelten auch für 3D; Einzelheiten in LERNEN_ALT2D.md, nur bei Bedarf)
+**Skript**
+- Länge: rund 145–155 Helmut-Wörter ergeben 75 s, über 160 wird zu lang. Ausgeschriebene Jahreszahlen zählen viele Wörter (Geschichten: höchstens 145).
+- Im Hook nur das Rätsel und einen Hinweis, die Lösung erst nach der Hälfte. Auch Thumbnail und YouTube-Titel verraten sie nicht. Der Widerspruch oder die echte Wendung gehört in den ersten Satz, nicht in den zweiten.
+- Titel der Idee vor dem Skript gegen die Quelle prüfen. Bei Geschichten die zeitliche Reihenfolge der Ursachen prüfen. Vergleiche fair wählen (gleiches mit gleichem). Durchmesser ist nicht Breite, doppeltes Volumen ist nur 41 % dicker (bei gleicher Länge). Bei Überlebenszeiten «kannst» und «rund» sagen. «Lichtlaufzeit» statt «weit weg». Bei Reisen mit Lichttempo sagen, wessen Uhr gemeint ist.
+- Bei Rekorden den Ort konkret nennen (Fallturm Bremen statt «Labor»), das gibt ein Bild.
+- Dem Prüfer immer auch die geplanten Bilder und die Quellenzitate geben; er findet Bildfehler und zweifelt sonst belegte Details an.
+- Keine Oxi-Zeile, die einem Fakt widerspricht, ausser Helmut korrigiert sie sofort (dann ist es eine gute Pointe). Oxi kurz und klar: Seine Stimme verschluckt Wörter wie «Helm zu».
 
-## Video 2 (Sterne) – Lektionen
-- Zielwort-Cues (S.w) fallen jetzt auf Zeilenstart zurück und werden als MISSING gemeldet, statt abzustürzen. Nach jedem Preview die Liste prüfen.
-- Zeilen nachträglich einfügen = VO-Indizes verschieben sich: Remap per gesprochenem Text (vo_old → vo) und meta-Felder (file/raw/shown) neu setzen.
-- Sternnamen phonetisch schreiben: «U Ypsilon Skuti», «V Ypsilon Kanis Majoris»; angezeigter Text bleibt korrekt.
-- Grössen-Leiter mit log-Zoom (Cam.key/Cam.mix) trägt ein ganzes Video; Labels nie über y=215, sonst kollidieren sie mit Pills.
-- Explosionen: kurzer heller Blitz + Nebelring als Rest, sonst bleibt ein beiger Schleier oder ein leeres Bild.
-- «Nicht einmal ein Pixel» nachrechnen: Sonnendurchmesser = 2·R_Stern_px/2150.
-- 8:00-Grenze: Text nach VO knapp (8:01) → Pausen an Pointen ergänzen gibt Luft (8:07) und wirkt besser.
+**Stimme und Wortzeiten**
+- Takes über rund 60 s kommen manchmal ohne Wortzeiten: `creative_transcribe_audio` mit dem Sprach-Knoten als connect_from (0 Credits), im selben Flow.
+- Angezeigten und gesprochenen Text immer zusammen ändern, danach vo_split.py neu laufen lassen (keine Credits). Lange Sätze am Satzende oder Doppelpunkt in zwei Zeilen teilen (Untertitel 2–3 Zeilen); das geht auch nach der Aufnahme.
+- Wortmarken sind die **angezeigten** Wörter («272», nicht «zweihundert…»). Einheiten ausgeschrieben anzeigen («Kilometer pro Stunde», nicht «km/h»), sonst stimmen Fehlerquote und Marken nicht.
+- Hohe Whisper-Fehlerquote ist oft ein Messfehler (kurze Sätze, buchstabierte Namen, Oxi): zuerst mit Scribe gegenhören, erst dann neu aufnehmen.
+- ß im Sprechtext behalten (Füße, groß), angezeigt wird ss.
 
-## Video 3 (Sonne weg) – Lektionen
-- Wichtige Grafik nur zwischen y≈150 und y≈820 platzieren: unten liegen die Untertitel (Thermometer, Zähler, Teiche, Pflanzen verschwanden dahinter).
-- Nachtszenen nicht fast schwarz lassen: Milchstrassen-Band, hellere Sterne, Horizontleuchten und grössere Stadtlichter machen «Dunkelheit» sichtbar.
-- Fakten mit Rechnung prüfen (Planeten-Lichtlaufzeit = Sonne→Planet + Planet→Erde − 8,3 min): Jupiter >1 h, Saturn ≈2,5 h, Neptun ≈8 h, nicht 30 min/1 h/4 h.
-- vo_remap.py nach Skriptänderungen benutzen; make_vo_long sammelt Re-Rolls jetzt in meta_0_re.json, statt sie zu überschreiben.
-- S.w() vergleicht mit dem angezeigten Text: Zahlen als Ziffer suchen («30», nicht «dreißig»).
-
-## Fabrik-Short 1: erde-stoppt (16.12.2026)
-- 9 Szenen mit normalen Pausen ergaben 57 s → `python mkdur.py <name> --tight` (kurze Pausen) plus `atempo=1.05` für Helmut brachte 45 s. Skripte auf rund 85 Wörter planen.
-- Untertitel mit mehr als 2 Zeilen verdecken die Grafik: lange Sätze am Doppelpunkt in zwei Zeilen teilen. Schnittpunkte aus den Wortzeiten von ElevenLabs sind genauer als die Pausensuche.
-- Prüfer fand Bildfehler, die im Text nicht sichtbar sind (Flugzeug hat denselben Schwung wie du): geplante Bilder immer mitgeben. Oxis Irrtum («Pinguine am Südpol») mit Korrektur durch Helmut gibt eine gute Pointe.
-
-## 16.12.2026 – erstes Fabrik-Video (Erde stoppt)
-- Nutzer: Wisch-Geräusch bei jedem Szenenwechsel zu laut → audio.py SCENE_WHOOSH 0.45 → 0.16. Gilt für alle neuen und umgestellten Videos.
-- Aufnahmen und Wortzeiten werden jetzt in factory/takes/<name>/ gesichert, damit Überarbeitungen ohne neue Credits gehen.
-
-## 16.12.2026 – Umstellung Helmut + Oxi
-- Oxi-Platzfinder hält dunkle Bildmitten (z. B. Inneres eines Schwarzen Lochs) für «frei»: bei Bildern mit Ring/Loch in der Mitte Oxi immer seitlich setzen und Standbilder prüfen.
-- Kurze Story-Shorts (< 45 s Sprache) nicht nur mit Pausen auf 60 s strecken, sondern 2–3 Erzählsätze ergänzen (`_add()` in lines.py). Oxi-Satz danach auf den neuen Inhalt abstimmen.
-- Oxi-Sätze kurz und klar halten: hohe Stimme verschluckt Wörter wie «Helm zu».
-- Fehlende Cache-Dateien (ring_m87.png, bhmap) baut die Pipeline jetzt selbst.
-
-## Fabrik-Short 2: ohne-raumanzug (16.12.2026)
-- Neu: `python words_el.py <name> helmut.mp3 --oxi oxi.mp3 --tempo 1.1` (nach word_times.py) übernimmt die exakten Wortzeiten von ElevenLabs. Untertitel und Grafik-Einsätze sitzen damit genauer als mit der Schätzung.
-- 158 Wörter ergeben mit `--tight` 75 s. Hook mit der Nahaufnahme beginnen (blubbernde Zunge), erst danach die ganze Figur zeigen.
-- Prüfer: «90 Sekunden = tödlich» war falsch, es ist das Rettungsfenster aus Tierversuchen. Bei Überlebenszeiten immer «kannst» und «rund» sagen. Doppeltes Volumen heisst nur 41 % dicker.
-
-## 17.12.2026 – Lange Videos automatisiert
-- Gemessen: 1'200 Wörter = 9:40–9:58 (Helmut Tempo 1.1, Pausen, Karten, Endbild). Für 8–10 Min. also 1'100–1'250 Wörter planen.
-- YouTube-Upload über Windsor: höchstens 100 MB und 1 Upload pro Tag. Das lange Video braucht einen eigenen Upload-Tag.
-- Render ohne Schwarzes Loch rund 25 Bilder/s pro Kern, mit berechnetem Schwarzen Loch nur rund 4: solche Szenen gezielt einsetzen.
-
-## Fabrik-Short 3: sandwich-schmuggel (17.12.2026)
-- Der Lauf vom 16.12. brach am Nutzungslimit ab, nichts war gesichert. Text und Aufnahmen liessen sich ohne neue Credits aus ElevenLabs zurückholen. Seither: direkt nach der Aufnahme committen und pushen.
-- Sätze mit 4 Untertitelzeilen am Satzende in zwei Zeilen teilen; mit den Wortzeiten geht das auch nach der Aufnahme.
-- Startende Raketen klein halten und den Aufstieg begrenzen, sonst fliegen sie in die Überschrift.
-
-## Fabrik-Short 4: mikrowellen-signal (17.12.2026)
-- Prüfer: Die Auflösung (Küche) stand schon im zweiten Satz. Im Hook nur das Rätsel und einen Hinweis geben, die Lösung erst nach der Hälfte; auch Thumbnail und YouTube-Titel nichts verraten lassen.
-- 166 Helmut-Wörter plus 3 Oxi-Sätze ergaben 91 s. Für rund 75 s höchstens 140 Helmut-Wörter planen.
-- Helmut-Takes über 60 s liefern keine Wortzeiten: `creative_transcribe_audio` mit dem Sprach-Knoten als connect_from (0 Credits) gibt sie zurück. Sätze danach in lines.py am Satzende teilen, so bleiben die Untertitel bei 2–3 Zeilen.
-- Donner unter dem ersten Wort einer Szene verdeckt es («Gewitter»): Effekte leiser oder vor den Satz setzen.
-- setup.sh im Hintergrund starten (über 2 Min.) und mit vollem Pfad aufrufen, sonst zeigen die Links in /home/claude/fx ins Leere.
-
-- 2026-12-17 (Entscheid Nutzer): Neue Shorts enden kurz (Schlusskarte ~1,2 s statt 3–3,6 s, Loop zum ersten Bild). Grund: Venus-Short verlor in den letzten 7 s die meisten Zuschauer. Test an den nächsten 2–3 neuen Shorts; der Analyse-Agent vergleicht die Bindung am Schluss. Fertige und geplante Videos bleiben unverändert.
-
-## Fabrik, langes Video 1: mond-weg (17.12.2026)
-- Ein ganzer Durchlauf (Skript bis Abgabe) passte in einen Lauf: rund 1 1/2 Stunden, 3'572 Credits, 8:58 bei 1'151 Wörtern.
-- Wortzeiten: `scribe_words.py` überträgt die Scribe-Zeiten auf den Sprechtext, damit Zahlen («1,3») die Schnitte nicht verschieben.
-- `mond-weg/kit.py` hat wiederverwendbare Bausteine: echte Erdkugel mit Neigung (Natural Earth), Mond mit Phasen, Sternenhimmel. Titel-Pillen auf y 160, sonst stossen sie ans Kapitel-Schild.
-- Schluss-Verweis: Termin zuerst prüfen. Das empfohlene Video muss vor diesem online sein (hier: Schwarze Löcher, 3.1.2027).
-- Nur einen Teil neu rendern: scenes.py ändern, die übrigen seg_8_*.mp4 mit `touch` auffrischen, dann `render_long.py <name> --only 0`.
-- WebFetch auf Adressen, die nicht aus einer Suche stammen, wartet 5 Min. auf eine Freigabe: zuerst WebSearch, dann den Treffer laden.
-
-## Fabrik-Short 5: skylab-strafzettel (18.12.2026)
-- Ein Short in einem Lauf (Skript bis Abgabe rund 1 1/2 Std., 619 Credits). 157 Helmut-Wörter ergaben 85 s; Scribe-Wortzeiten des Takes trafen alle 157 Wörter.
-- Loop: Der Hook zeigt ab dem ersten Bild schon Station und Strafzettel, das Ende dasselbe Bild. So passt der Übergang ohne Zusatzaufwand.
-- Thumbnail-Skript liegt jetzt mit im Repo (series/thumb_skylab_strafzettel.py), als Vorlage für die nächsten.
-
-## Fabrik-Short 6: kaeltester-ort (18.12.2026)
-- 151 Helmut-Wörter ergaben 75 s (543 Credits); Scribe-Wortzeiten trafen alle 151 Wörter. In vid_*.py Wortmarken immer als angezeigte Ziffern schreiben («272», «5», «4»), nicht als gesprochene Zahlwörter, sonst StopIteration.
-- Untertitel mit 3 Zeilen reichen bis etwa y 1180: Pillen und Beschriftungen höchstens bis y 1100 setzen.
-- Prüfer-Tipp: Bei Laborrekorden den Ort konkret nennen (Fallturm Bremen statt «Labor»), das gibt ein Bild und ist genauer.
-
-## Fabrik, langes Video 2: jupiter-fall (18.12.2026)
-- 1'111 Wörter ergaben 8:59 (Helmut 7:05 Sprechzeit, 3'545 Credits). Scribe-Wortzeiten (Sprach-Knoten als connect_from, 0 Credits) trafen alle Wörter; Oxi-Zeilen mit hoher Whisper-Fehlerquote vorher mit Scribe gegenhören, statt neu aufzunehmen (alle richtig).
-- Eine Tiefenleiste links (Station + Kapsel) zieht sich durchs ganze Video und gibt der Reise eine Ordnung; Jupiter-Textur in jupiter-fall/kit.py (_jup_tex) ist wiederverwendbar.
-- Render nie zweimal starten: `A && nohup B &` schickt die ganze Kette in den Hintergrund. Liefen zwei render_long.py gleichzeitig, waren alle Teile ohne Videospur («Output file does not contain any stream»). Erst prüfen: `ps aux | grep render_long`.
-- Zum ersten Mal Musik aus der ElevenLabs-Bibliothek in einem langen Video (SL.music_plan, eine Stimmung pro Kapitel) statt Synth-Musik.
-
-## Fabrik-Short 7: erde-mit-ringen (19.12.2026)
-- 157 Helmut-Wörter ergaben 75 s (555 Credits); Scribe-Wortzeiten trafen alle 157 Wörter. Ein Short in einem Morgenlauf (rund 1 1/2 Std.).
-- Prüfer Runde 1 nur 7.4: Die echte Wendung (Ring vor 466 Mio. Jahren) als Hook nach vorne ziehen und erst später auflösen hob auf 8.4. Achtung bei Grössen: 282'000 km ist der Durchmesser der Saturnringe, nicht ihre «Breite»; Krater lagen am *damaligen* Äquator.
-- Eiskappen auf earthp-Sprites nicht mit chord() zeichnen (Sprite hat Glührand, Mitte und Radius stimmen nicht), sondern per Pixelmaske auf die Planetenscheibe (alpha 255).
-
-## Fabrik-Short 8: schnellstes-objekt (19.12.2026)
-- 172 Helmut-Wörter ergaben 78 s (583 Credits); Scribe-Wortzeiten trafen alle 172 Wörter. Prüfer Runde 1: 8.7.
-- In vid_*.py Wortmarken mit Komma («6,1», «3,5») gehen nicht (Komma wird entfernt → StopIteration): das Wort danach nehmen («Millionen», «Minuten»).
-- Angezeigten Text in lines.py immer zusammen mit dem gesprochenen ändern; nach einer Änderung vo_split.py neu laufen lassen (meta.json stammt daraus, keine Credits).
-- Weltkarten-Ausschnitt aus long/mond-weg/erde_2048.jpg (nur lesen) gibt Shorts eine echte Karte (atlantic() in vid_schnellstes_objekt.py).
-
-## Fabrik-Short 9: sowjetbuerger (19.12.2026)
-- 163 Helmut-Wörter ergaben 88 s (622 Credits); Scribe-Wortzeiten trafen alle 163 Wörter. Prüfer Runde 1 nur 7.9: Bei Geschichten die zeitliche Reihenfolge der Ursachen prüfen (Entscheid zu bleiben fiel im Juli 1991, *vor* dem Zerfall) und keine Oxi-Zeile, die einem Fakt widerspricht («Ferien ohne Rückflug» vs. angedockte Kapsel).
-- Karte mit Republiken: USSR-Umriss als Polygon, per nächstem Saatpunkt in 15 Teile geteilt (vid_sowjetbuerger.py, pieces()); flache Farben mit etwas Textur-Helligkeit wirken ruhiger als die eingefärbte Satellitentextur.
-- Oxi nie in die Mitte unter eine Grafik setzen: 3- bis 4-zeilige Untertitel reichen bis y ~1020 und Oxi verdeckt dann Text. Rechts (x ≥ 930) oder links (x ≤ 130) bleiben.
-
-## Fabrik-Short 10: titan-fliegen (20.12.2026)
-- 162 Helmut-Wörter ergaben 80 s (573 Credits); Scribe-Wortzeiten trafen alle 162 Wörter. Prüfer Runde 1 7.9 (zu lang, «Sauerstoffmaske» zu knapp, Seen nur «Methan»), Runde 2 8.6 mit «Zwei Tricks» als Neugier-Lücke.
-- «km/h» angezeigt vs. «Kilometer pro Stunde» gesprochen: vo_split meldet 20 % CER und words_el behält nur Schätzzeiten für diese Zeilen. Aufnahme ist korrekt; Wortmarken dort aber ungenau, also Animationen in solchen Zeilen grosszügig takten (oder «km/h» auch anzeigen als «Kilometer pro Stunde»).
-- ImageDraw auf einem RGBA-Bild ersetzt Pixel statt zu mischen (halbtransparente Flächen werden hart): Thumbnails auf RGB zeichnen, nur draw_on wandelt selbst um.
-- Flügel für Oxi in post() hinter draw_on zeichnen (wings() in vid_titan_fliegen.py), wiederverwendbar.
-
-## Fabrik-Short 11: tunnel-erde (20.12.2026)
-- 160 Helmut-Wörter ergaben 71 s (542 Credits); Scribe-Wortzeiten trafen alle 160 Wörter. Prüfer Runde 1: 8.1. Bei Was-wäre-wenn mit Orten die Antipode nachrechnen: Von der Schweiz aus landet man im Pazifik (Meeresgrund) – Spanien → Neuseeland ist das bekannte Land-zu-Land-Paar.
-- Zahlen mit Einheit lieber ausgeschrieben anzeigen («28'000 Kilometer pro Stunde» statt «km/h»): Fehlerquote blieb überall unter 8 %, Wortmarken stimmen.
-- Bei Schnittbildern (Erdquerschnitt) Beschriftungen seitlich neben den Pin setzen (pin() in vid_tunnel_erde.py), sonst kollidieren sie oben mit der Unterzeile (y 495) und unten mit den Untertiteln. Bei 4–5-zeiligen Untertiteln Grafik höher setzen (Mitte y ~815, Radius 240).
-
-## Fabrik-Short 12: wasserspeicher (20.12.2026)
-- 154 Helmut-Wörter ergaben 75 s (550 Credits); Scribe-Wortzeiten trafen alle 154 Wörter. Prüfer Runde 1 7.9 (schwacher Einstieg «Im All schwebt», «12 Mrd. Lichtjahre weit weg» ist falsch → Lichtlaufzeit sagen), Runde 2 8.3.
-- Buchstabierte Namen («A P M null acht …») misst Whisper als 70 % CER, weil es nach dem Doppelpunkt abbricht. Gegenprobe: nur das Teilstück transkribieren (asr.transcribe) → «APM 08279», also in Ordnung.
-- Wolken-Sprites aus Rauschen brauchen eine Randabblendung (alpha × Kantenfenster), sonst sieht man bei grosser Skalierung ein Rechteck (cloud() in vid_wasserspeicher.py).
-- Thumbnail auf RGB zeichnen: soft_glow auf RGBA ergab eine harte weisse Scheibe.
-
-## Fabrik-Short 13: mars-einheiten (21.12.2026, erstes Look-2.0-Video)
-- 171 Helmut-Wörter ergaben 90 s mit `--tight` (667 Credits); Scribe-Wortzeiten trafen alle 171 Wörter. Ohne --tight wären es 106 s: Für 75 s bei Geschichten höchstens ~145 Helmut-Wörter planen (Jahreszahlen ausgeschrieben zählen viele Wörter).
-- Prüfer Runde 1 7.7 (Fakten 6): Pointe «ein Wort hätte sie gerettet» war falsch, es fehlte eine Umrechnung (× 4,45); «Zoll» aus dem Ideen-Titel kam im Fall gar nicht vor. Ideen-Titel vor dem Skript gegen die Quelle prüfen.
-- Look 2.0 rendert rund 2 Bilder/s (90 s ≈ 22 Min.) – im Hintergrund starten und Thumbnail/Texte in der Zeit erledigen. Sonde nach hinten verschwinden lassen: zuerst Sonde, dann den Planeten darüber zeichnen.
+**Bild und Technik**
+- Kein lauter Effekt unter dem ersten Wort einer Szene. Wisch-Geräusche leise.
+- Thumbnail auf RGB zeichnen, nicht auf RGBA.
+- setup.sh mit vollem Pfad aufrufen (über 2 Min.). `A && nohup B &` schickt die ganze Kette in den Hintergrund.
+- WebFetch auf Adressen, die nicht aus einer Suche stammen, wartet 5 Min.: zuerst WebSearch, dann den Treffer laden.
 
 ## 21.12.2026 – Analyse-Agent: Zuschauerbindung (YouTube-Kurven von 5 alten 7-Fakten-Shorts, 300–1'150 Aufrufe)
 - 2026-12-21: Der Hook hält (95–99 % nach 3 s), aber bei 4–7 s fällt die Kurve am stärksten (−15 bis −25 %): beim Übergang «Erstens: …» in den ersten Fakt. Am schlimmsten bei Schwarzen Löchern («Nicht einmal Licht kann einem Schwarzen Loch entkommen» = bekanntester Fakt). Folge: keine Aufzählungs-Ansage («Erstens:»), direkt nach dem Hook die überraschendste Zahl oder Behauptung bringen; bekannte Fakten nie an Platz 1.
 - 2026-12-21: Am Schluss (Frage «Welcher Fakt hat dich am meisten überrascht? Schreib mir in die Kommentare!» plus 3–3,6 s Schlusskarte) gehen in den letzten ~6 s 28–39 % der Zuschauer weg, und auf YouTube kam insgesamt 1 Kommentar. Folge: Kommentar-Aufforderung am Schluss weglassen (höchstens eine kurze Frage mitten im Video), kurzen Loop-Schluss beibehalten. Vergleich mit den neuen kurzen Schlüssen folgt, sobald 3 neue Shorts Kurven haben.
 - 2026-12-21: Bester Short ist der Mond (Ø 87 % gesehen, Kurve startet bei 130 % = viele Wiederholungen): vertrautes Thema plus kleine, greifbare Zahl im ersten Fakt («knapp vier Zentimeter pro Jahr»). Auf Instagram hatte die Story «Sandwich» die geringste Wischrate in den ersten 3 s (39 % gegen 47–68 % bei den 7-Fakten-Reels): Story-Hooks halten besser als «7 Fakten über X».
 - 2026-12-21: Am 20.12. rund 3'000 Short-Aufrufe, aber nur 13 Aufrufe beim langen Mond-Video. Folge fürs Skript: Shorts zum Thema eines langen Videos enden mit einem konkreten Satz, der eine offene Frage stellt und aufs lange Video verweist; beim Hochladen das lange Video als «Ähnliches Video» verknüpfen.
-
-## Fabrik-Short 14: mond-golf (21.12.2026)
-- 164 Helmut-Wörter ergaben 86 s mit `--tight` (618 Credits); Scribe-Wortzeiten (connect_from = Sprach-Node im selben Flow, 0 Credits) trafen alle 170 Wörter. Prüfer Runde 1 7.7: Der Widerspruch («angeblich meilenweit») muss in den ersten Satz, nicht in den zweiten; Vergleiche fair wählen (Eisen 6 gegen Eisen 6, nicht gegen den Driver-Durchschnitt). Runde 2 8.8.
-- Der Prüfer zweifelte belegte Details an (Krater, Orbit-Fotos): Bei Rückfragen die Quellenzitate mitschicken statt den Text abzuschwächen.
-- Eigene Figur golfer() (einhändiger Schwung, Schwungwinkel als Parameter) und ground() mit geseedeten Kratern in vid_mond_golf.py, wiederverwendbar für Mond-Geschichten.
-
-## Fabrik, langes Video 3: lichtreise (21.12.2026, Lauf 1)
-- 1'135 Wörter → Helmut 4 Takes (3'405 Credits), Sprechzeit rund 6:40 bei Tempo 1.1; geschätzt 8:45–9:00 mit Oxi, Pausen und Karten. Scribe-Wortzeiten trafen alle Wörter, Whisper-Check: alle Helmut-Zeilen in Ordnung.
-- Prüfer Runde 1 7.9: «Für dich 2,5 Mio. Jahre» ist bei Lichtgeschwindigkeits-Reisen physikalisch falsch (Zeitdilatation) → Reise-Uhr ausdrücklich als «Uhr der Erde» benennen. Gleiches Muster «Sonde brauchte X Jahre» höchstens 2–3-mal, sonst ermüdet es.
-- Oxis Stimme «Tibble Tink» (kWMPlWxejKeWQl1yXPc7) ist eine fremde Profi-Stimme aus der Bibliothek und wurde am 21.12. vom Besitzer deaktiviert (Generierung schlägt fehl, keine Credits). Fehlgeschlagene Takes kosten nichts; Helmut-Takes trotzdem sofort sichern. make_vo_el.py braucht alle Oxi-Zeilen: Für einen reinen Helmut-Check eine Kopie des Projekts mit leisen Platzhaltern (el/line_<idx>.mp3) nehmen und danach löschen.
-- 21.12.2026: Neue Oxi-Stimme «Oxi (astroox)» (pZAYVvMsEfWO2GZq8aRA), eigene Design-Stimme im Konto, kann nicht mehr von Dritten abgeschaltet werden. Sie ist mittelhoch (wie die alte, ~210–280 Hz), nicht piepsig: Oxi-Sätze weiterhin kurz und klar halten.
 
 ## Fabrik-Short 15: filzstift (22.12.2026, erstes Fabrik-Short in 3D)
 - 146 Helmut-Wörter plus 4 Oxi-Sätze ergaben 75,6 s (553 Credits). ElevenLabs lieferte die Wortzeiten diesmal auch für den 65-Sekunden-Take direkt mit. Prüfer: Runde 1 7.98 (Oberstufe fliegt zum Mutterschiff, nicht nach Hause), Runde 2 8.5.

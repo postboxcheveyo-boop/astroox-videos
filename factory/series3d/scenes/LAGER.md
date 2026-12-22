@@ -1,0 +1,40 @@
+# Lager: besondere Teile pro Video
+Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teile hier mit einer Zeile (Name, was es ist, Besonderheit) ergänzen.
+
+## Lager «Apollo und Alltag» (22.12.2026, Bild katalog_apollo.jpg, Beispiel scenes/filzstift.py)
+- Figuren: `buzz`, `neil` (stehen, 40 Bilder, fps=20), `buzz_hop`, `neil_hop` (Mondhüpfen, fps=22), `buzz_turn` (Drehung, mit `frame=0..29` steuern), `buzz_stift` (hält Stift hoch), `buzz_sleep`, `neil_sleep` (liegend mit rot=-80). Neue Köpfe: `astro()` in props3d.py.
+- Mond und Raumschiffe: `moonfloor` (Mondboden mit Horizont, füllt das Bild bis unten: `P.p("moonfloor", 540, 1347, 1.08, sh=0)`), `lander`, `descent` + `ascent` (getrennt, für den Start), `csm` (Mutterschiff), `wall` + `cabin` (Kabine innen), `panel_apollo`, `panel_loch`, `panel_rund`, `knob`, `dish`.
+- Alltag: `etui`, `etui_ohne`, `felt`, `feltcap`, `paper`, `hazelnut`, `glove`, `screwdriver`, `bolt`, `clock` (frame=0..47 = 0 bis 8 Uhr), `podium`, `gavel` (frame=0..19 = ein Schlag).
+- Achtung Farben: `P.halo` und `P.label` nehmen RGB, `P.trail` nimmt BGR.
+- Ort auf der Erde zeigen: `P.planet("earth", ..., lon=<Längengrad>, lat=<Breitengrad>)` schaut genau auf diese Stelle (USA: lon=-100).
+
+## Lager «Sonde und Rekorde» (22.12.2026, Beispiel scenes/schnellstes_objekt_3d.py)
+- Sonde: `parker`, `parker_glut` (Schild glüht). Der Schild zeigt im Bild nach oben; mit rot zur Sonne drehen. `schild_quer` (breite Trennwand heiss/kühl), `triebwerk`.
+- Orte: `grossmuenster` (Zürich), `freiheit` (New York), `baer` (Bern), `wohnzimmer`, `brunnen_schacht` (aufgeschnitten, Dinge vor den Schacht zeichnen).
+- Messen: `tacho` + `tacho_nadel` (gleiche Mitte, rot = -135 bis 135), `wippe_brett` + `wippe_fuss` (Gewicht vergleichen).
+- In der Szenen-Datei zum Kopieren: `ort(länge, breite, ...)` (Städte auf dem Globus), `route()` (Flugroute), `netz()`/`tri()` (Schwerkraft-Trichter), `kepler()` (echte Bahn mit echtem Tempo).
+
+## Lager «Apollo 8» (22.12.2026, Beispiel scenes/earthrise_3d.py)
+- Besatzung im weissen Bordanzug ohne Helm: `bill_*` (wave, shock, sad, cheer, kamera), `jim_*` (wave, float, point), `frank_*` (wave, float, shock); weitere Bewegungen in blender/lager/g_apollo8.py anmelden.
+- `fensterwand`, `fensterwand_rund` (Kabinenwand mit Loch, füllt das Bild; Fenstermitte 295 px über der Bildmitte), `telekamera`, `film_farbe`, `film_sw`, `rahmen_weihnacht` (Bilderrahmen mit Öffnung), `herd` (Topf kocht über), `taschenlampe`, `daumen_hand` (Daumen hoch, blosse Hand).
+
+## Lager «Urknall» (22.12.2026, Bild katalog_urknall.jpg, Beispiel scenes/urknall_3d.py)
+- `tv_gross` (Röhrenfernseher mit leerem Bildschirm) mit `tv(P, x, y, s, ur=0..1, gold=0..1)`: lebendiges Rauschen, darin glüht der Urknall oder einzelne Punkte leuchten golden. `kommode`, `popcorn`, `handspiegel`, `torte`, `pin`, `dachantenne` (Haus mit Antenne), `silvesteruhr` (frame 0..59 = 23:24 bis 24:00, 42 = 23:49).
+- Teilchen: `proton`, `elektron`, `kugel` (weiss, mit `ball(P, x, y, r, (r, g, b))` in jeder Farbe), `photon()` = Licht als kleine Figur mit Gesicht. `teig` + `schuessel` + `schuessel_vorn()` (Teig liegt in der Schüssel), `rosine`, `doppel()` = deckender Doppelpfeil. Neue Rolle `urmensch` (cheer, wave, shock).
+
+## Lager «Titan und Fliegen» (22.12.2026, Beispiel scenes/titan_fliegen_3d.py)
+- Flieger im Flügelanzug: `flieger_vorn` (kommt auf uns zu), `flieger_flug`, `flieger_lauf`, `flieger_steht`, `flieger_heiz` (Heizdrähte glühen), mit grossen Flügeln `flieger_flug_gross`, `flieger_lauf_gross`. `sportler_sprint` läuft nach rechts, dazu `laufbahn`.
+- Titan: `titanboden`, `titansee` (füllen das Bild wie `moonfloor`: `P.p("titanboden", 540, 1347, 1.10, sh=0)`), `boden_titan` (Insel), Farbwelt `titan` (in der Szenen-Datei angemeldet), `dragonfly`.
+- Chemie und Luft: `methan`, `ethan`, `stickstoff`, `luftkasten` mit `teilchen()` (hüpfende Teilchen im Würfel), `gasflasche`, `sauerstoff`.
+- Alltag: `zauberhut` (Trick-Motiv), `schultafel` mit `kreide()`, `putzeimer`, `feder`, `badeente`, `jetpack`, `eiszapfen_rand` (vereister Bildrand oben), `druckanzug` (prall aufgeblasen, mit Manometer).
+- **Oxi mit Flügeln:** in `oxi["props"]` `["fluegel", t0, t1]` eintragen. `S3.blit(tint=...)` nimmt BGR. Das Zeichen «×» fehlt in der 3D-Schrift: «4x» schreiben.
+
+## Lager «Schwarzes-Loch-Foto» (22.12.2026, Beispiel scenes/ehtfoto_3d.py)
+- `ring(P, x, y, R, unschärfe)` in der Szenen-Datei: lebendiger Leuchtring nach dem EHT-Bild (Gas strömt, innen Schatten), dazu `foto()` (Sofortbild, das sich entwickelt), `m87()` (elliptische Riesengalaxie mit Strahl), `sonnsys()` (Sonnensystem von oben), `ort()` mit den acht EHT-Teleskopen.
+- `sofortbild` (Bildfläche 2.18 x 2.18 Einheiten, 344 px je Einheit, 79 px über der Mitte), `monitor` (Bildfläche leer), `donut` (Loch zeigt zur Kamera), `festplatte`, `palette` (halbe Tonne Festplatten), `waage` darunter.
+- `radioteleskop` (schwenkt), `riesenschuessel` (Drahtschüssel, Erde liegt darin), `suedpolstation`, `polstab`, `skiflugzeug` (Nase links), `kabine` + `vorhang` (zwei Hälften, mit `S3.blit(sx=...)` auf- und zuziehen).
+- Mondphasen zeigen: `P.planet("moon", ..., sun=(Phasenwinkel, 4))`, 0 = Vollmond, positiv = zunehmend.
+
+
+## Vorbereitet für freigegebene Ideen
+**Schon vorbereitet für freigegebene Ideen (Lager):** Apollo-13-Filter: filter_eckig, filter_rund, anschluss_rund, socke, plastiksack, handbuch, klebeband, notfilter · Venus-Landung: venera, boden_venus, Farbwelt venus · Weinen im All: wasserkugel, taschentuch, astronaut_sad · Leonov und die Wölfe: woschod, kapsel_verkohlt, fallschirm, boden_schnee, wolf, kosmonaut_*, Farbwelt schnee · Komet: philae, rosetta, boden_komet · Apollo 12: saturn5_start, gewitterwolke, blitz, schalttafel, ingenieur_* · Heissester Planet: exo_heiss, eisen_tropfen, thermometer · Mars-Sonnenuntergang: boden_mars, marsrover, Farbwelten mars und marsabend · Zwei Sonnen: stern_orange, stern_rot, exo_wueste · Ohne Magnetfeld: P.magnetfeld, P.polarlicht, regenschirm, strommast, kompass, mars_nass.

@@ -4,13 +4,24 @@
 
 ## Ablauf
 1. Skript, Prüfer, Stimmen, Wortzeiten (`lines.py`, `vo_split.py`, `word_times.py`), dann `python3 mk3d.py <name>` (Länge 61–80 s, alle Wortzeiten).
-2. `python3 new3d.py <name>` (bei Fakten-Videos mit `--fakten`): schreibt `scenes/<name>.py` als lauffähiges Gerüst mit Wortzeiten, Oxi-Grundregie, Farben, Übergängen und Geräuschen.
-3. **Lager ansehen** (Bilder öffnen!): `katalog_bausteine.jpg` (fertige Bildideen), `katalog_figuren*.jpg`, `katalog_requisiten*.jpg`, `katalog_planeten.jpg`. Dann die Szenen füllen: pro Szene 2–4 Bildideen, möglichst aus Bausteinen.
+2. `python3 new3d.py <name>` (bei Fakten-Videos mit `--fakten`): schreibt `scenes/<name>.py` als lauffähiges Gerüst mit Abschnitten, Wortzeiten, Oxi-Grundregie, Farben, Übergängen und Ton. Mit den Szenen-Schlüsseln «Extremtest» oder «Unglaublich, aber wahr» (Kopf von new3d.py) ist der Ablauf schon vorbereitet.
+3. **Lager:** `katalog_ablaeufe.jpg`, `katalog_bausteine.jpg`, `katalog_requisiten.jpg` ansehen, alles weitere mit `python3 suche.py <wort> …` und `suche.py --bild <teil> …` finden. Dann die Szenen füllen: pro Szene 2–4 Bildideen, möglichst aus Bausteinen.
 4. Fehlt etwas: Modell in `../blender/lager/*.py` anmelden (eine Funktion mit `@M(...)`, Beispiele stehen dort), mit `TESTF=0 python3 ../blender/props3d.py /tmp/test lager 7 <name>` ein Probebild rendern und ansehen, dann `python3 ../blender/props3d.py /home/claude/props3d lager 7 <name>` (rund 1 Min.) und ablegen: `python3 ../blender/pack_library.py props /home/claude/props3d`.
    Jede **Figur** gibt es in 12 Bewegungen: `<rolle>_<bewegung>`, z. B. `forscherin_think`. Fehlende Kombination: gleicher Befehl mit diesem Namen. Neue Rolle: eine Zeile in `lager/a_figuren.py`.
-5. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `--preview 1.0,4.0,...` (Bilder ansehen!). `python3 stage3d.py <name> --pruef` (2 Min.) meldet Requisiten, die aus dem Bild ragen oder hinter dem Untertitel liegen.
-6. Oxis ganze Animation: `nohup python3 stage3d.py <name> --oxi &` (ca. 40 Min. ohne andere Last, zwischengespeichert). Nichts anderes nebenher rendern.
-7. Bewegung prüfen: `--range 4 8`, dann das ganze Video: `nohup python3 stage3d.py <name> &` (ca. 10 Min.) und `python3 check3d.py <name>`.
+5. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `python3 fertig.py <name> --bilder 1,4,7,...` (Bogen ansehen!). Dann `python3 ablaeufe.py ton <name>`.
+6. Oxis ganze Animation: `python3 fertig.py <name> --oxi` (ca. 40 Min. ohne andere Last, zwischengespeichert). Nichts anderes nebenher rendern.
+7. Bewegung prüfen: `stage3d.py <name> --range 4 8`, dann das ganze Video: `python3 fertig.py <name>` (ca. 10 Min., prüft vorher die Regie und nachher das Video). Nach einer Korrektur derselbe Befehl: Nur die geänderten Szenen werden neu gerendert. «LAEUFT NOCH» = nochmals aufrufen. Alles mit timeout 600000.
+
+## Abläufe (`import ablaeufe`, Bild `katalog_ablaeufe.jpg`): damit wird die Regie halb so lang
+| Statt | jetzt |
+|---|---|
+| lange Listen mit `V.wt(...)` | `Z = worte(V)`, dann `h = Z["hook"]`, `h("Motor")` = Zeit des Wortes, `h("Motor", 2)` = zweites Mal, `h[1]` = Anfang Zeile 1, `h.a`/`h.z` |
+| `+ o` an jeder Koordinate zum Hinein- und Hinausfahren | `Q = P.teil(h.a, h[1], "rechts", "links")`, `if Q: Q.p(...)` – alles an `Q` fährt gemeinsam |
+| Listen `keys`, `pos`, `face`, `hops` für Oxi | `oxi_plan(V, [(zeit, "links", "point", "wow", dict(zu=(x, y))), ...])`; seine eigenen Sätze kommen von selbst gross ins Bild |
+| Geräusche von Hand | `sfx=ton("<name>", dazu=[...])` nach `python3 ablaeufe.py ton <name>` |
+| Extremtest | `P.anzeige(stufen, "°C")` (laufender Wert oben, `counter=None`) und `P.extrem("kaelte", k)`; auch hitze, druck, dunkel, sturm. Schrift erst danach zeichnen |
+| wahre Geschichte | `P.steckbrief(t0, "Bern", "1908", 7.4, 46.9)`, `P.spur(1, "Ein Komet?", t0, t1, falsch=..)`, `P.silhouette(teil, x, y, 1., t_auf=..)` |
+| eigene Kopien | `P.pfeil`, `P.wind`, `P.wolken`, `ort(länge, breite, ...)` |
 
 ## Bausteine (`import bausteine`, alles am Stift `P`; genaue Parameter in bausteine.py)
 | Zweck | Aufruf |
@@ -49,37 +60,3 @@ Requisiten und Figuren: `katalog_*.jpg` (Namen stehen auf den Bildern), Dateien 
 **Zähler:** `counter="FAKT"` (Fakt 1 / 7), ein anderes Wort oder `None` (Geschichten). **Grösse:** Requisiten sind 520 Bildpunkte gross, Figuren stehen gut mit 0.9–1.1; über 1.4 werden sie weich.
 
 Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern.
-
-## Lager «Apollo und Alltag» (22.12.2026, Bild katalog_apollo.jpg, Beispiel scenes/filzstift.py)
-- Figuren: `buzz`, `neil` (stehen, 40 Bilder, fps=20), `buzz_hop`, `neil_hop` (Mondhüpfen, fps=22), `buzz_turn` (Drehung, mit `frame=0..29` steuern), `buzz_stift` (hält Stift hoch), `buzz_sleep`, `neil_sleep` (liegend mit rot=-80). Neue Köpfe: `astro()` in props3d.py.
-- Mond und Raumschiffe: `moonfloor` (Mondboden mit Horizont, füllt das Bild bis unten: `P.p("moonfloor", 540, 1347, 1.08, sh=0)`), `lander`, `descent` + `ascent` (getrennt, für den Start), `csm` (Mutterschiff), `wall` + `cabin` (Kabine innen), `panel_apollo`, `panel_loch`, `panel_rund`, `knob`, `dish`.
-- Alltag: `etui`, `etui_ohne`, `felt`, `feltcap`, `paper`, `hazelnut`, `glove`, `screwdriver`, `bolt`, `clock` (frame=0..47 = 0 bis 8 Uhr), `podium`, `gavel` (frame=0..19 = ein Schlag).
-- Achtung Farben: `P.halo` und `P.label` nehmen RGB, `P.trail` nimmt BGR.
-- Ort auf der Erde zeigen: `P.planet("earth", ..., lon=<Längengrad>, lat=<Breitengrad>)` schaut genau auf diese Stelle (USA: lon=-100).
-
-## Lager «Sonde und Rekorde» (22.12.2026, Beispiel scenes/schnellstes_objekt_3d.py)
-- Sonde: `parker`, `parker_glut` (Schild glüht). Der Schild zeigt im Bild nach oben; mit rot zur Sonne drehen. `schild_quer` (breite Trennwand heiss/kühl), `triebwerk`.
-- Orte: `grossmuenster` (Zürich), `freiheit` (New York), `baer` (Bern), `wohnzimmer`, `brunnen_schacht` (aufgeschnitten, Dinge vor den Schacht zeichnen).
-- Messen: `tacho` + `tacho_nadel` (gleiche Mitte, rot = -135 bis 135), `wippe_brett` + `wippe_fuss` (Gewicht vergleichen).
-- In der Szenen-Datei zum Kopieren: `ort(länge, breite, ...)` (Städte auf dem Globus), `route()` (Flugroute), `netz()`/`tri()` (Schwerkraft-Trichter), `kepler()` (echte Bahn mit echtem Tempo).
-
-## Lager «Apollo 8» (22.12.2026, Beispiel scenes/earthrise_3d.py)
-- Besatzung im weissen Bordanzug ohne Helm: `bill_*` (wave, shock, sad, cheer, kamera), `jim_*` (wave, float, point), `frank_*` (wave, float, shock); weitere Bewegungen in blender/lager/g_apollo8.py anmelden.
-- `fensterwand`, `fensterwand_rund` (Kabinenwand mit Loch, füllt das Bild; Fenstermitte 295 px über der Bildmitte), `telekamera`, `film_farbe`, `film_sw`, `rahmen_weihnacht` (Bilderrahmen mit Öffnung), `herd` (Topf kocht über), `taschenlampe`, `daumen_hand` (Daumen hoch, blosse Hand).
-
-## Lager «Urknall» (22.12.2026, Bild katalog_urknall.jpg, Beispiel scenes/urknall_3d.py)
-- `tv_gross` (Röhrenfernseher mit leerem Bildschirm) mit `tv(P, x, y, s, ur=0..1, gold=0..1)`: lebendiges Rauschen, darin glüht der Urknall oder einzelne Punkte leuchten golden. `kommode`, `popcorn`, `handspiegel`, `torte`, `pin`, `dachantenne` (Haus mit Antenne), `silvesteruhr` (frame 0..59 = 23:24 bis 24:00, 42 = 23:49).
-- Teilchen: `proton`, `elektron`, `kugel` (weiss, mit `ball(P, x, y, r, (r, g, b))` in jeder Farbe), `photon()` = Licht als kleine Figur mit Gesicht. `teig` + `schuessel` + `schuessel_vorn()` (Teig liegt in der Schüssel), `rosine`, `doppel()` = deckender Doppelpfeil. Neue Rolle `urmensch` (cheer, wave, shock).
-
-## Lager «Titan und Fliegen» (22.12.2026, Beispiel scenes/titan_fliegen_3d.py)
-- Flieger im Flügelanzug: `flieger_vorn` (kommt auf uns zu), `flieger_flug`, `flieger_lauf`, `flieger_steht`, `flieger_heiz` (Heizdrähte glühen), mit grossen Flügeln `flieger_flug_gross`, `flieger_lauf_gross`. `sportler_sprint` läuft nach rechts, dazu `laufbahn`.
-- Titan: `titanboden`, `titansee` (füllen das Bild wie `moonfloor`: `P.p("titanboden", 540, 1347, 1.10, sh=0)`), `boden_titan` (Insel), Farbwelt `titan` (in der Szenen-Datei angemeldet), `dragonfly`.
-- Chemie und Luft: `methan`, `ethan`, `stickstoff`, `luftkasten` mit `teilchen()` (hüpfende Teilchen im Würfel), `gasflasche`, `sauerstoff`.
-- Alltag: `zauberhut` (Trick-Motiv), `schultafel` mit `kreide()`, `putzeimer`, `feder`, `badeente`, `jetpack`, `eiszapfen_rand` (vereister Bildrand oben), `druckanzug` (prall aufgeblasen, mit Manometer).
-- **Oxi mit Flügeln:** in `oxi["props"]` `["fluegel", t0, t1]` eintragen. `S3.blit(tint=...)` nimmt BGR. Das Zeichen «×» fehlt in der 3D-Schrift: «4x» schreiben.
-
-## Lager «Schwarzes-Loch-Foto» (22.12.2026, Beispiel scenes/ehtfoto_3d.py)
-- `ring(P, x, y, R, unschärfe)` in der Szenen-Datei: lebendiger Leuchtring nach dem EHT-Bild (Gas strömt, innen Schatten), dazu `foto()` (Sofortbild, das sich entwickelt), `m87()` (elliptische Riesengalaxie mit Strahl), `sonnsys()` (Sonnensystem von oben), `ort()` mit den acht EHT-Teleskopen.
-- `sofortbild` (Bildfläche 2.18 x 2.18 Einheiten, 344 px je Einheit, 79 px über der Mitte), `monitor` (Bildfläche leer), `donut` (Loch zeigt zur Kamera), `festplatte`, `palette` (halbe Tonne Festplatten), `waage` darunter.
-- `radioteleskop` (schwenkt), `riesenschuessel` (Drahtschüssel, Erde liegt darin), `suedpolstation`, `polstab`, `skiflugzeug` (Nase links), `kabine` + `vorhang` (zwei Hälften, mit `S3.blit(sx=...)` auf- und zuziehen).
-- Mondphasen zeigen: `P.planet("moon", ..., sun=(Phasenwinkel, 4))`, 0 = Vollmond, positiv = zunehmend.
