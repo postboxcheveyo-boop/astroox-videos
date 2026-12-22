@@ -151,3 +151,11 @@ def _(J):
     _boden('b5702c', '7a4218', 7, 0, .12); from random import Random; R_ = Random(6); [sph(R_.uniform(.05, .13), _c(R_.choice(('b98a5c', 'a3764e', 'cfa574')), .75, .15), None, (r_*cs(a), r_*sn(a)*.95, .10), (1.25, 1, .7), seg=20) for r_, a in [(R_.uniform(.7, 1.55), R_.uniform(0, 6.28)) for _ in range(22)]]
 @M('feder', (1.3, 2.3, 0, 0), 0, amp=34, px=420)
 def _(J): W_ = _c('fbfaf5', .6, .2); L_ = [(.05, -.62), (.26, -.40), (.36, 0), (.33, .45), (.18, .85), (.02, 1.0)]; outline(L_+[(-x*.9, z) for x, z in L_[::-1]], .06, W_, None, (0, 0, 0), .025); tube([(0, -.02, -1.0), (.02, -.04, -.2), (0, -.03, .85)], .028, _c('9fc4f5', .4)); [outline([(s*.40, z), (s*.12, z-.10), (s*.42, z-.06)][::s], .09, _c('8f86b8', .8), None, (0, 0, 0), .001) for s, z in ()]
+@M('druckanzug', (3.0, 3.6, 0, .02), 6, amp=12, px=700)
+def _(J):     # prall aufgeblasener Druckanzug mit Manometer (leer, goldenes Visier)
+    A_ = _c('c9d84a', .45, .5); B_ = _c('4a5230', .5, .4); F = _farben(); [torus(.52-.03*abs(i-2)**1.5, .24, A_, None, (0, 0, .48-.27*i), scale=(1, .82, .95)) for i in range(5)]; sph(.60, A_, None, (0, 0, 0), (1, .82, 1.1)); [torus(.60-.02*abs(i-1.5), .035, B_, None, (0, 0, .345-.27*i), scale=(1.06, .88, 1)) for i in range(4)]
+    for s in (-1, 1):
+        [sph(.25-.015*i, A_, None, (s*(.72+.20*i), -.04*i, .46-.13*i)) for i in range(4)]; [torus(.21-.012*i, .03, B_, None, (s*(.82+.20*i), -.04*i, .40-.13*i), (0, rad(90+30*s), 0)) for i in range(3)]; sph(.19, B_, None, (s*1.50, -.16, -.03))
+        [sph(.30, A_, None, (s*.33, 0, -.84-.22*i), (1, .95, .8)) for i in range(3)]; [torus(.26, .03, B_, None, (s*.33, 0, -.95-.22*i)) for i in range(2)]; sph(.27, B_, None, (s*.35, -.10, -1.46), (1, 1.4, .6))
+    torus(.40, .08, F['G'], None, (0, 0, .76)); sph(.56, A_, None, (0, 0, 1.12), (1, .96, .95)); sph(.42, mat('ffa826', .08, metal=.55, coat=1), None, (0, -.20, 1.13), (1, .95, .85)); torus(.42, .05, B_, None, (0, -.36, 1.13), (rad(90), 0, 0), (1, .86, 1))
+    cyl(.27, .10, F['W'], None, (0, -.70, .08), (rad(90), 0, 0)); torus(.27, .04, F['D'], None, (0, -.75, .08), (rad(90), 0, 0)); box((.035, .03, .20), F['R'], None, (.06, -.77, .15), (0, rad(40), 0), bev=.005); sph(.04, F['K'], None, (0, -.77, .08)); [box((.02, .02, .05), F['K'], None, (.20*sn(a), -.755, .08+.20*cs(a)), (0, a, 0), bev=0) for a in [rad(-120+40*i) for i in range(7)]]

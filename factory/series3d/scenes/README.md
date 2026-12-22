@@ -75,7 +75,7 @@ Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern
 - Flieger im Flügelanzug: `flieger_vorn` (kommt auf uns zu), `flieger_flug`, `flieger_lauf`, `flieger_steht`, `flieger_heiz` (Heizdrähte glühen), mit grossen Flügeln `flieger_flug_gross`, `flieger_lauf_gross`. `sportler_sprint` läuft nach rechts, dazu `laufbahn`.
 - Titan: `titanboden`, `titansee` (füllen das Bild wie `moonfloor`: `P.p("titanboden", 540, 1347, 1.10, sh=0)`), `boden_titan` (Insel), Farbwelt `titan` (in der Szenen-Datei angemeldet), `dragonfly`.
 - Chemie und Luft: `methan`, `ethan`, `stickstoff`, `luftkasten` mit `teilchen()` (hüpfende Teilchen im Würfel), `gasflasche`, `sauerstoff`.
-- Alltag: `zauberhut` (Trick-Motiv), `schultafel` mit `kreide()`, `putzeimer`, `feder`, `badeente`, `jetpack`, `eiszapfen_rand` (vereister Bildrand oben).
+- Alltag: `zauberhut` (Trick-Motiv), `schultafel` mit `kreide()`, `putzeimer`, `feder`, `badeente`, `jetpack`, `eiszapfen_rand` (vereister Bildrand oben), `druckanzug` (prall aufgeblasen, mit Manometer).
 - **Oxi mit Flügeln:** in `oxi["props"]` `["fluegel", t0, t1]` eintragen. `S3.blit(tint=...)` nimmt BGR. Das Zeichen «×» fehlt in der 3D-Schrift: «4x» schreiben.
 
 ## Lager «Schwarzes-Loch-Foto» (22.12.2026, Beispiel scenes/ehtfoto_3d.py)

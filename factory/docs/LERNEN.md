@@ -192,3 +192,5 @@ Nächstes Mal besser:
 - Bildprüfer: Bild und Zahl müssen gleichzeitig stimmen (Atome erst zeigen, wenn der Zähler 380'000 erreicht; Mensch erst, wenn DEZ leuchtet). Oxi mit `legs="tuck"` wirkt auf dem Sofa wie sitzend/hüpfend.
 - Titel mit Zähler: Schrift bis 130 Punkt auf y 300, bis 180 auf y 330, sonst steckt sie hinter «FAKT x / 7». `P.strahlen` und `P.halo` addieren Licht: über hellen Galaxien höchstens a=.25.
 - ffmpeg läuft hier mit crf 15 statt 18: Rauschbilder machen die Datei über 90 MB. Am Schluss mit `-b:v 7800k -preset slow` neu kodieren; einzelne Abschnitte mit `st.render(f0, f1, datei)` ersetzen und im selben Schritt mit trim/concat einsetzen.
+- Der Bildprüfer fand: verbotenes Ding und erlaubtes Ding sahen gleich aus (Raumanzug gegen Raumanzug). Was durchgestrichen wird, muss klar anders aussehen. Sprinter ohne Helm in der Titan-Landschaft widersprach der späteren Kälte-Szene: zwei Bildfenster («Titan» / «Erde») lösen das.
+- `render(..., crf=20)` statt 18, wenn viele Körner und Kiesel im Bild sind (sonst knapp 90 MB).
