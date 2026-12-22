@@ -66,3 +66,7 @@ Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern
 ## Lager «Apollo 8» (22.12.2026, Beispiel scenes/earthrise_3d.py)
 - Besatzung im weissen Bordanzug ohne Helm: `bill_*` (wave, shock, sad, cheer, kamera), `jim_*` (wave, float, point), `frank_*` (wave, float, shock); weitere Bewegungen in blender/lager/g_apollo8.py anmelden.
 - `fensterwand`, `fensterwand_rund` (Kabinenwand mit Loch, füllt das Bild; Fenstermitte 295 px über der Bildmitte), `telekamera`, `film_farbe`, `film_sw`, `rahmen_weihnacht` (Bilderrahmen mit Öffnung), `herd` (Topf kocht über), `taschenlampe`, `daumen_hand` (Daumen hoch, blosse Hand).
+
+## Lager «Urknall» (22.12.2026, Bild katalog_urknall.jpg, Beispiel scenes/urknall_3d.py)
+- `tv_gross` (Röhrenfernseher mit leerem Bildschirm) mit `tv(P, x, y, s, ur=0..1, gold=0..1)`: lebendiges Rauschen, darin glüht der Urknall oder einzelne Punkte leuchten golden. `kommode`, `popcorn`, `handspiegel`, `torte`, `pin`, `dachantenne` (Haus mit Antenne), `silvesteruhr` (frame 0..59 = 23:24 bis 24:00, 42 = 23:49).
+- Teilchen: `proton`, `elektron`, `kugel` (weiss, mit `ball(P, x, y, r, (r, g, b))` in jeder Farbe), `photon()` = Licht als kleine Figur mit Gesicht. `teig` + `schuessel` + `schuessel_vorn()` (Teig liegt in der Schüssel), `rosine`, `doppel()` = deckender Doppelpfeil. Neue Rolle `urmensch` (cheer, wave, shock).
