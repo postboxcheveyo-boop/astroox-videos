@@ -180,3 +180,9 @@ Nächstes Mal besser:
 - Der unabhängige Bildprüfer fand: Zähler erreichen den Endwert zu spät (Regel: Endwert steht spätestens, wenn die Zahl gesprochen ist, und bleibt kurz stehen), ein Schild am falschen Ding, ein zu leeres Massstab-Bild.
 - Vor dem Endrender alle Bilder ohne Oxi trocken durchlaufen lassen (Stage.raw für jedes 2. Bild, 5 Min.): Ein Fehler beim Ausblenden (Radius 0) brach den ersten Render nach 10 Min. ab.
 - Ruhige Stellen behebt man mit kleinen Strömen (Sonnenwind, Hitze) und leichtem Kamera-Zoom, geprüft mit `--range`.
+
+## Umbau: titan-fliegen-3d (22.12.2026, Produktions-Agent 3)
+- Neue Bewegungen für vorhandene Figuren ohne Eingriff in die Figuren-Maschine: Teile der Figur aus dem Closure der Bewegung holen (`_tteile` in lager/h_titan.py), dann Flügel, Anzug-Teile oder eigene Posen anhängen.
+- Text knapp über 80 s: `--tempo 1.13` statt 1.1 spart gut 1,5 s und klingt noch natürlich.
+- Ein wiederkehrendes Motiv (zwei Zauberhüte für «Trick 1» und «Trick 2») verbindet Anfang und Erklärung besser als ein Zähler.
+- Szenen am Boden mit dichter Atmosphäre: Sterne über `st.stars` in der Szenen-Datei abschalten.
