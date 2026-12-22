@@ -33,6 +33,8 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 
 **Sperre gegen Doppelarbeit:** Ein 3D-Short braucht 1,5–3 Stunden, der nächste geplante Lauf kann also starten, während noch gearbeitet wird. Wer an einem Job arbeitet, schreibt `busy` (ISO-Zeit jetzt) in den Job und erneuert es mindestens alle 30 Min. Ein anderer Lauf rührt einen Job mit `busy` jünger als 60 Min. nicht an und beginnt in dieser Zeit auch kein anderes 3D-Short (still beenden, ausser es gibt Freigaben einzuplanen). Am Ende `busy` auf "" setzen.
 
+**Testphase (22.12.2026):** Der Job `2026-12-21-aldrin-filzstift` ist der erste Testlauf der Fabrik in 3D. Bis der Nutzer ihn im Studio freigegeben hat (stage «geplant»), beginnt kein Lauf ein anderes Short. Sind bis dahin keine Freigaben einzuplanen, still beenden. Danach gilt der 3D-Ablauf für jedes neue Short.
+
 1. **Umgebung:** `bash factory/setup.sh && bash factory/setup3d.sh` → «factory ready» und «3D ready». Danach `series3d/scenes/README.md` ganz lesen und die Bilder `series3d/scenes/katalog_*.jpg` ansehen: Das ist das Lager mit allen fertigen Figuren, Requisiten, Planeten und Szenen-Bausteinen. **Zuerst nehmen, was da ist.**
 2. **Skript:** wie unten (Zeilen, Prüfer, Score ≥ 8.0), aber 61–80 s lang: 13–17 Sätze, davon 3–4 Oxi-Zwischenrufe. Kurze Sätze, in jedem Satz etwas, das man zeigen kann. Szenen: `hook`, dann 5–7 Szenen. Kein `end` mit Kommentarfrage; der letzte Satz ist die Pointe und passt zum Anfang. Bei Geschichten kein Fakten-Zähler (`counter=None` in `direct`).
 3. **Stimme:** wie unten (vo_split.py, word_times.py, Aufnahmen sofort sichern). Statt mkdur.py: `python3 series3d/mk3d.py <name>` → zeigt Länge (Pflicht 61–80 s) und alle Wortzeiten.
