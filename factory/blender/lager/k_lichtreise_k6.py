@@ -56,4 +56,5 @@ def _(J):
     import random; R = random.Random(4); I = [_k(c, .18, 1, bump=.3, bscale=2.5) for c in ('a9d8f8', 'c9eafc', '86c2f0', 'e6f6ff')]
     for i in range(34): x = -2.8+5.6*R.random(); y = -.7+1.7*R.random(); h = 1.5+1.9*R.random()*(1-.25*abs(x)/2.8); w = .5+.55*R.random(); box((w, w*.9, h), I[i % 4], None, (x, y, -1.7+h/2), (R.uniform(-.10, .10), R.uniform(-.12, .12), R.uniform(0, 1.5)), bev=.07)
     for i in range(16): x = -2.7+5.4*R.random(); s = .15+.22*R.random(); box((s, s, s), I[i % 4], None, (x, -1.35+.3*R.random(), -1.6+s*.4), (R.random(), R.random(), R.random()), bev=.04)
-    [sph(.75, _k('f6fbff', .85, .05), None, (x, .1, .62+.25*sn(x*2)), (1.15, 1.1, .62)) for x in (-2.2, -1.1, 0, 1.1, 2.2)]
+# derselbe Junge (Rolle junge), aelter geworden: jungemitte_cheer, jungealt_cheer
+ROLLEN.update({'jungemitte': dict(skin='hell', hair='d9a441', style='scheitel', top='2fa7ff', leg='34507a', shoe='e8453f', out='pulli', h=1.12), 'jungealt': dict(skin='hell', hair='e9e9f0', style='kurz', top='2fa7ff', leg='34507a', shoe='e8453f', out='pulli', bart='voll', brille='2b2f45', h=1.05)})
