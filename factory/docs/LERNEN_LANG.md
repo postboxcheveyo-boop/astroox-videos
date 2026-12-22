@@ -58,3 +58,7 @@ Nächstes Mal besser:
 - Prüfer Runde 1 7.9: «Für dich 2,5 Mio. Jahre» ist bei Lichtgeschwindigkeits-Reisen physikalisch falsch (Zeitdilatation) → Reise-Uhr ausdrücklich als «Uhr der Erde» benennen. Gleiches Muster «Sonde brauchte X Jahre» höchstens 2–3-mal, sonst ermüdet es.
 - Oxis Stimme «Tibble Tink» (kWMPlWxejKeWQl1yXPc7) ist eine fremde Profi-Stimme aus der Bibliothek und wurde am 21.12. vom Besitzer deaktiviert (Generierung schlägt fehl, keine Credits). Fehlgeschlagene Takes kosten nichts; Helmut-Takes trotzdem sofort sichern. make_vo_el.py braucht alle Oxi-Zeilen: Für einen reinen Helmut-Check eine Kopie des Projekts mit leisen Platzhaltern (el/line_<idx>.mp3) nehmen und danach löschen.
 - 21.12.2026: Neue Oxi-Stimme «Oxi (astroox)» (pZAYVvMsEfWO2GZq8aRA), eigene Design-Stimme im Konto, kann nicht mehr von Dritten abgeschaltet werden. Sie ist mittelhoch (wie die alte, ~210–280 Hz), nicht piepsig: Oxi-Sätze weiterhin kurz und klar halten.
+
+## Lichtreise k6 (23.12.2026)
+- In langen Zeilen lagen die Whisper-Wortzeiten bis 2 s daneben («18 Milliarden» bei 26,8 statt 24,3 s). In k6 sind die Wortzeiten aus den ElevenLabs-Dateien `el/helmut_N.words.json` übernommen (auf die Länge der geschnittenen Zeile gestreckt); Bild und Untertitel sitzen damit. Lohnt sich als fester Schritt in `long3d.py teile`.
+- `fertig.py --oxi` meldet «OXI FEHLER», obwohl alles da ist, wenn im Log die CUEW-Warnung «Error opening the library» steht. Massgebend ist «OXIDONE».
