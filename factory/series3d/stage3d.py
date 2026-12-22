@@ -83,7 +83,10 @@ def prop(name):
         json.dump(m, open(f"{d}/meta.json", "w"))
     m = json.load(open(f"{d}/meta.json")); fs = sorted(f for f in os.listdir(d) if f.endswith(".png")); _props[name] = P = dict(meta=m, spr=[Spr(cv2.imread(f"{d}/{f}", -1)) for f in fs], n=len(fs)); return P
 _gl = {}
+GL_FARBE = dict(rot=(1.0, .30, .27), blau=(.36, .68, 1.12), gruen=(.36, .92, .46), lila=(.72, .52, 1.12), eis=(.74, .95, 1.18), weiss=(1.03, 1.07, 1.22))     # aus dem hellen Satz eingefaerbt
 def glyphs(style):
+    if style in GL_FARBE and style not in _gl:
+        m, G = glyphs("cream"); r, g, b = GL_FARBE[style]; _gl[style] = (m, {k: Spr(np.dstack([np.minimum(v.m[0][..., :3] * np.float32([b, g, r]), v.m[0][..., 3:]), v.m[0][..., 3:]]), True) for k, v in G.items()})
     if style not in _gl:
         d = f"{PROPS}/gl_{style}"
         if not os.path.exists(f"{d}/meta.json"): subprocess.run(["tar", "xf", f"{PLIB}/gl_{style}.tar", "-C", PROPS], check=True)
