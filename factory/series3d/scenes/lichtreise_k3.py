@@ -76,7 +76,7 @@ def direct(V):
     n89, vorb, n12, jahr = FU("1989"), FU("vorbei"), FU("12"), FU("Jahren"); vier, untw, so, vorm = FU("4"), FU("unterwegs"), FU("So"), FU("Schulvormittag"); wa, wb = F1 + .35, vorm + .14
     frage, antw, zus, acht, std, ein1, arb, einz, hal = FU("Frage"), FU("Antwort"), FU("zusammen"), FU("8"), FU("Stunden", 2), FU("Ein", 2), FU("Arbeitstag"), FU("einziges"), FU("Hallo"); uhrw, aber, lange, weit, flie = FU("Uhr"), FU("Aber"), FU("lange", 2), FU("weit"), FU("fliegt")
     WX = lambda t: lerp(-70, 1080, ss(wa, wb, t))      # Funksignal auf dem Weg
-    h1, h2, dau = FU("Hallo", 2), FU("Hallo", 3), FU("Dauert"); d0, d1, d2 = frage - .1, acht - .45, std + .45      # Frage hin, Antwort zurueck
+    h1, h2, dau = FU("Hallo", 2), FU("Hallo", 3), FU("Dauert", 2); d0, d1, d2 = frage - .1, acht - .45, std + .45      # Frage hin, Antwort zurueck
     def funk(P, t, oxi):
         Q = P.teil(FU.a, F1, None, "links")
         if Q:      # Vorbeiflug an Neptun, nah an der Kamera
@@ -131,7 +131,7 @@ def direct(V):
                 Q.tag("Hallo?", sx - 50, yk(sx) - 305, 52, "orange", h1 + .35, h2 + .1, -4); Q.tag("Hallo?!", sx - 50, yk(sx) - 305, 60, "rot", h2 + .35, None, 4)
                 Q.p("clock", 1290, 560, .62, F4 + .5, None, frame=int(t * 34) % 48, rot=3 * sn(t * 9), sh=.35); Q.label("noch 4 Stunden …", 1290, 345, 38, (225, 232, 255), dau - .1)
         oxi()
-        if t > F4 - .02: P.p("dosentelefon", 378 + 5 * sn(t * 30) * (h1 < t < dau), 812, .62, F4 + .22, None, rot=-3 + 2 * sn(t * 5), sh=.4)
+        if t > F4 - .02: P.p("dosentelefon", 378 + 5 * sn(t * 30) * (h1 < t < dau), 812, .62, F4 + .42, None, rot=-3 + 2 * sn(t * 5), sh=.4)
 
     # ================================================= 1 Tag, Voyager 1
     V0 = VO("Stunden") + .50; V1 = VO[1] - .12; V2 = VO[2] - .12; V3 = VO("Am") - .10; V4 = VO[3] - .12; ganz, lge = VO("ganzer"), VO("Lichtgeschwindigkeit"); blinkt, voy, fern, mensch, geb = VO("blinkt"), VO("Voyager"), VO("fernste"), VO("Menschen"), VO("gebaut"); st77, start = VO("1977"), VO("startete"); t18, nov, t26, erst, ltag, entf = VO("18"), VO("November"), VO("2026"), VO("ersten"), VO("Lichttag"), VO("entfernt"); j49, jah9, du, tag1, gesch = VO("49"), VO("Jahre"), VO("Du"), VO("Tag", 2), VO("geschafft")
@@ -243,7 +243,7 @@ def direct(V):
             (F1 - .40, (-640, 802, .19), None, None), (F1 + .05, vk, "fly", "happy", dict(zu=(900, 660))), (vier - .1, None, "point", "wow", dict(zu=(900, 500))), (vorm, None, "up", "joy", dict(zu=(1085, 800))),
             (F2 - .30, (540, 1700, .34), None, None), (F2 + .15, (540, 1168, .30), "pointL", "happy", dict(zu=(0, 780))), (d1 - .1, None, "side", "think", dict(zu=(1100, 700))), (acht + .1, None, "shrug", "wow", dict(zu=(540, 450))), (arb, None, "think", "meh", dict(zu=(300, 600))), (einz, None, "shrug", "sad", dict(zu=(540, 500))),
             (F3 - .1, (1290, 1160, .28), "side", "happy", dict(zu=(300, 760))), (aber - .1, None, "point", "happy", dict(zu=(100, 760))), (lange, None, "sad", "wow", dict(zu=(620, 600))), (weit - .1, None, "up", "think", dict(zu=(1270, 760))), (flie, None, "shock", "wow", dict(zu=(1270, 740))),
-            (F4 + .02, "gross_links", "talk", "joy", dict(zu=(700, 780), huepf=True)), (h2 - .1, None, "talk", "wow", dict(zu=(700, 780), huepf=True)), (dau - .1, None, "shrug", "meh", dict(zu=(1200, 600))),
+            (F4 - .08, "gross_links", "talk", "joy", dict(zu=(700, 780), huepf=True)), (h2 - .1, None, "talk", "wow", dict(zu=(700, 780), huepf=True)), (dau - .1, None, "shrug", "meh", dict(zu=(1200, 600))),
             (VO.a + .05, "links", "fly", "happy", dict(zu=(700, 640))), (VO("24"), None, "up", "wow", dict(zu=(540, 640))), (V0 + .1, (1300, 1165, .24), "side", "wow", dict(zu=(330, 740))), (lge, None, "thumbs", "joy", dict(zu=(900, 560))),
             (V1 - .05, "links", "side", "think", dict(zu=(700, 700))), (blinkt, None, "point", "wow", dict(zu=(690, 600))), (voy, None, "shock", "joy", dict(zu=(690, 700))), (fern, None, "wave", "joy", dict(zu=(690, 700))), (mensch + .1, None, "point", "love", dict(zu=(1270, 850))),
             (V2 - .05, (1300, 1150, .33), "up", "wow", dict(zu=(840, 500))), (st77 + .3, None, "salute", "joy", dict(zu=(840, 300))), (V3 + .05, (1300, 1165, .28), "pointL", "happy", dict(zu=(-100, 700))), (erst - .5, None, "side", "happy", dict(zu=(700, 740))), (ltag, None, "up", "joy", dict(zu=(1100, 600), huepf=True)),
@@ -251,7 +251,7 @@ def direct(V):
             (LT.a + .02, "links", "side", "happy", dict(zu=(640, 700))), (lang, None, "wave", "joy", dict(zu=(-300, 1000))), (s17, None, "shock", "wow", dict(zu=(1000, 450))), (L1 + .05, (1290, 1160, .33), "pointL", "happy", dict(zu=(600, 700))), (s13, None, "side", "wow", dict(zu=(700, 600))), (ge, None, "thumbs", "joy", dict(zu=(400, 800))),
             (L2 + .05, (1260, 1172, .28), "up", "happy", dict(zu=(1200, 500))), (tg, None, "think", "think", dict(zu=(500, 700))), (L3 + .02, (-150, 1160, .38), "wave", "happy", dict(zu=(900, 700))), (wart, None, "think", "think", dict(zu=(900, 760))), (zwei, None, "sad", "meh", dict(zu=(500, 700))), (antw2, None, "up", "joy", dict(zu=(900, 760))),
             (L4 + .05, (1290, 1160, .30), "side", "think", dict(zu=(700, 740))), (knapp, None, "sad", "sad", dict(zu=(700, 740))), (verst, None, "hold", "sad", dict(zu=(700, 760))),
-            (L5 + .05, (470, 1168, .24), "fly", "happy", dict(zu=(1100, 760))), (geg - .1, (1180, 1010, .30), "fly", "wow", dict(zu=(1300, 760))), (keine, None, "point", "joy", dict(zu=(1400, 700))),
+            (L5 + .05, (170, 1168, .24), "fly", "happy", dict(zu=(1100, 760))), (geg - .1, (1180, 1010, .30), "fly", "wow", dict(zu=(1300, 760))), (keine, None, "point", "joy", dict(zu=(1400, 700))),
             (L6 + .02, "gross_links", "wave", "joy", dict(zu=(1000, 600), huepf=True)), (wink - .05, None, "wave", "joy", dict(zu=(1150, 560), huepf=True)), (T - .55, "links", "side", "happy", dict(zu=(700, 640)))]
     O = oxi_plan(V, plan, start="da"); np_ = []
     for p in O["pos"]:      # der Funkwelle genau folgen, Spruenge ausserhalb ohne Fahrt
