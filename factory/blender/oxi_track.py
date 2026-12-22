@@ -1,0 +1,85 @@
+"""Oxi durchgehend animiert fuer EIN Video: Posen, Blick, Drehung, Huepfer genau auf Wortzeiten.
+
+    python3 oxi_track.py TRACK.json OUTDIR [SPP] [f1,f2,...]
+TRACK.json: {"fps":30,"dur":67.2,"keys":[[t,"pose",{"yaw":10,"pitch":0,"roll":0,"look":[yaw,pitch],"tilt":0,"fl":0.4,"legs":"hang|fly|tuck"}],...],
+             "hops":[t,...],"spins":[[t,dauer],...],"talk":[[t0,t1],...],"props":[["heart",t0,t1],...]}
+Jede Pose geht weich in die naechste ueber (kein Schnitt). Bilder werden nach Inhalt zwischengespeichert:
+aendert sich der Ablauf an einer Stelle, werden nur diese Bilder neu gerendert.
+Ausgabe: OUTDIR/<hash>.png (640x900, Alpha, ohne Gesicht) + OUTDIR/index.json (Bild -> Datei, Visier-Gitter, Fuss, Kopf).
+Posen: down wave point pointL up talk hug shock sad think shrug thumbs fly salute hold hips
+"""
+import sys, os, json, math, hashlib
+TR = json.load(open(sys.argv[1])); OUT = os.path.abspath(sys.argv[2]); SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 6; ONLY = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else None
+HERE = os.path.dirname(os.path.abspath(__file__)); FPSX = TR.get('fps', 30); NF = int(TR['dur']*FPSX); RW, RH = 640, 900
+os.environ['LAYER'] = 'char'; os.makedirs(OUT, exist_ok=True); os.chdir('/home/claude')
+src = open('scene.py').read(); src = src[:src.index('# ---------------- SATURN')]; sys.argv = ['x', OUT, str(RW), str(RH), str(SPP), '0-1']; exec(src)
+for q_ in (-1, 1): sphere(.168, ORANGE, body, (q_*.36, 0, .3), seg=40)
+for o in EYES+[x for p in TIPS for x in p]+[MOUTH]: o.hide_render = True
+P3 = open(HERE+'/props3d.py').read(); ns = {'bpy': bpy, 'math': math, 'Vector': Vector, 'sn': math.sin, 'cs': math.cos, 'C': C, 'ROOT': body}
+def _fin(o, m, parent=None, loc=(0, 0, 0), **k): return finish(o, m, parent, loc)
+ns['fin'] = _fin; exec(P3[P3.index('def heart_mesh'):P3.index('# ------------------------------------------------------------------ Figuren')], ns)
+PROPS = {'heart': ns['heart_mesh'](mat('hrt', 'ff2f55', .18, coat=1), body, (0, -.80, .02), .42)}
+w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
+im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
+def light(kind, e, col, loc, size=1):
+    d = bpy.data.lights.new(kind, kind); d.energy = e; d.color = srgb(col)[:3]
+    if kind == 'SUN': d.angle = math.radians(2)
+    else: d.size = size
+    o = bpy.data.objects.new(kind, d); C.objects.link(o); o.location = loc; o.rotation_euler = (-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+light('SUN', 4.6, 'fff1dc', (-7, -7.5, 5)); light('AREA', 150, '5f8dff', (2, 4, 4), 4); light('AREA', 130, 'ff9a55', (4, 2, -1), 2.5); light('AREA', 45, 'ffffff', (-1.5, -6, 2), 1.4)
+cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); C.objects.link(cam); S.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.lens = 58
+cam.location = (0, -10, .42); cam.rotation_euler = (math.pi/2, 0, 0)
+sn = math.sin
+def ss(a, b, x): x = min(1, max(0, (x-a)/(b-a))); return x*x*(3-2*x)
+def bk(x, c=1.5): x = min(1, max(0, x)); return 1+(c+1)*(x-1)**3+c*(x-1)**2
+def mix(a, b, k): return tuple(p+(q-p)*k for p, q in zip(a, b))
+def P(nm, t):
+    z = .05*sn(t*2.3); g = .06*sn(t*6.5); w1 = sn(t*9.5); q = .022*sn(t*46)
+    return {'down': ((-.68, -.05, -.02+z), (-.80, -.18, -.38+z), (.70, -.05, .02-z), (.84, -.18, -.33-z)), 'wave': ((-.68, -.05, -.02+z), (-.80, -.18, -.38+z), (.80, -.08, .36), (1.04+.15*w1, -.14, .84)),
+            'point': ((-.68, -.08, 0+z), (-.72, -.36, -.26+z), (.78, .02, .42), (1.08, .02, .86+g*.4)), 'pointL': ((-.78, .02, .42), (-1.08, .02, .86+g*.4), (.68, -.08, 0+z), (.72, -.36, -.26+z)),
+            'side': ((-.68, -.08, 0+z), (-.72, -.36, -.26+z), (.80, -.12, .22), (1.22, -.22, .34+g*.4)), 'sideL': ((-.80, -.12, .22), (-1.22, -.22, .34+g*.4), (.68, -.08, 0+z), (.72, -.36, -.26+z)),
+            'up': ((-.80, -.08, .40), (-1.02, -.18, .92+g), (.80, -.08, .40), (1.02, -.18, .92-g)), 'talk': ((-.70, -.24, .02), (-.70-.06*sn(t*4), -.60, .24+g*1.6), (.70, -.24, .02), (.74+.06*sn(t*4.6), -.58, .20-g*1.6)),
+            'hug': ((-.62, -.34, -.04+q), (-.34, -.80, -.10+q), (.62, -.34, -.04-q), (.34, -.80, -.10-q)), 'shock': ((-.78, -.16, .30), (-.80, -.44, .74+g*.4), (.78, -.16, .30), (.80, -.44, .74-g*.4)),
+            'sad': ((-.62, -.10, -.06), (-.58, -.24, -.44), (.62, -.10, -.06), (.58, -.24, -.44)), 'think': ((-.68, -.24, -.06), (-.30, -.62, -.10), (.62, -.40, .14), (.26, -.74, .66+.02*sn(t*3))),
+            'shrug': ((-.72, -.14, .06), (-1.02, -.40, .20+g*.5), (.72, -.14, .06), (1.02, -.40, .20+g*.5)), 'thumbs': ((-.68, -.05, -.02+z), (-.80, -.18, -.38+z), (.70, -.38, .12), (.62, -.80, .40+g*.5)),
+            'fly': ((-.62, .10, .0), (-.74, .30, -.28+g), (.76, -.12, .44), (.92, -.40, .98)), 'salute': ((-.66, -.05, -.06), (-.72, -.14, -.42), (.84, -.12, .42), (.56, -.52, .92)),
+            'hold': ((-.66, -.34, .0), (-.42, -.78, .16+g*.4), (.66, -.34, .0), (.42, -.78, .16+g*.4)), 'hips': ((-.82, .0, .04), (-.50, -.22, -.24), (.82, .0, .04), (.50, -.22, -.24))}[nm]
+K = sorted(TR['keys'], key=lambda k: k[0]); DEF = dict(yaw=0, pitch=0, roll=0, look=[0, 0], tilt=0, fl=.45, legs='hang')
+FULL = []; cur_ = dict(DEF)
+for t_, nm, kw in K: cur_ = dict(DEF, **kw); FULL.append((t_, nm, cur_))
+LEGS = {'hang': 0, 'tuck': 1, 'fly': 2}
+def state(t):
+    """alle Koerperwerte zum Zeitpunkt t"""
+    a = P(FULL[0][1], t); V = lambda c: (c['yaw'], c['pitch'], c['roll'], c['look'][0], c['look'][1], c['tilt'], c['fl'], 1. if c['legs'] == 'tuck' else 0., 1. if c['legs'] == 'fly' else 0.); v = V(FULL[0][2])
+    for t_, nm, c in FULL[1:]:
+        if t <= t_: break
+        k = bk((t-t_)/.42); a = tuple(mix(p, q, k) for p, q in zip(a, P(nm, t))); v = mix(v, V(c), ss(t_-.02, t_+.48, t))
+    yaw, pit, rol, ly, lp, tl, fl, tk, fy = v; talk = max([ss(p-.1, p+.1, t)*(1-ss(q-.05, q+.2, t)) for p, q in TR.get('talk', [])] or [0])
+    sp = sum(360*ss(p, p+d, t) for p, d in TR.get('spins', [])); hq = 0
+    for h in TR.get('hops', []): 
+        u = t-h; hq += (-.10*math.exp(-((u+.07)/.05)**2) + .09*math.exp(-((u-.10)/.09)**2) - .11*math.exp(-((u-.42)/.055)**2) + .04*math.exp(-((u-.54)/.05)**2)) if -.3 < u < .8 else 0; tk = max(tk, .7*math.exp(-((u-.2)/.13)**2))
+    return dict(arms=a, rot=(pit+2*sn(t*1.7), rol+2.5*sn(t*1.1), yaw+3*sn(t*.9)+sp), hd=(-lp+2.5*sn(t*1.9)+talk*4*sn(t*7.3), tl+3.5*sn(t*1.25)+talk*5*sn(t*3.9), ly+3*sn(t*1.05)), sq=1+.012*sn(t*3.2)+hq,
+                ant=(9*sn(t*5.3)+60*hq, 8*sn(t*4.4)), tuck=tk, fy=fy, lk=.08*sn(t*2.2)*(1-.6*fy)+fy*.05*sn(t*9), fl=fl*(1+.18*sn(t*65)), props=[(nm, max(0, bk((t-p)/.4, 2)*(1-ss(q-.25, q, t)))*(1+.05*max(0, sn(t*8)))) for nm, p, q in TR.get('props', []) if p < t < q])
+def apply(s):
+    a = s['arms']; arm(0, a[0], a[1]); arm(1, a[2], a[3]); root.location = (0, 0, 0); root.rotation_euler = [math.radians(x) for x in s['rot']]; head.rotation_euler = [math.radians(x) for x in s['hd']]
+    q = s['sq']; body.scale = (1/q**.5, 1/q**.5, q); ant.rotation_euler = (math.radians(s['ant'][0]), math.radians(s['ant'][1]), 0); lk, tk, fy = s['lk'], s['tuck'], s['fy']; ft = -1.10+.24*tk
+    leg(0, (-.25, -.12-lk-.16*tk+.22*fy, -.80), (-.27, .06+lk+.42*fy, ft+.08*fy), .15+lk*2+.3*tk+.7*fy); leg(1, (.25, -.12+lk-.16*tk+.16*fy, -.80), (.27, .06-lk+.34*fy, ft+.03*fy), .15-lk*2+.3*tk+.7*fy)
+    for i, o in enumerate(FL): o.scale = (1, 1, 1.4+2.2*s['fl']); o.location.z = -.55-.09*s['fl']
+    on = dict(s['props'])
+    for nm, o in PROPS.items(): k = on.get(nm, 0); o.hide_render = k < .02; o.scale = (max(k, .001),)*3
+r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3; cy.blur_glossy = 1
+r.resolution_x, r.resolution_y, r.resolution_percentage = RW, RH, 100; r.use_persistent_data = True; r.film_transparent = True; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = .35
+r.image_settings.file_format = 'PNG'; r.image_settings.compression = 15; r.image_settings.color_mode = 'RGBA'
+RXg, RZg = RX*.92, RZ*.9; GRID = [(x, z) for z in [RZg*(1-2*j/6) for j in range(7)] for x in [-RXg+2*RXg*i/8 for i in range(9)]]
+from bpy_extras.object_utils import world_to_camera_view as w2c
+import time
+def rnd_(x): return [rnd_(y) for y in x] if isinstance(x, (list, tuple)) else round(x, 3) if isinstance(x, float) else x
+idx = {}; t00 = time.time(); todo = 0
+for f in (ONLY or range(NF)):
+    s = state(f/FPSX); h = hashlib.md5(('v3'+str(SPP)+json.dumps({k: rnd_(v) for k, v in s.items()}, sort_keys=True)).encode()).hexdigest()[:14]; p = f'{OUT}/{h}.png'; apply(s); bpy.context.view_layer.update()
+    pr = lambda q: [round(q.x*RW, 1), round((1-q.y)*RH, 1)]; mw = head.matrix_world; nr = (mw.to_3x3() @ Vector((0, -1, 0))).normalized()
+    idx[f] = dict(img=h+'.png', grid=[pr(w2c(S, cam, mw @ Vector(onv(x, z)))) for x, z in GRID], facing=round(nr.dot((cam.location-mw.translation).normalized()), 3), foot=pr(w2c(S, cam, root.matrix_world @ Vector((0, 0, -1.25)))), hand=pr(w2c(S, cam, HAND[1].matrix_world.translation)))
+    if not os.path.exists(p): r.filepath = p; bpy.ops.render.render(write_still=True); todo += 1
+    if f % 100 == 0: print('OXI', f, '/', NF, round(time.time()-t00), 's', flush=True)
+json.dump(idx, open(f"{OUT}/{'index' if not ONLY else 'test'}.json", 'w')); print('OXIDONE', todo, round(time.time()-t00), 's', flush=True)

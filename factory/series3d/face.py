@@ -30,7 +30,9 @@ def face_texture(expr="happy", mouth=0.0, blink=0.0, look=(0.0, 0.0)):
     bl = 1 - min(1, max(0, blink))
     open_eyes = expr in ("wow", "talk", "think", "sad", "meh") or mouth > 0.35
     for i, cx in enumerate((ex, ex2)):
-        if open_eyes and not (expr == "think" and i == 0):
+        if expr == "love":     # Herz-Augen
+            tt = np.linspace(0, 2 * np.pi, 60); h = np.stack([16 * np.sin(tt) ** 3, -(13 * np.cos(tt) - 5 * np.cos(2 * tt) - 2 * np.cos(3 * tt) - np.cos(4 * tt))], 1) * 2.9; h[:, 1] *= max(.1, bl); cv2.fillPoly(m, [np.int32((h + [cx, ey]) * 4)], 255, cv2.LINE_AA, 2)
+        elif open_eyes and not (expr == "think" and i == 0):
             h = 46 * bl + 3
             if expr == "sad": h *= .8
             if expr == "meh": h *= .55
@@ -49,8 +51,8 @@ def face_texture(expr="happy", mouth=0.0, blink=0.0, look=(0.0, 0.0)):
         cv2.line(m, (int((mx - 36) * 4), int((my + 22) * 4)), (int((mx + 36) * 4), int((my + 18) * 4)), 255, LW, cv2.LINE_AA, 2)
     elif expr == "think" and mo < .3:
         _arc(m, mx + 14, my + 12, 30, 12, up=False)
-    elif mo > .04 or expr in ("joy", "talk"):
-        o = max(mo, .45 if expr == "joy" else 0.12)
+    elif mo > .04 or expr in ("joy", "talk", "love"):
+        o = max(mo, .45 if expr in ("joy", "love") else 0.12)
         w, d = 44 - 10 * o, 16 + 54 * o            # D-foermiger offener Mund
         pts = [(mx - w * math.cos(math.pi * k / 24), my + d * math.sin(math.pi * k / 24)) for k in range(25)]
         cv2.fillPoly(m, [np.int32(np.array(pts) * 4)], 255, cv2.LINE_AA, 2)

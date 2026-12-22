@@ -37,8 +37,8 @@ void render(float*pf,const uint8_t*day,int dw,int dh,const uint8_t*cld,int cw,in
    else {float tc=-b;if(!hit&&tc>0){V q=add(cs,mul(ds,tc));float r=sqrtf(dot(q,q));if(r<1.16f){float g=(expf(-(r-1)/.020f)*.85f+expf(-(r-1)/.006f)*.7f)*p.atm;float l=p.emit>0?1.f:ss(-.25f,.55f,dot(q,p.sun)/r);col[0]+=g*l*p.atmr;col[1]+=g*l*p.atmg;col[2]+=g*l*p.atmb;}}}
    if(hit){V q=add(p.cam,mul(d,ts));V n=nrm(v(q.x,q.y,q.z/(p.flat*p.flat)));V qs=nrm(v(q.x,q.y,q.z/p.flat));q=qs;float lat=acosf(cl(q.z,-1,1))/3.14159265f,lon=atan2f(q.y,q.x)/6.2831853f+.5f;float u=lon+p.rot,uc=lon+p.crot;
     float A[3];for(int k=0;k<3;k++){float t=smp(day,dw,dh,3,k,u,lat);A[k]=t*t*(.75f+.25f*t)*1.35f;} float wa=smp(wat,ww,wh,1,0,u,lat);
-    float e=1.f/tw,hx=smp(top,tw,th,1,0,u+e,lat)-smp(top,tw,th,1,0,u-e,lat),hy=smp(top,tw,th,1,0,u,lat+e*2)-smp(top,tw,th,1,0,u,lat-e*2);
-    V E=nrm(v(-q.y,q.x,1e-5f)),S=cross(E,n);S=mul(S,-1);V nb=nrm(add(n,add(mul(E,-hx*1.6f),mul(S,hy*1.6f))));
+    float bm=p.clouds>0?1.6f:9.f;float e=1.f/tw,hx=smp(top,tw,th,1,0,u+e,lat)-smp(top,tw,th,1,0,u-e,lat),hy=smp(top,tw,th,1,0,u,lat+e*2)-smp(top,tw,th,1,0,u,lat-e*2);
+    V E=nrm(v(-q.y,q.x,1e-5f)),S=cross(E,n);S=mul(S,-1);V nb=nrm(add(n,add(mul(E,-hx*bm),mul(S,hy*bm))));
     float cc=p.clouds>0?cl(smp(cld,cw,ch,1,0,uc,lat)*1.15f,0,1)*p.clouds:0;float csh=p.clouds>0?cl(smp(cld,cw,ch,1,0,uc+.0022f,lat-.001f),0,1)*p.clouds:0;
     float nl=dot(n,p.sun),nlb=dot(nb,p.sun);float sh_=1; if(p.sun.z*q.z<0){float t=-q.z/p.sun.z;V r=add(q,mul(p.sun,t));float cr[3];sh_=1-.93f*ring(rp,&p,r,cr);}
     float lit=ss(-.06f,.12f,nl);float dif=cl(nlb,0,1)*lit*sh_*(1-.35f*csh),dc=cl(nl,0,1)*lit*sh_; V hv=nrm(add(p.sun,mul(d,-1)));float spec=powf(cl(dot(n,hv),0,1),160)*wa*.45f*sh_*lit*p.spec;

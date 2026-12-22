@@ -43,21 +43,25 @@ _P = np.stack([np.cos(_la) * np.cos(_lo), np.cos(_la) * np.sin(_lo), np.sin(_la)
 def fbm(seed, oct=7, base=2.0, gain=.55, warp=0.0):
     rng = np.random.default_rng(seed); n = np.zeros((TH, TW), np.float32); amp = 1; fr = base
     for o in range(oct):
-        for _ in range(4):
+        for _ in range(7):
             k = rng.normal(size=3).astype(np.float32); k /= np.linalg.norm(k)
-            n += amp * np.sin((_P @ k) * fr * (1.5 + rng.random()) + rng.random() * 6.28 + warp * n) / 4
+            n += amp * np.sin((_P @ k) * fr * (1.5 + rng.random()) + rng.random() * 6.28 + warp * n) / 5
         amp *= gain; fr *= 2.0
     n -= n.min(); n /= n.max(); return n
 
-def craters(img, seed, count=260, rmin=.008, rmax=.09, depth=.35):
-    rng = np.random.default_rng(seed); h = np.zeros((TH, TW), np.float32)
-    for _ in range(count):
-        c = rng.normal(size=3); c /= np.linalg.norm(c); r = rmin * (rmax / rmin) ** (rng.random() ** 2.2)
-        d = np.arccos(np.clip(_P @ c.astype(np.float32), -1, 1)) / r
-        bowl = np.where(d < 1, -(1 - d ** 2), 0); rim = np.exp(-((d - 1.05) / .12) ** 2) * .35
-        h += (bowl + rim) * (0.6 + 0.4 * rng.random())
-    sh = np.gradient(h, axis=1) * 40 + np.gradient(h, axis=0) * 25
-    return np.clip(img * (1 + depth * sh[..., None]) + depth * 20 * h[..., None], 0, 255), h
+def crater_field(seed, count=260, rmin=.006, rmax=.09, keep=None):
+    """Hoehenfeld (-1..1) und helle Strahlen-Krater; nur lokale Fenster, darum schnell"""
+    rng = np.random.default_rng(seed); h = np.zeros((TH, TW), np.float32); ray = np.zeros((TH, TW), np.float32)
+    for i in range(count):
+        c = rng.normal(size=3); c /= np.linalg.norm(c); r = rmin * (rmax / rmin) ** (rng.random() ** 2.6); la0 = math.asin(c[2]); lo0 = math.atan2(c[1], c[0])
+        y0 = int((np.pi / 2 - la0 - 3 * r) / np.pi * TH); y1 = int((np.pi / 2 - la0 + 3 * r) / np.pi * TH) + 1; y0, y1 = max(0, y0), min(TH, y1); half = min(TW // 2, int(3 * r / max(.05, math.cos(la0)) / (2 * np.pi) * TW) + 2)
+        xs = (np.arange(-half, half) + int((lo0 + np.pi) / (2 * np.pi) * TW)) % TW; P = _P[y0:y1][:, xs]; d = np.arccos(np.clip(P @ c.astype(np.float32), -1, 1)) / r
+        if keep is not None and not keep(lo0, la0): continue
+        bowl = np.where(d < 1, -(1 - d ** 2) * .9, 0); rim = np.exp(-((d - 1.0) / .16) ** 2) * .55; peak = np.exp(-(d / .16) ** 2) * .35 * (r > .035)
+        h[np.ix_(range(y0, y1), xs)] += (bowl + rim + peak) * r * 12; ray[np.ix_(range(y0, y1), xs)] += np.exp(-(np.maximum(0, d - .9)) * 1.6) * (rng.random() < .16)
+    return h, np.clip(ray, 0, 1)
+def craters(img, seed, count=260, rmin=.006, rmax=.09, depth=.35, keep=None):
+    h, ray = crater_field(seed, count, rmin, rmax, keep); img = img * (1 + .10 * np.clip(h, -1, 1)[..., None]) * (1 + .22 * ray[..., None]); craters.h = h; return np.clip(img, 0, 255), h
 
 def ramp(v, stops):
     xs = [s[0] for s in stops]; out = np.zeros(v.shape + (3,), np.float32)
@@ -107,18 +111,25 @@ def make(name):
         d = np.arccos(np.clip(_P @ c, -1, 1)); e = np.clip(1 - d / .06, 0, 1) ** .8
         return img * (1 - .6 * e[..., None]) + np.array([20, 30, 90]) * .6 * e[..., None]
     if name == "pluto":
-        n = fbm(83, 7, 2.2, warp=.5)
-        img = ramp(n, [(0, (96, 62, 44)), (.5, (166, 128, 96)), (.8, (204, 180, 152)), (1, (226, 210, 190))])
-        img, _ = craters(img, 85, 120, rmax=.05, depth=.2)
-        # Tombaugh Regio: helles Herz, Mitte bei Laenge 0, Breite +15
-        x = (_lo * np.ones_like(_la)) / 0.36; y = ((_la - math.radians(8)) * np.ones_like(_lo)) / 0.36
-        yy = y + .15; heart = (x ** 2 + yy ** 2 - 1) ** 3 - x ** 2 * yy ** 3
-        m = np.clip(-heart * 30, 0, 1) * (0.85 + 0.15 * n)
-        m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3)[..., None]
-        la_ = _la * np.ones_like(_lo); lo_ = np.abs(_lo * np.ones_like(_la))
-        band = np.clip(1 - np.abs(la_ + .05) / .32, 0, 1) ** .7 * np.clip((lo_ - 1.0) / .6, 0, 1) * np.clip((n - .25) * 3, 0, 1)
-        img = img * (1 - .55 * band[..., None])   # dunkler Cthulhu-Guertel
-        return img * (1 - m) + (np.array([196, 186, 172]) * (.86 + .14 * n[..., None])) * m
+        lo_, la_ = _lo * np.ones_like(_la), _la * np.ones_like(_lo); n = fbm(83, 8, 2.2, warp=.5); n2 = fbm(84, 7, 5.0)
+        img = ramp(.65 * n + .35 * n2, [(0, (118, 70, 48)), (.35, (164, 110, 76)), (.6, (200, 152, 112)), (.8, (222, 186, 150)), (1, (238, 214, 186))])
+        belt = np.clip(1 - np.abs(la_ + .12 + .12 * (n2 - .5)) / .34, 0, 1) ** .6 * np.clip((np.abs(lo_) - .75) / .35, 0, 1) * np.clip((n - .2) * 3, 0, 1)
+        img = img * (1 - .58 * belt[..., None]) + np.array([92, 44, 34]) * .25 * belt[..., None]     # dunkler Guertel
+        pole = np.clip((la_ - .95 + .1 * (n2 - .5)) * 4, 0, 1)[..., None]; img = img * (1 - .45 * pole) + np.array([226, 178, 110]) * .45 * pole
+        def inheart(lo, la): x, z = lo / .043, (la - .16) / .043; t = np.linspace(0, 2 * np.pi, 80); return cv2.pointPolygonTest(np.float32(np.stack([16 * np.sin(t) ** 3, 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)], 1)), (float(x), float(z)), False) > 0
+        img, h = craters(img, 85, 420, rmax=.055, keep=lambda lo, la: not inheart(lo, la))
+        t = np.linspace(0, 2 * np.pi, 400); hx = 16 * np.sin(t) ** 3 * .043; hz = (13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)) * .043 + .16     # Herz: ca. 1600 von 2377 km breit
+        poly = np.stack([(hx / np.cos(hz * .8) + np.pi) / (2 * np.pi) * TW, (np.pi / 2 - hz) / np.pi * TH], 1); m = np.zeros((TH, TW), np.uint8); cv2.fillPoly(m, [np.int32(poly * 16)], 255, cv2.LINE_AA, 4)
+        m = m.astype(np.float32) / 255; dist = cv2.GaussianBlur(m, (0, 0), 7) + .16 * (n2 - .5) + .10 * (fbm(88, 5, 24.0) - .5); m = np.clip((dist - .5) * 9 + .5, 0, 1); soft = cv2.GaussianBlur(m, (0, 0), 16)
+        rng = np.random.default_rng(9); pts = np.stack([rng.uniform(TW / 2 - 560, TW / 2 + 560, 260), rng.uniform(TH / 2 - 560, TH / 2 + 420, 260)], 1)     # Eis-Zellen (Sputnik Planitia)
+        yy, xx = np.mgrid[TH // 2 - 600:TH // 2 + 460, TW // 2 - 600:TW // 2 + 600].astype(np.float32); d1 = np.full(xx.shape, 1e9, np.float32); d2 = d1.copy()
+        for px, py in pts: d = np.hypot(xx - px, yy - py); d2 = np.where(d < d1, d1, np.minimum(d2, d)); d1 = np.minimum(d1, d)
+        cell = np.zeros((TH, TW), np.float32); cell[TH // 2 - 600:TH // 2 + 460, TW // 2 - 600:TW // 2 + 600] = np.exp(-((d2 - d1) / 5.0) ** 2); cell = cv2.GaussianBlur(cell, (0, 0), 1.6)
+        ice = ramp(n2, [(0, (226, 212, 196)), (.5, (246, 236, 222)), (1, (255, 250, 242))]) * (1 - .13 * cell[..., None]); ice = ice * (1 - .10 * np.clip((lo_ + .1) * 1.6, 0, 1)[..., None])
+        img = img * (1 - m[..., None]) + ice * m[..., None]; edge = np.clip(1 - np.abs(soft - .5) * 3.2, 0, 1) * (1 - m); mount = fbm(89, 6, 14.0)
+        make.h = h * (1 - m) + (n2 - .5) * .9 * (1 - m) + edge * (mount - .25) * 2.6 - .55 * soft - .10 * cell * m; return img
+    if name == "oxi":     # Oxis eigener kleiner Planet
+        b, n = bands(103, 14, .16); return ramp(.75 * b + .25 * n, [(0, (226, 92, 24)), (.4, (255, 142, 52)), (.7, (255, 206, 128)), (1, (255, 240, 214))])
     if name == "sun":
         n = fbm(93, 8, 6.0); g = fbm(94, 4, 40.0)
         return ramp(.6 * n + .4 * g, [(0, (220, 90, 10)), (.5, (255, 160, 40)), (1, (255, 230, 150))])
@@ -128,7 +139,7 @@ PLANETS = {  # atmosphere colour, strength, flattening, rings, emissive
     "earth": dict(atm=(.22, .50, 1.15), a=1.0), "moon": dict(atm=(0, 0, 0), a=0, e=.42), "mercury": dict(atm=(0, 0, 0), a=0, e=.42),
     "mars": dict(atm=(.9, .45, .25), a=.25, e=.55), "venus": dict(atm=(1.0, .85, .5), a=.6, e=.38), "jupiter": dict(atm=(.8, .7, .55), a=.3, flat=.935, e=.42),
     "saturn": dict(atm=(.8, .7, .5), a=.25, flat=.902, rings=True, e=.45), "uranus": dict(atm=(.5, .9, 1.0), a=.5, e=.45), "neptune": dict(atm=(.3, .5, 1.2), a=.6, e=.55),
-    "pluto": dict(atm=(.4, .55, 1.0), a=.15, e=.5), "sun": dict(atm=(1.6, .9, .3), a=1.4, emit=1.25),
+    "pluto": dict(atm=(.4, .55, 1.0), a=.15, e=.5), "oxi": dict(atm=(1.0, .6, .3), a=.4, e=.5), "sun": dict(atm=(1.6, .9, .3), a=1.4, emit=1.25),
 }
 
 _tex = {}
@@ -141,9 +152,11 @@ def texture(name):
         wat = c_(np.array(Image.open(os.path.join(TEX, "earth-water.png")).convert("L"))); top = c_(np.array(Image.open(os.path.join(TEX, "earth-topology.png")).convert("L")))
         _tex[name] = (day, ngt, cld, wat, top); return _tex[name]
     os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, f"{name}.jpg")
-    if not os.path.exists(f): Image.fromarray(np.clip(make(name), 0, 255).astype(np.uint8)).save(f, quality=90)
+    if not os.path.exists(f):
+        make.h = None; craters.h = None; im = make(name); Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(f, quality=92); h = make.h if make.h is not None else craters.h
+        if h is not None: cv2.imwrite(os.path.join(CACHE, f"{name}_h.png"), np.clip(cv2.GaussianBlur(h.astype(np.float32), (0, 0), .8) * 60 + 128, 0, 255).astype(np.uint8))
     day = c_(np.array(Image.open(f).convert("RGB")))
-    gray = cv2.cvtColor(day, cv2.COLOR_RGB2GRAY); top = c_(cv2.GaussianBlur(gray, (0, 0), 1.5))
+    gray = cv2.cvtColor(day, cv2.COLOR_RGB2GRAY); hf = os.path.join(CACHE, f"{name}_h.png"); top = c_(cv2.imread(hf, 0)) if os.path.exists(hf) else c_(cv2.GaussianBlur(gray, (0, 0), 1.5))
     z1 = c_(np.zeros((8, 16), np.uint8))
     _tex[name] = (day, day, z1, c_(np.zeros_like(gray)), top); return _tex[name]
 
