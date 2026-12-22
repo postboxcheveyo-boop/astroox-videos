@@ -6,3 +6,5 @@ kX = dein Teil (steht in deinem Auftragstext). Andere Agenten bauen gleichzeitig
 4. Qualität: Regie-Prüfung und Endkontrolle beheben, Kontaktbogen und grosse Standbilder ansehen, ein unabhängiger Prüf-Sub-Agent (nur Bilder und Text) nennt die 3 schwächsten Stellen, diese verbessern. Massstab: pluto3d und filzstift.
 5. `long3d.py abgeben lichtreise kX`, Ziel spätestens 23:45. Nicht in die Studio-Datenbank schreiben, dem Nutzer keine Nachricht schicken, ausser ein Fehler lässt sich gar nicht lösen.
 Harte Regeln: Fertige Videos und fremde Dateien nie ändern oder löschen. Nichts posten. Keine Schlüssel oder Passwörter speichern oder eingeben. Keine KI-Bilder oder KI-Videos. Keine geschützten Figuren oder Bilder anderer nachbauen.
+
+**Nutzungslimit (22.12., 19:50):** Das 5-Stunden-Limit ist fast erreicht und wird um 23:30 zurückgesetzt. Darum JETZT und nach jedem Schritt committen und pushen. Wer nach 23:30 startet: Liegt für deinen Teil schon etwas im Repo (scenes/lichtreise_kX.py, Modelle) oder auf dem Branch lang-lichtreise-kX, dort weitermachen, nichts neu anfangen. Neues Ziel für die Abgabe: 01:15.
