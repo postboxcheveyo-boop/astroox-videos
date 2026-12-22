@@ -1148,3 +1148,27 @@ VIDEOS["filzstift"] = [
     ('preis', 'Zweitausendsechsundzwanzig wird der Stift samt Knopf versteigert: für über achthundertfünfzigtausend Dollar. Dabei ist er eingetrocknet!', "2026 wird der Stift samt Knopf versteigert: für über 850'000 Dollar. Dabei ist er eingetrocknet!"),
     ('etui', 'Ich schau sofort in mein Etui!', 'Ich schau sofort in mein Etui!', 'oxi'),
 ]
+
+VIDEOS["schnellstes-objekt-3d"] = [
+    ('hook', 'Zürich bis New York in dreiunddreißig Sekunden.', 'Zürich bis New York in 33 Sekunden.'),
+    ('hook', 'Das schafft ein Ding, das Menschen gebaut haben. Und das Tempo kommt nicht von ihrem Motor.', 'Das schafft ein Ding, das Menschen gebaut haben. Und das Tempo kommt nicht von ihrem Motor.'),
+    ('sonde', 'Es ist die Parker Solar Prohb, eine Sonde der NASA.', 'Es ist die Parker Solar Probe, eine Sonde der NASA.'),
+    ('sonde', 'Sie wiegt weniger als ein Kleinwagen.', 'Sie wiegt weniger als ein Kleinwagen.'),
+    ('rekord', 'Am vierundzwanzigsten Dezember zweitausendvierundzwanzig raste sie an der Sonne vorbei.', 'Am 24. Dezember 2024 raste sie an der Sonne vorbei.'),
+    ('rekord', 'Mit sechshundertzweiundneunzigtausend Kilometern pro Stunde.', "Mit 692'000 Kilometern pro Stunde."),
+    ('vergleich', 'Von Zürich nach Bern in einer halben Sekunde.', 'Von Zürich nach Bern in einer halben Sekunde.'),
+    ('vergleich', 'Einmal um die ganze Erde in dreieinhalb Minuten.', 'Einmal um die ganze Erde in 3,5 Minuten.'),
+    ('vergleich', 'Und bis zum Mond in gut einer halben Stunde.', 'Und bis zum Mond in gut einer halben Stunde.'),
+    ('vergleich', 'Ich will mitfahren!', 'Ich will mitfahren!', 'oxi'),
+    ('hitze', 'Sie kam der Sonne näher als jede Sonde zuvor. Nur sechs Komma eins Millionen Kilometer.', 'Sie kam der Sonne näher als jede Sonde zuvor. Nur 6,1 Millionen Kilometer.'),
+    ('hitze', 'Ihr Hitzeschild wird vorne fast tausend Grad heiß.', 'Ihr Hitzeschild wird vorne fast 1000 Grad heiss.'),
+    ('hitze', 'Dahinter ist es so warm wie in deinem Wohnzimmer.', 'Dahinter ist es so warm wie in deinem Wohnzimmer.'),
+    ('hitze', 'Äh… ich will doch nicht mitfahren!', 'Äh… ich will doch nicht mitfahren!', 'oxi'),
+    ('fall', 'Aber woher kommt das ganze Tempo? Von der Sonne selbst.', 'Aber woher kommt das ganze Tempo? Von der Sonne selbst.'),
+    ('fall', 'Die Sonde fällt auf sie zu, wie ein Stein in einen Brunnen.', 'Die Sonde fällt auf sie zu, wie ein Stein in einen Brunnen.'),
+    ('fall', 'Je näher sie kommt, desto stärker zieht die Sonne. Und desto schneller wird sie.', 'Je näher sie kommt, desto stärker zieht die Sonne. Und desto schneller wird sie.'),
+    ('fall', 'Ganz unten ist sie am schnellsten. Dann schwingt sie wieder hinaus.', 'Ganz unten ist sie am schnellsten. Dann schwingt sie wieder hinaus.'),
+    ('ende', 'Moment… sie fällt also die ganze Zeit?!', 'Moment… sie fällt also die ganze Zeit?!', 'oxi'),
+    ('ende', 'Genau, Oxi. Und verfehlt die Sonne jedes Mal.', 'Genau, Oxi. Und verfehlt die Sonne jedes Mal.'),
+    ('ende', 'Ich nehm lieber das Flugzeug!', 'Ich nehm lieber das Flugzeug!', 'oxi'),
+]
