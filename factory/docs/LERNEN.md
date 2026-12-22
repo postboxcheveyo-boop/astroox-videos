@@ -173,3 +173,10 @@ Nächstes Mal besser:
 ## 22.12. Bethlehem 3D
 - Schriften und Hauptobjekte einer Teilszene brauchen einen Abgang (hinausfahren), sonst verschwinden sie mit einem Bildsprung hinter Oxi, wenn er gross ins Bild kommt.
 - Einzelne Abschnitte lassen sich ersetzen, statt alles neu zu rendern: `Stage.render(f0, f1, datei)` genau von Schluesselbild zu Schluesselbild, dann mit dem concat-Demuxer verbinden (`-frames:v` statt `-t`, Dauer pro Datei in der Liste angeben) und die Zeitstempel pruefen.
+
+## Fabrik-Short 3D-Umbau: schnellstes-objekt-3d (22.12.2026, Produktions-Agent 3)
+- Helmut-Take wiederverwendet (Schlussfrage per ffmpeg und in words.json abgeschnitten), nur 4 Oxi-Zeilen neu (85 Credits). Emotions-Tags wie [excited] stehen in den Wortzeiten als eigene «Wörter»: vor vo_split aus oxi.words.json löschen.
+- Echt gerechnete Bilder tragen das Video: Städte auf dem Globus (ort/route), Abstände im Massstab, Schwerkraft-Trichter mit Kepler-Bahn und echtem Tempo. Zum Wiederverwenden in scenes/schnellstes_objekt_3d.py.
+- Der unabhängige Bildprüfer fand: Zähler erreichen den Endwert zu spät (Regel: Endwert steht spätestens, wenn die Zahl gesprochen ist, und bleibt kurz stehen), ein Schild am falschen Ding, ein zu leeres Massstab-Bild.
+- Vor dem Endrender alle Bilder ohne Oxi trocken durchlaufen lassen (Stage.raw für jedes 2. Bild, 5 Min.): Ein Fehler beim Ausblenden (Radius 0) brach den ersten Render nach 10 Min. ab.
+- Ruhige Stellen behebt man mit kleinen Strömen (Sonnenwind, Hitze) und leichtem Kamera-Zoom, geprüft mit `--range`.
