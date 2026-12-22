@@ -61,7 +61,7 @@ def sonnsys(P, x, y, R, a=1.):      # R = Neptunbahn; Bahnen gleichmaessig verte
 def ort(lo, la, X, Y, R, lon0, lat0, h=1.):
     a, b, c = math.radians(lo - lon0), math.radians(la), math.radians(lat0); x = cs(b) * sn(a) * h; y = (cs(c) * sn(b) - sn(c) * cs(b) * cs(a)) * h; z = (sn(c) * sn(b) + cs(c) * cs(b) * cs(a)) * h; k = R * math.sqrt(35) / (6 - z); return X + x * k, Y - y * k
 TEL = (("Chile", -67.75, -23.0, -26, 6), ("", -67.75, -23.0, 34, -4), ("Mexiko", -97.3, 19.0, 0, 0), ("Arizona", -109.9, 32.7, 0, 0), ("Hawaii", -155.5, 19.8, -22, -8), ("", -155.5, 19.8, 30, 10), ("Spanien", -3.4, 37.1, 0, 0), ("Südpol", 0, -90, 0, 10))
-LAB = {"Chile": (120, 52), "Mexiko": (112, 40), "Arizona": (-66, -112), "Hawaii": (12, 74), "Spanien": (20, -100), "Südpol": (126, 34)}
+LAB = {"Chile": (-128, 26), "Mexiko": (-70, 56), "Arizona": (-30, -128), "Hawaii": (0, 74), "Spanien": (10, -124), "Südpol": (126, 34)}
 
 def direct(V):
     w = V.wt; lt = V.lt; s0 = {c["key"]: c["start"] for c in V.scenes}; s1 = {c["key"]: c["end"] for c in V.scenes}; T = V.dur; J = lambda **k: k
@@ -78,8 +78,8 @@ def direct(V):
     hif, kom, nie, her, ox3, don3, ess, nit = w("ende", 0, "hineinfällt"), w("ende", 0, "kommt"), w("ende", 0, "nie"), w("ende", 0, "heraus"), lt("ende", 1), w("ende", 1, "Donut"), w("ende", 1, "esse"), w("ende", 1, "nicht")
     def pfeil(P, x, y, x2, y2, th, col, a=1.):
         d = math.hypot(x2 - x, y2 - y)
-        if d < 12 or a < .03: return
-        ux, uy = (x2 - x) / d, (y2 - y) / d; k = th * 2.6; P.trail([(lerp(x, x2 - ux * k * .5, i / 6), lerp(y, y2 - uy * k * .5, i / 6)) for i in range(7)], col, th, a); X, Y, z = P.xy(x2, y2); q = np.array([(X, Y), (X - ux * k * z - uy * k * .62 * z, Y - uy * k * z + ux * k * .62 * z), (X - ux * k * z + uy * k * .62 * z, Y - uy * k * z - ux * k * .62 * z)]); cv2.fillPoly(P.img, [np.int32(q * 16)], tuple(float(c) * a for c in col), cv2.LINE_AA, 4)
+        if d < 12 or a < .25: return
+        ux, uy = (x2 - x) / d, (y2 - y) / d; k = th * 2.6; P.trail([(lerp(x, x2 - ux * k * .5, i / 6), lerp(y, y2 - uy * k * .5, i / 6)) for i in range(7)], col, th, a); X, Y, z = P.xy(x2, y2); q = np.array([(X, Y), (X - ux * k * z - uy * k * .62 * z, Y - uy * k * z + ux * k * .62 * z), (X - ux * k * z + uy * k * .62 * z, Y - uy * k * z - ux * k * .62 * z)]); cv2.fillPoly(P.img, [np.int32(q * 16)], tuple(float(c) for c in col), cv2.LINE_AA, 4)
 
     # ---------------------------------------------------------------- Hook: Sofortbild entwickelt sich; fast unmoeglich; Donut
     def hook(P, t, oxi):
@@ -120,11 +120,11 @@ def direct(V):
             f = ein((t - mon + .10) / .55, 2.2); z = 1 - .55 * f
             if f < .45:
                 g = lambda x, y: (540 + (x - 540) * z, 800 + (y - 800) * z); a = 1 - ss(.10, .42, f); yo = 700 * (1 - eout((t - wie + .12) / .35)); x, y = g(540, 1347 + yo); P.p("moonfloor", x, y, 1.08 * z, None, sh=0, a=a)
-                e = t - don2 + .10; fall = cl(e / .28); yd = lerp(-300, 850, fall ** 2) if e < .28 else 850 - 60 * abs(sn((e - .28) * 8)) * math.exp(-(e - .28) * 4)
-                if e > 0: x, y = g(540, yd); P.p("donut", x, y, .56 * z, None, rot=(1 - fall) * 120 + 5 * sn(t * 3), a=a); [P.p("wolke", *g(540 + sg * (150 + 230 * u), 1035 - 60 * u + 14 * (i % 3)), (.10 + .16 * u) * z, None, a=.7 * (1 - u) * a, sh=0) for i in range(8) for sg in (-1, 1) for u in [(e - .28 - i * .02) / .8] if 0 < u < 1]
-                x, y = g(190, 1060 + yo); P.p("buzz_hop", x, y, .62 * z, None, anchor="foot", fps=22, a=a); P.tag("8 cm", *g(815, 690), 66, "orange", don2 + .25, mon - .12)
+                e = t - don2 + .10; fall = cl(e / .28); yd = lerp(-300, 985, fall ** 2) if e < .28 else 985 - 60 * abs(sn((e - .28) * 8)) * math.exp(-(e - .28) * 4)
+                if e > 0: x, y = g(655, yd); P.halo(x, y, 210 * z, (255, 130, 190), .8 * a); P.p("donut", x, y, .20 * z, None, rot=(1 - fall) * 120 + 5 * sn(t * 3), a=a); pfeil(P, *g(655, 850), *g(655, 905 + 8 * sn(t * 8)), 11, (90, 205, 255), a * (e > .4)) if False else None; [P.p("wolke", *g(655 + sg * (70 + 170 * u), 1040 - 50 * u + 14 * (i % 3)), (.10 + .16 * u) * z, None, a=.7 * (1 - u) * a, sh=0) for i in range(8) for sg in (-1, 1) for u in [(e - .28 - i * .02) / .8] if 0 < u < 1]
+                x, y = g(330, 1085 + yo); P.p("buzz_hop", x, y, 1.0 * z, None, anchor="foot", fps=22, a=a); P.tag("8 cm", *g(660, 800), 66, "orange", don2 + .25, mon - .12)
             if f > .02: R = lerp(1300, 225, eout((t - mon + .10) / .65, 2.2)); q = ss(.02, .30, f); P.planet("moon", 540, 700 + 1100 * (1 - ss(0, 1, (1300 - R) / 1075)), R, lon=20 + t * 6, lat=10, sun=(-35, 20), a=q, glow=(200, 210, 255)); u = back((t - mon - .22) / .4, 1.8) if t > mon + .22 else 0; P.p("pin", 565, 640, .42 * u, None, anchor="foot"); u > .3 and P.p("donut", 700, 470 + 6 * sn(t * 3), .22 * u, None, rot=10 * sn(t * 2)); P.tag("384'000 km weit weg", 440, 1000, 52, "blau", mon + .28)
-            P.word("DONUT", 540, 300, 210, don2 - .05, mon - .15, "gold", .03, "pop"); P.word("AUF DEM MOND", 540, 300, 138, mon - .08, None, "cream", .02, "pop"); P.burst(540, 850, don2 + .18, 26, "spark", 460, .8, 8)
+            P.word("DONUT", 540, 300, 210, don2 - .05, mon - .15, "gold", .03, "pop"); P.word("AUF DEM MOND", 540, 300, 138, mon - .08, None, "cream", .02, "pop"); P.burst(655, 985, don2 + .18, 26, "spark", 420, .8, 8)
         oxi()
 
     # ---------------------------------------------------------------- Erde: zu klein; acht Teleskope; eine Riesenschuessel
@@ -133,7 +133,7 @@ def direct(V):
         s = s0["erde"]
         if t < als + .15:
             o = -1300 * ein((t - als + .22) / .35, 2)
-            for i, (nm, x, y, sc, tt, fl) in enumerate((("telescope", 205, 1060, .62, s + .02, False), ("hubble", 540, 620, .74, te1 - .1, False), ("radioteleskop", 845, 1075, .62, w("erde", 0, "gross") - .22, False))):
+            for i, (nm, x, y, sc, tt, fl) in enumerate((("telescope", 205, 1060, .62, s + .02, False), ("hubble", 540, 620, .74, s + .22, False), ("radioteleskop", 845, 1075, .62, s + .42, False))):
                 P.halo(x + o, y - 170 * (nm != "hubble"), 260, (120, 190, 255), .5 * ss(tt, tt + .3, t)); P.p(nm, x + o, y, sc, tt, anchor=None if nm == "hubble" else "foot", inn="drop"); P.stempel("ZU KLEIN", x + o, y - (230 if nm != "hubble" else -20), gro - .10 + i * .13, None, "rot", 56, (-10, 6, -6)[i])
             P.word("KEINES REICHT", 540, 300, 134, kei - .05, als - .2, "cream", .018, "pop")
         if t > als - .2:
@@ -156,7 +156,7 @@ def direct(V):
         oxi()
 
     # ---------------------------------------------------------------- Naechte: Wolken weg an allen sechs Orten; vier Monde
-    INS = (("boden_wueste", "Chile"), ("boden_lava", "Hawaii"), ("boden_wueste", "Arizona"), ("boden_wiese", "Mexiko"), ("boden_schnee", "Spanien"), ("boden_eis", "Südpol"))
+    INS = (("boden_wueste", "Chile 2x"), ("boden_lava", "Hawaii 2x"), ("boden_wueste", "Arizona"), ("boden_wiese", "Mexiko"), ("boden_schnee", "Spanien"), ("boden_eis", "Südpol"))
     def nacht(P, t, oxi):
         s = s0["nacht"]; o = 1500 * ein((t - vie + .32) / .35, 2)
         if t < vie + .1:
@@ -188,7 +188,7 @@ def direct(V):
             for i in range(9): v = (t * (.55 + .08 * (i % 3)) + i * .137) % 1; P.p("wolke", 1280 - 1600 * v, 470 + (i * 191) % 640, .22 + .12 * (i % 3), None, a=.85, sh=0)
             K = [(X - 185 - 135 * (i + 1), Y + 70 + 38 * sn(t * 4.2 - i * .9)) for i in range(5)]; P.trail([(K[-1][0] - 60, K[-1][1])] + K[::-1] + [(X - 170, Y + 16)], (240, 230, 220), 9, .9); [P.p("festplatte", x, y, .27, None, rot=8 * sn(t * 4 - i), phase=i * .2) for i, (x, y) in enumerate(K)]; P.p("flugzeug", X, Y, .76, None, rot=-4 + 2 * sn(t * 2)); P.word("PER FLUGZEUG", 540, 300, 140, per - .08, c2 - .1, "cream", .018, "pop"); P.tag("schneller als das Internet!", 410, 1040, 46, "blau", flu + .2, c2 - .1)
         if c2 - .1 < t < ox2 + .15:
-            o = -1300 * ein((t - ox2 + .22) / .35, 2); hit = hal - .05; e = t - hit; yp = lerp(-500, 1015, cl((t - hit + .30) / .30) ** 2) if e < 0 else 1015 - 30 * abs(sn(e * 9)) * math.exp(-e * 5); P.halo(540 + o, 850, 560, (255, 170, 90), .5); P.p("waage", 540 + o, 1080, 1.0, c2 - .1, sh=.4); P.p("palette", 540 + o, yp, .72, None, anchor="foot"); P.count(f"{int(454 * cl((t - hit + .05) / .35) ** .6)} kg", 540, 320, 230, hit - .1, ox2 - .1, "gold"); P.burst(540, 1010, hit, 50, "spark", 760, .9, 14)
+            o = -1300 * ein((t - ox2 + .22) / .35, 2); hit = fst + .16; e = t - hit; yp = lerp(-500, 1110, cl((t - hit + .30) / .30) ** 2) if e < 0 else 1110 - 30 * abs(sn(e * 9)) * math.exp(-e * 5); P.halo(540 + o, 850, 560, (255, 170, 90), .5); P.p("waage", 540 + o, 1080, 1.0, c2 - .1, sh=.4); P.p("palette", 540 + o, yp, .72, None, anchor="foot"); P.count(f"{int(454 * eout((t - hit + .05) / .8, 2))} kg", 540, 320, 230, hit - .1, ox2 - .1, "gold"); P.burst(540, 1010, hit, 50, "spark", 760, .9, 14)
             [P.p("wolke", 540 + sg * (260 + 260 * u) + o, 1060 - 50 * u, .12 + .2 * u, None, a=.6 * (1 - u), sh=0) for i in range(5) for sg in (-1, 1) for u in [(e - i * .03) / .7] if 0 < u < 1]
         if t > ox2 - .2:
             P.p("laptop", 775, 900, .84, ox2 - .12); u = ss(ox2 + .1, ema, t); a = back((t - ema - .05) / .35, 2) if t > ema + .05 else 0
@@ -239,35 +239,35 @@ def direct(V):
 
     # ---------------------------------------------------------------- Ring erklaert; elf Sonnensysteme im Schatten
     def ring_(P, t, oxi):
-        s = s0["ring"]; g = ss(z4 - .1, z4 + .5, t); X, Y = 540, lerp(710, 725, g); R = lerp(262, 392, g) * back((t - s + .1) / .5, 1.2); ring(P, X, Y, R, 0, 1., 0, .9)
-        for i in range(18):      # Gasklumpen kreisen
+        s = s0["ring"]; g = ss(z4 - .1, z4 + .5, t); X, Y = 540, lerp(710, 725, g); R = lerp(262, 392, g) * back((t - s + .1) / .5, 1.2); zu = ss(meh - .40, meh + .12, t); ra = 1 - ss(z4 - .12, z4 + .18, t) * (1 - zu); R *= 1 if t < z4 else lerp(3.2, 1, zu); ring(P, X, Y, R, 0, ra, 0, .9)
+        for i in range(18 if ra > .6 and (t < z4 or zu > .95) else 0):      # Gasklumpen kreisen
             b = i * 2.39996 + t * (1.9 - .3 * (i % 3)); r = R * (.94 + .20 * ((i * .618) % 1)); f = .35 + .65 * (.5 + .5 * sn(b + .35)); P.trail([(X + r * cs(b - .30 + .05 * j), Y + r * sn(b - .30 + .05 * j)) for j in range(7)], (150, 225, 255), 7 + 5 * (i % 3), .8 * f * (1 - .5 * g))
         if t < z4 + .1:
-            h = ss(leu - .1, leu + .2, t) * (1 - ss(da2 - .2, da2, t)); [P.halo(X + R * cs(b), Y + R * sn(b), 150, (255, 170, 70), .55 * h * (.7 + .3 * sn(t * 9 + b))) for b in [j * pi / 6 + t for j in range(12)]]; P.p("flamme", X + 372, Y - 250, .34, hei - .1, da2 - .1, sh=0); P.word("HEISSES GAS", 540, 300, 150, hei - .08, da2 - .1, "gold", .02, "pop"); h > .1 and pfeil(P, 850, 560, X + R * .92, Y - R * .42, 15, (90, 205, 255), h * ss(gas - .1, gas + .1, t)); P.tag("Radiowellen, eingefärbt", 540, 1100, 42, "dunkel", gas + .1, da2 - .05)
+            h = ss(leu - .1, leu + .2, t) * (1 - ss(da2 - .2, da2, t)); [P.halo(X + R * cs(b), Y + R * sn(b), 150, (255, 170, 70), .55 * h * (.7 + .3 * sn(t * 9 + b))) for b in [j * pi / 6 + t for j in range(12)]]; P.p("flamme", X + 372, Y - 250, .34, hei - .1, da2 - .1, sh=0); P.word("WAS GLÜHT DA?", 540, 300, 134, s + .05, hei - .15, "cream", .012, "pop"); P.word("HEISSES GAS", 540, 300, 150, hei - .08, da2 - .1, "gold", .02, "pop"); h > .1 and pfeil(P, 850, 560, X + R * .92, Y - R * .42, 15, (90, 205, 255), h * ss(gas - .1, gas + .1, t)); P.tag("Radiowellen, eingefärbt", 540, 1100, 42, "dunkel", gas + .1, da2 - .05)
             d = ss(da2 - .1, dun + .15, t); d > .02 and P.bahn(X, Y, R * .76, 1., (150, 130, 255), .85 * d * (.7 + .3 * sn(t * 8)), 1., 7)
             for i in range(9):      # Licht faellt hinein und kommt nicht mehr heraus
                 v = ((t - da2) * .95 + i / 9) % 1; b = i * 2.39996 + 2.2 * v; q = lambda u: (X + lerp(R * 2.0, 0, u ** .8) * cs(i * 2.39996 + 2.2 * u), Y + lerp(R * 2.0, 0, u ** .8) * sn(i * 2.39996 + 2.2 * u)); t > da2 and P.trail([q(max(0, v - .14 + .02 * j)) for j in range(8)], (255, 225, 190), 11, d * sn(pi * min(1, v * 1.08)) * (1 - ss(.72, .95, v)))
             P.word("DER SCHATTEN", 540, 300, 142, sch - .12, z4 - .15, "lila", .02, "pop"); P.word("?", X, Y + 10, 200, dun - .1, sch - .15, "lila", 0, "pop", wave=10)
         else:
             RS = R * .82; rk = 2 * RS / 11 / 2; u = ss(meh - .35, meh + .10, t); a0 = back((t - z4 - .05) / .5, 1.4)
-            if t < zeh + .1: x, y = lerp(X, X - RS + rk, u), Y; sonnsys(P, x, y, lerp(250, rk, u) * a0)
+            if t < zeh + .1: x, y = lerp(X, X - RS + rk, u), Y; sonnsys(P, x, y, lerp(270, rk, u) * a0)
             n = 1
             for i in range(1, 11):
                 tt = meh + .12 + i * max(.05, (neb + .25 - meh - .12) / 11); e = back((t - tt) / .28, 2.2) if t > tt else 0; n += t > tt; e > .02 and sonnsys(P, X - RS + rk * (2 * i + 1), Y - 60 * (1 - min(1, e)), rk * e)
             if t >= zeh + .1: sonnsys(P, X - RS + rk, Y, rk)
-            P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 368, 128, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 330, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(X, Y, hin, 60, "spark", 820, 1., 41)
+            P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 368, 128, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 340, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(X, Y, hin, 60, "spark", 820, 1., 41)
         oxi()
 
     # ---------------------------------------------------------------- Ende: alles faellt hinein; der Donut auch; Sofortbild wie am Anfang
     DI = (("auto", .42), ("koffer", .36), ("socke", .32), ("festplatte", .30), ("teeloeffel", .36), ("badeente", .34), ("kuh", .38), ("tasse", .30), ("pizza", .34))
     def ende(P, t, oxi):
-        s = s0["ende"]; m = ss(ox3 - .25, ox3 + .2, t); sl = ss(T - 1.05, T - .55, t); X, Y, R = lerp(540, 330, m), lerp(720, 610, m), lerp(250, 190, m) * (1 - sl); R > 4 and ring(P, X, Y, R * back((t - s + .1) / .45, 1.2), 0, 1., 0, .9)
+        s = s0["ende"]; m = ss(ox3 - .25, ox3 + .2, t); sl = ss(T - 1.05, T - .55, t); X, Y, R = lerp(540, 238, m), lerp(720, 600, m), lerp(250, 158, m) * (1 - sl); R > 4 and ring(P, X, Y, R * back((t - s + .1) / .45, 1.2), 0, 1., 0, .9)
         for i, (nm, sc) in enumerate(DI):
             u = (t - s - .02 - i * .17) / 1.25; q = lambda v: (lambda D, B: (X + D * cs(B), Y + D * sn(B)))(lerp(660, 0, cl(v) ** 1.25), i * 2.39996 + 3.6 * cl(v) ** 1.5)
             if 0 < u < 1: x, y = q(u); P.trail([q(u - .10 + .014 * j) for j in range(8)], (110, 180, 255), 26 * (1 - u), .6); P.p(nm, x, y, sc * 1.35 * (1 - u) ** .75 * min(1, u * 8), None, rot=560 * u * u + i * 40)
-        P.word("WAS REINFÄLLT,", 540, 300, 128, hif - .2, nie - .3, "cream", .012, "pop"); P.word("NIE WIEDER!", 540, 300, 160, nie - .1, ox3 - .15, "rot", .02, "pop"); P.burst(X, Y, nie, 40, "spark", 700, .9, 50)
+        P.word("WAS REINFÄLLT,", 540, 300, 128, s + .08, nie - .3, "cream", .012, "pop"); P.word("NIE WIEDER!", 540, 300, 160, nie - .1, ox3 - .15, "rot", .02, "pop"); P.burst(X, Y, nie, 40, "spark", 700, .9, 50)
         if ox3 - .1 < t < T - .3:      # der Donut rutscht weg
-            z = ss(ess, nit + .35, t); D = lambda v: (lerp(800, X, v ** 1.2) + 0, lerp(560, Y, v ** 1.2) - 150 * sn(pi * v)); x, y = D(z); k = back((t - don3 + .30) / .4, 1.8) if t > don3 - .30 else 0; k > .02 and z < .99 and (P.halo(x, y, 330 * k * (1 - z), (255, 120, 180), .6), P.trail([D(max(0, z - .2 + .025 * j)) for j in range(9)], (190, 130, 255), 34 * (1 - z), .7), P.p("donut", x, y, .42 * k * (1 - z) ** .7, None, rot=12 * sn(t * 3) + 420 * z * z)); P.word("NICHT DEN DONUT!", 540, 300, 122, don3 - .05, T - 1.1, "gold", .012, "pop"); P.burst(X, Y, nit + .35, 34, "confetti", 560, 1.2, 51, g=420)
+            z = ss(nit + .02, nit + .52, t); D = lambda v: (lerp(838, X, v ** 1.2) + 0, lerp(545, Y, v ** 1.2) - 150 * sn(pi * v)); x, y = D(z); k = back((t - ox3 - .02) / .4, 1.8) if t > ox3 + .02 else 0; k > .02 and z < .99 and (P.halo(x, y, 330 * k * (1 - z), (255, 120, 180), .6), P.trail([D(max(0, z - .2 + .025 * j)) for j in range(9)], (190, 130, 255), 34 * (1 - z), .7), P.p("donut", x, y, .47 * k * (1 + .06 * sn(t * 9))  * (1 - z) ** .7, None, rot=12 * sn(t * 3) + 420 * z * z)); P.word("NICHT DEN DONUT!", 540, 300, 122, don3 - .05, T - 1.1, "gold", .012, "pop"); P.burst(X, Y, nit + .5, 34, "confetti", 560, 1.2, 51, g=420)
         if sl > .01: q = back((t - T + 1.05) / .55, 1.2); foto(P, 540, 742 + 7 * sn(t * 1.8) + 1300 * (1 - q), .76, -3 + 2.5 * sn(t * 1.3), lerp(1, .55, ss(T - .4, T, t))); P.word("DAS ERSTE FOTO", 540, 285, 122, T - .75, None, "cream", .02)
         oxi()
 
@@ -276,8 +276,8 @@ def direct(V):
         scenes=dict(hook=hook, ziel=ziel, donut=donut, erde=erde, nacht=nacht, daten=daten, pol=pol, teams=teams, bild=bild_, ring=ring_, ende=ende),
         cam=[(0, (0, 0, 1.0)), (swz - .2, (0, 0, 1.05), .8), (ox1 - .2, (0, 0, 1.), .4), (s0["ziel"], (0, 0, 1.), .001), (n65, (0, 0, 1.05), 1.4), (s0["donut"], (0, 0, 1.), .001), (s0["erde"], (0, 0, 1.), .001), (zus, (0, 0, 1.04), .6), (z3 + .1, (0, 0, 1.), .5), (s0["nacht"], (0, 0, 1.), .001), (nae, (0, 0, 1.03), .8), (s0["daten"], (0, 0, 1.), .001), (hal, (0, 0, 1.04), .3), (ox2 - .2, (0, 0, 1.), .3), (s0["pol"], (0, 0, 1.0), .001), (dor, (0, 0, 1.03), 1.5), (s0["teams"], (0, 0, 1.), .001), (all4, (0, 0, 1.02), .6), (s0["bild"], (0, 0, 1.), .001), (wlt, (0, 0, 1.04), .6), (s0["ring"], (0, 0, 1.), .001), (dun, (0, 0, 1.06), 1.4), (z4 - .1, (0, 0, 1.), .5), (neb, (0, 0, 1.03), .6), (s0["ende"], (0, 0, 1.), .001)],
         blur=[(c1_, c1_ + .3) for c1_ in (als - .2, vie - .3, fpl - .4, ox2 - .2)], warp=[(.05, .5), (n55 - .2, 1.6), (win - .1, .9), (hif, 1.2)],
-        shake=[(.30, 8), (unm, 16), (don1, 8), (ent, 8), (son, 14), (don2 + .18, 15), (gro, 10), (gro + .2, 10), (zus + .3, 9), (erd, 14), (rei, 8), (hal - .05, 20), (ema + .03, 14), (spa + .1, 9), (kfl + .04, 13), (abs_ - .18, 14), (all4 + .2, 10), (rin - .1, 13), (s0["bild"] + .25, 12), (hin, 14), (nie, 12), (nit + .35, 10)], rumble=[(n65 - .2, son, 5), (hif - .1, nie, 5)],
-        flash=[(.26, .16), (son, .08), (erd, .10), (hal - .05, .10), (all4 + .1, .08), (s0["bild"] + .22, .18), (hin, .10)],
+        shake=[(.30, 8), (unm, 16), (don1, 8), (ent, 8), (son, 14), (don2 + .18, 15), (gro, 10), (gro + .2, 10), (zus + .3, 9), (erd, 14), (rei, 8), (fst + .16, 20), (ema + .03, 14), (spa + .1, 9), (kfl + .04, 13), (abs_ - .18, 14), (all4 + .2, 10), (rin - .1, 13), (s0["bild"] + .25, 12), (hin, 14), (nie, 12), (nit + .5, 10)], rumble=[(n65 - .2, son, 5), (hif - .1, nie, 5)],
+        flash=[(.26, .16), (son, .08), (erd, .10), (fst + .16, .10), (all4 + .1, .08), (s0["bild"] + .22, .18), (hin, .10)],
         oxi=dict(
             keys=[(0, "fly", J(yaw=20, pitch=-8, roll=18, legs="fly", fl=1.6, look=[14, 14])), (.9, "sideL", J(yaw=-14, look=[-20, 14])), (swz - .1, "shock", J(yaw=-14, look=[-22, 16])), (fas - .1, "think", J(yaw=-12, look=[-18, 14], tilt=8)), (unm - .05, "shrug", J(yaw=-10, look=[-14, 12])), (ox1 - .18, "talk", J(yaw=-8, look=[-14, 12])), (don1 - .1, "up", J(yaw=8, look=[14, 12])),
                   (s0["ziel"] - .1, "point", J(yaw=16, look=[22, 14])), (mio, "shock", J(yaw=-10, look=[-14, 16])), (z2 - .1, "shock", J(yaw=-14, look=[-22, 14])), (mrd, "think", J(yaw=-14, look=[-20, 14], tilt=8)), (swe, "up", J(yaw=-14, look=[-20, 12])),
@@ -294,7 +294,7 @@ def direct(V):
                  (s0["ziel"] - .15, (470, 1175, .38), .5), (z2 - .2, (905, 1175, .44), .5), (s0["donut"] - .15, (330, 1165, .46), .5), (wie - .2, (900, 1175, .46), .5),
                  (s0["erde"] - .15, (530, 1175, .42), .5), (als - .2, (925, 1178, .38), .5), (s0["nacht"] - .15, (890, 1175, .56), .5), (vie - .25, (540, 1178, .42), .5), (s0["daten"] - .15, (120, 1175, .40), .5), (fpl - .3, (905, 1175, .42), .5), (ox2 - .30, (330, 1190, .74), .45, "back"),
                  (s0["pol"] - .15, (255, 1175, .42), .5), (s0["teams"] - .15, (540, 1178, .36), .5), (kns - .2, (555, 1010, .36), .4), (abs_ + .15, (540, 1178, .36), .4), (s0["bild"] - .15, (945, 1178, .46), .5),
-                 (s0["ring"] - .15, (140, 1175, .44), .5), (s0["ende"] - .15, (915, 1175, .44), .5), (ox3 - .30, (610, 1190, .74), .45, "back"), (T - 1.0, (905, 1175, .42), .6)],
+                 (s0["ring"] - .15, (140, 1175, .44), .5), (s0["ende"] - .15, (915, 1175, .44), .5), (ox3 - .30, (545, 1190, .66), .45, "back"), (T - 1.0, (905, 1175, .42), .6)],
             face=[(0, "joy"), (swz, "wow"), (fas, "think"), (unm, "meh"), (ox1 - .1, "joy"), (s0["ziel"], "happy"), (n55, "wow"), (z2, "wow"), (mrd, "think"), (son, "wow"), (s0["donut"], "happy"), (win, "think"), (don2, "love"), (mon + .1, "joy"), (s0["erde"], "think"), (gro, "meh"), (als, "happy"), (zus, "wow"), (z3, "think"), (ein1, "wow"), (erd, "joy"), (s0["nacht"], "think"), (ueb, "joy"), (vie, "happy"), (rei, "joy"),
                   (s0["daten"], "wow"), (fpl, "happy"), (fst, "wow"), (hal, "sad"), (ox2 - .1, "wow"), (ema + .15, "meh"), (s0["pol"], "sad"), (ach, "think"), (dor, "joy"), (kfl, "sad"), (s0["teams"], "happy"), (str_, "wow"), (kns, "joy"), (abs_, "meh"), (all4, "wow"), (rin, "joy"), (s0["bild"], "wow"), (wlt, "joy"), (s0["ring"], "wow"), (gas, "joy"), (da2, "think"), (sch, "wow"), (z4, "happy"), (meh, "wow"), (hin, "joy"),
                   (s0["ende"], "wow"), (nie, "sad"), (ox3 - .1, "think"), (don3, "love"), (ess, "wow"), (nit + .4, "sad"), (T - .9, "joy")],
@@ -302,8 +302,8 @@ def direct(V):
         sfx=[(.02, "whoosh", .30), (.26, "hit", .34), (.30, "sparkle", .28), (swz - .5, "riser", .18), (swz - .05, "sting", .24), (unm - .05, "impact", .42), (ox1 - .1, "oxi_blip", .24), (don1 - .2, "pop", .34), (don1 + .05, "boing", .22),
              (n55 - .3, "tick_loop", .16, 1.1), (n55 - .1, "rocket", .24), (ljr - .1, "pop", .26), (ent, "ding", .30), (z2 - .1, "rumble", .30), (n65 - .3, "riser", .22), (swe - .1, "pop", .26), (son, "impact", .42), (win - .05, "glitch", .16), (win, "whoosh", .28), (don2 + .16, "impact", .42), (don2 + .2, "boing", .24), (mon - .1, "whoosh", .36), (mon + .25, "pop", .30), (mon + .3, "ding", .22),
              (s0["erde"] + .1, "hit", .22), (te1 - .05, "hit", .22), (gro - .1, "wrong", .26), (gro, "hit", .28), (gro + .15, "hit", .28), (als - .15, "whoosh", .28)] + [(n8 - .10 + i * (wel - n8 + .15) / 8, "pop", .24) for i in range(8)] + [(zus - .1, "sparkle", .32), (zus + .3, "correct", .28), (ein1 - .3, "riser", .22), (ein1 + .05, "hit", .30), (sog, "whoosh", .22), (erd, "impact", .42),
-             (apr - .1, "pop", .26), (pas - .1, "whoosh", .28), (ueb, "sparkle", .28), (wet - .15, "correct", .26), (vie - .2, "whoosh", .28)] + [(vie - .1 + i * .15, "pop", .24) for i in range(4)] + [(rei - .15, "ding", .30), (s0["daten"] + .1, "tick_loop", .18, 1.2), (dat - .1, "hit", .22), (rie, "hit", .26), (fpl - .3, "rocket", .32), (per - .1, "pop", .26), (hal - .05, "impact", .50), (hal, "crack", .20), (ton, "ding", .24), (ox2 - .1, "oxi_blip", .22), (ema + .02, "wrong", .34), (ema + .04, "hit", .30),
+             (apr - .1, "pop", .26), (pas - .1, "whoosh", .28), (ueb, "sparkle", .28), (wet - .15, "correct", .26), (vie - .2, "whoosh", .28)] + [(vie - .1 + i * .15, "pop", .24) for i in range(4)] + [(rei - .15, "ding", .30), (s0["daten"] + .1, "tick_loop", .18, 1.2), (dat - .1, "hit", .22), (rie, "hit", .26), (fpl - .3, "rocket", .32), (per - .1, "pop", .26), (fst + .16, "impact", .50), (fst + .2, "crack", .20), (ton, "ding", .24), (ox2 - .1, "oxi_blip", .22), (ema + .02, "wrong", .34), (ema + .04, "hit", .30),
              (s0["pol"] + .1, "space_ambience_loop", .20, 2.6), (spo - .1, "hit", .26), (ach - .05, "tick_loop", .24, spa - ach + .2), (spa + .1, "ding", .30), (dor - .05, "rocket", .24), (wtr - .1, "sparkle", .22), (kfl + .02, "wrong", .32), (kfl + .1, "whoosh", .32), (flz - .1, "pop", .24),
              (s0["teams"] + .15, "pop", .24), (rec - .05, "tick_loop", .14, .9), (str_ - .12, "whoosh", .36), (get, "hit", .30), (kns, "boing", .16), (abs_ - .2, "impact", .40), (all4 - .9, "drumroll", .22, .9), (all4, "whoosh", .34), (all4 + .15, "sparkle", .34), (rin - .15, "impact", .38), (rin, "correct", .28),
              (s0["bild"] + .2, "impact", .44), (s0["bild"] + .3, "sparkle", .32), (sah - .1, "pop", .28), (wlt - .05, "correct", .32), (leu - .1, "whoosh", .22), (hei, "rocket", .16), (da2 - .1, "rumble", .30), (sch - .1, "sting", .28), (z4 + .1, "pop", .28), (n88 - .05, "ding", .24), (meh - .3, "whoosh", .28), (meh + .1, "tick_loop", .24, neb + .2 - meh), (hin, "impact", .42),
-             (hif - .3, "whoosh", .32), (hif + .1, "whoosh", .26), (nie - .1, "impact", .40), (ox3 - .1, "oxi_blip", .22), (don3 - .25, "pop", .30), (ess + .05, "riser", .20), (nit + .35, "boing", .30), (T - 1.0, "whoosh", .30), (T - .55, "hit", .26)])
+             (hif - .3, "whoosh", .32), (hif + .1, "whoosh", .26), (nie - .1, "impact", .40), (ox3 - .1, "oxi_blip", .22), (ox3 + .05, "pop", .30), (ess + .05, "riser", .20), (nit + .5, "boing", .30), (T - 1.0, "whoosh", .30), (T - .55, "hit", .26)])
