@@ -435,10 +435,226 @@
    "passt_zu": "Weltraum"
   },
   {
+   "id": "aerztin_cheer",
+   "typ": "props",
+   "datei": "props/aerztin_cheer.webm",
+   "beschreibung": "P.p(\"aerztin_cheer\", ...)"
+  },
+  {
+   "id": "aerztin_float",
+   "typ": "props",
+   "datei": "props/aerztin_float.webm",
+   "beschreibung": "P.p(\"aerztin_float\", ...)"
+  },
+  {
+   "id": "aerztin_hold",
+   "typ": "props",
+   "datei": "props/aerztin_hold.webm",
+   "beschreibung": "P.p(\"aerztin_hold\", ...)"
+  },
+  {
+   "id": "aerztin_idle",
+   "typ": "props",
+   "datei": "props/aerztin_idle.webm",
+   "beschreibung": "P.p(\"aerztin_idle\", ...)"
+  },
+  {
+   "id": "aerztin_laugh",
+   "typ": "props",
+   "datei": "props/aerztin_laugh.webm",
+   "beschreibung": "P.p(\"aerztin_laugh\", ...)"
+  },
+  {
+   "id": "aerztin_point",
+   "typ": "props",
+   "datei": "props/aerztin_point.webm",
+   "beschreibung": "P.p(\"aerztin_point\", ...)"
+  },
+  {
+   "id": "aerztin_sad",
+   "typ": "props",
+   "datei": "props/aerztin_sad.webm",
+   "beschreibung": "P.p(\"aerztin_sad\", ...)"
+  },
+  {
+   "id": "aerztin_shock",
+   "typ": "props",
+   "datei": "props/aerztin_shock.webm",
+   "beschreibung": "P.p(\"aerztin_shock\", ...)"
+  },
+  {
+   "id": "aerztin_talk",
+   "typ": "props",
+   "datei": "props/aerztin_talk.webm",
+   "beschreibung": "P.p(\"aerztin_talk\", ...)"
+  },
+  {
+   "id": "aerztin_think",
+   "typ": "props",
+   "datei": "props/aerztin_think.webm",
+   "beschreibung": "P.p(\"aerztin_think\", ...)"
+  },
+  {
+   "id": "aerztin_walk",
+   "typ": "props",
+   "datei": "props/aerztin_walk.webm",
+   "beschreibung": "P.p(\"aerztin_walk\", ...)"
+  },
+  {
+   "id": "aerztin_wave",
+   "typ": "props",
+   "datei": "props/aerztin_wave.webm",
+   "beschreibung": "P.p(\"aerztin_wave\", ...)"
+  },
+  {
    "id": "affe",
    "typ": "props",
    "datei": "props/affe.webm",
    "beschreibung": "P.p(\"affe\", ...)"
+  },
+  {
+   "id": "alien_blau_cheer",
+   "typ": "props",
+   "datei": "props/alien_blau_cheer.webm",
+   "beschreibung": "P.p(\"alien_blau_cheer\", ...)"
+  },
+  {
+   "id": "alien_blau_float",
+   "typ": "props",
+   "datei": "props/alien_blau_float.webm",
+   "beschreibung": "P.p(\"alien_blau_float\", ...)"
+  },
+  {
+   "id": "alien_blau_hold",
+   "typ": "props",
+   "datei": "props/alien_blau_hold.webm",
+   "beschreibung": "P.p(\"alien_blau_hold\", ...)"
+  },
+  {
+   "id": "alien_blau_idle",
+   "typ": "props",
+   "datei": "props/alien_blau_idle.webm",
+   "beschreibung": "P.p(\"alien_blau_idle\", ...)"
+  },
+  {
+   "id": "alien_blau_laugh",
+   "typ": "props",
+   "datei": "props/alien_blau_laugh.webm",
+   "beschreibung": "P.p(\"alien_blau_laugh\", ...)"
+  },
+  {
+   "id": "alien_blau_point",
+   "typ": "props",
+   "datei": "props/alien_blau_point.webm",
+   "beschreibung": "P.p(\"alien_blau_point\", ...)"
+  },
+  {
+   "id": "alien_blau_sad",
+   "typ": "props",
+   "datei": "props/alien_blau_sad.webm",
+   "beschreibung": "P.p(\"alien_blau_sad\", ...)"
+  },
+  {
+   "id": "alien_blau_shock",
+   "typ": "props",
+   "datei": "props/alien_blau_shock.webm",
+   "beschreibung": "P.p(\"alien_blau_shock\", ...)"
+  },
+  {
+   "id": "alien_blau_talk",
+   "typ": "props",
+   "datei": "props/alien_blau_talk.webm",
+   "beschreibung": "P.p(\"alien_blau_talk\", ...)"
+  },
+  {
+   "id": "alien_blau_think",
+   "typ": "props",
+   "datei": "props/alien_blau_think.webm",
+   "beschreibung": "P.p(\"alien_blau_think\", ...)"
+  },
+  {
+   "id": "alien_blau_walk",
+   "typ": "props",
+   "datei": "props/alien_blau_walk.webm",
+   "beschreibung": "P.p(\"alien_blau_walk\", ...)"
+  },
+  {
+   "id": "alien_blau_wave",
+   "typ": "props",
+   "datei": "props/alien_blau_wave.webm",
+   "beschreibung": "P.p(\"alien_blau_wave\", ...)"
+  },
+  {
+   "id": "alien_cheer",
+   "typ": "props",
+   "datei": "props/alien_cheer.webm",
+   "beschreibung": "P.p(\"alien_cheer\", ...)"
+  },
+  {
+   "id": "alien_float",
+   "typ": "props",
+   "datei": "props/alien_float.webm",
+   "beschreibung": "P.p(\"alien_float\", ...)"
+  },
+  {
+   "id": "alien_hold",
+   "typ": "props",
+   "datei": "props/alien_hold.webm",
+   "beschreibung": "P.p(\"alien_hold\", ...)"
+  },
+  {
+   "id": "alien_idle",
+   "typ": "props",
+   "datei": "props/alien_idle.webm",
+   "beschreibung": "P.p(\"alien_idle\", ...)"
+  },
+  {
+   "id": "alien_laugh",
+   "typ": "props",
+   "datei": "props/alien_laugh.webm",
+   "beschreibung": "P.p(\"alien_laugh\", ...)"
+  },
+  {
+   "id": "alien_point",
+   "typ": "props",
+   "datei": "props/alien_point.webm",
+   "beschreibung": "P.p(\"alien_point\", ...)"
+  },
+  {
+   "id": "alien_sad",
+   "typ": "props",
+   "datei": "props/alien_sad.webm",
+   "beschreibung": "P.p(\"alien_sad\", ...)"
+  },
+  {
+   "id": "alien_shock",
+   "typ": "props",
+   "datei": "props/alien_shock.webm",
+   "beschreibung": "P.p(\"alien_shock\", ...)"
+  },
+  {
+   "id": "alien_talk",
+   "typ": "props",
+   "datei": "props/alien_talk.webm",
+   "beschreibung": "P.p(\"alien_talk\", ...)"
+  },
+  {
+   "id": "alien_think",
+   "typ": "props",
+   "datei": "props/alien_think.webm",
+   "beschreibung": "P.p(\"alien_think\", ...)"
+  },
+  {
+   "id": "alien_walk",
+   "typ": "props",
+   "datei": "props/alien_walk.webm",
+   "beschreibung": "P.p(\"alien_walk\", ...)"
+  },
+  {
+   "id": "alien_wave",
+   "typ": "props",
+   "datei": "props/alien_wave.webm",
+   "beschreibung": "P.p(\"alien_wave\", ...)"
   },
   {
    "id": "apfel",
@@ -491,6 +707,42 @@
    "beschreibung": "P.p(\"astronaut_cheer\", ...)"
   },
   {
+   "id": "astronaut_float",
+   "typ": "props",
+   "datei": "props/astronaut_float.webm",
+   "beschreibung": "P.p(\"astronaut_float\", ...)"
+  },
+  {
+   "id": "astronaut_hold",
+   "typ": "props",
+   "datei": "props/astronaut_hold.webm",
+   "beschreibung": "P.p(\"astronaut_hold\", ...)"
+  },
+  {
+   "id": "astronaut_idle",
+   "typ": "props",
+   "datei": "props/astronaut_idle.webm",
+   "beschreibung": "P.p(\"astronaut_idle\", ...)"
+  },
+  {
+   "id": "astronaut_laugh",
+   "typ": "props",
+   "datei": "props/astronaut_laugh.webm",
+   "beschreibung": "P.p(\"astronaut_laugh\", ...)"
+  },
+  {
+   "id": "astronaut_point",
+   "typ": "props",
+   "datei": "props/astronaut_point.webm",
+   "beschreibung": "P.p(\"astronaut_point\", ...)"
+  },
+  {
+   "id": "astronaut_sad",
+   "typ": "props",
+   "datei": "props/astronaut_sad.webm",
+   "beschreibung": "P.p(\"astronaut_sad\", ...)"
+  },
+  {
    "id": "astronaut_shock",
    "typ": "props",
    "datei": "props/astronaut_shock.webm",
@@ -509,10 +761,64 @@
    "beschreibung": "P.p(\"astronaut_think\", ...)"
   },
   {
+   "id": "astronaut_visier_cheer",
+   "typ": "props",
+   "datei": "props/astronaut_visier_cheer.webm",
+   "beschreibung": "P.p(\"astronaut_visier_cheer\", ...)"
+  },
+  {
+   "id": "astronaut_visier_float",
+   "typ": "props",
+   "datei": "props/astronaut_visier_float.webm",
+   "beschreibung": "P.p(\"astronaut_visier_float\", ...)"
+  },
+  {
+   "id": "astronaut_visier_hold",
+   "typ": "props",
+   "datei": "props/astronaut_visier_hold.webm",
+   "beschreibung": "P.p(\"astronaut_visier_hold\", ...)"
+  },
+  {
    "id": "astronaut_visier_idle",
    "typ": "props",
    "datei": "props/astronaut_visier_idle.webm",
    "beschreibung": "P.p(\"astronaut_visier_idle\", ...)"
+  },
+  {
+   "id": "astronaut_visier_laugh",
+   "typ": "props",
+   "datei": "props/astronaut_visier_laugh.webm",
+   "beschreibung": "P.p(\"astronaut_visier_laugh\", ...)"
+  },
+  {
+   "id": "astronaut_visier_point",
+   "typ": "props",
+   "datei": "props/astronaut_visier_point.webm",
+   "beschreibung": "P.p(\"astronaut_visier_point\", ...)"
+  },
+  {
+   "id": "astronaut_visier_sad",
+   "typ": "props",
+   "datei": "props/astronaut_visier_sad.webm",
+   "beschreibung": "P.p(\"astronaut_visier_sad\", ...)"
+  },
+  {
+   "id": "astronaut_visier_shock",
+   "typ": "props",
+   "datei": "props/astronaut_visier_shock.webm",
+   "beschreibung": "P.p(\"astronaut_visier_shock\", ...)"
+  },
+  {
+   "id": "astronaut_visier_talk",
+   "typ": "props",
+   "datei": "props/astronaut_visier_talk.webm",
+   "beschreibung": "P.p(\"astronaut_visier_talk\", ...)"
+  },
+  {
+   "id": "astronaut_visier_think",
+   "typ": "props",
+   "datei": "props/astronaut_visier_think.webm",
+   "beschreibung": "P.p(\"astronaut_visier_think\", ...)"
   },
   {
    "id": "astronaut_visier_walk",
@@ -521,10 +827,94 @@
    "beschreibung": "P.p(\"astronaut_visier_walk\", ...)"
   },
   {
+   "id": "astronaut_visier_wave",
+   "typ": "props",
+   "datei": "props/astronaut_visier_wave.webm",
+   "beschreibung": "P.p(\"astronaut_visier_wave\", ...)"
+  },
+  {
+   "id": "astronaut_walk",
+   "typ": "props",
+   "datei": "props/astronaut_walk.webm",
+   "beschreibung": "P.p(\"astronaut_walk\", ...)"
+  },
+  {
    "id": "astronaut_wave",
    "typ": "props",
    "datei": "props/astronaut_wave.webm",
    "beschreibung": "P.p(\"astronaut_wave\", ...)"
+  },
+  {
+   "id": "astronautin_cheer",
+   "typ": "props",
+   "datei": "props/astronautin_cheer.webm",
+   "beschreibung": "P.p(\"astronautin_cheer\", ...)"
+  },
+  {
+   "id": "astronautin_float",
+   "typ": "props",
+   "datei": "props/astronautin_float.webm",
+   "beschreibung": "P.p(\"astronautin_float\", ...)"
+  },
+  {
+   "id": "astronautin_hold",
+   "typ": "props",
+   "datei": "props/astronautin_hold.webm",
+   "beschreibung": "P.p(\"astronautin_hold\", ...)"
+  },
+  {
+   "id": "astronautin_idle",
+   "typ": "props",
+   "datei": "props/astronautin_idle.webm",
+   "beschreibung": "P.p(\"astronautin_idle\", ...)"
+  },
+  {
+   "id": "astronautin_laugh",
+   "typ": "props",
+   "datei": "props/astronautin_laugh.webm",
+   "beschreibung": "P.p(\"astronautin_laugh\", ...)"
+  },
+  {
+   "id": "astronautin_point",
+   "typ": "props",
+   "datei": "props/astronautin_point.webm",
+   "beschreibung": "P.p(\"astronautin_point\", ...)"
+  },
+  {
+   "id": "astronautin_sad",
+   "typ": "props",
+   "datei": "props/astronautin_sad.webm",
+   "beschreibung": "P.p(\"astronautin_sad\", ...)"
+  },
+  {
+   "id": "astronautin_shock",
+   "typ": "props",
+   "datei": "props/astronautin_shock.webm",
+   "beschreibung": "P.p(\"astronautin_shock\", ...)"
+  },
+  {
+   "id": "astronautin_talk",
+   "typ": "props",
+   "datei": "props/astronautin_talk.webm",
+   "beschreibung": "P.p(\"astronautin_talk\", ...)"
+  },
+  {
+   "id": "astronautin_think",
+   "typ": "props",
+   "datei": "props/astronautin_think.webm",
+   "beschreibung": "P.p(\"astronautin_think\", ...)"
+  },
+  {
+   "id": "astronautin_walk",
+   "typ": "props",
+   "datei": "props/astronautin_walk.webm",
+   "beschreibung": "P.p(\"astronautin_walk\", ...)"
+  },
+  {
+   "id": "astronautin_wave",
+   "typ": "props",
+   "datei": "props/astronautin_wave.webm",
+   "beschreibung": "P.p(\"astronautin_wave\", ...)"
   },
   {
    "id": "atom",
@@ -593,6 +983,78 @@
    "typ": "props",
    "datei": "props/batterie.webm",
    "beschreibung": "P.p(\"batterie\", ...)"
+  },
+  {
+   "id": "bauer_cheer",
+   "typ": "props",
+   "datei": "props/bauer_cheer.webm",
+   "beschreibung": "P.p(\"bauer_cheer\", ...)"
+  },
+  {
+   "id": "bauer_float",
+   "typ": "props",
+   "datei": "props/bauer_float.webm",
+   "beschreibung": "P.p(\"bauer_float\", ...)"
+  },
+  {
+   "id": "bauer_hold",
+   "typ": "props",
+   "datei": "props/bauer_hold.webm",
+   "beschreibung": "P.p(\"bauer_hold\", ...)"
+  },
+  {
+   "id": "bauer_idle",
+   "typ": "props",
+   "datei": "props/bauer_idle.webm",
+   "beschreibung": "P.p(\"bauer_idle\", ...)"
+  },
+  {
+   "id": "bauer_laugh",
+   "typ": "props",
+   "datei": "props/bauer_laugh.webm",
+   "beschreibung": "P.p(\"bauer_laugh\", ...)"
+  },
+  {
+   "id": "bauer_point",
+   "typ": "props",
+   "datei": "props/bauer_point.webm",
+   "beschreibung": "P.p(\"bauer_point\", ...)"
+  },
+  {
+   "id": "bauer_sad",
+   "typ": "props",
+   "datei": "props/bauer_sad.webm",
+   "beschreibung": "P.p(\"bauer_sad\", ...)"
+  },
+  {
+   "id": "bauer_shock",
+   "typ": "props",
+   "datei": "props/bauer_shock.webm",
+   "beschreibung": "P.p(\"bauer_shock\", ...)"
+  },
+  {
+   "id": "bauer_talk",
+   "typ": "props",
+   "datei": "props/bauer_talk.webm",
+   "beschreibung": "P.p(\"bauer_talk\", ...)"
+  },
+  {
+   "id": "bauer_think",
+   "typ": "props",
+   "datei": "props/bauer_think.webm",
+   "beschreibung": "P.p(\"bauer_think\", ...)"
+  },
+  {
+   "id": "bauer_walk",
+   "typ": "props",
+   "datei": "props/bauer_walk.webm",
+   "beschreibung": "P.p(\"bauer_walk\", ...)"
+  },
+  {
+   "id": "bauer_wave",
+   "typ": "props",
+   "datei": "props/bauer_wave.webm",
+   "beschreibung": "P.p(\"bauer_wave\", ...)"
   },
   {
    "id": "baum",
@@ -772,6 +1234,78 @@
     "px": 1100
    },
    "beschreibung": "Requisite der Buehne v2: P.p(\"cabin\", ...)"
+  },
+  {
+   "id": "chef_cheer",
+   "typ": "props",
+   "datei": "props/chef_cheer.webm",
+   "beschreibung": "P.p(\"chef_cheer\", ...)"
+  },
+  {
+   "id": "chef_float",
+   "typ": "props",
+   "datei": "props/chef_float.webm",
+   "beschreibung": "P.p(\"chef_float\", ...)"
+  },
+  {
+   "id": "chef_hold",
+   "typ": "props",
+   "datei": "props/chef_hold.webm",
+   "beschreibung": "P.p(\"chef_hold\", ...)"
+  },
+  {
+   "id": "chef_idle",
+   "typ": "props",
+   "datei": "props/chef_idle.webm",
+   "beschreibung": "P.p(\"chef_idle\", ...)"
+  },
+  {
+   "id": "chef_laugh",
+   "typ": "props",
+   "datei": "props/chef_laugh.webm",
+   "beschreibung": "P.p(\"chef_laugh\", ...)"
+  },
+  {
+   "id": "chef_point",
+   "typ": "props",
+   "datei": "props/chef_point.webm",
+   "beschreibung": "P.p(\"chef_point\", ...)"
+  },
+  {
+   "id": "chef_sad",
+   "typ": "props",
+   "datei": "props/chef_sad.webm",
+   "beschreibung": "P.p(\"chef_sad\", ...)"
+  },
+  {
+   "id": "chef_shock",
+   "typ": "props",
+   "datei": "props/chef_shock.webm",
+   "beschreibung": "P.p(\"chef_shock\", ...)"
+  },
+  {
+   "id": "chef_talk",
+   "typ": "props",
+   "datei": "props/chef_talk.webm",
+   "beschreibung": "P.p(\"chef_talk\", ...)"
+  },
+  {
+   "id": "chef_think",
+   "typ": "props",
+   "datei": "props/chef_think.webm",
+   "beschreibung": "P.p(\"chef_think\", ...)"
+  },
+  {
+   "id": "chef_walk",
+   "typ": "props",
+   "datei": "props/chef_walk.webm",
+   "beschreibung": "P.p(\"chef_walk\", ...)"
+  },
+  {
+   "id": "chef_wave",
+   "typ": "props",
+   "datei": "props/chef_wave.webm",
+   "beschreibung": "P.p(\"chef_wave\", ...)"
   },
   {
    "id": "clock",
@@ -1032,6 +1566,78 @@
    "beschreibung": "P.p(\"flugzeug\", ...)"
   },
   {
+   "id": "forscher_cheer",
+   "typ": "props",
+   "datei": "props/forscher_cheer.webm",
+   "beschreibung": "P.p(\"forscher_cheer\", ...)"
+  },
+  {
+   "id": "forscher_float",
+   "typ": "props",
+   "datei": "props/forscher_float.webm",
+   "beschreibung": "P.p(\"forscher_float\", ...)"
+  },
+  {
+   "id": "forscher_hold",
+   "typ": "props",
+   "datei": "props/forscher_hold.webm",
+   "beschreibung": "P.p(\"forscher_hold\", ...)"
+  },
+  {
+   "id": "forscher_idle",
+   "typ": "props",
+   "datei": "props/forscher_idle.webm",
+   "beschreibung": "P.p(\"forscher_idle\", ...)"
+  },
+  {
+   "id": "forscher_laugh",
+   "typ": "props",
+   "datei": "props/forscher_laugh.webm",
+   "beschreibung": "P.p(\"forscher_laugh\", ...)"
+  },
+  {
+   "id": "forscher_point",
+   "typ": "props",
+   "datei": "props/forscher_point.webm",
+   "beschreibung": "P.p(\"forscher_point\", ...)"
+  },
+  {
+   "id": "forscher_sad",
+   "typ": "props",
+   "datei": "props/forscher_sad.webm",
+   "beschreibung": "P.p(\"forscher_sad\", ...)"
+  },
+  {
+   "id": "forscher_shock",
+   "typ": "props",
+   "datei": "props/forscher_shock.webm",
+   "beschreibung": "P.p(\"forscher_shock\", ...)"
+  },
+  {
+   "id": "forscher_talk",
+   "typ": "props",
+   "datei": "props/forscher_talk.webm",
+   "beschreibung": "P.p(\"forscher_talk\", ...)"
+  },
+  {
+   "id": "forscher_think",
+   "typ": "props",
+   "datei": "props/forscher_think.webm",
+   "beschreibung": "P.p(\"forscher_think\", ...)"
+  },
+  {
+   "id": "forscher_walk",
+   "typ": "props",
+   "datei": "props/forscher_walk.webm",
+   "beschreibung": "P.p(\"forscher_walk\", ...)"
+  },
+  {
+   "id": "forscher_wave",
+   "typ": "props",
+   "datei": "props/forscher_wave.webm",
+   "beschreibung": "P.p(\"forscher_wave\", ...)"
+  },
+  {
    "id": "forscherin_cheer",
    "typ": "props",
    "datei": "props/forscherin_cheer.webm",
@@ -1110,6 +1716,78 @@
    "beschreibung": "P.p(\"fragezeichen\", ...)"
   },
   {
+   "id": "frau_cheer",
+   "typ": "props",
+   "datei": "props/frau_cheer.webm",
+   "beschreibung": "P.p(\"frau_cheer\", ...)"
+  },
+  {
+   "id": "frau_float",
+   "typ": "props",
+   "datei": "props/frau_float.webm",
+   "beschreibung": "P.p(\"frau_float\", ...)"
+  },
+  {
+   "id": "frau_hold",
+   "typ": "props",
+   "datei": "props/frau_hold.webm",
+   "beschreibung": "P.p(\"frau_hold\", ...)"
+  },
+  {
+   "id": "frau_idle",
+   "typ": "props",
+   "datei": "props/frau_idle.webm",
+   "beschreibung": "P.p(\"frau_idle\", ...)"
+  },
+  {
+   "id": "frau_laugh",
+   "typ": "props",
+   "datei": "props/frau_laugh.webm",
+   "beschreibung": "P.p(\"frau_laugh\", ...)"
+  },
+  {
+   "id": "frau_point",
+   "typ": "props",
+   "datei": "props/frau_point.webm",
+   "beschreibung": "P.p(\"frau_point\", ...)"
+  },
+  {
+   "id": "frau_sad",
+   "typ": "props",
+   "datei": "props/frau_sad.webm",
+   "beschreibung": "P.p(\"frau_sad\", ...)"
+  },
+  {
+   "id": "frau_shock",
+   "typ": "props",
+   "datei": "props/frau_shock.webm",
+   "beschreibung": "P.p(\"frau_shock\", ...)"
+  },
+  {
+   "id": "frau_talk",
+   "typ": "props",
+   "datei": "props/frau_talk.webm",
+   "beschreibung": "P.p(\"frau_talk\", ...)"
+  },
+  {
+   "id": "frau_think",
+   "typ": "props",
+   "datei": "props/frau_think.webm",
+   "beschreibung": "P.p(\"frau_think\", ...)"
+  },
+  {
+   "id": "frau_walk",
+   "typ": "props",
+   "datei": "props/frau_walk.webm",
+   "beschreibung": "P.p(\"frau_walk\", ...)"
+  },
+  {
+   "id": "frau_wave",
+   "typ": "props",
+   "datei": "props/frau_wave.webm",
+   "beschreibung": "P.p(\"frau_wave\", ...)"
+  },
+  {
    "id": "fussball",
    "typ": "props",
    "datei": "props/fussball.webm",
@@ -1138,6 +1816,78 @@
    "typ": "props",
    "datei": "props/galaxie_gold.png",
    "beschreibung": "P.p(\"galaxie_gold\", ...)"
+  },
+  {
+   "id": "galilei_cheer",
+   "typ": "props",
+   "datei": "props/galilei_cheer.webm",
+   "beschreibung": "P.p(\"galilei_cheer\", ...)"
+  },
+  {
+   "id": "galilei_float",
+   "typ": "props",
+   "datei": "props/galilei_float.webm",
+   "beschreibung": "P.p(\"galilei_float\", ...)"
+  },
+  {
+   "id": "galilei_hold",
+   "typ": "props",
+   "datei": "props/galilei_hold.webm",
+   "beschreibung": "P.p(\"galilei_hold\", ...)"
+  },
+  {
+   "id": "galilei_idle",
+   "typ": "props",
+   "datei": "props/galilei_idle.webm",
+   "beschreibung": "P.p(\"galilei_idle\", ...)"
+  },
+  {
+   "id": "galilei_laugh",
+   "typ": "props",
+   "datei": "props/galilei_laugh.webm",
+   "beschreibung": "P.p(\"galilei_laugh\", ...)"
+  },
+  {
+   "id": "galilei_point",
+   "typ": "props",
+   "datei": "props/galilei_point.webm",
+   "beschreibung": "P.p(\"galilei_point\", ...)"
+  },
+  {
+   "id": "galilei_sad",
+   "typ": "props",
+   "datei": "props/galilei_sad.webm",
+   "beschreibung": "P.p(\"galilei_sad\", ...)"
+  },
+  {
+   "id": "galilei_shock",
+   "typ": "props",
+   "datei": "props/galilei_shock.webm",
+   "beschreibung": "P.p(\"galilei_shock\", ...)"
+  },
+  {
+   "id": "galilei_talk",
+   "typ": "props",
+   "datei": "props/galilei_talk.webm",
+   "beschreibung": "P.p(\"galilei_talk\", ...)"
+  },
+  {
+   "id": "galilei_think",
+   "typ": "props",
+   "datei": "props/galilei_think.webm",
+   "beschreibung": "P.p(\"galilei_think\", ...)"
+  },
+  {
+   "id": "galilei_walk",
+   "typ": "props",
+   "datei": "props/galilei_walk.webm",
+   "beschreibung": "P.p(\"galilei_walk\", ...)"
+  },
+  {
+   "id": "galilei_wave",
+   "typ": "props",
+   "datei": "props/galilei_wave.webm",
+   "beschreibung": "P.p(\"galilei_wave\", ...)"
   },
   {
    "id": "gavel",
@@ -1394,10 +2144,154 @@
    "beschreibung": "P.p(\"ingenieur_wave\", ...)"
   },
   {
+   "id": "ingenieurin_cheer",
+   "typ": "props",
+   "datei": "props/ingenieurin_cheer.webm",
+   "beschreibung": "P.p(\"ingenieurin_cheer\", ...)"
+  },
+  {
+   "id": "ingenieurin_float",
+   "typ": "props",
+   "datei": "props/ingenieurin_float.webm",
+   "beschreibung": "P.p(\"ingenieurin_float\", ...)"
+  },
+  {
+   "id": "ingenieurin_hold",
+   "typ": "props",
+   "datei": "props/ingenieurin_hold.webm",
+   "beschreibung": "P.p(\"ingenieurin_hold\", ...)"
+  },
+  {
+   "id": "ingenieurin_idle",
+   "typ": "props",
+   "datei": "props/ingenieurin_idle.webm",
+   "beschreibung": "P.p(\"ingenieurin_idle\", ...)"
+  },
+  {
+   "id": "ingenieurin_laugh",
+   "typ": "props",
+   "datei": "props/ingenieurin_laugh.webm",
+   "beschreibung": "P.p(\"ingenieurin_laugh\", ...)"
+  },
+  {
+   "id": "ingenieurin_point",
+   "typ": "props",
+   "datei": "props/ingenieurin_point.webm",
+   "beschreibung": "P.p(\"ingenieurin_point\", ...)"
+  },
+  {
+   "id": "ingenieurin_sad",
+   "typ": "props",
+   "datei": "props/ingenieurin_sad.webm",
+   "beschreibung": "P.p(\"ingenieurin_sad\", ...)"
+  },
+  {
+   "id": "ingenieurin_shock",
+   "typ": "props",
+   "datei": "props/ingenieurin_shock.webm",
+   "beschreibung": "P.p(\"ingenieurin_shock\", ...)"
+  },
+  {
+   "id": "ingenieurin_talk",
+   "typ": "props",
+   "datei": "props/ingenieurin_talk.webm",
+   "beschreibung": "P.p(\"ingenieurin_talk\", ...)"
+  },
+  {
+   "id": "ingenieurin_think",
+   "typ": "props",
+   "datei": "props/ingenieurin_think.webm",
+   "beschreibung": "P.p(\"ingenieurin_think\", ...)"
+  },
+  {
+   "id": "ingenieurin_walk",
+   "typ": "props",
+   "datei": "props/ingenieurin_walk.webm",
+   "beschreibung": "P.p(\"ingenieurin_walk\", ...)"
+  },
+  {
+   "id": "ingenieurin_wave",
+   "typ": "props",
+   "datei": "props/ingenieurin_wave.webm",
+   "beschreibung": "P.p(\"ingenieurin_wave\", ...)"
+  },
+  {
    "id": "iss",
    "typ": "props",
    "datei": "props/iss.webm",
    "beschreibung": "P.p(\"iss\", ...)"
+  },
+  {
+   "id": "junge_cheer",
+   "typ": "props",
+   "datei": "props/junge_cheer.webm",
+   "beschreibung": "P.p(\"junge_cheer\", ...)"
+  },
+  {
+   "id": "junge_float",
+   "typ": "props",
+   "datei": "props/junge_float.webm",
+   "beschreibung": "P.p(\"junge_float\", ...)"
+  },
+  {
+   "id": "junge_hold",
+   "typ": "props",
+   "datei": "props/junge_hold.webm",
+   "beschreibung": "P.p(\"junge_hold\", ...)"
+  },
+  {
+   "id": "junge_idle",
+   "typ": "props",
+   "datei": "props/junge_idle.webm",
+   "beschreibung": "P.p(\"junge_idle\", ...)"
+  },
+  {
+   "id": "junge_laugh",
+   "typ": "props",
+   "datei": "props/junge_laugh.webm",
+   "beschreibung": "P.p(\"junge_laugh\", ...)"
+  },
+  {
+   "id": "junge_point",
+   "typ": "props",
+   "datei": "props/junge_point.webm",
+   "beschreibung": "P.p(\"junge_point\", ...)"
+  },
+  {
+   "id": "junge_sad",
+   "typ": "props",
+   "datei": "props/junge_sad.webm",
+   "beschreibung": "P.p(\"junge_sad\", ...)"
+  },
+  {
+   "id": "junge_shock",
+   "typ": "props",
+   "datei": "props/junge_shock.webm",
+   "beschreibung": "P.p(\"junge_shock\", ...)"
+  },
+  {
+   "id": "junge_talk",
+   "typ": "props",
+   "datei": "props/junge_talk.webm",
+   "beschreibung": "P.p(\"junge_talk\", ...)"
+  },
+  {
+   "id": "junge_think",
+   "typ": "props",
+   "datei": "props/junge_think.webm",
+   "beschreibung": "P.p(\"junge_think\", ...)"
+  },
+  {
+   "id": "junge_walk",
+   "typ": "props",
+   "datei": "props/junge_walk.webm",
+   "beschreibung": "P.p(\"junge_walk\", ...)"
+  },
+  {
+   "id": "junge_wave",
+   "typ": "props",
+   "datei": "props/junge_wave.webm",
+   "beschreibung": "P.p(\"junge_wave\", ...)"
   },
   {
    "id": "kalender",
@@ -1453,6 +2347,78 @@
     "frames": 40
    },
    "beschreibung": "Requisite der Buehne v2: P.p(\"knob\", ...)"
+  },
+  {
+   "id": "koenig_cheer",
+   "typ": "props",
+   "datei": "props/koenig_cheer.webm",
+   "beschreibung": "P.p(\"koenig_cheer\", ...)"
+  },
+  {
+   "id": "koenig_float",
+   "typ": "props",
+   "datei": "props/koenig_float.webm",
+   "beschreibung": "P.p(\"koenig_float\", ...)"
+  },
+  {
+   "id": "koenig_hold",
+   "typ": "props",
+   "datei": "props/koenig_hold.webm",
+   "beschreibung": "P.p(\"koenig_hold\", ...)"
+  },
+  {
+   "id": "koenig_idle",
+   "typ": "props",
+   "datei": "props/koenig_idle.webm",
+   "beschreibung": "P.p(\"koenig_idle\", ...)"
+  },
+  {
+   "id": "koenig_laugh",
+   "typ": "props",
+   "datei": "props/koenig_laugh.webm",
+   "beschreibung": "P.p(\"koenig_laugh\", ...)"
+  },
+  {
+   "id": "koenig_point",
+   "typ": "props",
+   "datei": "props/koenig_point.webm",
+   "beschreibung": "P.p(\"koenig_point\", ...)"
+  },
+  {
+   "id": "koenig_sad",
+   "typ": "props",
+   "datei": "props/koenig_sad.webm",
+   "beschreibung": "P.p(\"koenig_sad\", ...)"
+  },
+  {
+   "id": "koenig_shock",
+   "typ": "props",
+   "datei": "props/koenig_shock.webm",
+   "beschreibung": "P.p(\"koenig_shock\", ...)"
+  },
+  {
+   "id": "koenig_talk",
+   "typ": "props",
+   "datei": "props/koenig_talk.webm",
+   "beschreibung": "P.p(\"koenig_talk\", ...)"
+  },
+  {
+   "id": "koenig_think",
+   "typ": "props",
+   "datei": "props/koenig_think.webm",
+   "beschreibung": "P.p(\"koenig_think\", ...)"
+  },
+  {
+   "id": "koenig_walk",
+   "typ": "props",
+   "datei": "props/koenig_walk.webm",
+   "beschreibung": "P.p(\"koenig_walk\", ...)"
+  },
+  {
+   "id": "koenig_wave",
+   "typ": "props",
+   "datei": "props/koenig_wave.webm",
+   "beschreibung": "P.p(\"koenig_wave\", ...)"
   },
   {
    "id": "koffer",
@@ -1598,10 +2564,154 @@
    "beschreibung": "P.p(\"lupe\", ...)"
   },
   {
+   "id": "maedchen_cheer",
+   "typ": "props",
+   "datei": "props/maedchen_cheer.webm",
+   "beschreibung": "P.p(\"maedchen_cheer\", ...)"
+  },
+  {
+   "id": "maedchen_float",
+   "typ": "props",
+   "datei": "props/maedchen_float.webm",
+   "beschreibung": "P.p(\"maedchen_float\", ...)"
+  },
+  {
+   "id": "maedchen_hold",
+   "typ": "props",
+   "datei": "props/maedchen_hold.webm",
+   "beschreibung": "P.p(\"maedchen_hold\", ...)"
+  },
+  {
+   "id": "maedchen_idle",
+   "typ": "props",
+   "datei": "props/maedchen_idle.webm",
+   "beschreibung": "P.p(\"maedchen_idle\", ...)"
+  },
+  {
+   "id": "maedchen_laugh",
+   "typ": "props",
+   "datei": "props/maedchen_laugh.webm",
+   "beschreibung": "P.p(\"maedchen_laugh\", ...)"
+  },
+  {
+   "id": "maedchen_point",
+   "typ": "props",
+   "datei": "props/maedchen_point.webm",
+   "beschreibung": "P.p(\"maedchen_point\", ...)"
+  },
+  {
+   "id": "maedchen_sad",
+   "typ": "props",
+   "datei": "props/maedchen_sad.webm",
+   "beschreibung": "P.p(\"maedchen_sad\", ...)"
+  },
+  {
+   "id": "maedchen_shock",
+   "typ": "props",
+   "datei": "props/maedchen_shock.webm",
+   "beschreibung": "P.p(\"maedchen_shock\", ...)"
+  },
+  {
+   "id": "maedchen_talk",
+   "typ": "props",
+   "datei": "props/maedchen_talk.webm",
+   "beschreibung": "P.p(\"maedchen_talk\", ...)"
+  },
+  {
+   "id": "maedchen_think",
+   "typ": "props",
+   "datei": "props/maedchen_think.webm",
+   "beschreibung": "P.p(\"maedchen_think\", ...)"
+  },
+  {
+   "id": "maedchen_walk",
+   "typ": "props",
+   "datei": "props/maedchen_walk.webm",
+   "beschreibung": "P.p(\"maedchen_walk\", ...)"
+  },
+  {
+   "id": "maedchen_wave",
+   "typ": "props",
+   "datei": "props/maedchen_wave.webm",
+   "beschreibung": "P.p(\"maedchen_wave\", ...)"
+  },
+  {
    "id": "magnet",
    "typ": "props",
    "datei": "props/magnet.webm",
    "beschreibung": "P.p(\"magnet\", ...)"
+  },
+  {
+   "id": "mann_cheer",
+   "typ": "props",
+   "datei": "props/mann_cheer.webm",
+   "beschreibung": "P.p(\"mann_cheer\", ...)"
+  },
+  {
+   "id": "mann_float",
+   "typ": "props",
+   "datei": "props/mann_float.webm",
+   "beschreibung": "P.p(\"mann_float\", ...)"
+  },
+  {
+   "id": "mann_hold",
+   "typ": "props",
+   "datei": "props/mann_hold.webm",
+   "beschreibung": "P.p(\"mann_hold\", ...)"
+  },
+  {
+   "id": "mann_idle",
+   "typ": "props",
+   "datei": "props/mann_idle.webm",
+   "beschreibung": "P.p(\"mann_idle\", ...)"
+  },
+  {
+   "id": "mann_laugh",
+   "typ": "props",
+   "datei": "props/mann_laugh.webm",
+   "beschreibung": "P.p(\"mann_laugh\", ...)"
+  },
+  {
+   "id": "mann_point",
+   "typ": "props",
+   "datei": "props/mann_point.webm",
+   "beschreibung": "P.p(\"mann_point\", ...)"
+  },
+  {
+   "id": "mann_sad",
+   "typ": "props",
+   "datei": "props/mann_sad.webm",
+   "beschreibung": "P.p(\"mann_sad\", ...)"
+  },
+  {
+   "id": "mann_shock",
+   "typ": "props",
+   "datei": "props/mann_shock.webm",
+   "beschreibung": "P.p(\"mann_shock\", ...)"
+  },
+  {
+   "id": "mann_talk",
+   "typ": "props",
+   "datei": "props/mann_talk.webm",
+   "beschreibung": "P.p(\"mann_talk\", ...)"
+  },
+  {
+   "id": "mann_think",
+   "typ": "props",
+   "datei": "props/mann_think.webm",
+   "beschreibung": "P.p(\"mann_think\", ...)"
+  },
+  {
+   "id": "mann_walk",
+   "typ": "props",
+   "datei": "props/mann_walk.webm",
+   "beschreibung": "P.p(\"mann_walk\", ...)"
+  },
+  {
+   "id": "mann_wave",
+   "typ": "props",
+   "datei": "props/mann_wave.webm",
+   "beschreibung": "P.p(\"mann_wave\", ...)"
   },
   {
    "id": "marsheli",
@@ -1768,6 +2878,78 @@
     "px": 560
    },
    "beschreibung": "Requisite der Buehne v2: P.p(\"observatory\", ...)"
+  },
+  {
+   "id": "oma_cheer",
+   "typ": "props",
+   "datei": "props/oma_cheer.webm",
+   "beschreibung": "P.p(\"oma_cheer\", ...)"
+  },
+  {
+   "id": "oma_float",
+   "typ": "props",
+   "datei": "props/oma_float.webm",
+   "beschreibung": "P.p(\"oma_float\", ...)"
+  },
+  {
+   "id": "oma_hold",
+   "typ": "props",
+   "datei": "props/oma_hold.webm",
+   "beschreibung": "P.p(\"oma_hold\", ...)"
+  },
+  {
+   "id": "oma_idle",
+   "typ": "props",
+   "datei": "props/oma_idle.webm",
+   "beschreibung": "P.p(\"oma_idle\", ...)"
+  },
+  {
+   "id": "oma_laugh",
+   "typ": "props",
+   "datei": "props/oma_laugh.webm",
+   "beschreibung": "P.p(\"oma_laugh\", ...)"
+  },
+  {
+   "id": "oma_point",
+   "typ": "props",
+   "datei": "props/oma_point.webm",
+   "beschreibung": "P.p(\"oma_point\", ...)"
+  },
+  {
+   "id": "oma_sad",
+   "typ": "props",
+   "datei": "props/oma_sad.webm",
+   "beschreibung": "P.p(\"oma_sad\", ...)"
+  },
+  {
+   "id": "oma_shock",
+   "typ": "props",
+   "datei": "props/oma_shock.webm",
+   "beschreibung": "P.p(\"oma_shock\", ...)"
+  },
+  {
+   "id": "oma_talk",
+   "typ": "props",
+   "datei": "props/oma_talk.webm",
+   "beschreibung": "P.p(\"oma_talk\", ...)"
+  },
+  {
+   "id": "oma_think",
+   "typ": "props",
+   "datei": "props/oma_think.webm",
+   "beschreibung": "P.p(\"oma_think\", ...)"
+  },
+  {
+   "id": "oma_walk",
+   "typ": "props",
+   "datei": "props/oma_walk.webm",
+   "beschreibung": "P.p(\"oma_walk\", ...)"
+  },
+  {
+   "id": "oma_wave",
+   "typ": "props",
+   "datei": "props/oma_wave.webm",
+   "beschreibung": "P.p(\"oma_wave\", ...)"
   },
   {
    "id": "panel_apollo",
@@ -1947,6 +3129,78 @@
    "beschreibung": "Requisite der Buehne v2: P.p(\"pill_zwerg\", ...)"
   },
   {
+   "id": "pilot_cheer",
+   "typ": "props",
+   "datei": "props/pilot_cheer.webm",
+   "beschreibung": "P.p(\"pilot_cheer\", ...)"
+  },
+  {
+   "id": "pilot_float",
+   "typ": "props",
+   "datei": "props/pilot_float.webm",
+   "beschreibung": "P.p(\"pilot_float\", ...)"
+  },
+  {
+   "id": "pilot_hold",
+   "typ": "props",
+   "datei": "props/pilot_hold.webm",
+   "beschreibung": "P.p(\"pilot_hold\", ...)"
+  },
+  {
+   "id": "pilot_idle",
+   "typ": "props",
+   "datei": "props/pilot_idle.webm",
+   "beschreibung": "P.p(\"pilot_idle\", ...)"
+  },
+  {
+   "id": "pilot_laugh",
+   "typ": "props",
+   "datei": "props/pilot_laugh.webm",
+   "beschreibung": "P.p(\"pilot_laugh\", ...)"
+  },
+  {
+   "id": "pilot_point",
+   "typ": "props",
+   "datei": "props/pilot_point.webm",
+   "beschreibung": "P.p(\"pilot_point\", ...)"
+  },
+  {
+   "id": "pilot_sad",
+   "typ": "props",
+   "datei": "props/pilot_sad.webm",
+   "beschreibung": "P.p(\"pilot_sad\", ...)"
+  },
+  {
+   "id": "pilot_shock",
+   "typ": "props",
+   "datei": "props/pilot_shock.webm",
+   "beschreibung": "P.p(\"pilot_shock\", ...)"
+  },
+  {
+   "id": "pilot_talk",
+   "typ": "props",
+   "datei": "props/pilot_talk.webm",
+   "beschreibung": "P.p(\"pilot_talk\", ...)"
+  },
+  {
+   "id": "pilot_think",
+   "typ": "props",
+   "datei": "props/pilot_think.webm",
+   "beschreibung": "P.p(\"pilot_think\", ...)"
+  },
+  {
+   "id": "pilot_walk",
+   "typ": "props",
+   "datei": "props/pilot_walk.webm",
+   "beschreibung": "P.p(\"pilot_walk\", ...)"
+  },
+  {
+   "id": "pilot_wave",
+   "typ": "props",
+   "datei": "props/pilot_wave.webm",
+   "beschreibung": "P.p(\"pilot_wave\", ...)"
+  },
+  {
    "id": "pizza",
    "typ": "props",
    "datei": "props/pizza.webm",
@@ -1996,6 +3250,150 @@
    "beschreibung": "P.p(\"pokal\", ...)"
   },
   {
+   "id": "polizist_cheer",
+   "typ": "props",
+   "datei": "props/polizist_cheer.webm",
+   "beschreibung": "P.p(\"polizist_cheer\", ...)"
+  },
+  {
+   "id": "polizist_float",
+   "typ": "props",
+   "datei": "props/polizist_float.webm",
+   "beschreibung": "P.p(\"polizist_float\", ...)"
+  },
+  {
+   "id": "polizist_hold",
+   "typ": "props",
+   "datei": "props/polizist_hold.webm",
+   "beschreibung": "P.p(\"polizist_hold\", ...)"
+  },
+  {
+   "id": "polizist_idle",
+   "typ": "props",
+   "datei": "props/polizist_idle.webm",
+   "beschreibung": "P.p(\"polizist_idle\", ...)"
+  },
+  {
+   "id": "polizist_laugh",
+   "typ": "props",
+   "datei": "props/polizist_laugh.webm",
+   "beschreibung": "P.p(\"polizist_laugh\", ...)"
+  },
+  {
+   "id": "polizist_point",
+   "typ": "props",
+   "datei": "props/polizist_point.webm",
+   "beschreibung": "P.p(\"polizist_point\", ...)"
+  },
+  {
+   "id": "polizist_sad",
+   "typ": "props",
+   "datei": "props/polizist_sad.webm",
+   "beschreibung": "P.p(\"polizist_sad\", ...)"
+  },
+  {
+   "id": "polizist_shock",
+   "typ": "props",
+   "datei": "props/polizist_shock.webm",
+   "beschreibung": "P.p(\"polizist_shock\", ...)"
+  },
+  {
+   "id": "polizist_talk",
+   "typ": "props",
+   "datei": "props/polizist_talk.webm",
+   "beschreibung": "P.p(\"polizist_talk\", ...)"
+  },
+  {
+   "id": "polizist_think",
+   "typ": "props",
+   "datei": "props/polizist_think.webm",
+   "beschreibung": "P.p(\"polizist_think\", ...)"
+  },
+  {
+   "id": "polizist_walk",
+   "typ": "props",
+   "datei": "props/polizist_walk.webm",
+   "beschreibung": "P.p(\"polizist_walk\", ...)"
+  },
+  {
+   "id": "polizist_wave",
+   "typ": "props",
+   "datei": "props/polizist_wave.webm",
+   "beschreibung": "P.p(\"polizist_wave\", ...)"
+  },
+  {
+   "id": "praesident_cheer",
+   "typ": "props",
+   "datei": "props/praesident_cheer.webm",
+   "beschreibung": "P.p(\"praesident_cheer\", ...)"
+  },
+  {
+   "id": "praesident_float",
+   "typ": "props",
+   "datei": "props/praesident_float.webm",
+   "beschreibung": "P.p(\"praesident_float\", ...)"
+  },
+  {
+   "id": "praesident_hold",
+   "typ": "props",
+   "datei": "props/praesident_hold.webm",
+   "beschreibung": "P.p(\"praesident_hold\", ...)"
+  },
+  {
+   "id": "praesident_idle",
+   "typ": "props",
+   "datei": "props/praesident_idle.webm",
+   "beschreibung": "P.p(\"praesident_idle\", ...)"
+  },
+  {
+   "id": "praesident_laugh",
+   "typ": "props",
+   "datei": "props/praesident_laugh.webm",
+   "beschreibung": "P.p(\"praesident_laugh\", ...)"
+  },
+  {
+   "id": "praesident_point",
+   "typ": "props",
+   "datei": "props/praesident_point.webm",
+   "beschreibung": "P.p(\"praesident_point\", ...)"
+  },
+  {
+   "id": "praesident_sad",
+   "typ": "props",
+   "datei": "props/praesident_sad.webm",
+   "beschreibung": "P.p(\"praesident_sad\", ...)"
+  },
+  {
+   "id": "praesident_shock",
+   "typ": "props",
+   "datei": "props/praesident_shock.webm",
+   "beschreibung": "P.p(\"praesident_shock\", ...)"
+  },
+  {
+   "id": "praesident_talk",
+   "typ": "props",
+   "datei": "props/praesident_talk.webm",
+   "beschreibung": "P.p(\"praesident_talk\", ...)"
+  },
+  {
+   "id": "praesident_think",
+   "typ": "props",
+   "datei": "props/praesident_think.webm",
+   "beschreibung": "P.p(\"praesident_think\", ...)"
+  },
+  {
+   "id": "praesident_walk",
+   "typ": "props",
+   "datei": "props/praesident_walk.webm",
+   "beschreibung": "P.p(\"praesident_walk\", ...)"
+  },
+  {
+   "id": "praesident_wave",
+   "typ": "props",
+   "datei": "props/praesident_wave.webm",
+   "beschreibung": "P.p(\"praesident_wave\", ...)"
+  },
+  {
    "id": "probe",
    "typ": "props",
    "datei": "props/probe.webm",
@@ -2009,6 +3407,78 @@
     "px": 980
    },
    "beschreibung": "Requisite der Buehne v2: P.p(\"probe\", ...)"
+  },
+  {
+   "id": "professor_cheer",
+   "typ": "props",
+   "datei": "props/professor_cheer.webm",
+   "beschreibung": "P.p(\"professor_cheer\", ...)"
+  },
+  {
+   "id": "professor_float",
+   "typ": "props",
+   "datei": "props/professor_float.webm",
+   "beschreibung": "P.p(\"professor_float\", ...)"
+  },
+  {
+   "id": "professor_hold",
+   "typ": "props",
+   "datei": "props/professor_hold.webm",
+   "beschreibung": "P.p(\"professor_hold\", ...)"
+  },
+  {
+   "id": "professor_idle",
+   "typ": "props",
+   "datei": "props/professor_idle.webm",
+   "beschreibung": "P.p(\"professor_idle\", ...)"
+  },
+  {
+   "id": "professor_laugh",
+   "typ": "props",
+   "datei": "props/professor_laugh.webm",
+   "beschreibung": "P.p(\"professor_laugh\", ...)"
+  },
+  {
+   "id": "professor_point",
+   "typ": "props",
+   "datei": "props/professor_point.webm",
+   "beschreibung": "P.p(\"professor_point\", ...)"
+  },
+  {
+   "id": "professor_sad",
+   "typ": "props",
+   "datei": "props/professor_sad.webm",
+   "beschreibung": "P.p(\"professor_sad\", ...)"
+  },
+  {
+   "id": "professor_shock",
+   "typ": "props",
+   "datei": "props/professor_shock.webm",
+   "beschreibung": "P.p(\"professor_shock\", ...)"
+  },
+  {
+   "id": "professor_talk",
+   "typ": "props",
+   "datei": "props/professor_talk.webm",
+   "beschreibung": "P.p(\"professor_talk\", ...)"
+  },
+  {
+   "id": "professor_think",
+   "typ": "props",
+   "datei": "props/professor_think.webm",
+   "beschreibung": "P.p(\"professor_think\", ...)"
+  },
+  {
+   "id": "professor_walk",
+   "typ": "props",
+   "datei": "props/professor_walk.webm",
+   "beschreibung": "P.p(\"professor_walk\", ...)"
+  },
+  {
+   "id": "professor_wave",
+   "typ": "props",
+   "datei": "props/professor_wave.webm",
+   "beschreibung": "P.p(\"professor_wave\", ...)"
   },
   {
    "id": "radio",
@@ -2033,6 +3503,150 @@
    "typ": "props",
    "datei": "props/regenschirm.webm",
    "beschreibung": "P.p(\"regenschirm\", ...)"
+  },
+  {
+   "id": "reporterin_cheer",
+   "typ": "props",
+   "datei": "props/reporterin_cheer.webm",
+   "beschreibung": "P.p(\"reporterin_cheer\", ...)"
+  },
+  {
+   "id": "reporterin_float",
+   "typ": "props",
+   "datei": "props/reporterin_float.webm",
+   "beschreibung": "P.p(\"reporterin_float\", ...)"
+  },
+  {
+   "id": "reporterin_hold",
+   "typ": "props",
+   "datei": "props/reporterin_hold.webm",
+   "beschreibung": "P.p(\"reporterin_hold\", ...)"
+  },
+  {
+   "id": "reporterin_idle",
+   "typ": "props",
+   "datei": "props/reporterin_idle.webm",
+   "beschreibung": "P.p(\"reporterin_idle\", ...)"
+  },
+  {
+   "id": "reporterin_laugh",
+   "typ": "props",
+   "datei": "props/reporterin_laugh.webm",
+   "beschreibung": "P.p(\"reporterin_laugh\", ...)"
+  },
+  {
+   "id": "reporterin_point",
+   "typ": "props",
+   "datei": "props/reporterin_point.webm",
+   "beschreibung": "P.p(\"reporterin_point\", ...)"
+  },
+  {
+   "id": "reporterin_sad",
+   "typ": "props",
+   "datei": "props/reporterin_sad.webm",
+   "beschreibung": "P.p(\"reporterin_sad\", ...)"
+  },
+  {
+   "id": "reporterin_shock",
+   "typ": "props",
+   "datei": "props/reporterin_shock.webm",
+   "beschreibung": "P.p(\"reporterin_shock\", ...)"
+  },
+  {
+   "id": "reporterin_talk",
+   "typ": "props",
+   "datei": "props/reporterin_talk.webm",
+   "beschreibung": "P.p(\"reporterin_talk\", ...)"
+  },
+  {
+   "id": "reporterin_think",
+   "typ": "props",
+   "datei": "props/reporterin_think.webm",
+   "beschreibung": "P.p(\"reporterin_think\", ...)"
+  },
+  {
+   "id": "reporterin_walk",
+   "typ": "props",
+   "datei": "props/reporterin_walk.webm",
+   "beschreibung": "P.p(\"reporterin_walk\", ...)"
+  },
+  {
+   "id": "reporterin_wave",
+   "typ": "props",
+   "datei": "props/reporterin_wave.webm",
+   "beschreibung": "P.p(\"reporterin_wave\", ...)"
+  },
+  {
+   "id": "richter_cheer",
+   "typ": "props",
+   "datei": "props/richter_cheer.webm",
+   "beschreibung": "P.p(\"richter_cheer\", ...)"
+  },
+  {
+   "id": "richter_float",
+   "typ": "props",
+   "datei": "props/richter_float.webm",
+   "beschreibung": "P.p(\"richter_float\", ...)"
+  },
+  {
+   "id": "richter_hold",
+   "typ": "props",
+   "datei": "props/richter_hold.webm",
+   "beschreibung": "P.p(\"richter_hold\", ...)"
+  },
+  {
+   "id": "richter_idle",
+   "typ": "props",
+   "datei": "props/richter_idle.webm",
+   "beschreibung": "P.p(\"richter_idle\", ...)"
+  },
+  {
+   "id": "richter_laugh",
+   "typ": "props",
+   "datei": "props/richter_laugh.webm",
+   "beschreibung": "P.p(\"richter_laugh\", ...)"
+  },
+  {
+   "id": "richter_point",
+   "typ": "props",
+   "datei": "props/richter_point.webm",
+   "beschreibung": "P.p(\"richter_point\", ...)"
+  },
+  {
+   "id": "richter_sad",
+   "typ": "props",
+   "datei": "props/richter_sad.webm",
+   "beschreibung": "P.p(\"richter_sad\", ...)"
+  },
+  {
+   "id": "richter_shock",
+   "typ": "props",
+   "datei": "props/richter_shock.webm",
+   "beschreibung": "P.p(\"richter_shock\", ...)"
+  },
+  {
+   "id": "richter_talk",
+   "typ": "props",
+   "datei": "props/richter_talk.webm",
+   "beschreibung": "P.p(\"richter_talk\", ...)"
+  },
+  {
+   "id": "richter_think",
+   "typ": "props",
+   "datei": "props/richter_think.webm",
+   "beschreibung": "P.p(\"richter_think\", ...)"
+  },
+  {
+   "id": "richter_walk",
+   "typ": "props",
+   "datei": "props/richter_walk.webm",
+   "beschreibung": "P.p(\"richter_walk\", ...)"
+  },
+  {
+   "id": "richter_wave",
+   "typ": "props",
+   "datei": "props/richter_wave.webm",
+   "beschreibung": "P.p(\"richter_wave\", ...)"
   },
   {
    "id": "roboter",
@@ -2173,6 +3787,78 @@
    "typ": "props",
    "datei": "props/sonne_comic.webm",
    "beschreibung": "P.p(\"sonne_comic\", ...)"
+  },
+  {
+   "id": "sportler_cheer",
+   "typ": "props",
+   "datei": "props/sportler_cheer.webm",
+   "beschreibung": "P.p(\"sportler_cheer\", ...)"
+  },
+  {
+   "id": "sportler_float",
+   "typ": "props",
+   "datei": "props/sportler_float.webm",
+   "beschreibung": "P.p(\"sportler_float\", ...)"
+  },
+  {
+   "id": "sportler_hold",
+   "typ": "props",
+   "datei": "props/sportler_hold.webm",
+   "beschreibung": "P.p(\"sportler_hold\", ...)"
+  },
+  {
+   "id": "sportler_idle",
+   "typ": "props",
+   "datei": "props/sportler_idle.webm",
+   "beschreibung": "P.p(\"sportler_idle\", ...)"
+  },
+  {
+   "id": "sportler_laugh",
+   "typ": "props",
+   "datei": "props/sportler_laugh.webm",
+   "beschreibung": "P.p(\"sportler_laugh\", ...)"
+  },
+  {
+   "id": "sportler_point",
+   "typ": "props",
+   "datei": "props/sportler_point.webm",
+   "beschreibung": "P.p(\"sportler_point\", ...)"
+  },
+  {
+   "id": "sportler_sad",
+   "typ": "props",
+   "datei": "props/sportler_sad.webm",
+   "beschreibung": "P.p(\"sportler_sad\", ...)"
+  },
+  {
+   "id": "sportler_shock",
+   "typ": "props",
+   "datei": "props/sportler_shock.webm",
+   "beschreibung": "P.p(\"sportler_shock\", ...)"
+  },
+  {
+   "id": "sportler_talk",
+   "typ": "props",
+   "datei": "props/sportler_talk.webm",
+   "beschreibung": "P.p(\"sportler_talk\", ...)"
+  },
+  {
+   "id": "sportler_think",
+   "typ": "props",
+   "datei": "props/sportler_think.webm",
+   "beschreibung": "P.p(\"sportler_think\", ...)"
+  },
+  {
+   "id": "sportler_walk",
+   "typ": "props",
+   "datei": "props/sportler_walk.webm",
+   "beschreibung": "P.p(\"sportler_walk\", ...)"
+  },
+  {
+   "id": "sportler_wave",
+   "typ": "props",
+   "datei": "props/sportler_wave.webm",
+   "beschreibung": "P.p(\"sportler_wave\", ...)"
   },
   {
    "id": "sputnik",
