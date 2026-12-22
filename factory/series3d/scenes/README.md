@@ -1,34 +1,30 @@
-# Szenen-Dateien für die 3D-Engine (Stand 22.12.2026)
+# 3D-Shorts mit der Bühne v2 (stage3d.py), Stand 22.12.2026
 
-Seit dem 3D-Look entsteht jedes neue Short so:
+**Vorlage: `pluto3d.py`.** Jedes neue 3D-Short soll so dicht und flüssig sein wie dieses. Die alte `engine.py` und `pluto2.py` sind überholt.
 
-1. **Skript, Prüfer, Stimmen, Wortzeiten, Länge:** genau wie bisher (FACTORY.md: `lines.py`, `vo_split.py`, `word_times.py`, `mkdur.py --fakt` bzw. `--min60`). Mindestens 61 s.
-2. **Szenen-Datei** `factory/series3d/scenes/<name>.py` schreiben (statt `vid_<name>.py`). Vorlage: `pluto2.py`.
-3. **Vorschau:** `python3 engine.py <name> --preview 2,10,20,...` → `/home/claude/fx/series/<name>/prev3d/`. Bilder anschauen, Layout korrigieren.
-4. **Rendern:** `nohup python3 engine.py <name> &` → `/home/claude/fx/series/<name>/<name>-3d.mp4` (ca. 30–40 Min. pro Short ohne Grafikkarte).
+## Ablauf
+1. Skript, Prüfer, Stimmen, Wortzeiten wie bisher (`lines.py`, `vo_split.py`, `word_times.py`). Pausen kurz: `pace.json` = `[0.25, 0.25, 0.2, 0.3]`, `end.txt` = 1.2, mindestens 61 s (sonst Zusatzsätze statt Pausen).
+2. Regie-Datei `scenes/<name>.py` mit `direct(V)` schreiben (Kopie von `pluto3d.py`).
+3. Fehlende Requisiten rendern: `python3 ../blender/props3d.py /home/claude/props3d '<json>' 12`, danach ablegen: `python3 ../blender/pack_library.py props /home/claude/props3d`.
+4. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `--preview 1.0,4.0,...` (Bilder ansehen!).
+5. Oxis ganze Animation: `nohup python3 stage3d.py <name> --oxi &` (ca. 60 Min. ohne andere Last, zwischengespeichert; nur geänderte Bilder werden neu gerendert).
+6. Bewegung prüfen: `--range 4 8` (kurzer Clip mit Ton), dann das ganze Video: `nohup python3 stage3d.py <name> &` (ca. 25 Min.) → `<name>-3d.mp4`.
 
-## Aufbau einer Szenen-Datei
+## Regeln für gute 3D-Shorts
+- **Alle 1–2,5 Sekunden passiert etwas Neues**, genau auf dem Wort (`V.wt(key, zeile, "Wort")`). Keine Szene steht still. Lange Szenen in 2–4 Bildideen aufteilen (Kamerafahrt, neue Figur, Zähler, Reaktion).
+- **Zeigen statt schreiben:** Figuren, Planeten mit Gesicht, Flugbahnen, Vergleiche im echten Massstab. Grosse 3D-Schrift nur für Name, Zahl, Pointe.
+- **Farbwelt pro Fakt** wechseln (`theme`: space, rose, dusk, cold, teal, deep, gold).
+- **Oxi spielt mit:** schaut immer auf das, was wichtig ist (`look`, `yaw`: positiv = nach rechts im Bild), wechselt pro Szene den Platz, reagiert mit Gesicht und Hüpfer. Seine Zeilen gross im Bild (Grösse 0.7–0.85), sonst 0.35–0.56.
+- **Platz:** Inhalt y 250–1150, Untertitel-Kasten ab y 1200, oben Zähler bis y 230. Nichts wichtiges unter y 1550 (Bedienung der Apps).
+- Jede Zahl und jedes Bild muss stimmen. Beispiele aus Pluto: Umlaufbahn als echte Ellipse mit echter Geschwindigkeit, Mond und Pluto im echten Grössenverhältnis, die drei echten Namens-Kandidaten.
+- Anfang: Titel ist ab Bild 1 zu sehen. Schluss: passt zum Anfang (Loop), keine Kommentar-Frage.
 
-```python
-MOOD = "mysterious"            # Musik aus der Sound-Bibliothek
-HIGHLIGHT = ["pluto", ...]     # Wörter, die im Untertitel farbig werden (Zahlen werden immer farbig)
-def setup(E): T.update(text3d([...])); PROBE.extend(object3d("probe"))   # 3D-Schrift und Objekte einmal rendern
-SCENES = { "<key>": dict(bg=..., oxi=(x, y, grösse), oxi_clips=[...], face=..., oxi_face=..., under=[fn], over=[fn]), ... }
-def sfx(E): return [(zeit, "kategorie", lautstärke), ...]   # zusätzliche Effekte aus factory/assets/library.json
-```
+## Was `direct(V)` zurückgibt
+`scenes` (Funktion pro Szene: `fn(P, t, oxi)`; `oxi()` an der Stelle aufrufen, an der Oxi in der Tiefe liegen soll), `theme`, `trans` (left/right/up/down/zoom/none), `cam` (Kamerafahrt x, y, Zoom), `shake`, `rumble`, `flash`, `warp` (Sterne rasen), `blur` (Bewegungsunschärfe bei schnellen Schwenks), `oxi` (`keys` Posen, `pos` Platz/Grösse, `face` Gesicht, `hops`, `spins`, `props`), `sfx`, `mood`.
 
-- **bg** (Hintergrund):
-  - `dict(type="planet", planet="mars", cam0=dict(dist=3.6, lon=-20, lat=8, tz=-.3), cam1=dict(...), sun=(-60, 12))` – 3D-Planet, Kamera fährt während der Szene von cam0 nach cam1. Planeten: sun, mercury, venus, earth, moon, mars, jupiter, saturn (mit Ringen), uranus, neptune, pluto. `dist` = Abstand in Planetenradien (3–4 = gross im Bild, 8–12 = klein), `tz` verschiebt den Planeten nach oben (negativ) oder unten.
-  - `dict(type="sky", lon0=40, lon1=46)` – Sternenhimmel mit langsamem Schwenk.
-- **oxi** = (x, y der Füsse, Grösse). Grösse 0.75–0.85 wirkt wie im Test-Video. Oxi steht unten rechts (x 800–880, y 1860–1900), Grafiken im Bereich y 550–1250 links/mittig, Untertitel oben (y 225–465) frei lassen.
-- **oxi_clips**: Clips am Anfang der Szene (danach automatisch idle bzw. talk, wenn Oxi spricht). Clips: idle, talk, wave, point_r, point_l, shock, cheer, think, sad, shiver, shrug, thumbs, laugh, spin (siehe `factory/assets/3d/library.json`). Geschnitten wird nur an Clip-Enden, beim Szenenwechsel sofort.
-- **face**: Gesicht, wenn Oxi zuhört (happy, joy, wow, think, sad, meh). **oxi_face**: Gesicht, wenn Oxi spricht (Standard talk). Der Mund bewegt sich automatisch mit Oxis Stimme.
-- **under / over**: Funktionen `fn(img, c)` zeichnen Grafiken hinter bzw. vor Oxi. `c` enthält t (Sekunden), k (0..1 Szenen-Fortschritt), lt (Zeit in der Szene), sc, V (Zeitachse), E (Engine).
-  Helfer: `pop(img, id, x, y, grösse, t, startzeit)` (3D-Schrift springt herein), `over(img, sprite, x, y, grösse)`, `planet_sprite("moon", durchmesser_px)`, `E.V.wt(key, zeile, "wort")` (Startzeit eines Wortes).
-- **text3d**: echte 3D-Schrift aus Blender (Poppins Bold), `color` = Vorderseite, `side` = Seitenfarbe (hex). Zahlen ohne Apostroph schreiben ("1600 km"), weil Poppins das Hochkomma unschön setzt.
-- **object3d**: Drehbilder aus `factory/assets/3d/objects/` (probe, rocket, satellite, capsule, telescope, ufo_rock); fehlt eines, rendert Blender es einmal (ca. 2 Min.).
+Stift `P`: `P.p(requisite, x, y, grösse, auftritt, abgang, anchor="foot", inn="drop|pop")`, `P.planet(name, x, y, radius, lon, lat)`, `P.eyes(x, y, radius, "happy|sad|love|wow", t)` (Gesicht auf Planeten), `P.word(text, x, y, grösse, auftritt, abgang, "cream|gold", versatz, "drop|pop")`, `P.count(...)` (laufender Zähler), `P.dim(x0, x1, y, t)` (Massband), `P.strike`, `P.burst(x, y, t, anzahl, "spark|heart|star|confetti|ice")`, `P.trail(punkte)`, `P.halo`, `P.label`. `P.fixed` = Stift ohne Kameraschwenk.
 
-## Regeln
-- Keine KI-Bilder oder KI-Videos (Regel 0). Alles kommt aus Blender, dem Planeten-Raytracer oder wird gezeichnet.
-- Fakten und Zahlen nur aus dem geprüften Skript. Grafiken zeigen dieselben Zahlen wie der Text.
-- Pro Szene höchstens 2–3 Grafiken, gross und klar. Keine Grafik über Oxis Kopf oder über den Untertiteln.
+Oxi-Posen: down wave point pointL side sideL up talk hug shock sad think shrug thumbs fly salute hold hips. Gesichter: happy joy wow talk think sad meh love.
+Requisiten: siehe `assets/3d/library.json` (Bereich props) und `kind` in `props3d.py`. Figuren: venetia (Mädchen), grandpa, clyde (Mann mit Brille); neue Figuren in `person()` ergänzen.
+
+Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern.

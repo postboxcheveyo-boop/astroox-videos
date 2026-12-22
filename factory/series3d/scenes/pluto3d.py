@@ -9,7 +9,7 @@ def nu(M):
     M = 2 * math.pi * M; E = M
     for _ in range(8): E -= (E - E_ * math.sin(E) - M) / (1 - E_ * math.cos(E))
     return 2 * math.atan2(math.sqrt(1 + E_) * math.sin(E / 2), math.sqrt(1 - E_) * math.cos(E / 2))
-SX, SY, AU, TI = 650, 800, 390, .46
+SX, SY, AU, TI = 650, 845, 390, .46
 def orb(M, k=1.): n = nu(M); r = AU * (1 - E_ ** 2) / (1 + E_ * math.cos(n)) * k; return SX + r * math.cos(n), SY - r * math.sin(n) * TI
 M30, M26 = -.2409, .1470     # 1930.13 und 2026.97, Perihel 1989.68, Umlauf 247.9 Jahre
 
@@ -54,7 +54,7 @@ def direct(V):
     def name(P, t, oxi):
         if t < ast + .6:
             P.halo(VX, 860, 520, (255, 150, 110), .30); P.p("platform", VX, 1105, .46, s0["name"] + .02, float_=5, sh=.3); P.p("venetia", VX, 1098 + 5 * sn(t * 1.9), .80, s0["name"] + .18, anchor="foot", inn="drop", sh=.3)
-            P.word("Venetia Burney", 540, 330, 118, mae - .15, gro - .25, "cream", .03, "pop"); P.word("11 Jahre", 540, 440, 84, mae + .20, gro - .25, "gold", .03, "pop"); P.p("bubble_pluto", 745, 610, .80, nam - .06, gro - .20, float_=8); P.burst(745, 610, nam, 16, "star", 330, .9, 8)
+            P.word("Venetia Burney", 540, 330, 118, mae - .15, gro - .25, "cream", .03, "pop"); P.word("11 Jahre", 540, 440, 84, mae + .20, gro - .25, "gold", .03, "pop"); P.p("bubble_pluto", 745, 650, .80, nam - .06, gro - .20, float_=8); P.burst(745, 610, nam, 12, "star", 420, .8, 8, size=.75)
         if gro - .7 < t < abst: P.p("platform_v", GX, 1105, .46, gro - .5, float_=5, phase=1, sh=.3); P.p("grandpa", GX, 1098 + 5 * sn(t * 1.9 + 3), .82, gro - .35, anchor="foot", inn="drop", sh=.3); P.label("Ihr Grossvater", GX, 420, 62, (255, 236, 214), gro, vor + .5)
         if vor - .4 < t < gew: P.halo(OX_, 800, 520, (150, 170, 255), .35); P.p("platform_v", OX_, 1105, .56, vor - .1, float_=4, phase=2, sh=.3); P.p("observatory", OX_, 1115 + 4 * sn(t * 1.9 + 6), 1.02, vor, anchor="foot", sh=.3); P.label("Sternwarte in Arizona", OX_, 430, 58, (214, 226, 255), ast, gew - .2)
         a0, a1 = vor + .05, ast + .72     # Brief fliegt im Bogen
@@ -65,38 +65,38 @@ def direct(V):
             B = [(BX - 320, "minerva", "bar_grey", .10), (BX, "cronus", "bar_grey", .10), (BX + 320, "pluto", "bar_orange", 1.)]
             P.word("Abstimmung", BX, 335, 130, gew - .28, None, "cream", .03, "pop")
             for i, (x, nm, bar, h) in enumerate(B):
-                g = back((t - gew - .05) / (.45 if h < 1 else .95), 1.4) * h; bar_draw(P, bar, x, 1035, 90 + 420 * g)
-                if nm == "pluto": P.halo(x, 500, 300, (255, 190, 90), .5 * ss(gew + .5, gew + .9, t)); P.planet("pluto", x, 1035 - (90 + 420 * g) - 78 - 24 * abs(sn((t - gew) * 6)) * ss(gew + 1, gew + 1.2, t), 82, lon=6 * sn(t * 3), lat=9, sun=(-38, 24)); P.eyes(x, 1035 - (90 + 420 * g) - 78 - 24 * abs(sn((t - gew) * 6)) * ss(gew + 1, gew + 1.2, t), 82, "happy", t)
+                g = back((t - gew - .05) / (.45 if h < 1 else .95), 1.4) * h; bar_draw(P, bar, x, 1035, 90 + 335 * g)
+                if nm == "pluto": P.halo(x, 500, 300, (255, 190, 90), .5 * ss(gew + .5, gew + .9, t)); P.planet("pluto", x, 1035 - (90 + 335 * g) - 78 - 24 * abs(sn((t - gew) * 6)) * ss(gew + 1, gew + 1.2, t), 82, lon=6 * sn(t * 3), lat=9, sun=(-38, 24)); P.eyes(x, 1035 - (90 + 335 * g) - 78 - 24 * abs(sn((t - gew) * 6)) * ss(gew + 1, gew + 1.2, t), 82, "happy", t)
                 P.p("pill_" + nm, x, 1095, .80 if nm != "pluto" else .90, gew - .22 + i * .06)
-            P.burst(BX + 320, 480, abst - .05, 60, "confetti", 720, 1.6, 9, g=620); P.burst(BX - 260, 420, abst + .12, 40, "confetti", 560, 1.6, 10, g=620)
+            P.burst(BX + 320, 560, abst - .05, 60, "confetti", 720, 1.6, 9, g=620); P.burst(BX - 260, 420, abst + .12, 40, "confetti", 560, 1.6, 10, g=620)
         if t > elf - .1:     # Oxi tauft seinen eigenen Planeten
-            f = P.fixed; k = back((t - tau + .10) / .5, 1.8) if t > tau - .10 else 0
+            f = P.fixed; f.p("platform", 330, 1090, .40, elf - .06, tau - .22, float_=5, sh=.3); f.p("venetia", 330, 1084 + 5 * sn(t * 1.9), .74, elf, tau - .24, anchor="foot", inn="drop", sh=.3); k = back((t - tau + .10) / .5, 1.8) if t > tau - .10 else 0
             if k > 0: f.halo(330, 700, 420, (255, 170, 80), .5 * min(1, k)); f.planet("oxi", 330, 740 + 9 * sn(t * 1.7), 205 * k, lon=t * 26, lat=14, sun=(-38, 24), glow=(255, 190, 110)); f.p("sign_oxi", 345, 420 + 9 * sn(t * 1.7) + 128, .92, plz - .10, anchor="foot", inn="drop")
-            f.burst(330, 700, tau - .05, 26, "star", 480, 1., 14); f.burst(345, 420, plz + .15, 44, "confetti", 620, 1.5, 15, g=560)
+            f.burst(330, 700, tau - .05, 20, "star", 520, 1., 14, size=.8); f.burst(345, 420, plz + .15, 44, "confetti", 620, 1.5, 15, g=560)
         oxi()
     def bar_draw(P, nm, x, base, h):     # Balken waechst: oberes Stueck des 3D-Balkens bis zur Hoehe h
         import stage3d as S3; sp = prop(nm)["spr"][0]; X, Y, z = P.xy(x, base); sc = .86 * z; top = 42; n = int(min(sp.h - top - 42, h / .86)); src = sp.m[0][top - 6: top - 6 + max(8, n)]; S3.blit(P.img, S3.Spr(src.copy(), True), X, Y, sc, 0, 1., None, src.shape[0])
 
     # ------------------------------------------------ Fakt 3: Pluto fliegt aus der Planeten-Reihe
-    ROW = [("mercury", 24, 70), ("venus", 36, 158), ("earth", 39, 258), ("mars", 30, 350), ("jupiter", 82, 484), ("saturn", 60, 668), ("uranus", 46, 812), ("neptune", 45, 912)]
+    ROW = [("mercury", 32, 70, 40), ("venus", 48, 160, -70), ("earth", 52, 262, 50), ("mars", 38, 352, -75), ("jupiter", 118, 505, 25), ("saturn", 70, 690, -95), ("uranus", 60, 800, 85), ("neptune", 58, 905, -75)]
     def dwarf(P, t, oxi):
-        up = ss(dpl + .30, dpl + 1.0, t); ya = lerp(850, 660, up); q = 1 - .30 * up
+        up = ss(dpl + .30, dpl + 1.0, t); ya = lerp(870, 700, up); q = 1 - .30 * up
         P.word("2006", 540, 400, 290, d06 - .16, dpl + .52, "cream", .06, shine=d06 + .7)
-        for i, (n, R, x) in enumerate(ROW):
+        for i, (n, R, x, dy) in enumerate(ROW):
             k = back((t - s0["dwarf"] - .05 - i * .055) / .45, 1.6)
-            if k > 0 and up < .98: xx = 540 + (x - 540) * q; P.planet(n, xx, ya - 70 * sn(math.pi * (x - 40) / 1000) + 7 * sn(t * 2 + i), R * k * q, lon=t * 22 + i * 40, lat=8, sun=(-35, 22), a=1 - ss(.55, .98, up))
-        px, py, pr = track([(0, (1010, 800, 34)), (dpl + .42, (1010, 740, 38), .16), (dpl + .56, (540, 800, 215), .62, "back"), (arm - .15, (400, 780, 225), .5, "back"), (lieb - .10, (420, 770, 240), .5, "back")], t); k = back((t - s0["dwarf"] - .5) / .45, 1.6); mood = "wow" if t < dzw + .15 else "sad" if t < lieb else "love"
-        if t > dpl - .15 and t < dpl + .75: P.p("pill_planet", 540, 600, 1.0, dpl - .08, dpl + .62, rot=-3); P.strike(540, 600, 640, -11, dpl + .20, dpl + .66)
+            if k > 0 and up < .98: xx = 540 + (x - 540) * q; P.planet(n, xx, ya + dy * q + 7 * sn(t * 2 + i), R * k * q, lon=t * 22 + i * 40, lat=8, sun=(-35, 22), a=1 - ss(.55, .98, up))
+        px, py, pr = track([(0, (1008, 900, 46)), (dpl + .42, (1008, 830, 52), .16), (dpl + .56, (540, 815, 225), .62, "back"), (arm - .15, (400, 815, 235), .5, "back"), (lieb - .10, (420, 800, 245), .5, "back")], t); k = back((t - s0["dwarf"] - .5) / .45, 1.6); mood = "wow" if t < dzw + .15 else "sad" if t < lieb else "love"
+        if t > dpl - .15 and t < dpl + .75: P.p("pill_planet", 540, 640, .92, dpl - .08, dpl + .62, rot=-3); P.strike(540, 640, 590, -9, dpl + .20, dpl + .66)
         roll = 25 * sn(cl((t - dpl - .56) / .8) * 9) * math.exp(-max(0, t - dpl - .56) * 2.5) if t > dpl + .56 else 0
         P.halo(px, py, pr * 1.9, (120, 170, 255) if t < lieb else (255, 110, 150), .35); P.planet("pluto", px, py + 9 * sn(t * 1.6), pr * max(0, k), lon=-14 + roll, lat=4, sun=(-35, 22)); P.eyes(px, py + 9 * sn(t * 1.6), pr, mood, t, (0, .4 if mood == "sad" else 0), ss(dpl + .5, dpl + .8, t))
-        P.p("pill_zwerg", 540, 440, 1.02, dzw - .07, lieb - .12, rot=2 * sn(t * 2), inn="drop"); P.burst(540, 800, dpl + 1.05, 30, "spark", 520, .8, 17)
+        P.p("pill_zwerg", 540, 395, .98, dzw - .07, lieb - .12, rot=2 * sn(t * 2), inn="drop"); P.burst(540, 800, dpl + 1.05, 30, "spark", 520, .8, 17)
         P.burst(420, 640, lieb, 26, "heart", 520, 1.2, 18, g=-80); P.word("Trotzdem lieb!", 540, 410, 128, lieb + .02, None, "cream", .025, "pop"); oxi()
 
     # ------------------------------------------------ Fakt 4: Groessenvergleich im echten Massstab
     def small(P, t, oxi):
-        R = 262; r = R * 2377 / 3475; b = 1010; k = back((t - s0["small"] - .02) / .4, 1.5); x, rr = track([(0, (820, 262)), (kle - .06, (812, r), .34, "back")], t); k2 = back((t - s0["small"] - .16) / .4, 1.5)
+        R = 250; r = R * 2377 / 3475; b = 1010; k = back((t - s0["small"] - .02) / .4, 1.5); x, rr = track([(0, (820, 250)), (kle - .06, (812, r), .34, "back")], t); k2 = back((t - s0["small"] - .16) / .4, 1.5)
         P.planet("moon", 318, b - R, R * k, lon=10 + t * 5, lat=5, sun=(-38, 24), glow=(190, 200, 235)); P.planet("pluto", x, b - rr, rr * k2, lon=-6 + 5 * sn(t), lat=8, sun=(-38, 24), glow=(255, 170, 130)); P.eyes(x, b - rr, rr, "wow" if t < kle + .5 else "happy", t, a=ss(kle - .3, kle - .1, t))
-        P.word("Mond", 318, 400, 118, mon - .20, None, "cream", .03, "pop"); P.word("Pluto", 812, 520, 118, kle - .10, None, "gold", .03, "pop"); P.dim(318 - R, 318 + R, 1062, kle + .12, None, .8); P.dim(812 - r, 812 + r, 1062, kle + .22, None, .8)
+        P.word("Mond", 318, 905, 104, mon - .20, None, "cream", .03, "pop"); P.word("Pluto", 812, 560, 118, kle - .10, None, "gold", .03, "pop"); P.dim(318 - R, 318 + R, 1062, kle + .12, None, .8); P.dim(812 - r, 812 + r, 1062, kle + .22, None, .8)
         P.label("3475 km", 318, 1115, 54, (255, 240, 220), kle + .28); P.label("2377 km", 812, 1115, 54, (255, 214, 120), kle + .38); P.burst(812, 830, kle + .15, 18, "spark", 330, .7, 20); oxi()
 
     # ------------------------------------------------ Fakt 5: Umlaufbahn (echte Ellipse, echte Geschwindigkeit)
@@ -117,17 +117,17 @@ def direct(V):
         if not pb: plu()
         n = int(round(248 * lap)); P.count(f"{n}", 540, 385, 270, j248 - .18, B - .25, "gold"); P.word("Erdjahre", 540, 540, 112, erd - .10, B - .25, "cream", .03, "pop")
         fx, fy = orb(M30)
-        if t > y30 - .1: P.p("flag1930", fx + 58, fy - 82, .62, y30 - .06, inn="drop")
+        if t > y30 - .1: P.p("flag1930", fx + 74, fy - 104, .80, y30 - .06, inn="drop")
         hx, hy = orb(M26)
-        if t > ein_ + .2: P.p("flagheute", hx + 58, hy - 82, .62, ein_ + .25, inn="drop")
-        P.word("1. Runde", 540, 350, 150, ein_ - .22, None, "cream", .03, "pop"); P.word("erst 2178 fertig", 540, 480, 104, son - .10, None, "gold", .025, "pop"); oxi()
+        if t > ein_ + .2: P.p("flagheute", hx + 74, hy - 104, .80, ein_ + .25, inn="drop")
+        P.word("1. Runde", 540, 325, 132, ein_ - .22, None, "cream", .03, "pop"); P.word("erst 2178 fertig", 540, 440, 96, son - .10, None, "gold", .025, "pop"); oxi()
 
     # ------------------------------------------------ Fakt 6: Flug von der Erde an Jupiter vorbei zu Pluto
     def probe(P, t, oxi):
         s = s0["probe"]; go = ss(flog - .15, flog + .9, t); er = lerp(330, 0, ein(go, 1)); P.planet("earth", lerp(180, -160, go), lerp(960, 1240, go), er * back((t - s) / .4, 1.), lon=t * 14 - 20, lat=16, sun=(-30, 24), glow=(120, 180, 255))
         u = (t - neu + .10) / 1.05      # Jupiter saust vorbei (Vorbeiflug Februar 2007)
         if 0 < u < 1: P.planet("jupiter", lerp(1500, -520, ss(0, 1, u)), 760 - 60 * u, 60 + 330 * sn(math.pi * u), lon=t * 40, lat=5, sun=(-30, 20)); P.label("Jupiter", lerp(1500, -520, ss(0, 1, u)), 1090, 56, (255, 226, 190), a := neu)
-        R = track([(0, 3.), (zup - .55, 92., .8, "out"), (uber, 235., s1["probe"] - uber)], t); px, py = track([(0, (880, 560)), (uber, (815, 640), 3.)], t)
+        R = track([(0, 3.), (zup - .55, 92., .8, "out"), (uber, 235., s1["probe"] - uber)], t); px, py = track([(0, (880, 560)), (uber, (815, 740), 3.)], t)
         if t > zup - .6: P.planet("pluto", px, py, R, lon=8, lat=9, sun=(-38, 24), glow=(255, 180, 150)); P.eyes(px, py, R, "happy", t, a=ss(zup, zup + .3, t))
         x, y, sc, r = track([(0, (230, 900, .20, -8)), (s + .35, (300, 800, .42, -14), .7, "back"), (flog - .1, (470, 800, .66, -12), .8, "back"), (zup - .3, (430, 850, .54, -14), .7), (uber - .05, (420, 830, .66, -18), .5, "back")], t); fl = ss(flog - .2, flog, t)
         if fl: d = math.radians(180 + r + 20); q = .8 + .2 * sn(t * 60); P.trail([(x + math.cos(d) * L * sc * 640, y - math.sin(d) * L * sc * 240 + 60 * sc) for L in (1.25 * q, 1.05 * q, .85, .65, .45, .3)], (255, 190, 90), 46 * sc, fl)
@@ -143,16 +143,16 @@ def direct(V):
         s = s0["ashes"]; R, px, py = track([(0, (70, 900, 470)), (so - .1, (90, 860, 480), .6), (wel - .5, (250, 560, 690), 1.0, "back"), (edt + .7, (300, 560, 850), 1.0)], t); arr = wel + .30
         P.planet("pluto", px, py + 6 * sn(t * 1.4), R, lon=track([(0, 40.), (wel - .6, 14., 1.2)], t)[()], lat=9, sun=(-38, 24), glow=(255, 180, 150)); P.eyes(px, py + 6 * sn(t * 1.4), R, "happy" if t < arr + .3 else "love", t, a=ss(wel - .1, wel + .2, t))
         if t < so + 1.2:
-            x, y, sc = track([(0, (480, 740, .98)), (ent - .10, (330, 500, .50), .55), (so - .1, (-420, 300, .4), 1.1)], t); P.halo(x, y, 480 * sc, (255, 190, 110), .32); P.p("probe", x, y, sc, None, rot=-8 + 3 * sn(t * 1.2), float_=8)
+            x, y, sc = track([(0, (480, 740, .98)), (ent - .15, (-460, 380, .55), 1.0, "in")], t); P.halo(x, y, 480 * sc, (255, 190, 110), .32); P.p("probe", x, y, sc, None, rot=-8 + 3 * sn(t * 1.2), float_=8)
         if t > ent - .35 and t < so + 1.6:     # Clyde mit Teleskop
             o = ein((t - so - .75) / .8, 2) * 900; P.p("platform_v", 560, 1115 + o, .64, ent - .30, float_=4, sh=.3); P.p("telescope", 740, 1118 + o, .74, ent - .10, anchor="foot", sh=.3); P.p("clyde", 430, 1118 + o, .80, ent - .20, anchor="foot", inn="drop", sh=.3)
         P.word("Clyde Tombaugh", 540, 335, 128, cly - .12, so - .10, "cream", .028, "pop"); P.label("entdeckte Pluto 1930", 540, 432, 54, (255, 214, 130), cly + .35, so - .12)
-        a0, a1 = so + .25, arr; u = ss(a0, a1, t); pt = lambda q: (lerp(520, 560, q) + 330 * sn(math.pi * q) * -1, lerp(860, 690, q) - 190 * sn(math.pi * q))     # goldene Urne: aus der Sonde, dann der Weg zu Pluto
-        ux, uy, us = track([(0, (600, 800, .1)), (asc - .20, (640, 880, .80), .45, "back"), (ent - .15, (760, 560, .42), .5)], t)
+        a0, a1 = so + .25, arr; u = ss(a0, a1, t); pt = lambda q: (lerp(790, 560, q) - 420 * sn(math.pi * q), lerp(590, 690, q) - 150 * sn(math.pi * q))     # goldene Urne: aus der Sonde, dann der Weg zu Pluto
+        ux, uy, us = track([(0, (600, 800, .1)), (asc - .20, (640, 880, .80), .45, "back"), (ent - .15, (790, 590, .46), .5)], t)
         if asc - .2 < t < arr + .05:
-            if t > a0: ux, uy = pt(u); us = lerp(.42, .24, u); P.trail([pt(max(0, u - .4 + .033 * i)) for i in range(13)], (90, 205, 255), 26)
+            if t > a0: ux, uy = pt(u); us = lerp(.46, .26, u); P.trail([pt(max(0, u - .4 + .033 * i)) for i in range(13)], (90, 205, 255), 26)
             P.halo(ux, uy, 330 * us + 120, (255, 205, 100), .85); [P.halo(ux + 150 * us * math.cos(t * 2 + i * 1.05), uy + 150 * us * sn(t * 2 + i * 1.05), 46, (255, 240, 190), .8) for i in range(6)]; P.p("urn", ux, uy, us, asc - .18)
-        P.burst(560, 690, arr, 40, "star", 640, 1.3, 25); P.burst(560, 690, arr, 40, "spark", 700, 1.0, 26); P.word("Angekommen.", 540, 360, 140, edt - .05, T - .42, "gold", .03, "pop"); oxi()
+        P.burst(560, 690, arr, 24, "star", 760, 1.2, 25, size=.8); P.burst(560, 690, arr, 40, "spark", 700, 1.0, 26); P.word("Angekommen.", 540, 360, 140, edt - .05, T - .42, "gold", .03, "pop"); oxi()
 
     J = lambda **k: k
     return dict(
@@ -170,16 +170,16 @@ def direct(V):
                   (s0["name"] - .1, "wave", J(yaw=-20, look=[-26, 2])), (nam - .05, "shock", J(yaw=-22, look=[-24, 12])), (gro - .3, "fly", J(yaw=34, roll=16, legs="fly", fl=1.4, look=[20, 4])), (vor + .1, "point", J(yaw=16, look=[8, 18])), (ast - .1, "fly", J(yaw=34, roll=16, legs="fly", fl=1.4, look=[22, 6])), (gew - .3, "think", J(yaw=14, look=[18, 8])), (gew + .5, "up", J(yaw=10, look=[12, 12])),
                   (elf - .15, "shock", J(look=[0, 4])), (w("name", 2, "Dann") - .1, "hips", J(yaw=-10, look=[-6, 4], tilt=-6)), (tau - .15, "sideL", J(yaw=-20, look=[-24, 6])), (plz - .1, "up", J(yaw=-14, look=[-20, 12])),
                   (s0["dwarf"] - .1, "side", J(yaw=14, look=[16, 14])), (d06, "think", J(yaw=6, look=[6, 18])), (dpl + .2, "shock", J(yaw=-10, look=[-14, 10])), (dzw + .1, "shrug", J(yaw=-14, look=[-18, 6], tilt=8)), (arm - .1, "sad", J(yaw=-24, look=[-26, -2], tilt=6)), (w("dwarf", 1, "Ich") - .2, "hug", J(yaw=-14, look=[-10, 2])), (lieb + .3, "hug", J(yaw=-10, look=[-14, 6], tilt=10)),
-                  (s0["small"] - .05, "think", J(yaw=0, look=[-18, 14])), (kle - .1, "shock", J(yaw=8, look=[20, 10])), (mon, "shrug", J(look=[-14, 10], tilt=-8)),
+                  (s0["small"] - .05, "think", J(yaw=14, look=[22, -6])), (kle - .1, "shock", J(yaw=8, look=[20, 10])), (mon, "shrug", J(yaw=10, look=[14, -2], tilt=-8)),
                   (s0["year"] - .05, "point", J(yaw=16, look=[18, 16])), (j248, "shock", J(yaw=12, look=[14, 16])), (erd - .1, "sad", J(yaw=10, look=[10, -4], pitch=6)), (V.lt("year", 1), "think", J(yaw=14, look=[16, 10], tilt=8)), (ein_ - .1, "shrug", J(yaw=12, look=[10, 10], tilt=10)), (son, "hips", J(yaw=8, look=[12, 12])),
                   (s0["probe"] - .05, "wave", J(yaw=-14, look=[-20, 4])), (flog - .2, "fly", J(yaw=38, roll=30, pitch=-8, legs="fly", fl=2.0, look=[18, 6])), (uber - .1, "fly", J(yaw=40, roll=44, pitch=-10, legs="fly", fl=2.6, look=[16, 2])),
                   (s0["ashes"] - .1, "hold", J(yaw=-14, look=[-20, 6])), (asc - .1, "hold", J(yaw=-18, look=[-22, 0], pitch=5)), (ent, "side", J(yaw=-10, look=[-18, 10])), (so - .1, "salute", J(yaw=-14, look=[-14, 12])), (wel + .2, "up", J(yaw=-12, look=[-14, 14])), (edt + .55, "wave", J(yaw=-4, look=[0, 4]))],
-            hops=[.98, 3.02, herz + .02, verl, nam + .02, gew + .75, abst + .1, plz + .05, d06 + .1, kle + .05, erd - .5, arr_ + .1, edt + .6], spins=[(3.95, .7), (abst + .55, .65), (T - .95, .8)], props=[("heart", w("dwarf", 1, "Ich") - .1, s1["dwarf"] + .1)],
+            hops=[.98, 3.02, herz + .02, verl, nam + .02, gew + .75, abst + .1, plz + .05, d06 + .1, kle + .05, erd - .5, arr_ + .1, edt + .6], spins=[(3.95, .7), (abst + .55, .65), (T - 1.25, .8)], props=[("heart", w("dwarf", 1, "Ich") - .1, s1["dwarf"] + .1)],
             pos=[(0, (-140, 1330, .50)), (0, (205, 1165, .56), .95, "out"), (s0["heart"] - .2, (900, 1165, .56), .8), (hz2 - .85, (800, 1185, .74), .5, "back"), (s0["name"] - .15, (885, 1165, .56), .5), (gro - .3, (250, 1000, .42), .6), (vor + .1, (540, 1165, .40), .5), (ast - .1, (170, 1000, .42), .6), (gew - .45, (145, 960, .36), .5), (elf - .25, (770, 1190, .84), .45, "back"),
-                 (s0["dwarf"] - .12, (170, 1160, .46), .5), (dpl + .35, (900, 1170, .52), .55), (arm - .2, (820, 1185, .72), .5, "back"), (s0["small"] - .12, (570, 1175, .36), .5), (s0["year"] - .12, (150, 1180, .48), .55), (s0["probe"] - .1, (790, 1160, .54), .5), (flog - .2, (190, 1110, .42), .8), (uber - .05, (190, 1165, .46), .6), (s0["ashes"] - .1, (890, 1165, .54), .5), (so + 1.0, (890, 1185, .62), .6), (T - .7, (840, 1185, .60), .6)],
+                 (s0["dwarf"] - .12, (120, 1165, .40), .5), (dpl + .35, (900, 1170, .52), .55), (arm - .2, (820, 1185, .72), .5, "back"), (s0["small"] - .12, (318, 552, .33), .5, "back"), (s0["year"] - .12, (140, 1165, .44), .55), (s0["probe"] - .1, (790, 1160, .54), .5), (flog - .2, (215, 1165, .40), .8), (uber - .05, (215, 1175, .43), .6), (s0["ashes"] - .1, (890, 1165, .54), .5), (so + 1.0, (890, 1185, .62), .6), (T - .7, (840, 1185, .60), .6)],
             face=[(0, "joy"), (.95, "wow"), (2.1, "joy"), (s0["heart"], "think"), (herz - .05, "wow"), (eis + .3, "joy"), (km, "wow"), (hz2 - .7, "joy"), (verl - .6, "love"), (s0["name"], "happy"), (nam, "wow"), (gro - .3, "joy"), (gew - .3, "think"), (gew + .5, "joy"), (elf - .1, "wow"), (elf + 1.3, "joy"), (s0["dwarf"], "happy"), (d06, "think"), (dpl + .2, "wow"), (dzw + .1, "meh"), (arm - .2, "sad"), (w("dwarf", 1, "Ich") - .1, "joy"), (lieb, "love"), (s0["small"], "think"), (kle, "wow"), (s0["year"], "happy"), (j248, "wow"), (erd, "meh"), (V.lt("year", 1), "think"), (ein_, "meh"), (son, "joy"), (s0["probe"], "joy"), (flog, "wow"), (neu + .5, "joy"), (uber, "wow"), (sch, "joy"), (s0["ashes"], "happy"), (asc, "wow"), (ent, "happy"), (wel + .3, "joy")]),
         sfx=[(.02, "whoosh", .30), (.26, "impact", .55), (.95, "oxi_jump", .30), (w("hook", 0, "Fakten") - .05, "pop", .4)] + [(w("hook", 0, "berühmtesten") + i * .13, "shutter", .22) for i in range(4)] + [
             (herz - 1.3, "riser", .22), (herz, "boing", .22), (herz + .02, "impact", .35), (herz + .5, "heartbeat", .5), (eis, "crack", .35), (eis + .05, "sparkle", .30), (km - .4, "whoosh", .18), (brt - .1, "ding", .25), (hz2 + .3, "pop", .3), (verl, "sparkle", .35), (verl + .1, "heartbeat", .4),
             (s0["name"] + .4, "hit", .30), (mae - .1, "pop", .30), (nam - .05, "boing", .20), (nam + .05, "sparkle", .22), (gro - .25, "whoosh", .20), (gro - .02, "hit", .25), (vor, "whoosh", .28), (ast + .66, "ding", .35), (gew - .5, "whoosh", .24), (gew - .1, "drumroll", .22), (abst, "correct", .35), (abst + .02, "explosion", .10), (elf - .15, "oxi_blip", .25), (tau - .05, "pop", .4), (plz + .12, "hit", .35), (plz + .2, "correct", .28),
-            (d06 + .02, "impact", .60), (dpl + .19, "wrong", .30), (dpl + .20, "hit", .45), (dpl + .56, "whoosh", .30), (dzw + .18, "impact", .45), (lieb, "sparkle", .35), (kle - .05, "boing", .28), (kle + .15, "ding", .22), (mon, "pop", .3), (j248 - .15, "tick_loop", .22), (erd, "ding", .32), (y30 + .22, "hit", .38), (ein_ + .5, "hit", .30), (son, "wrong", .16),
-            (nh - .1, "radio", .18), (flog - .2, "rocket", .38), (neu, "whoosh", .32), (zup, "ding", .28), (uber - .1, "rumble", .30), (k50 + .75, "impact", .32), (asc - .2, "sparkle", .35), (ent + .1, "hit", .22), (cly - .1, "pop", .28), (so + .25, "whoosh", .20), (so + .3, "riser", .16), (arr_, "impact", .35), (arr_ + .03, "sparkle", .42), (edt, "sting", .22), (T - .9, "oxi_jump", .22)])
+            (d06 + .02, "impact", .60), (dpl + .19, "wrong", .30), (dpl + .20, "hit", .45), (dpl + .56, "whoosh", .30), (dzw + .18, "impact", .45), (lieb, "sparkle", .35), (kle - .05, "boing", .28), (kle + .15, "ding", .22), (mon, "pop", .3), (j248 - .15, "tick_loop", .22, erd - j248 + .1), (erd, "ding", .32), (y30 + .22, "hit", .38), (ein_ + .5, "hit", .30), (son, "wrong", .16),
+            (nh - .1, "radio", .18), (flog - .2, "rocket", .38), (neu, "whoosh", .32), (zup, "ding", .28), (uber - .1, "rumble", .30), (k50 + .75, "impact", .32), (asc - .2, "sparkle", .35), (ent + .1, "hit", .22), (cly - .1, "pop", .28), (so + .25, "whoosh", .20), (so + .3, "riser", .16), (arr_, "impact", .35), (arr_ + .03, "sparkle", .42), (edt, "sting", .22), (T - 1.2, "oxi_jump", .22)])

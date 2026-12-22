@@ -75,8 +75,21 @@ def rrect(w, h, r, n=14):
         for k in range(n+1): a = rad(a0+90*k/n); P.append((cx+r*cs(a), cz+r*sn(a)))
     return P
 def text(txt, size, m, parent=None, loc=(0, 0, 0), extrude=.03, side=None, align='CENTER', bevel=.022):
-    fc = bpy.data.curves.new('t', 'FONT'); fc.body = txt; fc.font = bpy.data.fonts.load(FONT); fc.size = size; fc.align_x = align; fc.align_y = 'CENTER' if align == 'CENTER' else 'TOP_BASELINE'
-    fc.extrude = extrude; o = bpy.data.objects.new('t', fc); C.objects.link(o); o.parent = parent or ROOT; o.location = loc; o.rotation_euler = (rad(90), 0, 0)
+    if len(txt) == 1 and txt in 'WwKk4':     # Poppins hat hier ueberlappende Umrisse: Kontur aus gerastertem Zeichen
+        import cv2, numpy as np; from PIL import Image, ImageDraw, ImageFont
+        N = 1600; F_ = ImageFont.truetype(FONT, N); im = Image.new('L', (int(N*1.4), int(N*1.5))); ImageDraw.Draw(im).text((100, N), txt, font=F_, anchor='ls', fill=255); hb = F_.getbbox('H', anchor='ls'); bpy_em = size*N
+        q = text.fsc if getattr(text, 'fsc', None) else 1.0; k = 1/N*size/q; A = cv2.GaussianBlur(np.array(im), (0, 0), 3); cs_, _ = cv2.findContours((A > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+        fc = bpy.data.curves.new('t', 'CURVE'); fc.dimensions = '2D'; fc.fill_mode = 'BOTH'; fc.extrude = extrude
+        for c in cs_:
+            c = cv2.approxPolyDP(c, 1.1, True)[:, 0]
+            if len(c) < 3: continue
+            sp = fc.splines.new('POLY'); sp.points.add(len(c)-1); sp.use_cyclic_u = True
+            for pt, (x, y) in zip(sp.points, c): pt.co = ((x-100)*k, (N-y)*k, 0, 1)
+    else: fc = None
+    if fc is None:
+      fc = bpy.data.curves.new('t', 'FONT'); fc.body = txt; fc.font = bpy.data.fonts.load(FONT); fc.size = size; fc.align_x = align; fc.align_y = 'CENTER' if align == 'CENTER' else 'TOP_BASELINE'
+      fc.extrude = extrude
+    o = bpy.data.objects.new('t', fc); C.objects.link(o); o.parent = parent or ROOT; o.location = loc; o.rotation_euler = (rad(90), 0, 0)
     fc.materials.append(m)
     bpy.context.view_layer.update(); w = o.dimensions.x
     bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.convert(target='MESH'); o = bpy.context.object; me = o.data
@@ -192,10 +205,10 @@ def build(J):
     elif k == 'pill':
         t, w = text(J['text'], .62, mat(g('ink', 'ffffff'), .3, coat=.5), None, (0, -.24, .01), .035); outline(rrect(w+.78, 1.06, .53), .44, mat(J['color'], .25, coat=.9), bev=.17); J['w'] = w+.9; J['hh'] = 1.4
     elif k == 'bubble':
-        t, w = text(J['text'], .66, mat(g('ink', '3a1830'), .35), None, (0, -.24, .06), .03); W, Hh = w+.8, 1.35; s = g('tail', -1); P = [(x, z+.06) for x, z in rrect(W, Hh, .5)]
+        t, w = text(J['text'], .66, mat(g('ink', '2a0a26'), .75, coat=0), None, (0, -.225, .06), .012); W, Hh = w+.8, 1.35; s = g('tail', -1); P = [(x, z+.06) for x, z in rrect(W, Hh, .5)]
         x0 = s*W*.22; M = mat(g('color', 'ffffff'), .3, coat=.7); outline(P, .42, M, bev=.12); outline([(x0-.24, -Hh/2+.35), (x0+.24, -Hh/2+.35), (x0+s*.42, -Hh/2-.45)], .3, M, bev=.07); J['w'] = W+.2; J['hh'] = Hh+1.3
     elif k == 'sign':
-        t, w = text(J['text'], .5, mat(g('ink', '3a1830'), .4), None, (0, -.12, .35), .025); box((w+.5, .14, .85), mat(g('color', 'ffe3b0'), .5, bump=.2, bscale=5), None, (0, 0, .35), bev=.06); cyl(.06, 1.2, mat('a86a3c', .5), None, (0, .06, -.5)); J['w'] = w+.8; J['hh'] = 2.4
+        t, w = text(J['text'], .5, mat(g('ink', '2a0a26'), .75, coat=0), None, (0, -.08, .35), .012); box((w+.5, .14, .85), mat(g('color', 'ffe3b0'), .5, bump=.2, bscale=5), None, (0, 0, .35), bev=.06); cyl(.06, 1.2, mat('a86a3c', .5), None, (0, .06, -.5)); J['w'] = w+.8; J['hh'] = 2.4
     elif k == 'rocket':
         W = mat('f4f0e6', .3, coat=.7); O = mat('ff7a26', .35, coat=.6); lathe([(.24, -.85), (.33, -.7), (.42, -.2), (.42, .2), (.33, .65), (.15, 1.0), (0, 1.12)], W, sy=1); lathe([(.265, .82), (.17, 1.0), (.0, 1.16)], O, sy=1); torus(.19, .05, O, None, (0, -.41, .22), (rad(90), 0, 0)); cyl(.17, .05, mat('35b4ff', .1, emit=.8, coat=1), None, (0, -.41, .22), (rad(90), 0, 0))
         for i in range(3): a = i*2*math.pi/3+.5; o = outline([(0, .3), (.42, -.32), (.36, -.52), (0, -.22)], .1, O, None, (cs(a)*.33, sn(a)*.33, -.45), .04); o.rotation_euler = (rad(90), 0, a)
@@ -234,7 +247,7 @@ for J in JOBS:
         px = J.get('px', 260); stage(); camera(1.7, 1.9, px, .55, .32); F = ImageFont.truetype(FONT, 1000); M = {}
         f, s = mat(J['color'], .22, coat=.9), mat(J['side'], .4, coat=.3)
         rig = empty(ROOT); rig.rotation_euler = (rad(-7), 0, rad(-9))     # leicht von links oben gesehen: Seiten rechts/unten sichtbar
-        o, _ = text('H', 1.0, f, rig, (0, 0, 0), .15, None, 'LEFT', 0); bpy.context.view_layer.update(); bb = F.getbbox('H'); fs = (bb[3]-bb[1])/1000/o.dimensions.y; bpy.data.objects.remove(o)     # Blender-Schriftgroesse -> 1 em
+        o, _ = text('H', 1.0, f, rig, (0, 0, 0), .15, None, 'LEFT', 0); bpy.context.view_layer.update(); bb = F.getbbox('H'); fs = (bb[3]-bb[1])/1000/o.dimensions.y; text.fsc = fs; bpy.data.objects.remove(o)     # Blender-Schriftgroesse -> 1 em
         for ch in J['chars']:
             o, _ = text(ch, fs, f, rig, (0, 0, 0), .15, s, 'LEFT', .02); o.location = (0, 0, 0); shoot(f'{d}/{ord(ch):05d}.png'); M[str(ord(ch))] = F.getlength(ch)/1000; bpy.data.objects.remove(o)
         json.dump(dict(kind=k, px=px, size=[int(round(1.7*px)), int(round(1.9*px))], origin=[(.85-.55)*px, (.95+.32)*px], adv=M), open(f'{d}/meta.json', 'w')); print('PROP', J['id'], len(M), flush=True); continue
@@ -247,5 +260,5 @@ for J in JOBS:
         elif A == 'spin': ROOT.rotation_euler = (rad(J.get('tilt', 0)), 0, 2*math.pi*u)
         else: ROOT.rotation_euler = (0, 0, rad(y0))
         if an: an(u)
-        shoot(f'{d}/{i:04d}.png')
+        if not os.path.exists(f'{d}/{i:04d}.png'): shoot(f'{d}/{i:04d}.png')
     json.dump(dict(kind=k, frames=n, px=px, size=[S.render.resolution_x, S.render.resolution_y]), open(f'{d}/meta.json', 'w')); print('PROP', J['id'], n, flush=True)

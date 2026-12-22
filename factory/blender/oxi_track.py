@@ -5,12 +5,12 @@ TRACK.json: {"fps":30,"dur":67.2,"keys":[[t,"pose",{"yaw":10,"pitch":0,"roll":0,
              "hops":[t,...],"spins":[[t,dauer],...],"talk":[[t0,t1],...],"props":[["heart",t0,t1],...]}
 Jede Pose geht weich in die naechste ueber (kein Schnitt). Bilder werden nach Inhalt zwischengespeichert:
 aendert sich der Ablauf an einer Stelle, werden nur diese Bilder neu gerendert.
-Ausgabe: OUTDIR/<hash>.png (640x900, Alpha, ohne Gesicht) + OUTDIR/index.json (Bild -> Datei, Visier-Gitter, Fuss, Kopf).
+Ausgabe: OUTDIR/<hash>.png (480x676, Alpha, ohne Gesicht) + OUTDIR/index.json (Bild -> Datei, Visier-Gitter, Fuss, Kopf).
 Posen: down wave point pointL up talk hug shock sad think shrug thumbs fly salute hold hips
 """
 import sys, os, json, math, hashlib
 TR = json.load(open(sys.argv[1])); OUT = os.path.abspath(sys.argv[2]); SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 6; ONLY = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else None
-HERE = os.path.dirname(os.path.abspath(__file__)); FPSX = TR.get('fps', 30); NF = int(TR['dur']*FPSX); RW, RH = 640, 900
+HERE = os.path.dirname(os.path.abspath(__file__)); FPSX = TR.get('fps', 30); NF = int(TR['dur']*FPSX); RW, RH = 480, 676
 os.environ['LAYER'] = 'char'; os.makedirs(OUT, exist_ok=True); os.chdir('/home/claude')
 src = open('scene.py').read(); src = src[:src.index('# ---------------- SATURN')]; sys.argv = ['x', OUT, str(RW), str(RH), str(SPP), '0-1']; exec(src)
 for q_ in (-1, 1): sphere(.168, ORANGE, body, (q_*.36, 0, .3), seg=40)
@@ -77,9 +77,10 @@ import time
 def rnd_(x): return [rnd_(y) for y in x] if isinstance(x, (list, tuple)) else round(x, 3) if isinstance(x, float) else x
 idx = {}; t00 = time.time(); todo = 0
 for f in (ONLY or range(NF)):
-    s = state(f/FPSX); h = hashlib.md5(('v3'+str(SPP)+json.dumps({k: rnd_(v) for k, v in s.items()}, sort_keys=True)).encode()).hexdigest()[:14]; p = f'{OUT}/{h}.png'; apply(s); bpy.context.view_layer.update()
+    s = state(f/FPSX); h = hashlib.md5(('v4'+str(RH)+str(SPP)+json.dumps({k: rnd_(v) for k, v in s.items()}, sort_keys=True)).encode()).hexdigest()[:14]; p = f'{OUT}/{h}.png'; apply(s); bpy.context.view_layer.update()
     pr = lambda q: [round(q.x*RW, 1), round((1-q.y)*RH, 1)]; mw = head.matrix_world; nr = (mw.to_3x3() @ Vector((0, -1, 0))).normalized()
     idx[f] = dict(img=h+'.png', grid=[pr(w2c(S, cam, mw @ Vector(onv(x, z)))) for x, z in GRID], facing=round(nr.dot((cam.location-mw.translation).normalized()), 3), foot=pr(w2c(S, cam, root.matrix_world @ Vector((0, 0, -1.25)))), hand=pr(w2c(S, cam, HAND[1].matrix_world.translation)))
     if not os.path.exists(p): r.filepath = p; bpy.ops.render.render(write_still=True); todo += 1
-    if f % 100 == 0: print('OXI', f, '/', NF, round(time.time()-t00), 's', flush=True)
+    if f % 100 == 0 or ONLY: print('OXI', f, '/', NF, round(time.time()-t00), 's', flush=True)
+idx['h'] = RH
 json.dump(idx, open(f"{OUT}/{'index' if not ONLY else 'test'}.json", 'w')); print('OXIDONE', todo, round(time.time()-t00), 's', flush=True)

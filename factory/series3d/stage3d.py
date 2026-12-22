@@ -156,7 +156,7 @@ class Pen:
         """echte 3D-Schrift: jeder Buchstabe faellt einzeln ein und schwingt nach. em = Schriftgroesse in Pixeln"""
         t = s.t
         if t < t0 or (t1 is not None and t > t1 + .35): return
-        m, G = glyphs(style); adv = m["adv"]; dg = max(adv[str(c)] for c in range(48, 58)); wd = [(dg if fixed and ch.isdigit() else adv.get(str(ord(ch)), .28)) for ch in txt]; tot = sum(wd)
+        m, G = glyphs(style); adv = m["adv"]; dg = max(adv[str(c)] for c in range(48, 58)); wd = [(.4 * dg + .6 * adv[str(ord(ch))] if fixed and ch.isdigit() else adv.get(str(ord(ch)), .28)) for ch in txt]; tot = sum(wd)
         em = min(em, maxw / max(.1, tot)); sc = em / m["px"]; pos = x - tot * em / 2; ox, oy = m["origin"]; shine = t0 + .9 if shine is None else shine
         for pas in (0, 1):
             q = pos
@@ -245,7 +245,7 @@ N1, N2 = _noise(3), _noise(8); GR = np.ascontiguousarray((np.random.default_rng(
 THEMES = {   # oben, unten, Nebel 1, Nebel 2, Licht (RGB 0..255)
     "space": ((12, 10, 38), (34, 20, 66), (62, 40, 150), (24, 66, 140), (60, 44, 110)), "rose": ((62, 14, 52), (112, 26, 74), (190, 50, 120), (120, 40, 150), (150, 54, 96)),
     "dusk": ((40, 20, 84), (150, 58, 92), (200, 84, 90), (110, 50, 160), (170, 92, 84)), "cold": ((8, 24, 62), (18, 56, 104), (30, 110, 180), (60, 60, 170), (34, 96, 150)),
-    "teal": ((6, 26, 48), (10, 60, 84), (20, 130, 140), (30, 70, 160), (30, 110, 120)), "deep": ((6, 6, 26), (22, 12, 54), (44, 40, 140), (110, 34, 120), (40, 40, 110)), "gold": ((40, 18, 52), (120, 58, 50), (210, 120, 60), (140, 46, 110), (190, 120, 70))}
+    "teal": ((6, 26, 48), (10, 60, 84), (20, 130, 140), (30, 70, 160), (30, 110, 120)), "deep": ((6, 6, 26), (22, 12, 54), (44, 40, 140), (110, 34, 120), (40, 40, 110)), "gold": ((48, 20, 84), (150, 60, 92), (255, 146, 70), (170, 60, 160), (240, 150, 90))}
 _R = np.random.default_rng(21); ST = np.stack([_R.uniform(-1.5, 1.5, 620), _R.uniform(-2.4, 2.4, 620), _R.uniform(0, 1, 620)], 1); SB = _R.uniform(.35, 1, 620); SC = _R.choice(3, 620)
 
 class Stage:
@@ -259,7 +259,7 @@ class Stage:
     def oxi_json(s):
         tk = [[L["t0"], L["t1"]] for c in s.V.scenes for L in c["lines"] if L["speaker"] == "oxi"]; O = s.D["oxi"]; json.dump(dict(fps=FPS, dur=s.dur, keys=O["keys"], hops=O.get("hops", []), spins=O.get("spins", []), props=O.get("props", []), talk=tk), open(f"{s.dir}/oxi_track.json", "w"))
     def load_oxi(s):
-        p = f"{s.dir}/oxi3d/index.json"; s.oxi = json.load(open(p)) if os.path.exists(p) else None; env = np.zeros(s.N + 4)
+        p = f"{s.dir}/oxi3d/index.json"; q = f"{s.dir}/oxi3d/test.json"; s.oxi = json.load(open(p if os.path.exists(p) else q)) if os.path.exists(p) or os.path.exists(q) else None; env = np.zeros(s.N + 4)
         for c in s.V.scenes:
             for L in c["lines"]:
                 if L["speaker"] != "oxi": continue
@@ -275,7 +275,7 @@ class Stage:
         X, Y, z = pen.xy(x, y, .35); sc *= z
         if s.oxi is None or str(f) not in s.oxi: cv2.ellipse(img, (int(X), int(Y - 390 * sc)), (int(130 * sc), int(390 * sc)), 0, 0, 360, (60, 140, 255), -1, cv2.LINE_AA); return
         d = s.oxi[str(f)]; mo = s.mouth[f]; bl = max(blink_at(t, 3), 1 - abs(t - tf) / .07 if abs(t - tf) < .07 else 0); talk = any(L["speaker"] == "oxi" and L["t0"] - .05 < t < L["t1"] + .12 for c in s.V.scenes for L in c["lines"]); e = fc if not talk or fc in ("love", "sad", "joy", "wow") else "talk"
-        im = cv2.imread(f"{s.dir}/oxi3d/{d['img']}", -1); b = np.ascontiguousarray(im[..., :3]); draw_face(b, d["grid"], e, mo, bl, facing=d["facing"]); im = np.dstack([b, im[..., 3]]); sp = Spr(im); fx, fy = d["foot"]; S = sp.shadow(); blit(img, S, X + 20 * sc, Y + 30 * sc, sc * 4, 0, .38 * alpha, (fx + 60) / 4, (fy + 60) / 4); blit(img, sp, X, Y, sc, 0, alpha, fx, fy)
+        im = cv2.imread(f"{s.dir}/oxi3d/{d['img']}", -1); b = np.ascontiguousarray(im[..., :3]); draw_face(b, d["grid"], e, mo, bl, facing=d["facing"]); im = np.dstack([b, im[..., 3]]); sp = Spr(im); fx, fy = d["foot"]; S = sp.shadow(); o_ = sc; sc *= 900 / s.oxi.get("h", 900); blit(img, S, X + 20 * o_, Y + 30 * o_, sc * 4, 0, .38 * alpha, (fx + 60) / 4, (fy + 60) / 4); blit(img, sp, X, Y, sc, 0, alpha, fx, fy)
     # ---- Untertitel: Satz-Kasten wie in Video 2, aktives Wort hervorgehoben
     def captions(s):
         C = []
@@ -292,17 +292,16 @@ class Stage:
     def cap_img(s, c, k):
         q = c.setdefault("img", {})
         if k in q: return q[k]
-        f = F(56); sp = f.getlength(" ") * 1.55; L = [[]]; x = 0; mw = 830
-        for i, (w, _, _) in enumerate(c["w"]):
-            l = f.getlength(w)
-            if x + l > mw and L[-1]: L.append([]); x = 0
-            L[-1].append((i, w, x, l)); x += l + sp
-        if len(L) > 1 and len(L[-1]) == 1:     # kein einzelnes Wort allein in der letzten Zeile
-            tot = sum(f.getlength(w) + sp for w, _, _ in c["w"]) / len(L) * 1.08; L = [[]]; x = 0
-            for i, (w, _, _) in enumerate(c["w"]):
-                l = f.getlength(w)
-                if x + l > min(mw, max(tot, 300)) and L[-1]: L.append([]); x = 0
-                L[-1].append((i, w, x, l)); x += l + sp
+        f = F(56); sp = f.getlength(" ") * 1.55; ws = [f.getlength(q_[0]) for q_ in c["w"]]
+        def wrap(mw):
+            L = [[]]; x = 0
+            for i, l in enumerate(ws):
+                if x + l > mw and L[-1]: L.append([]); x = 0
+                L[-1].append((i, c["w"][i][0], x, l)); x += l + sp
+            return L
+        L = wrap(850); mw = 850     # gleiche Zeilenzahl, aber moeglichst gleich lange Zeilen
+        while mw > max(ws) and len(wrap(mw - 15)) == len(L): mw -= 15
+        L = wrap(mw)
         bw = max(l[-1][2] + l[-1][3] for l in L) + 90; bh = 78 * len(L) + 54; P = 40; wd, ht = int(bw + 2 * P), int(bh + 2 * P); S = 2; im = Image.new("RGBA", (wd * S, ht * S)); d = ImageDraw.Draw(im); R = lambda a, b, c_, e, r, fl: d.rounded_rectangle([a * S, b * S, c_ * S, e * S], r * S, fill=fl)
         if c["oxi"]: R(P, P + 7, P + bw, P + bh + 7, 34, (150, 58, 10, 255)); R(P, P, P + bw, P + bh, 34, (255, 146, 56, 255)); R(P + 4, P + 4, P + bw - 4, P + bh * .5, 30, (255, 162, 78, 255))
         else: R(P, P + 7, P + bw, P + bh + 7, 34, (4, 3, 14, 225)); R(P, P, P + bw, P + bh, 34, (22, 15, 42, 226)); R(P + 3, P + 3, P + bw - 3, P + bh * .5, 31, (34, 25, 60, 226))
@@ -329,7 +328,7 @@ class Stage:
             if 0 < e < .5: Pen(s, img, t, (0, 0, 1, 0, 0)).burst(540, 180, c["start"] + .2, 14, "spark", 220, .5, i, g=60)
         for c in s.cap:
             if c["t0"] <= t < c["t1"]:
-                k = max([i for i, w in enumerate(c["w"]) if w[1] - .03 <= t] or [0]); sp = s.cap_img(c, k); e = t - c["t0"]; q = back(e / .22, 1.6); wt = t - c["w"][k][1]; blit(img, sp, 540, 1320 + 40 * (1 - q), .9 + .1 * q + .012 * math.exp(-max(0, wt) * 14), 0, cl(e / .10)); break
+                k = max([i for i, w in enumerate(c["w"]) if w[1] - .03 <= t] or [0]); sp = s.cap_img(c, k); e = t - c["t0"]; q = back(e / .22, 1.6); wt = t - c["w"][k][1]; blit(img, sp, 540, 1165 + sp.h / 2 + 40 * (1 - q), .9 + .1 * q + .012 * math.exp(-max(0, wt) * 14), 0, cl(e / .10)); break
     # ---- ein Bild
     def stars(s, img, t, cx, cy):
         f = min(len(s.zpos) - 2, max(0, t * FPS)); i = int(f); z0 = lerp(s.zpos[i], s.zpos[i + 1], f - i); v = lerp(s.zv[i], s.zv[i + 1], f - i); z = (ST[:, 2] - z0 * .55) % 1 + .03; X = 540 + (ST[:, 0] - cx * .0002) / z * 420; Y = 830 + (ST[:, 1] - cy * .0002) / z * 420; z2 = z + min(.5, v * .040); X2 = 540 + (ST[:, 0] - cx * .0002) / z2 * 420; Y2 = 830 + (ST[:, 1] - cy * .0002) / z2 * 420; a = SB * np.clip(1.08 - z, 0, 1) * np.clip(z * 9, 0, 1); col = np.array([(255, 235, 225), (200, 225, 255), (255, 210, 235)], float)
@@ -352,7 +351,7 @@ class Stage:
         for sc, a, sg in ((c, c["end"] - t, 1), (c, t - c["start"], -1)):
             j = i + (1 if sg == 1 else 0); m = tr.get(s.keys[j], "left") if 0 < j < len(s.keys) else None
             if m and m != "none" and a < (E if sg == 1 else I): q = ein(1 - a / E, 3) if sg == 1 else -(1 - eout(a / I, 3)); v = {"left": (-1250, 0), "right": (1250, 0), "up": (0, -1700), "down": (0, 1700), "zoom": (0, 0)}[m]; dx += v[0] * q; dy += v[1] * q; zt *= (1 + 1.6 * q if q > 0 else 1 + .75 * q) if m == "zoom" else 1
-        P = Pen(s, img, t, (cam[0] - dx, cam[1] - dy, cam[2] * zt, cam[3], cam[4])); PO = Pen(s, img, t, cam); P.fixed = PO; fn = s.D["scenes"][c["key"]]; fn(P, t, lambda: s.draw_oxi(img, t, PO)); return img
+        P = Pen(s, img, t, (cam[0] - dx, cam[1] - dy, cam[2] * zt, cam[3], cam[4])); PO = Pen(s, img, t, (7 * math.sin(t * .9), 6 * math.sin(t * .7 + 1), cam[2], cam[3], cam[4])); P.fixed = PO; fn = s.D["scenes"][c["key"]]; fn(P, t, lambda: s.draw_oxi(img, t, PO)); return img
     def frame(s, f):
         t = f / FPS; c = s.V.at(t); fast = min([abs(t - q["start"]) for q in s.V.scenes[1:]] + [9]) < .24 or any(a <= t <= b for a, b in s.D.get("blur", []))
         if fast: img = np.zeros((H, W, 3), np.uint16); [np.add(img, s.raw(max(0, min(s.dur - .01, c["start"] + .001 if t + d < c["start"] else c["end"] - .001 if t + d >= c["end"] else t + d))), out=img, casting="unsafe") for d in (0, .004, .008, .012, .016)]; img = np.ascontiguousarray((img // 5).astype(np.uint8))
@@ -366,7 +365,10 @@ class Stage:
         for c in s.V.scenes:
             for L in c["lines"]: v, sr = sf.read(L["file"], dtype="float32"); v = v if v.ndim == 1 else v.mean(1); r = np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)); v = v * (.17 / r); SL.add(vo, np.clip(v, -.95, .95), L["t0"], 1.)
         for c in s.V.scenes[1:]: SL.add(fx, SL.sfx("whoosh"), c["start"] - .28, .15); SL.add(fx, SL.sfx("pop"), c["start"] + .14, .20)
-        for tt, cat, g in s.D.get("sfx", []): SL.add(fx, SL.sfx(cat), max(0, tt), g)
+        for q in s.D.get("sfx", []):     # (zeit, kategorie, lautstaerke[, dauer])
+            x = SL.sfx(q[1])
+            if len(q) > 3: x = x[: int(q[3] * SR)].copy(); k = min(len(x), SR // 6); x[-k:] *= np.linspace(1, 0, k)[:, None]
+            SL.add(fx, x, max(0, q[0]), q[2])
         m = s.D.get("mood", "playful"); mus = (SL.music_bed(m, n / SR) if isinstance(m, str) else SL.music_plan(m, n / SR))[:n]; mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0))); mus *= .75 * SL.rms(vo) / max(1e-6, SL.rms(mus, active=False)); env = np.convolve(np.abs(vo.mean(1)), np.ones(9000) / 9000, "same"); env /= env.max() + 1e-9; dk = (1 - .74 * np.clip(env * 5, 0, 1))[:, None]; fd = (1 - .40 * np.clip(env * 4, 0, 1))[:, None]
         sf.write(f"{s.dir}/mix3d.wav", np.tanh(mus * dk * .95 + fx * fd * .9 + vo * 1.15)[: int(s.dur * SR)], SR, subtype="PCM_24")
     def render(s, f0, f1, out, crf=18):
@@ -379,7 +381,7 @@ class Stage:
 
 if __name__ == "__main__":
     a = sys.argv[1:]; S = Stage(a[0])
-    if "--oxi" in a: S.oxi_json(); sys.exit(subprocess.run([sys.executable, f"{BL}/oxi_track.py", f"{S.dir}/oxi_track.json", f"{S.dir}/oxi3d", "5"]).returncode)
+    if "--oxi" in a: S.oxi_json(); sys.exit(subprocess.run([sys.executable, f"{BL}/oxi_track.py", f"{S.dir}/oxi_track.json", f"{S.dir}/oxi3d", "5"] + ([a[a.index("--only") + 1]] if "--only" in a else [])).returncode)
     S.load_oxi()
     if "--preview" in a:
         os.makedirs(f"{S.dir}/prev3d", exist_ok=True)

@@ -433,6 +433,412 @@
    "datei": "blender/textures/sky.exr",
    "beschreibung": "Sternenhimmel mit Nebel (8192x4096), als 3D-Panorama mit Kameraschwenk",
    "passt_zu": "Weltraum"
+  },
+  {
+   "id": "arrowhead",
+   "typ": "props",
+   "datei": "props/arrowhead.png",
+   "rezept": {
+    "id": "arrowhead",
+    "kind": "arrowhead",
+    "color": "ffc531",
+    "px": 150
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"arrowhead\", ...)"
+  },
+  {
+   "id": "bar_grey",
+   "typ": "props",
+   "datei": "props/bar_grey.png",
+   "rezept": {
+    "id": "bar_grey",
+    "kind": "vbar",
+    "color": "7d88b3",
+    "h": 3.2,
+    "px": 760
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"bar_grey\", ...)"
+  },
+  {
+   "id": "bar_orange",
+   "typ": "props",
+   "datei": "props/bar_orange.png",
+   "rezept": {
+    "id": "bar_orange",
+    "kind": "vbar",
+    "color": "ff7a1a",
+    "h": 3.2,
+    "px": 760
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"bar_orange\", ...)"
+  },
+  {
+   "id": "bubble_pluto",
+   "typ": "props",
+   "datei": "props/bubble_pluto.webm",
+   "rezept": {
+    "id": "bubble_pluto",
+    "kind": "bubble",
+    "text": "«Pluto!»",
+    "tail": -1,
+    "anim": "sway",
+    "amp": 8,
+    "frames": 60,
+    "px": 620
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"bubble_pluto\", ...)"
+  },
+  {
+   "id": "clyde",
+   "typ": "props",
+   "datei": "props/clyde.webm",
+   "rezept": {
+    "id": "clyde",
+    "kind": "person",
+    "who": "clyde",
+    "anim": "p",
+    "frames": 60,
+    "px": 720
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"clyde\", ...)"
+  },
+  {
+   "id": "envelope",
+   "typ": "props",
+   "datei": "props/envelope.webm",
+   "rezept": {
+    "id": "envelope",
+    "kind": "envelope",
+    "anim": "sway",
+    "amp": 26,
+    "frames": 45,
+    "px": 360
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"envelope\", ...)"
+  },
+  {
+   "id": "flag1930",
+   "typ": "props",
+   "datei": "props/flag1930.png",
+   "rezept": {
+    "id": "flag1930",
+    "kind": "flag",
+    "text": "1930",
+    "color": "ff7a1a",
+    "size": 0.44,
+    "px": 330
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"flag1930\", ...)"
+  },
+  {
+   "id": "flagheute",
+   "typ": "props",
+   "datei": "props/flagheute.png",
+   "rezept": {
+    "id": "flagheute",
+    "kind": "flag",
+    "text": "heute",
+    "color": "2fa7ff",
+    "size": 0.36,
+    "px": 330
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"flagheute\", ...)"
+  },
+  {
+   "id": "gl_cream",
+   "typ": "props",
+   "datei": "props/gl_cream.tar",
+   "rezept": {
+    "id": "gl_cream",
+    "kind": "glyphs",
+    "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜabcdefghijklmnopqrstuvwxyzäöü0123456789.,'!?-–/%°+≈:«»",
+    "color": "fff3dc",
+    "side": "d9571a",
+    "px": 260
+   },
+   "beschreibung": "Buchstaben-Satz fuer P.word/P.count"
+  },
+  {
+   "id": "gl_gold",
+   "typ": "props",
+   "datei": "props/gl_gold.tar",
+   "rezept": {
+    "id": "gl_gold",
+    "kind": "glyphs",
+    "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜabcdefghijklmnopqrstuvwxyzäöü0123456789.,'!?-–/%°+≈:«»",
+    "color": "ffc93c",
+    "side": "a8431a",
+    "px": 260
+   },
+   "beschreibung": "Buchstaben-Satz fuer P.word/P.count"
+  },
+  {
+   "id": "grandpa",
+   "typ": "props",
+   "datei": "props/grandpa.webm",
+   "rezept": {
+    "id": "grandpa",
+    "kind": "person",
+    "who": "grandpa",
+    "anim": "p",
+    "frames": 60,
+    "px": 720
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"grandpa\", ...)"
+  },
+  {
+   "id": "heart",
+   "typ": "props",
+   "datei": "props/heart.webm",
+   "rezept": {
+    "id": "heart",
+    "kind": "heart",
+    "anim": "sway",
+    "amp": 24,
+    "frames": 60,
+    "px": 520
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"heart\", ...)"
+  },
+  {
+   "id": "heart_spin",
+   "typ": "props",
+   "datei": "props/heart_spin.webm",
+   "rezept": {
+    "id": "heart_spin",
+    "kind": "heart",
+    "anim": "spin",
+    "frames": 36,
+    "px": 170
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"heart_spin\", ...)"
+  },
+  {
+   "id": "observatory",
+   "typ": "props",
+   "datei": "props/observatory.webm",
+   "rezept": {
+    "id": "observatory",
+    "kind": "observatory",
+    "anim": "sway",
+    "amp": 8,
+    "frames": 60,
+    "px": 560
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"observatory\", ...)"
+  },
+  {
+   "id": "pill_7",
+   "typ": "props",
+   "datei": "props/pill_7.png",
+   "rezept": {
+    "id": "pill_7",
+    "kind": "pill",
+    "text": "7 UNGLAUBLICHE FAKTEN",
+    "color": "ff7a1a",
+    "px": 860
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_7\", ...)"
+  },
+  {
+   "id": "pill_cronus",
+   "typ": "props",
+   "datei": "props/pill_cronus.png",
+   "rezept": {
+    "id": "pill_cronus",
+    "kind": "pill",
+    "text": "Cronus",
+    "color": "5b6486",
+    "px": 400
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_cronus\", ...)"
+  },
+  {
+   "id": "pill_minerva",
+   "typ": "props",
+   "datei": "props/pill_minerva.png",
+   "rezept": {
+    "id": "pill_minerva",
+    "kind": "pill",
+    "text": "Minerva",
+    "color": "5b6486",
+    "px": 400
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_minerva\", ...)"
+  },
+  {
+   "id": "pill_planet",
+   "typ": "props",
+   "datei": "props/pill_planet.png",
+   "rezept": {
+    "id": "pill_planet",
+    "kind": "pill",
+    "text": "PLANET",
+    "color": "5b6486",
+    "px": 560
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_planet\", ...)"
+  },
+  {
+   "id": "pill_pluto",
+   "typ": "props",
+   "datei": "props/pill_pluto.png",
+   "rezept": {
+    "id": "pill_pluto",
+    "kind": "pill",
+    "text": "Pluto",
+    "color": "ff7a1a",
+    "px": 340
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_pluto\", ...)"
+  },
+  {
+   "id": "pill_zwerg",
+   "typ": "props",
+   "datei": "props/pill_zwerg.png",
+   "rezept": {
+    "id": "pill_zwerg",
+    "kind": "pill",
+    "text": "ZWERGPLANET",
+    "color": "ff7a1a",
+    "px": 820
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_zwerg\", ...)"
+  },
+  {
+   "id": "platform",
+   "typ": "props",
+   "datei": "props/platform.png",
+   "rezept": {
+    "id": "platform",
+    "kind": "platform",
+    "px": 1300,
+    "color": "ff8a3a",
+    "side": "8a2f5a"
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"platform\", ...)"
+  },
+  {
+   "id": "platform_v",
+   "typ": "props",
+   "datei": "props/platform_v.png",
+   "rezept": {
+    "id": "platform_v",
+    "kind": "platform",
+    "px": 1300,
+    "color": "7d6bff",
+    "side": "34287a"
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"platform_v\", ...)"
+  },
+  {
+   "id": "probe",
+   "typ": "props",
+   "datei": "props/probe.webm",
+   "rezept": {
+    "id": "probe",
+    "kind": "probe",
+    "anim": "sway",
+    "amp": 22,
+    "yaw": 24,
+    "frames": 90,
+    "px": 980
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"probe\", ...)"
+  },
+  {
+   "id": "shaft",
+   "typ": "props",
+   "datei": "props/shaft.png",
+   "rezept": {
+    "id": "shaft",
+    "kind": "shaft",
+    "color": "ffc531",
+    "px": 900
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"shaft\", ...)"
+  },
+  {
+   "id": "sign_oxi",
+   "typ": "props",
+   "datei": "props/sign_oxi.webm",
+   "rezept": {
+    "id": "sign_oxi",
+    "kind": "sign",
+    "text": "Planet Oxi",
+    "anim": "sway",
+    "amp": 14,
+    "frames": 60,
+    "px": 420
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"sign_oxi\", ...)"
+  },
+  {
+   "id": "star",
+   "typ": "props",
+   "datei": "props/star.webm",
+   "rezept": {
+    "id": "star",
+    "kind": "star",
+    "anim": "spin",
+    "frames": 40,
+    "px": 200
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"star\", ...)"
+  },
+  {
+   "id": "strike",
+   "typ": "props",
+   "datei": "props/strike.png",
+   "rezept": {
+    "id": "strike",
+    "kind": "strike",
+    "px": 700
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"strike\", ...)"
+  },
+  {
+   "id": "telescope",
+   "typ": "props",
+   "datei": "props/telescope.webm",
+   "rezept": {
+    "id": "telescope",
+    "kind": "telescope",
+    "anim": "sway",
+    "amp": 8,
+    "yaw": -14,
+    "frames": 60,
+    "px": 620
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"telescope\", ...)"
+  },
+  {
+   "id": "urn",
+   "typ": "props",
+   "datei": "props/urn.webm",
+   "rezept": {
+    "id": "urn",
+    "kind": "urn",
+    "anim": "sway",
+    "amp": 26,
+    "frames": 60,
+    "px": 420
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"urn\", ...)"
+  },
+  {
+   "id": "venetia",
+   "typ": "props",
+   "datei": "props/venetia.webm",
+   "rezept": {
+    "id": "venetia",
+    "kind": "person",
+    "who": "venetia",
+    "anim": "p",
+    "frames": 60,
+    "px": 720
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"venetia\", ...)"
   }
  ]
 }
