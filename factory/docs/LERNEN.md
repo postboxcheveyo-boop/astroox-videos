@@ -170,3 +170,6 @@ Nächstes Mal besser:
 - Der Bildprüfer fand, dass der erste Daumen (`daumen_haut`) ungewollt anzüglich wirkte: für Hände `daumen_hand` nehmen (schräg, Gelenkfalten, Uhr).
 - check3d «harte Sprünge» entstehen, wenn eine Wand das ganze Bild füllt und mit «zoom»/«none» gewechselt wird oder ein Objekt mit einem Schlag erscheint: «left»/«right» nehmen und Halos einblenden.
 - pack_library.py kodiert auch entpackte Lager-Teile neu. Nur eigene Teile über einen Ordner mit Links übergeben, sonst mit `git checkout` zurücksetzen.
+## 22.12. Bethlehem 3D
+- Schriften und Hauptobjekte einer Teilszene brauchen einen Abgang (hinausfahren), sonst verschwinden sie mit einem Bildsprung hinter Oxi, wenn er gross ins Bild kommt.
+- Einzelne Abschnitte lassen sich ersetzen, statt alles neu zu rendern: `Stage.render(f0, f1, datei)` genau von Schluesselbild zu Schluesselbild, dann mit dem concat-Demuxer verbinden (`-frames:v` statt `-t`, Dauer pro Datei in der Liste angeben) und die Zeitstempel pruefen.

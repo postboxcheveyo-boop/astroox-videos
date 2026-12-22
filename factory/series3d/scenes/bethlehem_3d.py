@@ -40,9 +40,9 @@ def direct(V):
         if t < stern + .06: P.trail([(560, sy + 560), (560, sy + 330), (560, sy + 90)], (110, 200, 255), 26, .55); j = 9 * sn(t * 75) * ss(kein - .3, kein, t); P.halo(560, sy, 430, (255, 210, 120), .85); P.p("stern8", 560 + j, sy, .80 * (1 + .03 * sn(t * 5)), None, fps=22, sh=0)
         P.burst(560, sy, stern + .04, 70, "spark", 760, 1., 3); P.burst(560, sy, stern + .04, 18, "star", 640, 1.1, 4)
         if t > stern: P.word("?", 560, 470, 340, stern - .02, ox1 - .1, "gold", 0, "pop", wave=12)
-        P.p("bethlehem", 575, 925 + 1600 * weg, .90, None, sh=.3)
+        weg < .7 and P.p("bethlehem", 575, 925 + 1600 * weg, .90, None, sh=.3)
         for i, (nm, d, sc) in enumerate((("kamel", 0., .40), ("weiser_walk", 185., .37), ("koenig_walk", 320., .37))):
-            x = lerp(-150, 560, eout(t / 6.5, 1.4)) - d; P.p(nm, x + 130, 1128 + 1600 * weg - 20 * ss(150, 420, x), sc, None, anchor="foot", fps=26, phase=i * .3, sh=.3)
+            x = lerp(-150, 560, eout(t / 6.5, 1.4)) - d; weg < .7 and P.p(nm, x + 130, 1128 + 1600 * weg - 20 * ss(150, 420, x), sc, None, anchor="foot", fps=26, phase=i * .3, sh=.3)
         P.word("BETHLEHEM", 540, 235, 150, -.6, kein - .15, "cream", .03, shine=.7); P.word("KEIN STERN?", 540, 235, 150, kein - .08, ox1 + .1, "rot", .02, "pop")
         if t > ox1 - .1:
             for i, (nm, x, y, sc) in enumerate((("fragezeichen", 230, 470, .8), ("fragezeichen", 520, 330, 1.05), ("fragezeichen", 830, 480, .75))): P.p(nm, x, y + 14 * sn(t * 3 + i), sc, ox1 + .05 + i * .22, None, fps=24, phase=i * .4, inn="drop")
@@ -56,7 +56,7 @@ def direct(V):
             if t > tref - .25:
                 x = 330 * (1 - e) * 2.2; a = t > tref + .45; jupiter(P, 345 - x, 720 + 8 * sn(t * 2), 165, "wow" if a else "happy"); saturn(P, 740 + x, 690 + 8 * sn(t * 2 + 1), 112, "wow" if a else "happy")
             else: P.word("?", 540, 720, 420, n1 + .05, tref - .3, "cream", 0, "pop", wave=12)
-            P.burst(560, 700, tref + .22, 44, "spark", 620, .8, 5); P.burst(560, 700, tref + .22, 10, "star", 520, 1., 6, size=.8); P.tag("PLANETENTREFFEN", 540, 1000, 66, "orange", tref + .15, joh - .25)
+            P.burst(560, 700, tref + .22, 44, "spark", 620, .8, 5); P.burst(560, 700, tref + .22, 10, "star", 520, 1., 6, size=.8); P.tag("PLANETENTREFFEN", 625, 1000, 62, "orange", tref + .15, joh - .25)
         X = CX + 540
         if t > joh - .5:
             P.halo(X, 780, 640, (150, 160, 255), .28); P.p("cabin", X - 190, 1105, .60, None, sh=.3) if False else None
@@ -67,8 +67,8 @@ def direct(V):
                 k = ss(zur, jup - .1, t); v = int(round(lerp(1606, -7, k)))
                 if t < sieb - .12: P.count(str(abs(v)), X, 300, 250, zur, sieb - .15, "gold"); P.label("n. Chr." if v > 0 else "v. Chr.", X, 440, 64, (255, 232, 200), zur + .1, sieb - .25)
                 P.word("7 v. Chr.", X, 300, 220, sieb - .08, None, "gold", .03, "pop"); P.burst(X, 320, sieb, 40, "spark", 620, .8, 8)
-            if t > jup - .15: jupiter(P, X - 10 + 400 * (1 - eout((t - jup + .15) / .5)) * -1, 560 + 6 * sn(t * 2), 92, "happy")
-            if t > sat - .15: saturn(P, X + 250 + 400 * (1 - eout((t - sat + .15) / .5)), 575 + 6 * sn(t * 2 + 1), 64, "happy"); P.burst(X + 110, 560, sat + .3, 20, "star", 420, 1., 9, size=.7)
+            if t > jup - .15: jupiter(P, X - 10 + 400 * (1 - eout((t - jup + .15) / .5)) * -1, 592 + 6 * sn(t * 2), 88, "happy")
+            if t > sat - .15: saturn(P, X + 250 + 400 * (1 - eout((t - sat + .15) / .5)), 580 + 6 * sn(t * 2 + 1), 62, "happy"); P.burst(X + 110, 585, sat + .3, 20, "star", 420, 1., 9, size=.7)
         oxi()
 
     # ------------------------------------------------ Dreimal: echte Bahnen am Himmel, zwei Vollmonde, Ueberholen auf der Innenbahn
@@ -102,7 +102,7 @@ def direct(V):
     def jahr(P, t, oxi):
         s = s0["jahr"]
         if t < genau + .1:
-            o = -1300 * ein((t - genau + .2) / .3, 2); P.p("kalender", 720 + o, 760, .78, s + .05, inn="drop", fps=24); P.word("7 VOR", 700 + o, 300, 230, si2 - .06, None, "gold", .02, "pop"); P.word("CHRISTUS?!", 640 + o, 465, 140, w("jahr", 0, "Christus") - .05, None, "cream", .015, "pop"); P.burst(700 + o, 320, si2, 30, "spark", 560, .8, 30)
+            o = -1300 * ein((t - genau + .2) / .3, 2); P.p("kalender", 720 + o, 760, .78, s + .05, inn="drop", fps=24); P.word("7 VOR", 670 + o, 300, 215, si2 - .06, None, "gold", .02, "pop"); P.word("CHRISTUS?!", 640 + o, 465, 140, w("jahr", 0, "Christus") - .05, None, "cream", .015, "pop"); P.burst(700 + o, 320, si2, 30, "spark", 560, .8, 30)
         if t > genau - .1:
             y = 1010; q = eout((t - genau) / .5); P.trail([(70, y), (70 + 940 * q, y)], (150, 120, 105), 10); xs = 300; xk = 850
             P.halo(xs, 800, 420, (255, 200, 110), .75 * ss(jes - .1, jes + .3, t)); P.strahlen(xs, 760, 420, (255, 205, 120), 12, .45 * ss(jes, jes + .4, t), 6); P.p("stall", xs, y - 8, .60, jes - .12, anchor="foot", inn="drop"); P.p("stern8", xs, 440 + 8 * sn(t * 2), .32, jes + .25, fps=22, sh=0); P.burst(xs, 700, jes + .2, 26, "star", 460, 1.1, 31, size=.7)
@@ -122,9 +122,9 @@ def direct(V):
             if t < bes + .2: P.p("schriftrolle", X + 230 + o, 770, .78, w("komet", 0, "notieren") - .15, bes - .12, fps=24, inn="drop")
             if t > bes - .15:
                 b = back((t - bes + .12) / .5, 1.5); r = 48 + 5 * sn(t * 2.4); x, y = X + 150 + o, 640; c, s_ = cs(math.radians(r - 90)), sn(math.radians(r - 90)); P.halo(x, y, 420 * b, (150, 210, 255), .6); P.komet(x - 330 * c * .55, y - 330 * s_ * .55 + 60, 40 * max(.05, b), -42 + 5 * sn(t * 2.4), .75, L=16.); P.p("besen", x, y, .98 * max(.01, b), None, rot=r + 180, fps=20, sh=.3); P.burst(x, y, bes + .05, 36, "spark", 560, .9, 33)
-                P.word("BESENSTERN", X - 0 + o, 285, 145, bes - .05, siebz - .12, "cream", .015, "pop"); v = int(lerp(1, 70, eout((t - siebz + .12) / .55))); P.count(f"{v}+", X - 60 + o, 285, 230, siebz - .12, None, "gold"); P.word("Tage", X + 270 + o, 300, 120, tage - .08, None, "cream", .02, "pop")
-        if oder - .3 < t < ox3 + .2:
-            q = 1300 * (1 - eout((t - oder + .2) / .45)); x, y = X + q, 700; e = t - plz - .12; P.word("NOVA?", x, 300, 210, nova - .12, zehn - .15, "gold", .03, "pop")
+                P.word("BESENSTERN", X - 0 + o, 285, 145, bes - .05, siebz - .12, "cream", .015, "pop"); v = int(lerp(1, 70, eout((t - siebz + .12) / .55))); P.count(f"{v}+", X - 130 + o, 285, 230, siebz - .12, None, "gold"); P.word("Tage", X + 245 + o, 300, 120, tage - .08, None, "cream", .02, "pop")
+        if oder - .3 < t < ox3 + .16:
+            q = 1300 * (1 - eout((t - oder + .2) / .45)) - 1700 * max(0, (t - ox3 + .26) / .42) ** 2; x, y = X + q, 700; e = t - plz - .12; P.word("NOVA?", x, 300, 210, nova - .12, zehn - .15, "gold", .03, "pop")
             for i, (a, b, r) in enumerate(((-330, -160, 5), (290, -230, 6), (-210, 220, 5), (350, 170, 7), (-390, 60, 4), (120, 330, 5))): punkt(P, x + a, y + b, r, (190, 210, 255), .8)
             if e < 0: punkt(P, x, y, 7 + 2 * ss(-1.2, 0, e) * abs(sn(t * 14)), (255, 210, 160)); P.trail([(x + 75 * cs(b), y + 75 * sn(b)) for b in np.linspace(0, 6.4, 40)], (120, 220, 255), 7, ss(w("komet", 1, "Stern") - .2, w("komet", 1, "Stern") + .1, t))
             else: P.halo(x, y, 700, (255, 225, 170), .9 * math.exp(-e * .8)); P.strahlen(x, y, 620, (255, 220, 150), 16, .8 * math.exp(-e * .4), 14); P.ablauf("nova", x, y, 1.15, plz + .12, fps=17); P.halo(x, y, 210, (255, 255, 240), .95); P.burst(x, y, plz + .12, 80, "spark", 900, 1.2, 34)
@@ -150,7 +150,7 @@ def direct(V):
             P.tag("21. Dezember 2020", 540, 280, 66, "rot", j20 - .12, jup2 - .1); a = ss(tr2 - .2, tr2 + .2, t); punkt(P, 500, 545, 10, (255, 190, 120), a); punkt(P, 590, 480, 7, (255, 230, 170), a); P.halo(545, 512, 330, (255, 220, 160), .35 * a)
             P.label("Jupiter", 350, 560, 60, (255, 214, 150), jup2 - .1); P.label("Saturn", 735, 465, 60, (255, 236, 190), sat2 - .1); P.burst(500, 545, jup2, 14, "spark", 220, .6, 40); P.burst(590, 480, sat2, 14, "spark", 220, .6, 41)
         if t > nah - .5:
-            k = back((t - nah + .35) / .6, 1.1); P.planet("moon", X, 740, 330 * max(.02, k), lon=20 + t * 3, lat=4, sun=(-14, 10), glow=(200, 215, 255), a=.92); P.tag("Vollmond zum Vergleich", X, 1125, 44, "dunkel", nah + .1)
+            k = back((t - nah + .35) / .6, 1.1); P.planet("moon", X, 762, 296 * max(.02, k), lon=20 + t * 3, lat=4, sun=(-14, 10), glow=(200, 215, 255), a=.92); P.tag("Vollmond zum Vergleich", X, 1125, 44, "dunkel", nah + .1)
             x, y = X - 62, 740; P.halo(X, 740, 210, (30, 24, 60), 0); punkt(P, x, y + 12, 13, (255, 180, 100)); punkt(P, x + 126, y - 12, 9, (255, 225, 150)); P.dim(x, x + 126, 830, nah + .25, th=.55); P.word("SO NAH!", X, 285, 200, nah - .1, y400 - .5, "cream", .02, "pop")
             v = int(lerp(1, 397, eout((t - y400 + .35) / .8))); P.count(str(v), X - 0, 270, 240, y400 - .35, None, "gold"); P.label("Jahre lang nie so nah", X, 408, 52, (255, 232, 200), y400 + .1)
         oxi()
@@ -193,7 +193,7 @@ def direct(V):
                   (s0["heute"] - .1, "think", J(yaw=14, look=[18, 10], tilt=8)), (off, "shrug", J(yaw=12, look=[14, 14], tilt=-8)), (aber - .3, "fly", fly), (aber + .35, "up", J(yaw=-8, look=[-10, 18])), (sat3, "sideL", J(yaw=-16, look=[-22, 16])), (jup3, "point", J(yaw=10, look=[12, 18])), (ox4 - .12, "hug", J(yaw=-4, look=[0, 12])), (froh - .1, "up", J(yaw=0, look=[0, 6])), (T - 1.0, "wave", J(yaw=0, look=[0, 4]))],
             hops=[stern + .05, ox1, tref + .25, sieb, voll, ox2, frue, kom + .2, bes + .05, plz + .15, ox3, y400, off, sat3 + .4, ox4, weih], spins=[(ver + .15, .8), (weih + .35, .7)],
             pos=[(0, (930, 1165, .44)), (ox1 - .25, (560, 1175, .98), .45, "back"), (s0["kepler"] - .15, (150, 1165, .44), .5), (joh - .3, (930, 1165, .44), .5), (s0["dreimal"] - .15, (120, 1165, .38), .5), (ox2 - .28, (300, 1180, .82), .45, "back"), (genau - .1, (640, 1168, .38), .5),
-                 (s0["komet"] - .15, (925, 1165, .46), .5), (fuenf - .3, (935, 1165, .44), .5), (ox3 - .28, (520, 1180, .86), .45, "back"), (s0["y2020"] - .15, (980, 1165, .36), .5), (nah - .3, (935, 1165, .46), .5), (s0["heute"] - .15, (120, 1165, .36), .5), (aber - .3, (930, 1165, .42), .5), (ox4 - .28, (800, 1180, .72), .45, "back")],
+                 (s0["komet"] - .15, (925, 1165, .46), .5), (fuenf - .3, (935, 1165, .44), .5), (ox3 - .28, (520, 1180, .86), .45, "back"), (s0["y2020"] - .15, (980, 1165, .36), .5), (nah - .3, (935, 1165, .46), .5), (s0["heute"] - .15, (120, 1165, .36), .5), (aber - .3, (930, 1165, .42), .5), (ox4 - .28, (840, 1180, .60), .45, "back")],
             face=[(0, "joy"), (kein - .1, "think"), (stern, "wow"), (ox1 + .9, "think"), (s0["kepler"], "think"), (tref, "wow"), (joh, "happy"), (zur, "wow"), (sieb, "joy"), (s0["dreimal"], "happy"), (voll, "wow"), (denn, "think"), (ueb, "joy"), (rueck - .1, "wow"), (ox2 - .1, "wow"), (genau, "think"), (jes, "happy"), (frue, "wow"), (kal, "joy"), (s0["komet"], "think"), (kom, "wow"), (fuenf, "happy"), (bes, "joy"), (oder, "think"), (plz, "wow"), (ox3 - .1, "think"), (ver - .4, "meh"), (s0["y2020"], "joy"), (nah, "wow"), (s0["heute"], "think"), (aber, "happy"), (sat3, "joy"), (ox4 - .1, "love"), (froh, "joy")], props=[]),
         sfx=[(.02, "whoosh", .28), (.2, "sparkle", .42), (.25, "impact", .40), (kein - .25, "riser", .18), (stern + .03, "explosion", .20), (stern + .03, "impact", .45), (ox1 - .1, "oxi_blip", .22), (ox1 + .1, "pop", .25), (ox1 + .32, "pop", .25), (ox1 + .54, "pop", .25),
              (verd - .1, "hit", .42), (n1 + .1, "impact", .40), (tref - .1, "whoosh", .26), (tref + .22, "impact", .50), (tref + .25, "correct", .22), (joh - .25, "whoosh", .22), (joh + .1, "hit", .26), (vier - .1, "pop", .28), (zur - .05, "tick_loop", .26, jup - zur + .3), (zur, "riser", .20), (jup, "pop", .30), (sat, "pop", .30), (sieb - .03, "impact", .50), (sieb + .02, "sparkle", .30),
