@@ -223,7 +223,7 @@ def _ascent(p, bell=True):     # Oberteil der Mondfaehre
     if bell: cone(.24, .11, .24, D, p, (0, 0, -.50))
 def b_lander(J):
     F = mat('e8a52c', .28, metal=.85, coat=.4, bump=1., bscale=7); D = mat('5c6078', .4, metal=.4); G = mat('c9ccd8', .35, metal=.5); o = cyl(1.02, .56, F, None, (0, 0, -.42), (0, 0, rad(22.5)), bev=.05, v=8)
-    o.data.polygons.foreach_set('use_smooth', [False]*len(o.data.polygons)); cone(.34, .16, .3, D, None, (0, 0, -.82)); u = empty(ROOT, (0, 0, .42)); _ascent(u, False)
+    o.data.polygons.foreach_set('use_smooth', [False]*len(o.data.polygons)); cone(.34, .16, .3, D, None, (0, 0, -.82)); J.get('lower') or _ascent(empty(ROOT, (0, 0, .42)), False)
     for a in (-90, 0, 90, 180):
         c, s = cs(rad(a)), sn(rad(a)); q = lambda r, z: (c*r, s*r, z); tube([q(.95, -.2), q(1.3, -.62), q(1.48, -1.12)], .05, G); tube([q(.98, -.62), q(1.2, -.78), q(1.40, -.92)], .03, D); cyl(.23, .06, F, None, q(1.5, -1.17), bev=.02)
     [tube([(x, -1.04, -.18), (x, -1.22, -.6), (x, -1.42, -1.0)], .018, G) for x in (-.13, .13)]; [tube([(-.13, -1.04-.38*k, -.2-.8*k), (.13, -1.04-.38*k, -.2-.8*k)], .015, G) for k in (.1, .3, .5, .7, .9)]
@@ -292,7 +292,13 @@ def b_gavel(J):
     W = mat('9a5427', .35, coat=.7); G = mat('ffb728', .2, metal=.5, coat=1); cyl(.55, .20, W, None, (-.62, 0, -.92), bev=.05); torus(.55, .03, G, None, (-.62, 0, -.88)); e = empty(ROOT, (.95, 0, -.75)); s = empty(e, (-1.55, 0, .20)); cyl(.075, 1.5, W, e, (-.75, 0, .20), (0, rad(90), 0)); cyl(.30, .78, W, s, (0, 0, 0), bev=.06); [torus(.30, .035, G, s, (0, 0, z)) for z in (-.24, .24)]
     def anim(u): a = .5-.5*cs(2*math.pi*u); e.rotation_euler = (0, rad(62*a**.8), 0)
     return anim
-NEW = dict(astro=(astro, (2.7, 3.5, 0, .28), 5), lander=(b_lander, (3.7, 3.0, 0, .0), 10), ascent=(b_ascent, (2.7, 2.0, 0, .15), 8), csm=(b_csm, (3.6, 1.9, .15, -.05), 8), panel=(b_panel, (4.1, 3.3, 0, 0), 12), knob=(b_knob, (1.5, 1.5, .1, .02), 0), felt=(b_felt, (3.4, .66, .10, 0), 6), feltcap=(b_feltcap, (1.1, .7, 0, 0), 6), etui=(b_etui, (3.3, 2.9, 0, .25), 8), hazelnut=(b_hazelnut, (1.8, 2.0, 0, .1), 8), glove=(b_glove, (3.0, 1.5, -.18, 0), 6), screwdriver=(b_screwdriver, (2.8, .8, -.04, 0), 6),
+def b_paper(J): box((2.6, .06, 1.9), mat('fffaf0', .8, coat=0), None, (0, 0, 0), bev=.03); [box((2.3, .01, .012), mat('b9cbe8', .8, coat=0), None, (0, -.035, z), bev=0) for z in (-.6, -.3, 0, .3, .6)]; box((.012, .01, 1.8), mat('f0a0a0', .8, coat=0), None, (-1.0, -.036, 0), bev=0)
+def b_wall(J):     # Rueckwand der Kabine mit den zwei Dreiecksfenstern
+    W = mat('5d6788', .55, metal=.1, coat=.2, bump=.05); D = mat('434c6c', .5, metal=.2); L = mat('8b96ba', .35, metal=.4, coat=.4); G = mat('0b0a24', .2, coat=1); M_ = mat('b5b2c4', .9, coat=0, emit=.25)
+    outline(rrect(5.0, 4.4, .9), .3, W, None, (0, .3, 0), .12); [box((.10, .12, 4.2), L, None, (x, .12, 0), bev=.03) for x in (-1.9, 0, 1.9)]; box((4.8, .12, .10), L, None, (0, .12, -.55), bev=.03)
+    for s in (-1, 1): T = [(s*.35, 1.45), (s*1.65, 1.30), (s*.62, .10)]; T = T if s < 0 else T[::-1]; c = (sum(a for a, _ in T)/3, sum(b_ for _, b_ in T)/3); outline([(c[0]+(a-c[0])*1.18, c[1]+(b_-c[1])*1.18) for a, b_ in T], .16, L, None, (0, .08, 0), .05); outline(T, .16, G, None, (0, .03, 0), .03); outline([(s*.62, .10), (s*.94, .47), (s*.53, .50)][::(1 if s < 0 else -1)], .02, M_, None, (0, -.055, 0), .004)
+    [box((.7, .2, .5), D, None, (x, .05, z), bev=.05) for x, z in ((-1.35, -1.2), (1.35, -1.2))]; [cyl(.05, .06, mat(c_, .3, emit=.8), None, (x, -.07, -1.1), (rad(90), 0, 0), bev=.01) for x, c_ in ((-1.5, 'ff5a4a'), (-1.35, 'ffd23e'), (-1.2, '4ade80'), (1.2, '35b4ff'), (1.35, 'ffd23e'), (1.5, 'ff5a4a'))]; tube([(-.9, .02, -2.1), (-.6, -.04, -1.3), (.5, -.04, -1.5), (.8, .02, -2.1)], .06, D)
+NEW = dict(paper=(b_paper, (2.8, 2.1, 0, 0), 0), wall=(b_wall, (5.2, 4.6, 0, 0), 0), astro=(astro, (2.7, 3.5, 0, .28), 5), lander=(b_lander, (3.7, 3.0, 0, .0), 10), ascent=(b_ascent, (2.7, 2.0, 0, .15), 8), csm=(b_csm, (3.6, 1.9, .15, -.05), 8), panel=(b_panel, (4.1, 3.3, 0, 0), 12), knob=(b_knob, (1.5, 1.5, .1, .02), 0), felt=(b_felt, (3.4, .66, .10, 0), 6), feltcap=(b_feltcap, (1.1, .7, 0, 0), 6), etui=(b_etui, (3.3, 2.9, 0, .25), 8), hazelnut=(b_hazelnut, (1.8, 2.0, 0, .1), 8), glove=(b_glove, (3.0, 1.5, -.18, 0), 6), screwdriver=(b_screwdriver, (2.8, .8, -.04, 0), 6),
     bolt=(b_bolt, (1.3, 2.3, 0, 0), 0), dish=(b_dish, (2.9, 2.9, .15, -.05), 6), clock=(b_clock, (2.4, 2.4, 0, 0), 0), moonfloor=(b_moonfloor, (5.4, 4.2, 0, -1.6), 9), cabin=(b_cabin, (3.3, 1.7, 0, -.1), 26), podium=(b_podium, (2.0, 2.5, 0, .02), 10), gavel=(b_gavel, (2.7, 2.7, -.1, .15), 6))
 
 # ------------------------------------------------------------------ Requisiten
