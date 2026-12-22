@@ -55,3 +55,8 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 ## Lager «Lichtreise k2» (22.12.2026, Beispiel scenes/lichtreise_k2.py)
 - `juno`, `cassini` (Raumsonden), `marsebene` (Marsboden, nebeneinander gespiegelt füllt er die Breite), `ringeis` (Eisbrocken der Saturnringe), `sternenstadion` (Fussballplatz als Insel im All), `anzeigetafel` (leere Tafel, Zahl mit `P.count` darauf), `sonnenschalter` (frame 0 = an bis 19 = aus), `zeitfernrohr` (Uhr am Rohr läuft rückwärts).
 - In der Szenen-Datei: `flug(P, name, pos, ziel, fov)` = echter Kameraflug an einem Planeten vorbei, auch über Saturns Ringe; `platz()` = echte Planetenstellung; `foto_sonne()`; Mars-Abstand in Lichtminuten aus der echten Bahn.
+
+## Lager «Lichtreise k3» (23.12.2026, Beispiel scenes/lichtreise_k3.py)
+- `voyager_gross` (genaue Sonde mit Schallplatte, drei Atombatterien, Ausleger; auch gross scharf, mit `sprite(..., hell=.1)` dunkel), `voyager_winkt` (winkt mit dem Ausleger), `goldplatte` (goldene Schallplatte, schwenkt), `titanrakete` (Start 1977).
+- `schweiz_relief` (Schweiz mit Alpen und Seen; Bildpunkt eines Orts mit `chort(lon, lat, x, y, s)`), `springbrunnen`, `jahrbuecher` (Turm aus genau 49 Büchern, waechst mit `turm(...)`), `dosentelefon` (Oeffnung links, Schnur rechts, dazu `schnur()`), `schulglocke`, `pausenbrot`, `schnecke` (kriecht nach rechts).
+- Helfer: `welle()` (Funkbogen), `kegel()` (Scheinwerfer der Kapsel), `telefon()` + `nachricht()` (Chat), `wortzeiten(V)` (echte Wortzeiten aus den Aufnahmen auch für lange Videos).
