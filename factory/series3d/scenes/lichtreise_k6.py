@@ -244,6 +244,7 @@ def direct(V):
         if any(abs(p[0] - a) < .03 for a, _ in st[1:]): p = (p[0], p[1], .28, "out")
         pos.append(p)
         if abs(p[0] - R4 - .05) < .03: pos += [(f0 + (f1 - f0) * i / 12, (OXF(f0 + (f1 - f0) * (i + 1) / 12), 690, .24), (f1 - f0) / 12 + .02) for i in range(12)]
+    i = next(i for i, p in enumerate(pos) if abs(p[0] - R5 - .05) < .02); ziel = pos[i]; pos[i:i + 1] = [(R5 - .30, (1950, 640, .24), .26, "in"), (R5 + .0, (-700, 695, .16), .002), (R5 + .06, ziel[1], .40, "out")]      # Schnitt: rechts hinaus, im runden Fenster wieder da
     O["pos"] = sorted(pos, key=lambda p: p[0])
     def uhr(t):
         if t > F3 - .1: return None
