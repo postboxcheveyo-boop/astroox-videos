@@ -193,7 +193,7 @@ def direct(V):
             if 0 < w1 and w2 < 1:      # Gletscher schiebt sich herein und schmilzt wieder
                 for s in (1, 0): Q.p("eiswand", 0 + 1080 * s + 2150 * (1 - w1), 960 + 900 * ein(w2, 2), 1.02, None, sh=.3, flip=s == 0)
                 AB_k = w1 * (1 - w2); r = np.random.default_rng(2); [cv2.circle(P.img, (int((r.uniform(0, 1920) - t * 500 * q) % 1920), int((r.uniform(0, 1080) + t * 260 * q) % 1080)), int(3 + 4 * q), (255, 250, 244), -1, cv2.LINE_AA) for q in r.uniform(.5, 1.4, int(120 * AB_k))]
-            Q.halo(-262, 603, 210, (150, 140, 255), .6); a = Q.xy(-262, 603); cv2.circle(P.img, (int(a[0]), int(a[1])), int(136 * a[2]), (214, 236, 255), -1, cv2.LINE_AA); cv2.circle(P.img, (int(a[0]), int(a[1])), int(127 * a[2]), (60, 22, 26), -1, cv2.LINE_AA); gala(Q, 1, -225, 560, 74, 1., False, t * 8); Q.tag("Oxi bei Andromeda", -240, 775, 34, "dunkel", R5 + .15)
+            Q.halo(-262, 603, 210, (150, 140, 255), .6); a = Q.xy(-262, 603); cv2.circle(P.img, (int(a[0]), int(a[1])), int(136 * a[2]), (214, 236, 255), -1, cv2.LINE_AA); cv2.circle(P.img, (int(a[0]), int(a[1])), int(127 * a[2]), (60, 22, 26), -1, cv2.LINE_AA); gala(Q, 1, -225, 560, 74, 1., False, t * 8); Q.tag("Oxi bei Andromeda", -215, 775, 34, "dunkel", R5 + .15)
             s = f"{int(j):,}".replace(",", "'"); Q.count(s, 540, 440, 230, R("Erde", 1) - .1, None, "gold", maxw=1200); Q.tag("Jahre sind auf der Erde vergangen", 540, 590, 48, "dunkel", R("Erde", 1) + .1)
         Q = P.teil(R6, None, "unten", None)
         if Q:      # der Znacht ist kalt
