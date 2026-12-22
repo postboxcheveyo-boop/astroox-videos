@@ -44,7 +44,7 @@ def _(J):     # von seiner linken Seite, Blick nach links; Wasser waechst am Hin
     e = empty(None); e.rotation_euler = (0, 0, rad(-66)); H, EY, BR, MO = _whkopf(e); w, setze = _whwasser(H); [bpy.data.objects.remove(q, do_unlink=True) for x in (EY[0], BR[0]) for q in list(x.children)]; _whkragen(e, -.74); sph(.84, mat('dff0ff', .03, coat=1, alpha=.13), e, (0, .06, .02), (1, 1, 1), seg=80); capmesh(.875, lambda v: v.z < .52, mat('f4f1ea', .25, coat=.8), e, (0, .06, .02), thick=.06); torus(.835, .035, mat('3f6fd8', .35, coat=.6), e, (0, .06, .02), (0, rad(90), 0), (1, 1, .9)).scale = (.001,)*3
     R_ = mat('e8453f', .3, coat=.8, emit=.15); G_ = mat('c9cedb', .3, metal=.6); cyl(.15, .14, G_, e, (.86, .02, -.08), (0, rad(90), 0)); cyl(.095, .22, R_, e, (.92, .02, -.08), (0, rad(90), 0)); box((.06, .30, .07), R_, e, (1.03, .02, -.08), bev=.02); box((.42, .10, .30), mat('8d93a8', .4), e, (0, .82, -.10), bev=.04); [cyl(.03, .04, mat('2b2f45', .5), e, (x, .76, z), (rad(90), 0, 0), bev=0) for x in (-.12, 0, .12) for z in (-.17, -.05)]
     def an(u):
-        setze(14+88*u, .13+.17*u, 2*math.pi*u*3, 34); _whlid(EY, BR, 1, .2+.8*u); MO.scale = (.95, .4, .55+.7*u); H.rotation_euler = (rad(-2+3*sn(2*math.pi*u*2)), 0, rad(6*sn(2*math.pi*u*1.5)))
+        setze(14+88*u, .13+.17*u, 2*math.pi*u*3, 34); _whlid(EY, BR, 1, .2+.8*u); BR[1].rotation_euler = (0, rad(34), rad(20)); BR[1].location = (.20, -.44, .27+.03*u); MO.scale = (.95, .4, .55+.7*u); H.rotation_euler = (rad(-2+3*sn(2*math.pi*u*2)), 0, rad(6*sn(2*math.pi*u*1.5)))
     return an
 # ------------------------------------------------ Figuren im Anzug
 def _whfig(rolle='astronaut', bew='idle', **neu): globals()['A'] = bew; an = human(dict(ROLLEN[rolle], **neu), bew); return an, _tteile(an)

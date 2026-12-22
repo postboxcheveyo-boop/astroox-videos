@@ -37,8 +37,8 @@ def funk(P, x, y, x2, y2, gut, col=(255, 220, 140)):
     """Funkwellen von A nach B; gut = 1 klar ... 0 zerhackt"""
     r = np.random.default_rng(int(P.t * 16))
     for i in range(5):
-        u = (P.t * .8 + i / 5) % 1; X, Y = lerp(x, x2, u), lerp(y, y2, u); w = math.atan2(y2 - y, x2 - x); R = 26 + 40 * u; A = np.linspace(-.7, .7, 12); pts = [(X + R * cs(w + a) + (1 - gut) * r.normal(0, 13), Y + R * sn(w + a) + (1 - gut) * r.normal(0, 13)) for a in A]
-        if gut > .5 or r.random() < .55: P.trail(pts if gut > .5 else pts[:int(r.integers(4, 12))], col if gut > .5 else (80, 90, 255), 9, sn(pi * u) * (.95 if gut > .5 else .8))
+        u = (P.t * .8 + i / 5) % 1; X, Y = lerp(x, x2, u), lerp(y, y2, u); w = math.atan2(y2 - y, x2 - x); R = 34 + 56 * u; A = np.linspace(-.7, .7, 12); pts = [(X + R * cs(w + a) + (1 - gut) * r.normal(0, 17), Y + R * sn(w + a) + (1 - gut) * r.normal(0, 17)) for a in A]
+        if gut > .5 or r.random() < .55: P.trail(pts if gut > .5 else pts[:int(r.integers(4, 12))], col if gut > .5 else (80, 90, 255), 12, sn(pi * u) * (.95 if gut > .5 else .8))
 def pfeil(P, x, y, x2, y2, t0, col=(90, 210, 255), th=15): P.pfeil(x, y, x2, y2, th, col, 1., t0) if P.t > t0 else None
 
 def direct(V):
@@ -48,12 +48,13 @@ def direct(V):
     # ------------------------------------------------ Hook: Helm fuellt sich, Kamera faehrt zurueck, woher?
     def hook(P, t, oxi):
         h = Z["hook"]; mi, wo = h("Mitten") - .12, h("woher"); e1 = h[1] - .12
-        x, y, s = track([(0, (560, 715, 1.02)), (mi, (560, 640, .40), .75), (e1, (560, 745, .80), .5, "back")], t); k = ss(mi, mi + .8, t) * (1 - ss(e1, e1 + .5, t)); wasser = track([(0, (.30,)), (.05, (.80,), 1.9), (e1, (.62,), .3), (wo, (.86,), 1.4)], t)[0]
+        x, y, s = track([(0, (560, 765, 1.12)), (mi, (560, 640, .34), .75), (e1, (560, 775, .92), .5, "back")], t); fig = ss(mi + .30, mi + .42, t) * (1 - ss(e1 + .02, e1 + .10, t)); k = ss(mi, mi + .8, t) * (1 - ss(e1, e1 + .5, t)); wasser = track([(0, (.30,)), (.05, (.80,), 1.9), (e1, (.62,), .3), (wo, (.86,), 1.4)], t)[0]
         erde(P, 1960 - 560 * k, 760); P.halo(x, y, 620 * s + 120, (80, 160, 255), .5)
         if k > .02:     # winzig im grossen Nichts
-            seil(P, weg([(x + 40, y + 120), (x + 190, y + 210), (x + 330, y + 60), (1180, y + 130)]), 8 * k + 1); P.word("MITTEN IM ALL", 540, 262, 128, mi + .15, e1 - .2, "eis", .03)
+            seil(P, weg([(x + 40, y + 230), (x + 190, y + 330), (x + 330, y + 120), (1180, y + 190)]), 9 * k + 1); P.word("MITTEN IM ALL", 540, 262, 128, mi + .15, e1 - .2, "eis", .03)
         P.word("FAST ERTRUNKEN", 540, 262, 124, -.60, mi - .05, "cream", .02, shine=.5)
-        helm(P, x, y, s, wasser, sh=.35)
+        if fig < 1: helm(P, x, y, s, wasser, sh=.35)
+        if fig > 0: P.p("astronaut_shock", x, y + 155, 1.02 * s / .34, None, a=fig, rot=7 * sn(t * 1.7), sh=.3); P.p("wasserkugel", x, y - 27, .0001, None)
         for i, (dx, dy, sx, sy) in enumerate(((-470, -60, -330, -40), (450, -250, 316, -170), (470, 180, 330, 120))):
             q = wo - .1 + i * .20
             if t > q: P.halo(x + dx, y + dy, 120, (90, 190, 255), .6); w = 14 * sn(t * 6 + i); pfeil(P, x + dx * .98 + w, y + dy, x + sx * .98 + w, y + sy, q); P.word("?", x + dx * (.86 if i == 0 else .90), y + dy - 118, 150, q, None, "gold", 0, "pop", wave=10)
@@ -70,8 +71,8 @@ def direct(V):
             Q.word("JULI 2013", 540, 262, 160, h("Juli") - .1, None, "gold", .03); Q.tag("Luca Parmitano", 700, 1085, 46, "orange", h("Parmitano") - .15, None); Q.burst(ax, ay, dr, 18, "star", 260, .8, 6, size=.7); Q.halo(ix, iy, 420, (255, 230, 170), .35 * math.exp(-max(0, t - st) * 3) * (t > st))
         Q = P.teil(h[1] - .1, None, "rechts")
         if Q:
-            wa = track([(0, (.0,)), (hk - .35, (.62,), 1.5), (h[2], (1.,), 1.8)], t)[0]; z = track([(0, (1.08,)), (hk - .1, (1.20,), .9)], t)[0]; hx, hy = 560, 745; Q.halo(hx, hy, 640, (90, 170, 255), .35); helm(Q, hx, hy, z, wa, name="helm_seite")
-            Q.p("stoppuhr", 190, 400, .52 * (1 + .03 * sn(t * 19) * (t < mn + .9)), h[1] + .05, inn="drop"); Q.count(f"{int(44 * ss(h[1], mn + .75, t))}", 470, 262, 190, h[1] + .05, h[2] - .1); Q.label("Minuten", 700, 285, 66, (255, 236, 210), h("Minuten") - .1, h[2] - .1)
+            wa = track([(0, (.0,)), (hk - .35, (.62,), 1.5), (h[2], (1.,), 1.8)], t)[0]; z = track([(0, (1.12,)), (hk - .1, (1.26,), .9)], t)[0]; hx, hy = 560, 780; Q.halo(hx, hy, 640, (90, 170, 255), .35); helm(Q, hx, hy, z, wa, name="helm_seite")
+            Q.p("stoppuhr", 190, 400, .52 * (1 + .03 * sn(t * 19) * (t < mn + .9)), h[1] + .05, inn="drop"); Q.count(f"{int(44 * ss(h[1], mn + .75, t))}", 420, 262, 190, h[1] + .05, h[2] - .1); Q.label("Minuten", 755, 278, 78, (255, 236, 210), h("Minuten") - .1, h[2] - .1)
             Q.halo(hx + 130 * z, hy - 60, 210, (70, 190, 255), .75 * ss(hk - .1, hk + .2, t) * (.75 + .25 * sn(t * 8))); pfeil(Q, 1010, 470, hx + 215 * z, hy - 150, hk - .1); Q.tag("nass!", 930, 420, 58, "blau", ns - .1, h[2] - .1, rot=5)
         oxi()
 
@@ -107,11 +108,11 @@ def direct(V):
             k = .10 + .90 * eout((t - tr + .5) / 1.5) if t > tr - .5 else .10; Q.p("wasserhahn", 790, 560, .66, None); Q.halo(878, 745, 330 * k, (90, 190, 255), .6); Q.p("wasserkugel", 878, 668 + 165 * k + 5 * sn(t * 5), .62 * k, None, rot=6 * sn(t * 4), sh=.25); Q.word("KLEBT!", 815, 1050, 110, ni - .1, None, "eis", .03, "pop")
         Q = P.teil(es - .1, un - .06, "unten", "links")
         if Q:
-            Q.halo(600, 680, 600, (90, 180, 255), .4); helm(Q, 590, 640, 1.06, track([(0, (.55,)), (es, (1.,), 1.2)], t)[0], name="helm_seite"); pfeil(Q, 1000, 400, 775, 520, kl - .1); Q.p("gelee", 270, 960, .72, h("wie") - .08, inn="drop"); Q.halo(270, 950, 260, (255, 110, 150), .5 * ss(ge - .2, ge, t)); Q.tag("wie Gelee", 300, 300, 58, "rot", ge - .25, None, rot=-4)
+            Q.halo(600, 680, 600, (90, 180, 255), .4); helm(Q, 590, 760, 1.16, track([(0, (.55,)), (es, (1.,), 1.2)], t)[0], name="helm_seite"); pfeil(Q, 1010, 440, 800, 600, kl - .1); Q.p("gelee", 270, 960, .72, h("wie") - .08, inn="drop"); Q.halo(270, 950, 260, (255, 110, 150), .5 * ss(ge - .2, ge, t)); Q.tag("wie Gelee", 300, 300, 58, "rot", ge - .25, None, rot=-4)
         Q = P.teil(un - .06, None, "rechts")
         if Q:
-            hx, hy = 650, 725; d = (t - wi) / .42; b = abs(sn(pi * d)) if t > wi else 1; e = d % 1; n = int(d); gx = hx - 400 - 230 * (b if t > wi else 1 + max(0, (wi - t)) * 2)
-            helm(Q, hx + (5 * sn(t * 70) * math.exp(-e * 6) if t > wi else 0), hy, 1.02, .52); Q.p("glove", gx + 60, hy + 40, .92, None, rot=-8, sh=.35)
+            hx, hy = 650, 770; d = (t - wi) / .42; b = abs(sn(pi * d)) if t > wi else 1; e = d % 1; n = int(d); gx = hx - 400 - 230 * (b if t > wi else 1 + max(0, (wi - t)) * 2)
+            helm(Q, hx + (5 * sn(t * 70) * math.exp(-e * 6) if t > wi else 0), hy, 1.12, .52); Q.p("glove", gx + 60, hy + 40, .92, None, rot=-8, sh=.35)
             if t > wi: [(Q.burst(hx - 235, hy + 20, wi + .42 * i, 14, "spark", 260, .4, 20 + i), Q.trail([(hx - 235 + (40 + 150 * min(1, (t - wi - .42 * i) * 3)) * .35 * cs(a), hy + 10 + (40 + 150 * min(1, (t - wi - .42 * i) * 3)) * sn(a)) for a in np.linspace(0, 6.3, 26)], (255, 235, 200), 6, max(0, 1 - (t - wi - .42 * i) * 3))) for i in range(max(0, n - 1), min(n + 1, 4))]
             Q.word("GEHT NICHT!", 540, 262, 146, gn - .25, None, "rot", .025, "pop")
         oxi()
@@ -121,7 +122,7 @@ def direct(V):
         h = Z["blind"]; oh, au, da, so, ut, fu, stk, na = h("Ohren"), h("Augen"), h("Dann"), h("Sonne"), h("unter"), h("Funk"), h("stockt"), h("Nase"); w2 = h[1]
         Q = P.teil(h.a, da - .06, None, "links")
         if Q:
-            l = track([(0, (.24,)), (h("kriecht"), (.44,), .8), (oh + .25, (.70,), .65)], t)[0]; z = 1.10 + .06 * ss(oh, au + .4, t); hx, hy = 570, 720; Q.halo(hx, hy, 660, (80, 170, 255), .45); helm(Q, hx, hy, z, l)
+            l = track([(0, (.24,)), (h("kriecht"), (.46,), oh - h("kriecht")), (oh + .12, (.76,), au - oh + .05)], t)[0]; z = 1.13 + .06 * ss(oh, au + .4, t); hx, hy = 570, 755; Q.halo(hx, hy, 660, (80, 170, 255), .45); helm(Q, hx, hy, z, l)
             Q.tag("Ohren", 175, 470, 60, "blau", oh - .12, None, rot=-4); pfeil(Q, 190, 530, hx - 172 * z, hy - 62, oh - .05); Q.tag("Augen", 930, 420, 60, "blau", au - .12, None, rot=4); pfeil(Q, 900, 485, hx + 72 * z, hy - 105, au - .05); Q.burst(hx, hy - 70, au, 24, "spark", 470, .7, 5, col=((255, 200, 110), (255, 245, 225)))
         Q = P.teil(da - .06, w2 - .08, "rechts", "zoom")
         if Q:
@@ -132,7 +133,7 @@ def direct(V):
             if t > ut: funk(Q, 360, 500, ax + 70, ay - 130, 1. if t < stk - .1 else 0.); Q.blase("Luca, hörst du …" if t < stk - .12 else "Lu… krrz … du", 700, 380, 52, h("Der") - .1, None, -1)
         Q = P.teil(w2 - .08, None, "zoom")
         if Q:
-            l = track([(0, (.74,)), (w2 + .1, (1.,), na + .15 - w2)], t)[0]; z = 1.14 + .10 * ss(w2, na + .5, t); hx, hy = 540, 735; Q.halo(hx, hy, 640, (60, 130, 230), .35); helm(Q, hx, hy, z, l); P.extrem("dunkel", .42 + .05 * sn(t * 5)); [Q.halo(hx + s * 295 * z, hy - 195 * z, 210, (255, 236, 170), .75) for s in (-1, 1)]
+            l = track([(0, (.74,)), (w2 + .1, (1.,), na + .15 - w2)], t)[0]; z = 1.14 + .10 * ss(w2, na + .5, t); hx, hy = 540, 770; Q.halo(hx, hy, 640, (60, 130, 230), .35); helm(Q, hx, hy, z, l); P.extrem("dunkel", .42 + .05 * sn(t * 5)); [Q.halo(hx + s * 295 * z, hy - 195 * z, 210, (255, 236, 170), .75) for s in (-1, 1)]
             u = ((t - w2) * 1.6) % 1; Q.trail([(hx + (120 + 420 * u) * cs(a), hy - 40 + (120 + 420 * u) * sn(a)) for a in np.linspace(0, 6.3, 40)], (90, 80, 255), 10, .7 * (1 - u)); Q.word("NASE", 540, 262, 170, na - .12, None, "rot", .03, "pop"); pfeil(Q, 850, 960, hx + 26, hy - 12, na - .1, (90, 90, 255))
         oxi()
 
@@ -146,7 +147,7 @@ def direct(V):
             u = (t * 1.1) % 1; g = W_[int(u * 89)]; Q.halo(g[0], g[1], 60, (255, 220, 160), .9 * ss(si - .1, si + .2, t)); Q.word("FAST BLIND", 540, 262, 146, h("Fast") - .1, si - .2, "cream", .03); Q.tag("Sicherungsleine", 330, 1010, 52, "orange", si - .1, None, rot=-2)
         Q = P.teil(w2 - .1, None, "rechts")
         if Q:
-            z = track([(0, (1.0,)), (ve - .1, (1.16,), .5)], t)[0]; hx, hy = 520, 735; vx, vy = hx + 106 * z, hy - 34 * z; auf = ss(lo - .12, lo + .05, t); Q.halo(hx, hy, 620, (255, 110, 90), .28 + .1 * sn(t * 6)); helm(Q, hx + 5 * sn(t * 80) * auf, hy, z, .92, name="helm_seite"); Q.halo(vx + 10, vy, 170, (255, 60, 40), (.65 + .35 * sn(t * 11)) * ss(ve - .1, ve + .1, t))
+            z = track([(0, (1.08,)), (ve - .1, (1.22,), .5)], t)[0]; hx, hy = 520, 775; vx, vy = hx + 106 * z, hy - 34 * z; auf = ss(lo - .12, lo + .05, t); Q.halo(hx, hy, 620, (255, 110, 90), .28 + .1 * sn(t * 6)); helm(Q, hx + 5 * sn(t * 80) * auf, hy, z, .92, name="helm_seite"); Q.halo(vx + 10, vy, 170, (255, 60, 40), (.65 + .35 * sn(t * 11)) * ss(ve - .1, ve + .1, t))
             Q.word("PLAN B", 540, 262, 180, h("letzter") - .1, lo - .2, "cream", .03); pfeil(Q, 980, 480, vx + 62, vy - 34, ve - .05, (80, 90, 255)); Q.tag("Ventil", 940, 425, 60, "rot", ve - .1, None, rot=4)
             if auf > 0:
                 r = np.random.default_rng(5)
@@ -235,7 +236,7 @@ def direct(V):
                          (O.a, "klein_links", "wave", "happy", dict(zu=(600, 560))), (O("Luca"), None, "point", "joy", dict(zu=(640, 900))), (O[1] - .15, "links", "side", "think", dict(zu=(560, 700))), (O("Hinterkopf"), None, "shock", "wow", dict(zu=(700, 660), huepf=True)),
                          (S1.a, "klein_rechts", "think", "think", dict(zu=(540, 650))), (S1("Doch") - .1, (560, 1165, .36), "shock", "wow", dict(zu=(720, 700))), (S1.z - .95, None, "shrug", "meh", dict(zu=(300, 900))),
                          (S2.a, "klein_rechts", "sideL", "happy", dict(zu=(450, 700))), (S2("Aber"), (470, 1165, .38), "shock", "wow", dict(zu=(730, 650))),
-                         (K.a, "mitte", "think", "think", dict(zu=(300, 800))), (K("tropft"), None, "point", "wow", dict(zu=(850, 750))), (K("Es"), "rechts", "sideL", "wow", dict(zu=(600, 640))), (K("Gelee") - .1, None, "hold", "love", dict(zu=(270, 940))), (K("wegwischen") - .1, "klein_links", "shrug", "sad", dict(zu=(560, 720))),
+                         (K.a, (540, 1165, .34), "think", "think", dict(zu=(300, 800))), (K("tropft"), None, "point", "wow", dict(zu=(850, 750))), (K("Es"), "rechts", "sideL", "wow", dict(zu=(600, 640))), (K("Gelee") - .1, None, "hold", "love", dict(zu=(270, 940))), (K("wegwischen") - .1, "klein_links", "shrug", "sad", dict(zu=(560, 720))),
                          (B.a, "klein_links", "shock", "wow", dict(zu=(570, 700))), (B("Dann"), "klein_rechts", "sad", "sad", dict(zu=(700, 700))), (B("stockt"), None, "talk", "wow", dict(zu=(520, 560))), (B[1] - .1, "klein_links", "hug", "sad", dict(zu=(540, 720))),
                          (L.a, "klein_rechts", "hug", "sad", dict(zu=(500, 740))), (L("Sicherungsleine"), None, "sideL", "think", dict(zu=(650, 760))), (L[1] - .1, "klein_links", "think", "think", dict(zu=(560, 720))), (L("Loch") - .05, None, "shock", "wow", dict(zu=(640, 700), huepf=True)),
                          (R.a, "klein_links", "up", "wow", dict(zu=(500, 800))), (R("Helm"), None, "up", "joy", dict(zu=(470, 760), huepf=True)), (R[1] - .1, "klein_links", "side", "wow", dict(zu=(700, 700))), (R("voll"), None, "shock", "wow", dict(zu=(700, 640), huepf=True)),
