@@ -13,7 +13,7 @@ Diese Datei ist der Kern und gilt immer. Dazu **nur** die Zeile, die zu deinem A
 | Umbau eines alten Shorts (`art` «umbau») | `anleitung/UMBAU.md`, `docs/OXI.md`, `docs/LERNEN.md`, `series3d/scenes/README.md` |
 | «Überarbeiten» eines 3D-Shorts | die Notiz, die Szene, `series3d/scenes/README.md` (Teil «Ablauf») |
 | «Überarbeiten» eines alten 2D-Shorts | `anleitung/ALT_2D.md`, `docs/LERNEN_ALT2D.md` |
-| langes Video | `anleitung/LANG.md`, `docs/LERNEN_LANG.md`, `docs/MONETARISIERUNG.md`, `docs/OXI.md`, `docs/VIRALITAET.md` |
+| langes Video | `anleitung/LANG3D.md` (neuer 3D-Look), `anleitung/LANG.md`, `docs/LERNEN_LANG.md`, `docs/MONETARISIERUNG.md`, `docs/OXI.md`, `docs/VIRALITAET.md` |
 | nur einplanen nach der Freigabe | nichts weiter (lange Videos: `anleitung/LANG.md`, letzter Abschnitt) |
 
 **Sparsam arbeiten, ohne Abstriche am Video:** Dateien suchen statt ganz lesen (`grep`, `suche.py`). Andere Szenen-Dateien nie ganz lesen (je 30–50 KB), nur die eine Funktion, die du brauchst. Bilder auf einem Bogen ansehen statt einzeln (`fertig.py --bilder`). Beim Rendern nicht nachsehen, sondern `fertig.py` warten lassen. Gespart wird nie bei: Faktencheck, unabhängiger Prüfer, unabhängige Bildprüfung, eigene neue Bildideen, Korrekturrunden.

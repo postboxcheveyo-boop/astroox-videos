@@ -98,7 +98,7 @@ def _ton_machen(name):
     O = [[t, a, v] for t, a, v, _ in sorted(O)]; f = f"{HIER}/scenes/{name.replace('-', '_')}_ton.json"; open(f, "w").write("[" + ",\n ".join(json.dumps(q) for q in O) + "]\n"); print(len(O), "Geraeusche:", f)
 
 # ------------------------------------------------------------------ Bild-Abschnitte
-RICHT = dict(links=(-1300, 0), rechts=(1300, 0), oben=(0, -1750), unten=(0, 1750))
+RICHT = dict(links=(-2250 if S.QUER else -1300, 0), rechts=(2250 if S.QUER else 1300, 0), oben=(0, -1750), unten=(0, 1750))
 @add
 def teil(P, t0, t1=None, rein="rechts", raus="links"):
     """Abschnitt einer Szene: Q = P.teil(t0, t1, 'rechts', 'links'); if Q: Q.p(...) ...   Alles an Q faehrt gemeinsam hinein und hinaus.
@@ -135,8 +135,8 @@ def anzeige(P, stufen, einheit="", stellen=0, t1=None, farben=((70, 150, 255), (
         for i in range(n):
             x = w / 2 + (i - (n - 1) / 2) * 58; r = 15 if i + 1 == akt else 10; d.ellipse([(x - r) * s, (110 - r) * s, (x + r) * s, (110 + r) * s], fill=(tuple(col) if i + 1 <= akt else (96, 88, 128)) + (255,), outline=(255, 255, 255, 255) if i + 1 == akt else (30, 22, 58, 255), width=4 * s)
         _pl[key] = Spr(np.array(im)[..., [2, 1, 0, 3]].copy())
-    lauf = any(max(stufen[i - 1][0], stufen[i][0] - 1.5) < t < stufen[i][0] for i in range(1, len(stufen))); blit(P.img, _pl[key], 540, y + 14, .5 * k * (1 + (.02 * sn(t * 40) if lauf else 0)))
-    if k > .5: Q.word(vor + ("–" if v < -.5 * 10 ** -stellen else "") + _zahl(v, stellen) + (" " + einheit if einheit else ""), 540, y, 74 * min(1, k), -9, None, "gold", 0, "pop", 1., True, 0., 480, shine=-9)
+    lauf = any(max(stufen[i - 1][0], stufen[i][0] - 1.5) < t < stufen[i][0] for i in range(1, len(stufen))); blit(P.img, _pl[key], 540 + S.OX, y + 14 + S.OY + (150 if S.QUER else 0), .5 * k * (1 + (.02 * sn(t * 40) if lauf else 0)))
+    if k > .5: Q.word(vor + ("–" if v < -.5 * 10 ** -stellen else "") + _zahl(v, stellen) + (" " + einheit if einheit else ""), 540, y + (150 if S.QUER else 0), 74 * min(1, k), -9, None, "gold", 0, "pop", 1., True, 0., 480, shine=-9)
 _fr = None
 def _frost():
     global _fr
@@ -218,6 +218,43 @@ def silhouette(P, name, x, y, sc, rot=0., licht=(150, 160, 255), a=1., t_auf=Non
     t = P.t; r = max(prop(name)["spr"][0].w, prop(name)["spr"][0].h) * sc; k = 0 if t_auf is None else ss(t_auf - .1, t_auf + .12, t); P.strahlen(x, y, r * 1.0, licht, 14, .5 * a, 14); P.halo(x, y, r * .85, licht, .8 * a); q = prop(name); sp = q["spr"][int(t * 30) % q["n"] if frame is None else frame]; X, Y, z = P.xy(x, y)
     if k < 1: blit(P.img, sp, X, Y, sc * z, rot, a, tint=(.10, .05, .06))
     if k > 0: P.p(name, x, y, sc * (1 + (.06 * math.exp(-(t - t_auf) * 5) if t > t_auf else 0)), None, rot=rot, a=k * a, frame=frame); P.burst(x, y, t_auf, 40, "spark", r, .9, 7)
+
+# ------------------------------------------------------------------ Querformat (lange Videos)
+if S.QUER: PLATZ.update(links=(-120, 1130, .42), rechts=(1200, 1130, .42), klein_links=(-190, 1130, .33), klein_rechts=(1270, 1130, .33), gross_links=(40, 1150, .66), gross_rechts=(1040, 1150, .66), gross=(540, 1150, .72), mitte=(540, 1130, .48), oben_links=(-190, 800, .34), oben_rechts=(1270, 800, .34), flug_links=(-80, 960, .42), flug_rechts=(1160, 960, .42))     # Masse fuer Oxi in der Lichtkapsel
+@add
+def boden(P, name, y=1347, sc=1.08, **k):
+    """Boden, der das ganze Bild fuellt (moonfloor, titanboden ...); im Querformat gespiegelt nach links und rechts verlaengert"""
+    w = prop(name)["spr"][0].w * sc
+    if S.QUER: [P.p(name, 540 + q * (w - 6), y, sc, sh=0, flip=True, **k) for q in (-1, 1)]
+    P.p(name, 540, y, sc, sh=0, **k)
+@add
+def kapitel(P, t0, text, d=2.3, unter=None, style="gold"):
+    """Kapitel-Titel im langen Video: grosse 3D-Schrift mit Lichtstreifen, faehrt nach d Sekunden nach oben weg"""
+    t = P.t
+    if t < t0 or t > t0 + d + .4: return
+    k = eout((t - t0) / .5) * (1 - ein((t - t0 - d) / .35)); P.halo(540, 640, 760, (255, 150, 70), .55 * k); [P.trail([(540 + q * 820 * k * i / 8, 640 + q * 135) for i in range(9)], (90, 180, 255), 9, k) for q in (-1, 1)]; P.word(text, 540, 640, 230, t0, t0 + d, style, .035, "pop", maxw=1500)
+    if unter: P.tag(unter, 540, 850, 52, "dunkel", t0 + .35, t0 + d)
+
+# Oxis Lichtkapsel: direct() gibt kapsel=[(von, bis), ...] zurueck, die Buehne zeichnet sie dann um Oxi herum
+def kapsel_hinten(img, x, y, sc, t, a=1.):
+    """Lichtschweif und Glasinneres hinter Oxi; (x, y) = Oxis Fusspunkt im Bild, sc = Oxis Groesse"""
+    r = 445 * sc; cy = y - 545 * sc; halo_ = S.halo; halo_(img, x, cy, r * 2.1, (90, 170, 255), .42 * a); ov = img.copy(); cv2.circle(ov, (int(x * 16), int(cy * 16)), int(r * 16), (150, 92, 40), -1, cv2.LINE_AA, 4); cv2.addWeighted(ov, .26 * a, img, 1 - .26 * a, 0, img); sp = _lkapsel()["h"]; sp = sp[int(t * 20) % len(sp)]; blit(img, sp, x, cy + r * .84, r * 2.22 / (sp.w * 3.0 / 4.3), 0, a)
+_lk = {}
+def _lkapsel():
+    """Kapsel in zwei Schichten: ganz (hinter Oxi) und nur alles vor der Oeffnung"""
+    if not _lk:
+        A = prop("lichtkapsel")["spr"]; _lk["h"] = A; _lk["v"] = []
+        for q in A:
+            m = q.m[0].copy(); h, w = m.shape[:2]; u = w / 4.3; X_ = (np.arange(w) - w / 2) / (u * 1.34); yk = h / 2 - .405 * u + .185 * u * np.sqrt(np.clip(1 - X_ ** 2, 0, 1)); k = np.clip(np.arange(h)[:, None] - np.where(np.abs(X_) < 1, yk, -9)[None], 0, 1)[..., None]; _lk["v"].append(Spr((m * k).astype(m.dtype), True))
+    return _lk
+def kapsel_vorn(img, x, y, sc, t, a=1.):
+    r = 445 * sc; cy = y - 545 * sc; x0, y0, x1, y1 = max(0, int(x - r * 1.1)), max(0, int(cy - r * 1.1)), min(S.W, int(x + r * 1.1)), min(S.H, int(cy + r * 1.1))
+    if x1 <= x0 or y1 <= y0: return
+    L = np.zeros((y1 - y0, x1 - x0, 3), np.uint8); p = lambda q, w: (int((q - w) * 16)); c = (p(x, x0), p(cy, y0)); q = max(1, int(r * .02)); cv2.circle(L, c, int(r * 16), (255, 226, 176), q, cv2.LINE_AA, 4); cv2.circle(L, c, int(r * .97 * 16), (120, 76, 40), q * 2, cv2.LINE_AA, 4)
+    cv2.ellipse(L, c, (int(r * .84 * 16), int(r * .84 * 16)), 0, 200, 248, (190, 176, 160), int(r * .075), cv2.LINE_AA, 4); cv2.ellipse(L, c, (int(r * .84 * 16), int(r * .84 * 16)), 0, 256, 264, (190, 176, 160), int(r * .075), cv2.LINE_AA, 4); cv2.ellipse(L, c, (int(r * .86 * 16), int(r * .86 * 16)), 0, 15, 50, (110, 84, 60), int(r * .04), cv2.LINE_AA, 4); L = cv2.GaussianBlur(L, (0, 0), max(.8, r * .008)); rr = img[y0:y1, x0:x1]; img[y0:y1, x0:x1] = cv2.add(rr, cv2.convertScaleAbs(L, alpha=a))
+    sp = prop("lichtkapsel")["spr"]; sp = sp[int(t * 20) % len(sp)]; z = r * 2.22 / (sp.w * 3.0 / 4.3); u = .75 + .25 * sn(t * 31)
+    for q in (-1, 1): S.halo(img, x + q * 1.72 * sp.w / 4.3 * z, cy + r * 1.08, r * .42 * u, (90, 200, 255), .9 * a)
+    blit(img, _lkapsel()["v"][int(t * 20) % len(_lk["v"])], x, cy + r * .84, z, 0, a)
 
 # ------------------------------------------------------------------ Aufruf
 if __name__ == "__main__":

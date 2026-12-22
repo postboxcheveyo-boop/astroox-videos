@@ -1,0 +1,6 @@
+[{"name": "k1", "szenen": ["hook", "teaser", "sekunde", "mond"], "kapitel": [["hook", "Einstieg"], ["sekunde", "1 Sekunde"]], "mood": "epic"},
+ {"name": "k2", "szenen": ["sonne", "zeit", "riesen"], "kapitel": [["sonne", "8 Minuten"], ["riesen", "4 Stunden"]], "mood": "upbeat"},
+ {"name": "k3", "szenen": ["funk", "voyager", "lichttag"], "kapitel": [["voyager", "1 Tag"]], "mood": "mysterious"},
+ {"name": "k4", "szenen": ["wolke", "eis", "proxima"], "kapitel": [["wolke", "1 Jahr"], ["proxima", "4 Jahre"]], "mood": "suspense"},
+ {"name": "k5", "szenen": ["planet", "galaxie", "andromeda"], "kapitel": [["galaxie", "Millionen Jahre"]], "mood": "epic"},
+ {"name": "k6", "szenen": ["fazit", "rand", "ende"], "kapitel": [["fazit", "Die Antwort"]], "mood": "warm"}]

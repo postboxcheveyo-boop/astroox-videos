@@ -18,8 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.pat
 for p in (HERE, os.path.join(HERE, "scenes"), os.path.join(REPO, "factory", "assets")): sys.path.insert(0, p)
 import planets as PL, soundlib as SL
 from face import draw_face, blink_at
-W, H, FPS = 1080, 1920, 30
-BASE = "/home/claude/fx/series"; PROPS = "/home/claude/props3d"; PLIB = os.path.join(REPO, "factory", "assets", "3d", "props"); BL = os.path.join(REPO, "factory", "blender")
+BASE = "/home/claude/fx/series"; FPS = 30
+QUER = any(os.path.exists(f"{BASE}/{a}/long3d.json") for a in sys.argv[1:])     # Teil eines langen Videos: 1920x1080
+W, H = (1920, 1080) if QUER else (1080, 1920); OX, OY = (420, -285) if QUER else (0, 0)     # quer gelten dieselben Koordinaten: Mitte (540, 760), sichtbar x -420..1500, y 285..1365
+UTK = 1190 if QUER else 1215     # ab hier (Szenen-Koordinaten) liegt der Untertitel
+PROPS = "/home/claude/props3d"; PLIB = os.path.join(REPO, "factory", "assets", "3d", "props"); BL = os.path.join(REPO, "factory", "blender")
 from cbuild import lib
 FX = ctypes.CDLL(lib("fx")); _p = lambda a: a.ctypes.data_as(ctypes.c_void_p); _f = ctypes.c_float
 
@@ -136,7 +139,7 @@ def label(img, txt, x, y, sz=46, col=(255, 255, 255), a=1., sc=1.):
 class Pen:
     """zeichnet in Szenen-Koordinaten: Kamera (Schwenk, Zoom, Wackeln) wird je Tiefe angewendet; depth 1 = Inhalt, <1 weiter weg, >1 naeher"""
     def __init__(s, st, img, t, cam): s.st, s.img, s.t, s.cam = st, img, t, cam
-    def xy(s, x, y, d=1.): cx, cy, z, rx, ry = s.cam; zz = 1 + (z - 1) * d; return (x - 540 - cx * d) * zz + 540 + rx * d, (y - 760 - cy * d) * zz + 760 + ry * d, zz
+    def xy(s, x, y, d=1.): cx, cy, z, rx, ry = s.cam; zz = 1 + (z - 1) * d; return (x - 540 - cx * d) * zz + 540 + OX + rx * d, (y - 760 - cy * d) * zz + 760 + OY + ry * d, zz
     def p(s, name, x, y, sc=1., t0=None, t1=None, rot=0., a=1., d=1., sh=.42, fps=30, float_=0., phase=0., flip=False, anchor=None, inn="pop", frame=None):
         """Requisite; t0/t1 = auf-/abtreten; sc 1 = 1 Bildpixel pro Renderpixel; anchor 'foot' = unten stehend"""
         t = s.t; k = 1.
@@ -152,7 +155,7 @@ class Pen:
         if t0 is not None and inn == "pop": rot += (1 - k) * 14
         X, Y, z = s.xy(x, y, d); ay = sp.h * .985 if anchor == "foot" else None
         if PRUEF is not None:     # --pruef: was liegt halb ausserhalb oder hinter dem Untertitel?
-            w_, h_ = sp.w * sc * z * k, sp.h * sc * z * k; y1 = Y + (h_ * .015 if anchor == "foot" else h_ / 2); y0 = y1 - h_; aus = 1 - max(0, min(W, X + w_ / 2) - max(0, X - w_ / 2)) * max(0, min(H, y1) - max(0, y0)) / max(1, w_ * h_); PRUEF.append((round(t, 2), name, aus, max(0, y1 - 1215) / max(1, h_)))
+            w_, h_ = sp.w * sc * z * k, sp.h * sc * z * k; y1 = Y + (h_ * .015 if anchor == "foot" else h_ / 2); y0 = y1 - h_; aus = 1 - max(0, min(W, X + w_ / 2) - max(0, X - w_ / 2)) * max(0, min(H, y1) - max(0, y0)) / max(1, w_ * h_); PRUEF.append((round(t, 2), name, aus, max(0, y1 - UTK - OY) / max(1, h_)))
         if sh: S = sp.shadow(); blit(s.img, S, X + 14 * sc * z * 1.2, Y + 26 * sc * z * 1.2, sc * z * k * 4, rot, sh * a * min(1, k), None if ay is None else S.w / 2, None if ay is None else (ay + 60) / 4)
         blit(s.img, sp, X, Y, sc * z * k, rot, a, None, ay, -1 if flip else 1)
     def planet(s, name, x, y, R, d=1., **k): X, Y, z = s.xy(x, y, d); planet(s.img, name, X, Y, R * z, **k)
@@ -256,6 +259,7 @@ THEMES = {   # oben, unten, Nebel 1, Nebel 2, Licht (RGB 0..255)
     "gold": ((48, 20, 84), (150, 60, 92), (255, 146, 70), (170, 60, 160), (240, 150, 90))}
 _R = np.random.default_rng(21); ST = np.stack([_R.uniform(-1.5, 1.5, 620), _R.uniform(-2.4, 2.4, 620), _R.uniform(0, 1, 620)], 1); SB = _R.uniform(.35, 1, 620); SC = _R.choice(3, 620)
 
+QF, YS = (W / 1080 if QUER else 1), (H / 2 if QUER else 830)
 class Stage:
     def __init__(s, name):
         s.name, s.dir = name, f"{BASE}/{name}"; import engine_time as ET; s.V = ET.Timeline(name); s.mod = importlib.import_module(name.replace("-", "_")); s.dur = s.V.dur; s.N = int(s.dur * FPS); s.mod.V = s.V; s.mod.st = s
@@ -281,6 +285,11 @@ class Stage:
         y += 9 * math.sin(t * 2.1) * (sc / .5);
         for h in O.get("hops", []): u = (t - h - .06) / .36; y -= 4 * u * (1 - u) * 120 * sc / .5 if 0 < u < 1 else 0
         X, Y, z = pen.xy(x, y, .35); sc *= z
+        for ka, kb in s.D.get("kapsel", []):     # Lichtkapsel (ablaeufe.py)
+            if ka <= t < kb:
+                import ablaeufe as AB; r_ = 6 * math.sin(t * 1.3); AB.kapsel_hinten(img, X, Y, sc, t); s._oxi_bild(img, t, f, X, Y - 175 * sc, sc * .92, fc, tf, alpha); AB.kapsel_vorn(img, X, Y, sc, t); return
+        s._oxi_bild(img, t, f, X, Y, sc, fc, tf, alpha)
+    def _oxi_bild(s, img, t, f, X, Y, sc, fc, tf, alpha=1.):
         if s.oxi is None or str(f) not in s.oxi: cv2.ellipse(img, (int(X), int(Y - 390 * sc)), (int(130 * sc), int(390 * sc)), 0, 0, 360, (60, 140, 255), -1, cv2.LINE_AA); return
         d = s.oxi[str(f)]; mo = s.mouth[f]; bl = max(blink_at(t, 3), 1 - abs(t - tf) / .07 if abs(t - tf) < .07 else 0); talk = any(L["speaker"] == "oxi" and L["t0"] - .05 < t < L["t1"] + .12 for c in s.V.scenes for L in c["lines"]); e = fc if not talk or fc in ("love", "sad", "joy", "wow") else "talk"
         im = cv2.imread(f"{s.dir}/oxi3d/{d['img']}", -1); b = np.ascontiguousarray(im[..., :3]); draw_face(b, d["grid"], e, mo, bl, facing=d["facing"]); im = np.dstack([b, im[..., 3]]); sp = Spr(im); fx, fy = d["foot"]; S = sp.shadow(); o_ = sc; sc *= 900 / s.oxi.get("h", 900); blit(img, S, X + 20 * o_, Y + 30 * o_, sc * 4, 0, .38 * alpha, (fx + 60) / 4, (fy + 60) / 4); blit(img, sp, X, Y, sc, 0, alpha, fx, fy)
@@ -300,28 +309,30 @@ class Stage:
     def cap_img(s, c, k):
         q = c.setdefault("img", {})
         if k in q: return q[k]
-        f = F(56); sp = f.getlength(" ") * 1.55; ws = [f.getlength(q_[0]) for q_ in c["w"]]
+        f = F(42 if QUER else 56); sp = f.getlength(" ") * 1.55; ws = [f.getlength(q_[0]) for q_ in c["w"]]
         def wrap(mw):
             L = [[]]; x = 0
             for i, l in enumerate(ws):
                 if x + l > mw and L[-1]: L.append([]); x = 0
                 L[-1].append((i, c["w"][i][0], x, l)); x += l + sp
             return L
-        L = wrap(850); mw = 850     # gleiche Zeilenzahl, aber moeglichst gleich lange Zeilen
+        L = wrap(1420 if QUER else 850); mw = 1420 if QUER else 850     # gleiche Zeilenzahl, aber moeglichst gleich lange Zeilen
         while mw > max(ws) and len(wrap(mw - 15)) == len(L): mw -= 15
         L = wrap(mw)
-        bw = max(l[-1][2] + l[-1][3] for l in L) + 90; bh = 78 * len(L) + 54; P = 40; wd, ht = int(bw + 2 * P), int(bh + 2 * P); S = 2; im = Image.new("RGBA", (wd * S, ht * S)); d = ImageDraw.Draw(im); R = lambda a, b, c_, e, r, fl: d.rounded_rectangle([a * S, b * S, c_ * S, e * S], r * S, fill=fl)
+        bw = max(l[-1][2] + l[-1][3] for l in L) + 90; bh = 78 * len(L) + (30 if QUER else 54); P = 40; wd, ht = int(bw + 2 * P), int(bh + 2 * P); S = 2; im = Image.new("RGBA", (wd * S, ht * S)); d = ImageDraw.Draw(im); R = lambda a, b, c_, e, r, fl: d.rounded_rectangle([a * S, b * S, c_ * S, e * S], r * S, fill=fl)
         if c["oxi"]: R(P, P + 7, P + bw, P + bh + 7, 34, (150, 58, 10, 255)); R(P, P, P + bw, P + bh, 34, (255, 146, 56, 255)); R(P + 4, P + 4, P + bw - 4, P + bh * .5, 30, (255, 162, 78, 255))
         else: R(P, P + 7, P + bw, P + bh + 7, 34, (4, 3, 14, 225)); R(P, P, P + bw, P + bh, 34, (22, 15, 42, 226)); R(P + 3, P + 3, P + bw - 3, P + bh * .5, 31, (34, 25, 60, 226))
         im = im.resize((wd, ht), Image.LANCZOS); d = ImageDraw.Draw(im)
         for r, l in enumerate(L):
-            lw = l[-1][2] + l[-1][3]; ox = P + (bw - lw) / 2; y = P + 27 + 78 * r + 39
+            lw = l[-1][2] + l[-1][3]; ox = P + (bw - lw) / 2; y = P + (15 if QUER else 27) + 78 * r + 39
             for i, w, x, ln in l:
                 if i == k: d.rounded_rectangle([ox + x - 11, y - 36, ox + x + ln + 11, y + 38], 18, fill=(60, 22, 40, 255) if c["oxi"] else (255, 138, 40, 255))
                 d.text((ox + x, y), w, font=f, anchor="lm", fill=((255, 224, 160) if i == k else (46, 16, 26)) if c["oxi"] else (255, 255, 255))
         a = np.array(im)[..., [2, 1, 0, 3]].copy(); q[k] = Spr(a); return q[k]
     def ui(s, img, t):
-        c = s.V.at(t); k0 = s.V.scenes[0]["end"]; n = len(s.facts); ov = img[70:112].copy(); gap, x0, wt = 12, 70, 940; sw = (wt - gap * (n - 1)) / n
+        c = s.V.at(t)
+        if QUER: s.ui_quer(img, t); s.ui_text(img, t); return
+        k0 = s.V.scenes[0]["end"]; n = len(s.facts); ov = img[70:112].copy(); gap, x0, wt = 12, 70, 940; sw = (wt - gap * (n - 1)) / n
         for i, key in enumerate(s.facts):
             q = s.V.S(key); x = x0 + i * (sw + gap); v = cl((t - q["start"]) / (q["end"] - q["start"])); cv2.line(ov, (int(x) + 4, 20), (int(x + sw) - 4, 20), (150, 130, 150), 8, cv2.LINE_AA)
             if v > 0: cv2.line(ov, (int(x) + 4, 20), (int(x + 4 + (sw - 8) * v), 20), (90, 180, 255) if v < 1 else (255, 255, 255), 8, cv2.LINE_AA)
@@ -335,12 +346,23 @@ class Stage:
                 _lab[key] = Spr(np.array(im)[..., [2, 1, 0, 3]].copy())
             e = t - c["start"] - .12; k = back(e / .35, 2.2); blit(img, _lab[key], 540, 180, max(0, k), 0, 1.);
             if 0 < e < .5: Pen(s, img, t, (0, 0, 1, 0, 0)).burst(540, 180, c["start"] + .2, 14, "spark", 220, .5, i, g=60)
+        s.ui_text(img, t)
+    def ui_quer(s, img, t):
+        """lange Videos: Reise-Uhr oben links. D["uhr"] = [(zeit, "8 min"), ...] oder Funktion t -> Text (oder None); D["uhr_titel"] = kleine Zeile darueber"""
+        u = s.D.get("uhr"); tx = u(t) if callable(u) else next((b for a, b in reversed(u or []) if a <= t), None)
+        if not tx: return
+        ti = s.D.get("uhr_titel", "REISE-UHR"); k = ("uhr", tx, ti); a0 = 0 if callable(u) else max(a for a, b in u if a <= t); e = t - a0
+        if k not in _lab:
+            if len(_lab) > 900: _lab.clear()
+            f, g = F(54), F(24); w = int(max(f.getlength(tx), g.getlength(ti)) + 80); w += -w % 40; h = 136; q = 2; im = Image.new("RGBA", (w * q, h * q)); d = ImageDraw.Draw(im); d.rounded_rectangle([8 * q, 14 * q, (w - 8) * q, (h - 6) * q], 30 * q, fill=(4, 3, 14, 200)); d.rounded_rectangle([8 * q, 6 * q, (w - 8) * q, (h - 14) * q], 30 * q, fill=(22, 15, 42, 232), outline=(255, 146, 56, 255), width=4 * q); d.text((w * q / 2, 34 * q), ti, font=F(24 * q), anchor="mm", fill=(255, 176, 96)); d.text((w * q / 2, 78 * q), tx, font=F(54 * q), anchor="mm", fill=(255, 255, 255)); _lab[k] = Spr(np.array(im)[..., [2, 1, 0, 3]].copy())
+        sp = _lab[k]; z = .5 * (1 + (.10 * math.exp(-e * 9) if a0 else 0)); blit(img, sp, 48 + sp.w * .25, 44 + sp.h * .25, z)
+    def ui_text(s, img, t):
         for c in s.cap:
             if c["t0"] <= t < c["t1"]:
-                k = max([i for i, w in enumerate(c["w"]) if w[1] - .03 <= t] or [0]); sp = s.cap_img(c, k); e = t - c["t0"]; q = back(e / .22, 1.6); wt = t - c["w"][k][1]; blit(img, sp, 540, 1165 + sp.h / 2 + 40 * (1 - q), .9 + .1 * q + .012 * math.exp(-max(0, wt) * 14), 0, cl(e / .10)); break
+                k = max([i for i, w in enumerate(c["w"]) if w[1] - .03 <= t] or [0]); sp = s.cap_img(c, k); e = t - c["t0"]; q = back(e / .22, 1.6); wt = t - c["w"][k][1]; blit(img, sp, W / 2, (H - 26 - sp.h / 2 if QUER else 1165 + sp.h / 2) + 40 * (1 - q), .9 + .1 * q + .012 * math.exp(-max(0, wt) * 14), 0, cl(e / .10)); break
     # ---- ein Bild
     def stars(s, img, t, cx, cy):
-        f = min(len(s.zpos) - 2, max(0, t * FPS)); i = int(f); z0 = lerp(s.zpos[i], s.zpos[i + 1], f - i); v = lerp(s.zv[i], s.zv[i + 1], f - i); z = (ST[:, 2] - z0 * .55) % 1 + .03; X = 540 + (ST[:, 0] - cx * .0002) / z * 420; Y = 830 + (ST[:, 1] - cy * .0002) / z * 420; z2 = z + min(.5, v * .040); X2 = 540 + (ST[:, 0] - cx * .0002) / z2 * 420; Y2 = 830 + (ST[:, 1] - cy * .0002) / z2 * 420; a = SB * np.clip(1.08 - z, 0, 1) * np.clip(z * 9, 0, 1); col = np.array([(255, 235, 225), (200, 225, 255), (255, 210, 235)], float)
+        f = min(len(s.zpos) - 2, max(0, t * FPS)); i = int(f); z0 = lerp(s.zpos[i], s.zpos[i + 1], f - i); v = lerp(s.zv[i], s.zv[i + 1], f - i); z = (ST[:, 2] - z0 * .55) % 1 + .03; X = W / 2 + QF * (ST[:, 0] - cx * .0002) / z * 420; Y = YS + (ST[:, 1] - cy * .0002) / z * 420; z2 = z + min(.5, v * .040); X2 = W / 2 + QF * (ST[:, 0] - cx * .0002) / z2 * 420; Y2 = YS + (ST[:, 1] - cy * .0002) / z2 * 420; a = SB * np.clip(1.08 - z, 0, 1) * np.clip(z * 9, 0, 1); col = np.array([(255, 235, 225), (200, 225, 255), (255, 210, 235)], float)
         for j in np.nonzero((X > -60) & (X < W + 60) & (Y > -60) & (Y < H + 60) & (a > .06))[0]:
             r = max(1., 3.6 * (1 - z[j]) * SB[j] + .4); q = tuple(col[SC[j]] * a[j] * (.75 + .25 * math.sin(t * 3 + j)))
             if math.hypot(X[j] - X2[j], Y[j] - Y2[j]) > 5: cv2.line(img, (int(X2[j] * 8), int(Y2[j] * 8)), (int(X[j] * 8), int(Y[j] * 8)), q, max(1, int(r * 1.3)), cv2.LINE_AA, 3)
@@ -355,17 +377,17 @@ class Stage:
     def raw(s, t):
         c = s.V.at(t); i = s.keys.index(c["key"]); th = THEMES[s.D["theme"][c["key"]]]; col = np.array(th, float); k = ss(-.05, .55, t - c["start"])
         if i and k < 1: col = np.array(THEMES[s.D["theme"][s.keys[i - 1]]], float) * (1 - k) + col * k
-        cam = s.camera(t); img = np.empty((H, W, 3), np.uint8); C_ = col[:, ::-1].astype(np.float32).copy(); C_[0] *= .8; C_[1] *= .8; C_[2] *= .36; C_[3] *= .32; C_[4] *= .42; off = np.array([cam[0] * .25 + t * 14 + 300, cam[1] * .25 + t * 9, cam[0] * .4 - t * 20, cam[1] * .4 + 900 + t * 6, 540 + 90 * math.sin(t * .4), 760, 760], np.float32); FX.backdrop(_p(img), W, H, _p(C_), _p(N1), _p(N2), _N, _N * 2, _p(off), _p(GR), 512, int(t * FPS)); s.stars(img, t, cam[0], cam[1])
+        cam = s.camera(t); img = np.empty((H, W, 3), np.uint8); C_ = col[:, ::-1].astype(np.float32).copy(); C_[0] *= .8; C_[1] *= .8; C_[2] *= .36; C_[3] *= .32; C_[4] *= .42; off = np.array([cam[0] * .25 + t * 14 + 300, cam[1] * .25 + t * 9, cam[0] * .4 - t * 20, cam[1] * .4 + 900 + t * 6, W / 2 + 90 * math.sin(t * .4), 470 if QUER else 760, 1100 if QUER else 760], np.float32); FX.backdrop(_p(img), W, H, _p(C_), _p(N1), _p(N2), _N, _N * 2, _p(off), _p(GR), 512, int(t * FPS)); s.stars(img, t, cam[0], cam[1])
         tr = s.D.get("trans", {}); dx = dy = 0.; zt = 1.; E = .24; I = .42      # Uebergang: Inhalt wischt weg / herein, Oxi und Hintergrund laufen durch
         for sc, a, sg in ((c, c["end"] - t, 1), (c, t - c["start"], -1)):
             j = i + (1 if sg == 1 else 0); m = tr.get(s.keys[j], "left") if 0 < j < len(s.keys) else None
-            if m and m != "none" and a < (E if sg == 1 else I): q = ein(1 - a / E, 3) if sg == 1 else -(1 - eout(a / I, 3)); v = {"left": (-1250, 0), "right": (1250, 0), "up": (0, -1700), "down": (0, 1700), "zoom": (0, 0)}[m]; dx += v[0] * q; dy += v[1] * q; zt *= (1 + 1.6 * q if q > 0 else 1 + .75 * q) if m == "zoom" else 1
+            if m and m != "none" and a < (E if sg == 1 else I): q = ein(1 - a / E, 3) if sg == 1 else -(1 - eout(a / I, 3)); v = {"left": (-1250, 0), "right": (1250, 0), "up": (0, -1700), "down": (0, 1700), "zoom": (0, 0)}[m]; dx += v[0] * q * (1.75 if QUER else 1); dy += v[1] * q; zt *= (1 + 1.6 * q if q > 0 else 1 + .75 * q) if m == "zoom" else 1
         P = Pen(s, img, t, (cam[0] - dx, cam[1] - dy, cam[2] * zt, cam[3], cam[4])); PO = Pen(s, img, t, (7 * math.sin(t * .9), 6 * math.sin(t * .7 + 1), cam[2], cam[3], cam[4])); P.fixed = PO; fn = s.D["scenes"][c["key"]]; fn(P, t, lambda: s.draw_oxi(img, t, PO)); return img
     def frame(s, f):
         t = f / FPS; c = s.V.at(t); fast = min([abs(t - q["start"]) for q in s.V.scenes[1:]] + [9]) < .24 or any(a <= t <= b for a, b in s.D.get("blur", []))
         if fast: img = np.zeros((H, W, 3), np.uint16); [np.add(img, s.raw(max(0, min(s.dur - .01, c["start"] + .001 if t + d < c["start"] else c["end"] - .001 if t + d >= c["end"] else t + d))), out=img, casting="unsafe") for d in (0, .004, .008, .012, .016)]; img = np.ascontiguousarray((img // 5).astype(np.uint8))
         else: img = s.raw(t)
-        sm = cv2.resize(cv2.subtract(img, (168, 168, 168, 0)), (270, 480), interpolation=cv2.INTER_AREA); sm = cv2.addWeighted(cv2.GaussianBlur(sm, (0, 0), 5), .9, cv2.GaussianBlur(sm, (0, 0), 17), .9, 0); FX.addscaled(_p(img), W, H, _p(np.ascontiguousarray(sm)), 270, 480, _f(.85)); s.ui(img, t)
+        sm = cv2.resize(cv2.subtract(img, (168, 168, 168, 0)), (W // 4, H // 4), interpolation=cv2.INTER_AREA); sm = cv2.addWeighted(cv2.GaussianBlur(sm, (0, 0), 5), .9, cv2.GaussianBlur(sm, (0, 0), 17), .9, 0); FX.addscaled(_p(img), W, H, _p(np.ascontiguousarray(sm)), W // 4, H // 4, _f(.85)); s.ui(img, t)
         for a, g in s.D.get("flash", []):
             if 0 <= t - a < .4: img = cv2.addWeighted(img, 1, np.full_like(img, 255), g * min(1, (t - a + .034) / .12) * math.exp(-max(0, t - a - .09) * 12), 0)
         return img
@@ -378,6 +400,8 @@ class Stage:
             x = SL.sfx(q[1])
             if len(q) > 3: x = x[: int(q[3] * SR)].copy(); k = min(len(x), SR // 6); x[-k:] *= np.linspace(1, 0, k)[:, None]
             SL.add(fx, x, max(0, q[0]), q[2])
+        if QUER:     # lange Videos: Stimmen und Effekte getrennt, Musik kommt erst beim Verbinden dazu (long3d.py)
+            q = int(s.dur * SR); sf.write(f"{s.dir}/vo3d.wav", vo[:q], SR, subtype="PCM_24"); sf.write(f"{s.dir}/fx3d.wav", fx[:q], SR, subtype="PCM_24"); m = s.D.get("mood"); json.dump(dict(szenen={c["key"]: c["start"] for c in s.V.scenes}, musik=m if isinstance(m, list) else None, zeilen=[(L["t0"], L["t1"] + .2, ("Oxi: " if L["speaker"] == "oxi" else "") + L["shown"]) for c in s.V.scenes for L in c["lines"]]), open(f"{s.dir}/teil.json", "w"), ensure_ascii=False)
         m = s.D.get("mood", "playful"); mus = (SL.music_bed(m, n / SR) if isinstance(m, str) else SL.music_plan(m, n / SR))[:n]; mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0))); mus *= .75 * SL.rms(vo) / max(1e-6, SL.rms(mus, active=False)); env = np.convolve(np.abs(vo.mean(1)), np.ones(9000) / 9000, "same"); env /= env.max() + 1e-9; dk = (1 - .74 * np.clip(env * 5, 0, 1))[:, None]; fd = (1 - .40 * np.clip(env * 4, 0, 1))[:, None]
         sf.write(f"{s.dir}/mix3d.wav", np.tanh(mus * dk * .95 + fx * fd * .9 + vo * 1.15)[: int(s.dur * SR)], SR, subtype="PCM_24")
     def render(s, f0, f1, out, crf=18):

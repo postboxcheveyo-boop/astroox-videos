@@ -29,8 +29,8 @@ def aussen(n, rest):
     i = next((i for i, z in enumerate(Z) if "Traceback" in z), None); print("\n".join(Z[i:][-14:] if i is not None else [z for z in Z if z.startswith(("ANSEHEN", "PROBLEM", "OK", "ERGEBNIS", "Kontaktbogen", "GERENDERT", "Bogen", "FERTIG"))])); return int(i is not None)
 def bogen(bilder, f, b=300, sp_=6):
     import cv2, numpy as np; M = []
-    for t, im in bilder: q = cv2.resize(im, (b, b * 16 // 9), interpolation=cv2.INTER_AREA); cv2.rectangle(q, (0, 0), (74, 24), (0, 0, 0), -1); cv2.putText(q, f"{t:.1f}", (5, 18), 0, .55, (255, 255, 255), 1, cv2.LINE_AA); M.append(q)
-    sp_ = min(sp_, len(M)); M += [np.zeros_like(M[0])] * (-len(M) % sp_); cv2.imwrite(f, np.vstack([np.hstack(M[i:i + sp_]) for i in range(0, len(M), sp_)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    for t, im in bilder: q = cv2.resize(im, (b, b * 16 // 9) if im.shape[0] > im.shape[1] else (b * 8 // 5, b * 9 // 10), interpolation=cv2.INTER_AREA); cv2.rectangle(q, (0, 0), (74, 24), (0, 0, 0), -1); cv2.putText(q, f"{t:.1f}", (5, 18), 0, .55, (255, 255, 255), 1, cv2.LINE_AA); M.append(q)
+    sp_ = min(sp_ if bilder[0][1].shape[0] > bilder[0][1].shape[1] else 4, len(M)); M += [np.zeros_like(M[0])] * (-len(M) % sp_); cv2.imwrite(f, np.vstack([np.hstack(M[i:i + sp_]) for i in range(0, len(M), sp_)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
 def innen(n, rest):
     sys.path.insert(0, HERE); import stage3d as S3, cv2
     r = sp.run([PY, f"{HERE}/stage3d.py", n, "--pruef"], capture_output=True, text=True); print(r.stdout.strip()); assert r.returncode == 0, r.stderr[-1500:]
