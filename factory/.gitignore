@@ -14,3 +14,4 @@ long/*/vo_piper/
 long/*/*.log
 lang/selftest/
 *.so
+!series/lines.d/
