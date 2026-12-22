@@ -223,7 +223,7 @@ def direct(V):
             if of < 1.6:
                 sx = lerp(1., .22, cl(of)) if t > str_ - .2 else .22; sp = prop("vorhang")["spr"][0]; X_ = (.98 - .49 * sx) * 262 * f; wb = 1 + .02 * sn(t * 5 + i); [S3.blit(P.img, sp, *P.xy(x + sd * X_, y + 24 * f)[:2], .92 * f * P.xy(x, y)[2], 0, 1., sx=sx * wb * (-1 if sd > 0 else 1)) for sd in (-1, 1)]
             P.tag(f"TEAM {i + 1}", x, y - 262 * f, 38, "weiss", tt + .12); zu > .8 and not on and P.p("schloss", x, y + 30, .24, get - .05 + i * .06, all4 - .15, rot=8 * sn(t * 6 + i)); P.burst(x, y, all4 + .12 + i * .11, 22, "spark", 380, .8, 20 + i)
-        P.stempel("ABSCHREIBEN VERBOTEN", 540, 700, abs_ - .2, all4 - .2, "rot", 54, -3); P.stempel("4x DERSELBE RING", 540, 700, rin - .15, None, "orange", 56, 3)
+        P.stempel("ABSCHREIBEN VERBOTEN", 540, 682, abs_ - .2, all4 - .2, "rot", 54, -3); P.stempel("4x DERSELBE RING", 540, 682, rin - .15, None, "orange", 56, 3)
         oxi()
 
     # ---------------------------------------------------------------- April 2019: die ganze Welt schaut
