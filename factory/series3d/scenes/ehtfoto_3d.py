@@ -255,7 +255,7 @@ def direct(V):
             for i in range(1, 11):
                 tt = meh + .12 + i * max(.05, (zeh + .55 - meh - .12) / 11); e = back((t - tt) / .28, 2.2) if t > tt else 0; n += t > tt; e > .02 and sonnsys(P, X - RS + rk * (2 * i + 1), Y - 60 * (1 - min(1, e)), rk * e)
             if t >= zeh + .1: sonnsys(P, X - RS + rk, Y, rk)
-            P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 368, 128, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 340, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(X, Y, hin, 60, "spark", 820, 1., 41)
+            P.word("UNSER", 540, 262, 100, z4 + .1, meh - .3, "cream", .02, "pop"); P.word("SONNENSYSTEM", 540, 368, 128, z4 + .3, meh - .3, "cream", .012, "pop"); P.tag("8 Planeten", X, Y + 340, 56, "blau", n88 - .1, meh - .3); P.count(f"{n}x", 540, 305, 260, meh - .05, None, "gold"); t > neb and P.dim(X - RS, X + RS, Y + 95, neb + .15, None, .8); P.burst(540, 305, hin, 60, "spark", 820, 1., 41)
         oxi()
 
     # ---------------------------------------------------------------- Ende: alles faellt hinein; der Donut auch; Sofortbild wie am Anfang
@@ -265,9 +265,9 @@ def direct(V):
         for i, (nm, sc) in enumerate(DI):
             u = (t - s - .02 - i * .17) / 1.25; q = lambda v: (lambda D, B: (X + D * cs(B), Y + D * sn(B)))(lerp(660, 0, cl(v) ** 1.25), i * 2.39996 + 3.6 * cl(v) ** 1.5)
             if 0 < u < 1: x, y = q(u); P.trail([q(u - .10 + .014 * j) for j in range(8)], (110, 180, 255), 26 * (1 - u), .6); P.p(nm, x, y, sc * 1.35 * (1 - u) ** .75 * min(1, u * 8), None, rot=560 * u * u + i * 40)
-        P.word("WAS REINFÄLLT,", 540, 300, 128, s + .08, nie - .3, "cream", .012, "pop"); P.word("NIE WIEDER!", 540, 300, 160, nie - .1, ox3 - .15, "rot", .02, "pop"); P.burst(X, Y, nie, 40, "spark", 700, .9, 50)
+        P.word("WAS REINFÄLLT,", 540, 300, 128, s + .08, nie - .3, "cream", .012, "pop"); P.word("NIE WIEDER!", 540, 300, 160, nie - .1, ox3 - .15, "rot", .02, "pop"); P.burst(540, 300, nie, 40, "spark", 700, .9, 50)
         if ox3 - .1 < t < T - .3:      # der Donut rutscht weg
-            z = ss(nit + .02, nit + .52, t); D = lambda v: (lerp(838, X, v ** 1.2) + 0, lerp(545, Y, v ** 1.2) - 150 * sn(pi * v)); x, y = D(z); k = back((t - ox3 - .02) / .4, 1.8) if t > ox3 + .02 else 0; k > .02 and z < .99 and (P.halo(x, y, 330 * k * (1 - z), (255, 120, 180), .6), P.trail([D(max(0, z - .2 + .025 * j)) for j in range(9)], (190, 130, 255), 34 * (1 - z), .7), P.p("donut", x, y, .47 * k * (1 + .06 * sn(t * 9))  * (1 - z) ** .7, None, rot=12 * sn(t * 3) + 420 * z * z)); P.word("NICHT DEN DONUT!", 540, 300, 122, don3 - .05, T - 1.1, "gold", .012, "pop"); P.burst(X, Y, nit + .5, 34, "confetti", 560, 1.2, 51, g=420)
+            z = ss(nit + .02, nit + .52, t); D = lambda v: (lerp(838, X, v ** 1.2) + 0, lerp(545, Y, v ** 1.2) - 150 * sn(pi * v)); x, y = D(z); k = back((t - ox3 - .02) / .4, 1.8) if t > ox3 + .02 else 0; k > .02 and z < .99 and (P.halo(x, y, 330 * k * (1 - z), (255, 120, 180), .6), P.trail([D(max(0, z - .2 + .025 * j)) for j in range(9)], (190, 130, 255), 34 * (1 - z), .7), P.p("donut", x, y, .47 * k * (1 + .06 * sn(t * 9))  * (1 - z) ** .7, None, rot=12 * sn(t * 3) + 420 * z * z)); P.word("NICHT DEN DONUT!", 540, 300, 122, don3 - .05, T - 1.1, "gold", .012, "pop"); t > nit + .42 and P.halo(X, Y, R * 3.4, (255, 150, 60), .9 * sn(pi * cl((t - nit - .42) / .5)))
         if sl > .01: q = back((t - T + 1.05) / .55, 1.2); foto(P, 540, 742 + 7 * sn(t * 1.8) + 1300 * (1 - q), .76, -3 + 2.5 * sn(t * 1.3), lerp(1, .55, ss(T - .4, T, t))); P.word("DAS ERSTE FOTO", 540, 285, 122, T - .75, None, "cream", .02)
         oxi()
 
