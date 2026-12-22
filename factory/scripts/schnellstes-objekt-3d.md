@@ -34,7 +34,11 @@ Umbau von `schnellstes-objekt` in den 3D-Look (22.12.2026), 77 s · Sendetag 28.
 - 692'000 km/h = 192,2 km/s. Zürich–New York Luftlinie rund 6'320 km → 32,9 s → «33 Sekunden». Zürich–Bern rund 95 km → 0,49 s → «halbe Sekunde». Erdumfang 40'075 km → 208 s = 3,5 min. Erde–Mond 384'400 km → 2'000 s = 33 min → «gut eine halbe Stunde».
 - Tempo durch Fallen: Die Rakete (Delta IV Heavy) baut die seitliche Geschwindigkeit der Erde ab, sieben Venus-Vorbeiflüge senken die Bahn; am sonnennächsten Punkt ist die Sonde am schnellsten (Kepler). Die Sonde hat nur Steuerdüsen, keinen Hauptantrieb (NASA 10 Things; Wikipedia).
 
+- Zusätzlich im Bild (3D): Helios 2, 17.4.1976, sonnennächster Punkt 0,29 AE = 43,4 Mio. km ab Sonnenmitte bzw. 42,7 ab Oberfläche → «43 Mio. km» (NASA). Hitzeschild 4,5 Zoll = 11,4 cm dick → «11 cm»; Instrumente dahinter rund 29 °C (85 °F) (NASA). «Platz für 4 Sonnen»: 6,1 / 1,39 Mio. km = 4,4 Sonnendurchmesser. Flug Zürich–New York rund 9 Stunden, Reisetempo rund 900 km/h. Bahn im Trichter: Kepler mit Periapsis 6,86 Mio. km und Apoapsis 0,73 AE, Tempo daraus gerechnet.
+
 ## Quellen
+- https://science.nasa.gov/mission/helios/
+- https://science.nasa.gov/mission/parker-solar-probe/
 - https://www.jhuapl.edu/news/news-releases/241227-parker-closest-approach
 - https://www.guinnessworldrecords.com/world-records/66135-fastest-spacecraft-speed
 - https://science.nasa.gov/missions/parker-solar-probe/10-things-to-know-about-parker-solar-probe
