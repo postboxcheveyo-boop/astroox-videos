@@ -26,13 +26,13 @@
 | Himmel | `P.sonne(x, y, R, "stern_blau")` · `P.pulsar` · `P.galaxie("galaxie", x, y, R)` · `P.nebel("nebel_rosa", x, y, R)` · `P.p("schwarzes_loch", x, y, 1.1, sh=0)` · `P.ablauf("nova", x, y, 1.1, t0)` · `P.p("wurmloch", ...)` · `P.komet` · `P.eintritt` · `P.magnetfeld` · `P.polarlicht` |
 | Innerer Aufbau | `P.p("schnitt_erde", ...)` (auch mars, mond, jupiter, saturn, sonne, eismond) |
 
-Böden für Szenen am Ort: `boden_mond`, `boden_mars`, `boden_eis`, `boden_lava`, `boden_wiese`, `boden_wueste`, `boden_metall`.
+Böden für Szenen am Ort: `boden_mond`, `boden_mars`, `boden_eis`, `boden_lava`, `boden_wiese`, `boden_wueste`, `boden_metall`, `boden_venus`, `boden_komet`, `boden_schnee`.
 Namen und Rohdaten: Exoplaneten (`exo_*`) und Sterne sind Künstlerbilder, nie als echtes Foto ausgeben. Echte Personen nur als allgemeine Figur zeigen, nie ein Gesicht nachbauen.
 
 ## Regeln für gute 3D-Shorts
 - **Alle 1–2,5 Sekunden passiert etwas Neues**, genau auf dem Wort (`V.wt(key, zeile, "Wort")`). Keine Szene steht still. Lange Szenen in 2–4 Bildideen aufteilen (Kamerafahrt, neue Figur, Zähler, Reaktion).
 - **Zeigen statt schreiben:** Figuren, Planeten mit Gesicht, Flugbahnen, Vergleiche im echten Massstab. Grosse 3D-Schrift nur für Name, Zahl, Pointe.
-- **Farbwelt pro Fakt** wechseln (`theme`: space, rose, dusk, cold, teal, deep, gold).
+- **Farbwelt pro Fakt** wechseln (`theme`: space, rose, dusk, cold, teal, deep, gold; für Orte auch mars, marsabend, venus, schnee, abend, tag).
 - **Oxi spielt mit:** schaut immer auf das, was wichtig ist (`look`, `yaw`: positiv = nach rechts im Bild), wechselt pro Szene den Platz, reagiert mit Gesicht und Hüpfer. Seine Zeilen gross im Bild (Grösse 0.7–0.85), sonst 0.35–0.56.
 - **Platz:** Inhalt y 250–1150, Untertitel-Kasten ab y 1200, oben Zähler bis y 230. Nichts wichtiges unter y 1550 (Bedienung der Apps).
 - Jede Zahl und jedes Bild muss stimmen. Beispiele aus Pluto: Umlaufbahn als echte Ellipse mit echter Geschwindigkeit, Mond und Pluto im echten Grössenverhältnis, die drei echten Namens-Kandidaten.
