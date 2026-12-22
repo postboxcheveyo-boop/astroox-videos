@@ -40,6 +40,17 @@ def _oxiring():
     for i in range(6): a = i*math.pi/3+.26; T.append(rbox((.30, .345, .345), .15, mat('srb%d' % i, 'ff3f58', .25, coat=1), e, (.66*math.cos(a), .61*math.sin(a), 0), (0, 0, a+math.pi/2)))
     return Gruppe(e, T)
 PROPS['schal'] = _oxischal(); PROPS['schwimmring'] = _oxiring()
+# «taucherbrille»: Taucherbrille mit Schnorchel an Oxis Kopf   ["taucherbrille", t0, t1]
+def _oxibrille():
+    e = bpy.data.objects.new('tb', None); C.objects.link(e); e.parent = head; G_, D_, S_ = mat('tbg', 'ffd21f', .25, coat=.8), mat('tbd', '1d2438', .5, coat=.2), mat('tbs', '2fd0a8', .25, coat=.8); T = []; sg = lambda x, p: math.copysign(abs(x)**p, x)
+    P_ = []
+    for i in range(40): a = 2*math.pi*i/40; x, z = RX*1.13*sg(math.cos(a), .62), RZ*1.15*sg(math.sin(a), .62); q = 1-(x/(.62*1.03))**2-(z/.62)**2; P_.append((x, -.62*.97*math.sqrt(max(q, .10))-.045, z+.43))
+    cu = bpy.data.curves.new('tb', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .058; cu.bevel_resolution = 5; sp = cu.splines.new('NURBS'); sp.points.add(39); sp.use_cyclic_u = True
+    for a, p in zip(sp.points, P_): a.co = (*p, 1)
+    o = bpy.data.objects.new('tb', cu); C.objects.link(o); o.data.materials.append(G_); o.parent = e; T.append(o)
+    T += [ns['tube']([(s*.56, -.30, .43), (s*.70, -.12, .43), (s*.72, .10, .43)], .05, D_, e) for s in (-1, 1)]
+    T.append(ns['tube']([(.30, -.62, -.02), (.62, -.52, .06), (.80, -.26, .36), (.83, -.10, .82), (.80, -.06, 1.22)], .062, S_, e)); T.append(ns['tube']([(.806, -.065, 1.12), (.80, -.06, 1.24), (.798, -.058, 1.30)], .080, mat('tbo', 'ff5a2a', .3, coat=.8), e)); return Gruppe(e, T)
+PROPS['taucherbrille'] = _oxibrille()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
