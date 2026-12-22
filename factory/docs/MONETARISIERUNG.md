@@ -19,3 +19,8 @@ Regeln für die Fabrik:
 
 ## Weitere Einnahmen (später prüfen)
 - Affiliate (z. B. Teleskope, Fernrohre, Bücher), Sponsoring, Merch mit Oxi, YouTube-Kanalmitgliedschaften.
+
+## Neue Strategie seit 22.12.2026
+Zuerst `factory/docs/STRATEGIE.md` lesen (https://raw.githubusercontent.com/postboxcheveyo-boop/astroox-videos/main/factory/docs/STRATEGIE.md). Der Analyse-Agent misst zusätzlich nach dem Abschnitt «Messen» dort: Basiswert der 3D-Shorts nach 7 Tagen, Median pro Bereich und Format, Ampel für die neuen Bereiche. Der Vergleich 12:00 gegen 18:00 ist seit 26.12.2026 hinfällig (nur noch ein Sendeplatz).
+
+**TikTok:** Creator Rewards gibt es nur in acht Ländern (Stand Dezember 2026), die Schweiz gehört nicht dazu.
