@@ -46,7 +46,7 @@ def _m87():
 _sp = {}
 def m87(P, x, y, R, a=1.):
     if "m" not in _sp: _sp["m"] = _m87()
-    X, Y, z = P.xy(x, y); P.halo(x, y, R * 1.7, (255, 190, 110), .5 * a); S3.blit(P.img, _sp["m"], X, Y, 2 * R * z / 700, 0, a)
+    X, Y, z = P.xy(x, y); P.halo(x, y, R * 1.6, (255, 190, 110), .22 * a); S3.blit(P.img, _sp["m"], X, Y, 2 * R * z / 700, 0, a)
 PLA = (((170, 160, 150), 7), ((240, 210, 150), 10), ((90, 160, 255), 11), ((240, 110, 70), 9), ((230, 180, 130), 19), ((240, 215, 150), 17), ((150, 225, 235), 14), ((80, 120, 255), 14))
 def sonnsys(P, x, y, R, a=1.):      # R = Neptunbahn; Bahnen gleichmaessig verteilt
     q = 3 if R > 90 else 2
@@ -83,14 +83,14 @@ def direct(V):
 
     # ---------------------------------------------------------------- Hook: Sofortbild entwickelt sich; fast unmoeglich; Donut
     def hook(P, t, oxi):
-        m = back((t - ox1 + .15) / .5, 1.3) if t > ox1 - .15 else 0; dev = ss(-.4, swz - .1, t); x, y, s = lerp(540, 292, m), lerp(742, 640, m) + 7 * sn(t * 1.8), lerp(.76, .50, m); rot = -3 + 2.5 * sn(t * 1.3) - 5 * m + 9 * sn(t * 24) * math.exp(-max(0, t - unm) * 5) * (t > unm) * .5
+        m = back((t - ox1 + .15) / .5, 1.3) if t > ox1 - .15 else 0; dev = ss(-.4, swz - .1, t); x, y, s = lerp(540, 262, m), lerp(742, 615, m) + 7 * sn(t * 1.8), lerp(.76, .47, m); rot = -3 + 2.5 * sn(t * 1.3) - 5 * m + 9 * sn(t * 24) * math.exp(-max(0, t - unm) * 5) * (t > unm) * .5
         P.strahlen(x, y, 900 * (1 - .4 * m), (255, 150, 70), 14, .30 + .15 * dev, 12); foto(P, x, y, s, rot, dev)
         for i in range(16): u = (t * .30 + i * .0618 * 7) % 1; b = i * 2.4; d = 380 + 420 * u; P.halo(x + cs(b) * d, y + sn(b) * d * 1.1, 20 + 10 * (i % 3), (255, 190, 110), .8 * sn(pi * u))
         P.burst(540, 700, .28, 46, "spark", 820, 1., 2)
         P.word("DAS ERSTE FOTO", 540, 285, 122, -.6, swz - .35, "cream", .02, shine=fot); P.word("SCHWARZES LOCH", 540, 285, 118, swz - .1, fas - .25, "gold", .015, "pop"); P.burst(540, 690, loc, 40, "spark", 760, .9, 3)
-        P.stempel("FAST UNMÖGLICH", 540, 985, unm - .05, ox1 - .2, "rot", 84, -7)
+        P.stempel("FAST UNMÖGLICH", 425, 985, unm - .05, ox1 - .2, "rot", 72, -6)
         if t > ox1 - .1:
-            q = back((t - don1 + .28) / .45, 1.9) if t > don1 - .28 else 0; X, Y = 790, 625 + 9 * sn(t * 2.1 + 1); P.halo(X, Y, 420 * min(1, q), (255, 120, 180), .6); P.p("donut", X, Y, .50 * q, None, rot=20 * sn(t * 1.7)); P.word("=", 545, 640, 190, don1 - .02, None, "cream", 0, "pop"); P.word("?", 540, 500, 170, don1 + .22, None, "gold", 0, "pop", wave=14); P.word("EIN DONUT?!", 540, 300, 142, don1 - .1, None, "gold", .02, "pop"); P.burst(X, Y, don1 - .1, 32, "confetti", 520, 1.3, 4, g=500)
+            q = back((t - don1 + .28) / .45, 1.9) if t > don1 - .28 else 0; X, Y = 812, 600 + 9 * sn(t * 2.1 + 1); P.halo(X, Y, 420 * min(1, q), (255, 120, 180), .6); P.p("donut", X, Y, .50 * q, None, rot=20 * sn(t * 1.7)); P.word("=", 545, 520, 190, don1 - .02, None, "cream", 0, "pop"); P.word("EIN DONUT?!", 540, 300, 142, don1 - .1, None, "gold", .02, "pop"); P.burst(X, Y, don1 - .1, 32, "confetti", 520, 1.3, 4, g=500)
         oxi()
 
     # ---------------------------------------------------------------- Ziel: Flug zur Galaxie M87; Sonnen stuerzen hinein
@@ -99,7 +99,7 @@ def direct(V):
         if t < z2 + .15:
             o = ein((t - z2 + .2) / .35, 2); u = ss(s + .15, ljr + .15, t); z = 1 + .5 * o; ex, ey, er = lerp(230, 130, u) - 500 * o, lerp(900, 1010, u), lerp(190, 105, u); gx, gy, gR = lerp(850, 720, u), lerp(420, 640, u), lerp(70, 330, u) * (1 + 1.4 * o)
             m87(P, gx, gy, gR, 1 - o); P.planet("earth", ex, ey, er, lon=t * 16 - 20, lat=14, sun=(-35, 22), glow=(110, 170, 255)); pt = lambda v: (lerp(ex, gx, v) - 60 * sn(pi * v), lerp(ey, gy, v) - 120 * sn(pi * v))
-            P.trail([pt(i / 30) for i in range(31)], (200, 150, 120), 6, .6 * (1 - o)); q = ss(n55 - .25, ent, t); q > 0 and (P.trail([pt(max(0, q - .35 + .03 * i)) for i in range(12)], GOLD, 34, 1 - o), P.halo(*pt(q), 150, (255, 225, 150), 1 - o))
+            P.trail([pt(i / 30) for i in range(31)], (200, 150, 120), 6, .6 * (1 - o)); q = ss(n55 - .25, ent, t); q > 0 and (P.trail([pt(max(0, q - .35 + .03 * i)) for i in range(12)], GOLD, 34, (1 - o) * (1 - .75 * ss(ent, ent + .4, t))), P.halo(*pt(q), 150, (255, 225, 150), (1 - o) * (1 - .8 * ss(.9, 1, q))))
             P.count(f"{int(55 * ss(n55 - .3, mio + .15, t) + .01)} Mio.", 540, 300, 210, n55 - .3, z2 - .2, "gold"); P.word("LICHTJAHRE", 540, 445, 128, ljr - .12, z2 - .2, "cream", .015, "pop"); P.tag("Galaxie M87", 770, 925, 50, "blau", s + .25, z2 - .2); P.tag("du bist hier", 215, 1105, 44, "weiss", s + .15, n55 - .1); P.burst(gx, gy, ent, 26, "spark", 480, .9, 6)
         if t > z2 - .15:
             k = eout((t - z2 + .15) / .55); X, Y = 540, 770; P.p("schwarzes_loch", X, Y, 1.02 * k * (1 + .05 * ss(n65, son, t)), None, sh=0)
@@ -122,8 +122,8 @@ def direct(V):
                 g = lambda x, y: (540 + (x - 540) * z, 800 + (y - 800) * z); a = 1 - ss(.10, .42, f); yo = 700 * (1 - eout((t - wie + .12) / .35)); x, y = g(540, 1347 + yo); P.p("moonfloor", x, y, 1.08 * z, None, sh=0, a=a)
                 e = t - don2 + .10; fall = cl(e / .28); yd = lerp(-300, 850, fall ** 2) if e < .28 else 850 - 60 * abs(sn((e - .28) * 8)) * math.exp(-(e - .28) * 4)
                 if e > 0: x, y = g(540, yd); P.p("donut", x, y, .56 * z, None, rot=(1 - fall) * 120 + 5 * sn(t * 3), a=a); [P.p("wolke", *g(540 + sg * (150 + 230 * u), 1035 - 60 * u + 14 * (i % 3)), (.10 + .16 * u) * z, None, a=.7 * (1 - u) * a, sh=0) for i in range(8) for sg in (-1, 1) for u in [(e - .28 - i * .02) / .8] if 0 < u < 1]
-                x, y = g(190, 1060 + yo); P.p("buzz_hop", x, y, .62 * z, None, anchor="foot", fps=22, a=a); P.tag("8 cm", *g(845, 800), 66 * 1, "orange", don2 + .25, mon - .12)
-            if f > .02: R = lerp(1300, 225, eout((t - mon + .10) / .65, 2.2)); q = ss(.02, .30, f); P.planet("moon", 540, 700 + 1100 * (1 - ss(0, 1, (1300 - R) / 1075)), R, lon=20 + t * 6, lat=10, sun=(-35, 20), a=q, glow=(200, 210, 255)); u = back((t - mon - .22) / .4, 1.8) if t > mon + .22 else 0; P.p("pin", 565, 640, .42 * u, None, anchor="foot"); u > .3 and P.p("donut", 700, 470 + 6 * sn(t * 3), .22 * u, None, rot=10 * sn(t * 2)); P.tag("384'000 km weit weg", 540, 1010, 56, "blau", mon + .28)
+                x, y = g(190, 1060 + yo); P.p("buzz_hop", x, y, .62 * z, None, anchor="foot", fps=22, a=a); P.tag("8 cm", *g(815, 690), 66, "orange", don2 + .25, mon - .12)
+            if f > .02: R = lerp(1300, 225, eout((t - mon + .10) / .65, 2.2)); q = ss(.02, .30, f); P.planet("moon", 540, 700 + 1100 * (1 - ss(0, 1, (1300 - R) / 1075)), R, lon=20 + t * 6, lat=10, sun=(-35, 20), a=q, glow=(200, 210, 255)); u = back((t - mon - .22) / .4, 1.8) if t > mon + .22 else 0; P.p("pin", 565, 640, .42 * u, None, anchor="foot"); u > .3 and P.p("donut", 700, 470 + 6 * sn(t * 3), .22 * u, None, rot=10 * sn(t * 2)); P.tag("384'000 km weit weg", 440, 1000, 52, "blau", mon + .28)
             P.word("DONUT", 540, 300, 210, don2 - .05, mon - .15, "gold", .03, "pop"); P.word("AUF DEM MOND", 540, 300, 138, mon - .08, None, "cream", .02, "pop"); P.burst(540, 850, don2 + .18, 26, "spark", 460, .8, 8)
         oxi()
 
@@ -186,7 +186,7 @@ def direct(V):
         if c1 - .2 < t < c2 + .25:      # Flugzeug zieht eine Kette Festplatten
             u = (t - c1 + .2) / (c2 - c1 + .45); o = 1500 * ein((t - c2 + .05) / .3, 2); X = lerp(-420, 790, eout(u * 1.8, 2.4)) + 40 * u + o; Y = 640 + 22 * sn(t * 2.2); P.halo(X, Y, 520, (255, 214, 150), .5)
             for i in range(9): v = (t * (.55 + .08 * (i % 3)) + i * .137) % 1; P.p("wolke", 1280 - 1600 * v, 470 + (i * 191) % 640, .22 + .12 * (i % 3), None, a=.85, sh=0)
-            K = [(X - 185 - 135 * (i + 1), Y + 70 + 38 * sn(t * 4.2 - i * .9)) for i in range(5)]; P.trail([(K[-1][0] - 60, K[-1][1])] + K[::-1] + [(X - 170, Y + 16)], (240, 230, 220), 9, .9); [P.p("festplatte", x, y, .27, None, rot=8 * sn(t * 4 - i), phase=i * .2) for i, (x, y) in enumerate(K)]; P.p("flugzeug", X, Y, .76, None, rot=-4 + 2 * sn(t * 2)); P.word("PER FLUGZEUG", 540, 300, 140, per - .08, c2 - .1, "cream", .018, "pop"); P.tag("ist schneller als Internet!", 540, 1040, 52, "blau", flu + .2, c2 - .1)
+            K = [(X - 185 - 135 * (i + 1), Y + 70 + 38 * sn(t * 4.2 - i * .9)) for i in range(5)]; P.trail([(K[-1][0] - 60, K[-1][1])] + K[::-1] + [(X - 170, Y + 16)], (240, 230, 220), 9, .9); [P.p("festplatte", x, y, .27, None, rot=8 * sn(t * 4 - i), phase=i * .2) for i, (x, y) in enumerate(K)]; P.p("flugzeug", X, Y, .76, None, rot=-4 + 2 * sn(t * 2)); P.word("PER FLUGZEUG", 540, 300, 140, per - .08, c2 - .1, "cream", .018, "pop"); P.tag("schneller als das Internet!", 410, 1040, 46, "blau", flu + .2, c2 - .1)
         if c2 - .1 < t < ox2 + .15:
             o = -1300 * ein((t - ox2 + .22) / .35, 2); hit = hal - .05; e = t - hit; yp = lerp(-500, 1015, cl((t - hit + .30) / .30) ** 2) if e < 0 else 1015 - 30 * abs(sn(e * 9)) * math.exp(-e * 5); P.halo(540 + o, 850, 560, (255, 170, 90), .5); P.p("waage", 540 + o, 1080, 1.0, c2 - .1, sh=.4); P.p("palette", 540 + o, yp, .72, None, anchor="foot"); P.count(f"{int(454 * cl((t - hit + .05) / .35) ** .6)} kg", 540, 320, 230, hit - .1, ox2 - .1, "gold"); P.burst(540, 1010, hit, 50, "spark", 760, .9, 14)
             [P.p("wolke", 540 + sg * (260 + 260 * u) + o, 1060 - 50 * u, .12 + .2 * u, None, a=.6 * (1 - u), sh=0) for i in range(5) for sg in (-1, 1) for u in [(e - i * .03) / .7] if 0 < u < 1]
@@ -290,7 +290,7 @@ def direct(V):
                   (s0["bild"] - .1, "up", J(yaw=0, look=[0, 16])), (wlt - .1, "wave", J(yaw=0, look=[0, 12])),
                   (s0["ring"] - .1, "point", J(yaw=16, look=[22, 14])), (gas, "shock", J(yaw=14, look=[20, 16])), (da2, "think", J(yaw=14, look=[20, 14], tilt=8)), (sch, "hug", J(yaw=14, look=[18, 14])), (z4, "side", J(yaw=14, look=[20, 12])), (meh - .1, "shock", J(yaw=14, look=[20, 16])), (neb, "up", J(yaw=12, look=[16, 14])),
                   (s0["ende"] - .1, "shock", J(yaw=-14, look=[-22, 14])), (nie - .1, "hug", J(yaw=-14, look=[-20, 12])), (ox3 - .15, "think", J(yaw=8, look=[4, 6], tilt=8)), (don3 - .1, "sideL" if False else "side", J(yaw=14, look=[14, 14])), (ess, "shock", J(yaw=-6, look=[-8, 14])), (nit + .3, "shrug", J(yaw=0, look=[0, 6])), (T - 1.0, "fly", J(yaw=16, pitch=-8, roll=14, legs="fly", fl=1.6, look=[14, 10]))],
-            pos=[(0, (-130, 1330, .42)), (0, (905, 1175, .42), .95, "out"), (ox1 - .30, (540, 1185, .72), .45, "back"),
+            pos=[(0, (-130, 1330, .42)), (0, (905, 1175, .42), .95, "out"), (ox1 - .30, (545, 1188, .66), .45, "back"),
                  (s0["ziel"] - .15, (470, 1175, .38), .5), (z2 - .2, (905, 1175, .44), .5), (s0["donut"] - .15, (330, 1165, .46), .5), (wie - .2, (900, 1175, .46), .5),
                  (s0["erde"] - .15, (530, 1175, .42), .5), (als - .2, (925, 1178, .38), .5), (s0["nacht"] - .15, (890, 1175, .56), .5), (vie - .25, (540, 1178, .42), .5), (s0["daten"] - .15, (120, 1175, .40), .5), (fpl - .3, (905, 1175, .42), .5), (ox2 - .30, (330, 1190, .74), .45, "back"),
                  (s0["pol"] - .15, (255, 1175, .42), .5), (s0["teams"] - .15, (540, 1178, .36), .5), (kns - .2, (555, 1010, .36), .4), (abs_ + .15, (540, 1178, .36), .4), (s0["bild"] - .15, (945, 1178, .46), .5),

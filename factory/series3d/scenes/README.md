@@ -77,3 +77,9 @@ Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern
 - Chemie und Luft: `methan`, `ethan`, `stickstoff`, `luftkasten` mit `teilchen()` (hüpfende Teilchen im Würfel), `gasflasche`, `sauerstoff`.
 - Alltag: `zauberhut` (Trick-Motiv), `schultafel` mit `kreide()`, `putzeimer`, `feder`, `badeente`, `jetpack`, `eiszapfen_rand` (vereister Bildrand oben).
 - **Oxi mit Flügeln:** in `oxi["props"]` `["fluegel", t0, t1]` eintragen. `S3.blit(tint=...)` nimmt BGR. Das Zeichen «×» fehlt in der 3D-Schrift: «4x» schreiben.
+
+## Lager «Schwarzes-Loch-Foto» (22.12.2026, Beispiel scenes/ehtfoto_3d.py)
+- `ring(P, x, y, R, unschärfe)` in der Szenen-Datei: lebendiger Leuchtring nach dem EHT-Bild (Gas strömt, innen Schatten), dazu `foto()` (Sofortbild, das sich entwickelt), `m87()` (elliptische Riesengalaxie mit Strahl), `sonnsys()` (Sonnensystem von oben), `ort()` mit den acht EHT-Teleskopen.
+- `sofortbild` (Bildfläche 2.18 x 2.18 Einheiten, 344 px je Einheit, 79 px über der Mitte), `monitor` (Bildfläche leer), `donut` (Loch zeigt zur Kamera), `festplatte`, `palette` (halbe Tonne Festplatten), `waage` darunter.
+- `radioteleskop` (schwenkt), `riesenschuessel` (Drahtschüssel, Erde liegt darin), `suedpolstation`, `polstab`, `skiflugzeug` (Nase links), `kabine` + `vorhang` (zwei Hälften, mit `S3.blit(sx=...)` auf- und zuziehen).
+- Mondphasen zeigen: `P.planet("moon", ..., sun=(Phasenwinkel, 4))`, 0 = Vollmond, positiv = zunehmend.
