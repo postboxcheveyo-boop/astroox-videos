@@ -83,7 +83,7 @@ def direct(V):
             k = ss(-.6, 5.4, t); Q.halo(1120, 980, 1150, (60, 130, 255), .55); Q.planet("neptune", 1130 - 40 * k, 990, 610, lon=20 + 7 * t, lat=10, sun=(-46, 20)); Q.planet("triton", 330 + 60 * k, 505, 50, lon=t * 5, lat=6, sun=(-46, 20), glow=(200, 200, 230))
             u = eout((t + .5) / 5.6, 2.1); x, y, s = lerp(-330, 1000, u), lerp(880, 610, u), lerp(1.75, .20, u); Q.lichtspur([(lerp(-900, x, i / 9), lerp(1010, y + 6, i / 9)) for i in range(10)], (110, 190, 255), 5 + 22 * s, .6); sprite(Q, "voyager_gross", x, y, s, -14 + 16 * u); Q.halo(x, y - 160 * s, 100 * s + 30, (255, 80, 60), max(0, sn(t * 6)) ** 6)
             Q.tag("Voyager 2", x + 20, y - 330 * s - 66, 46, "blau", FU("Voyager") + .15, F1 - .4); Q.word("1989", 420, 950, 235, n89 - .08, n12 - .25, "gold", .04, "pop")
-            Q.count(str(int(12 * ss(n12 - .1, jahr + .1, t) + .02)), 210, 930, 300, n12 - .12, None, "gold", maxw=460); Q.word("JAHRE FLUG", 650, 945, 120, jahr - .1, None, "cream", .02, "pop", maxw=540)
+            Q.count(str(int(12 * ss(n12 - .1, jahr + .1, t) + .02)), 250, 930, 280, n12 - .12, None, "gold", maxw=460); Q.word("JAHRE FLUG", 680, 945, 120, jahr - .1, None, "cream", .02, "pop", maxw=540)
         Q = P.teil(F1, F2, "rechts", "oben")
         if Q:      # der Weg des Signals ist ein Stundenplan
             y = 660; x = WX(t); q = ss(wa, wb, t); Q.halo(-290, y, 420, (60, 130, 255), .5); Q.planet("neptune", -300, y + 10, 150, lon=t * 9, lat=10, sun=(-30, 20)); sprite(Q, "voyager_gross", -150, y - 30, .25, 4)
@@ -121,7 +121,7 @@ def direct(V):
             nx, ny = X0 + 30.1 * f, Y0; Q.halo(nx, ny, 110, (80, 150, 255), .8); Q.planet("neptune", nx, ny, lerp(46, 18, w), lon=t * 9, sun=(-40, 15)); Q.tag("Neptun: 4 Stunden", nx + lerp(0, 60, w), ny - lerp(105, 80, w), 40, "blau", uhrw - .1)
             vx = X0 + 173 * f
             if w > .6: q = eout((t - lange) / .8) if t > lange else 0; leuchten(Q, [[(xx, Y0), (xx + 22, Y0)] for xx in np.arange(nx + 40, lerp(nx + 40, vx - 30, q), 44)], (255, 200, 110), 7, .9)
-            Q.word("FAST 6-MAL SO WEIT WIE NEPTUN", 640, 560, 110, lange + .15, None, "gold", .012, "pop", maxw=1200)
+            Q.word("FAST 6-MAL SO WEIT WIE NEPTUN", 560, 560, 110, lange + .15, None, "gold", .012, "pop", maxw=1080)
             if t > weit: bl = max(0, sn((t - weit) * 7.5)) ** 3; Q.halo(vx, Y0, 260, (255, 70, 50), .25 + .75 * bl); Q.halo(vx, Y0, 40, (255, 200, 190), .4 + .6 * bl); Q.p("fragezeichen", vx, Y0 - 205, .40, flie - .1, None, rot=8 * sn(t * 4), sh=.3); Q.tag("24 Stunden", vx - 10, Y0 - 82, 40, "rot", weit + .1); Q.label("echter Massstab", 620, 1010, 34, (190, 200, 240), uhrw + .3)
         if t > F4 - .1:      # Oxi am Dosentelefon, die Schnecke bringt das Hallo
             e = t - F4; Q = P.teil(F4, None, "rechts", None)
