@@ -73,7 +73,7 @@ def _(J):
 def _(J):
     G, A, W_, L_ = _k('4f9a55', .95, .02, bump=.25, bscale=5), _k('4a4f66', .8, .05), _k('f4f1ea', .5, .3), mat('ffe27a', .3, emit=3); box((8.8, 4.2, .5), G, None, (0, 0, -.5), bev=.2); box((8.5, 1.15, .06), A, None, (0, -.75, -.24), bev=.02); [box((.62, .10, .02), W_, None, (-3.3+1.1*i, -.75, -.20), bev=.0) for i in range(7)]; [box((.5, .07, .02), W_, None, (s*3.95, -1.10+.14*j, -.20), bev=0) for s in (-1, 1) for j in range(6)]; [sph(.055, L_, None, (-4.1+.63*i, y, -.18)) for i in range(14) for y in (-1.42, -.10)]
     cyl(.26, 1.5, W_, None, (2.4, 1.0, .45)); cone(.34, .52, .34, mat('8fd4ff', .12, coat=1, emit=.3), None, (2.4, 1.0, 1.34)); cyl(.55, .12, _k('ff7a26', .3, .8), None, (2.4, 1.0, 1.56)); cyl(.02, .5, W_, None, (2.4, 1.0, 1.85)); sph(.05, mat('ff3a2a', .3, emit=3), None, (2.4, 1.0, 2.12)); box((3.4, 1.0, .7), W_, None, (-1.0, 1.1, .08), bev=.1); box((3.2, .06, .34), mat('8fd4ff', .12, coat=1, emit=.4), None, (-1.0, .58, .14), bev=.03); outline([(-1.8, .42), (1.8, .42), (1.55, .60), (0, .78), (-1.55, .60)], 1.1, _k('ff7a26', .3, .8), None, (-1.0, 1.1, 0), .03)
-@M('abreisskalender', (2.5, 2.9, 0, .05), 3, anim='sway', amp=8, px=640)
+@M('abreisskalender_tag', (2.5, 2.9, 0, .05), 3, anim='sway', amp=8, px=640)
 def _(J): R, W_, M_ = _k('e8453f', .3, .8), _k('fffaf0', .7, .05), _k('c9cedb', .25, .7, metal=.6); box((2.1, .34, 2.5), _k('a83a34', .5), None, (0, .1, -.02), bev=.08); [box((1.96-.02*i, .06, 1.86), W_, None, (0, -.08-.04*i, -.26+.01*i), (0, rad((1, -1.4, .3)[i]), 0), bev=.015) for i in range(3)]; box((2.14, .42, .52), R, None, (0, -.04, .94), bev=.09); [torus(.13, .035, M_, None, (x, -.10, 1.22), (0, rad(90), 0)) for x in (-.6, .6)]; text('TAG', .36, _k('ffffff', .4), None, (0, -.27, .93), .012, bevel=.004)
 @M('kalenderblatt_leer', (2.2, 2.2, 0, 0), 6, anim='still_an', frames=40, px=420)
 def _(J):
@@ -85,3 +85,11 @@ def _(J):
     W_ = _k('eef0ff', .7, .2, sss=0)
     for i in range(16): a = 2*math.pi*i/16; sph(.66+.10*sn(i*2.3), W_, None, (2.1*cs(a), .5, 1.25*sn(a)), (1, .5, 1))
     I = mat('1c1550', .6, coat=.1); sph(1, I, None, (0, .1, 0), (2.18, .28, 1.33), seg=96); torus(1, .035, mat('b9a8ff', .3, emit=1.0), None, (0, -.1, 0), (rad(90), 0, 0), (2.18, 1.33, 1))
+@M('karavelle', (3.6, 3.3, 0, .35), 6, anim='sway', amp=12)
+def _(J):
+    """Segelschiff um 1500, Bug rechts"""
+    Ho, H2, Se, Go, Ro = _k('8a5530', .55, .3, bump=.2, bscale=6), _k('5a3420', .6, .3), _k('fff4dc', .8, .05), _k('ffc02e', .25, .8, metal=.2), _k('d8392f', .7, .1); lathe([(.02, -.55), (.55, -.45), (.92, -.10), (1.0, .20), (.93, .20), (.84, -.05), (0, -.12)], Ho, None, (0, 0, -.55), .36).scale = (1.25, 1, 1); box((.70, .66, .42), Ho, None, (-.96, 0, -.36), (0, rad(4), 0), bev=.05); box((.46, .56, .26), Ho, None, (.98, 0, -.40), (0, rad(-6), 0), bev=.05); box((.76, .72, .07), Go, None, (-.96, 0, -.12), (0, rad(4), 0), bev=.02); [sph(.055, Go, None, (-.55+.32*i, -.375, -.50), (1, .4, 1)) for i in range(5)]
+    for x, h_, w_ in ((.05, 2.1, 1.15), (-.95, 1.35, .72), (.92, 1.45, .72)):
+        cyl(.045, h_, H2, None, (x, 0, -.25+h_/2)); cyl(.045, .6, H2, None, (x, 0, -.45)); n = 20; v = [(x+(i/n-.5)*w_*(1-.12*j/n), -.10-.26*sn(math.pi*j/n)*(.6+.4*sn(math.pi*i/n)), -.25+h_*.36+h_*.52*j/n) for j in range(n+1) for i in range(n+1)]; fa = [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(n) for i in range(n)]; me = bpy.data.meshes.new('b'); me.from_pydata(v, [], fa); o = bpy.data.objects.new('b', me); C.objects.link(o); fin(o, Se); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .03
+        [cyl(.03, w_*1.08, H2, None, (x, -.06, -.25+h_*z), (0, rad(90), 0), bev=.01) for z in (.36, .88)]; outline([(x, 0), (x+.34, -.07), (x, -.16)][::-1], .03, Ro, None, (0, 0, -.25+h_+.02), .005); w_ > 1 and [box(q, Ro, None, (x, -.36, .92), (rad(4), 0, 0), bev=.01) for q in ((.13, .05, .62), (.50, .05, .13))]
+    cyl(.035, .9, H2, None, (1.55, 0, .05), (0, rad(62), 0), bev=.01)
