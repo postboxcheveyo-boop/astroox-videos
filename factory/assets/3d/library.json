@@ -4105,6 +4105,24 @@
    "typ": "props",
    "datei": "props/zug.webm",
    "beschreibung": "P.p(\"zug\", ...)"
+  },
+  {
+   "id": "schnitt_erde",
+   "typ": "props",
+   "datei": "props/schnitt_erde.webm",
+   "beschreibung": "P.p(\"schnitt_erde\", ...)"
+  },
+  {
+   "id": "schnitt_mars",
+   "typ": "props",
+   "datei": "props/schnitt_mars.webm",
+   "beschreibung": "P.p(\"schnitt_mars\", ...)"
+  },
+  {
+   "id": "schnitt_mond",
+   "typ": "props",
+   "datei": "props/schnitt_mond.webm",
+   "beschreibung": "P.p(\"schnitt_mond\", ...)"
   }
  ]
 }
