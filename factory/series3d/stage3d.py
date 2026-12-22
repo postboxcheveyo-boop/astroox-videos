@@ -358,7 +358,7 @@ class Stage:
         else: img = s.raw(t)
         sm = cv2.resize(cv2.subtract(img, (168, 168, 168, 0)), (270, 480), interpolation=cv2.INTER_AREA); sm = cv2.addWeighted(cv2.GaussianBlur(sm, (0, 0), 5), .9, cv2.GaussianBlur(sm, (0, 0), 17), .9, 0); FX.addscaled(_p(img), W, H, _p(np.ascontiguousarray(sm)), 270, 480, _f(.85)); s.ui(img, t)
         for a, g in s.D.get("flash", []):
-            if 0 <= t - a < .3: img = cv2.addWeighted(img, 1, np.full_like(img, 255), g * math.exp(-(t - a) * 14), 0)
+            if 0 <= t - a < .4: img = cv2.addWeighted(img, 1, np.full_like(img, 255), g * min(1, (t - a + .034) / .12) * math.exp(-max(0, t - a - .09) * 12), 0)
         return img
     def audio(s):
         SR = 44100; n = int(s.dur * SR) + SR; vo = np.zeros((n, 2), np.float32); fx = np.zeros((n, 2), np.float32); SL.seed(sum(map(ord, s.name)))
@@ -377,7 +377,7 @@ class Stage:
             p.stdin.write(s.frame(f).tobytes())
             if (f - f0) % 150 == 0: print(s.name, f, "/", f1, round(time.time() - t0), "s", flush=True)
         p.stdin.close(); assert p.wait() == 0
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-ss", str(f0 / FPS), "-i", f"{s.dir}/mix3d.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", out], check=True); os.remove(tmp); print("FINAL", out, flush=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-ss", str(f0 / FPS), "-i", f"{s.dir}/mix3d.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-2:LRA=11,aresample=44100,alimiter=limit=.80:level=0:attack=2:release=60", "-ar", "44100", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", out], check=True); os.remove(tmp); print("FINAL", out, flush=True)
 
 if __name__ == "__main__":
     a = sys.argv[1:]; S = Stage(a[0])
