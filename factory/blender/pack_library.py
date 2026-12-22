@@ -9,6 +9,7 @@ if kind == "props":      # Requisiten und Buchstaben der Buehne v2
     for name in sorted(os.listdir(src)):
         d = os.path.join(src, name)
         if not os.path.exists(os.path.join(d, "meta.json")): print("skip (unfertig)", name); continue
+        if any(os.path.exists(os.path.join(DST, name + e)) and os.path.getmtime(os.path.join(DST, name + e)) >= os.path.getmtime(os.path.join(d, "meta.json")) for e in (".json", ".tar")): continue      # schon abgelegt
         n = len([f for f in os.listdir(d) if f.endswith(".png")])
         if name.startswith("gl_"): subprocess.run(["tar", "cf", os.path.join(DST, name + ".tar"), "-C", src, name], check=True)
         elif n == 1: shutil.copy(os.path.join(d, "0000.png"), os.path.join(DST, name + ".png")); shutil.copy(os.path.join(d, "meta.json"), os.path.join(DST, name + ".json"))

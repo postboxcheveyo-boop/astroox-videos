@@ -11,7 +11,8 @@ Orthografische Kamera, Hauptlicht links oben wie bei Oxi. Keine KI, alles modell
 """
 import bpy, sys, math, os, json
 from mathutils import Vector, noise, Matrix
-OUT = sys.argv[1]; JOBS = json.loads(sys.argv[2]) if sys.argv[2].lstrip()[0] == '[' else json.load(open(sys.argv[2])); SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 12
+# Lager-Aufruf: python3 props3d.py OUTDIR lager [SPP] [name,name*,...]   rendert alles aus blender/lager/*.py, was noch nicht in assets/3d/props liegt
+OUT = sys.argv[1]; LAGER = sys.argv[2] == 'lager'; JOBS = [] if LAGER else json.loads(sys.argv[2]) if sys.argv[2].lstrip()[0] == '[' else json.load(open(sys.argv[2])); SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 12
 FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 rad = math.radians; sn = math.sin; cs = math.cos
 
@@ -373,6 +374,18 @@ FR = {'heart': (2.6, 2.4, 0, .05), 'star': (2.4, 2.4, 0, 0), 'probe': (3.7, 2.7,
       'person': (2.3, 3.2, 0, .27), 'vbar': (1.0, 3.6, 0, 0), 'arrowhead': (1.1, 1.3, .37, 0), 'shaft': (3.6, .4, 0, 0), 'strike': (3.8, .6, 0, 0), 'flag': (2.4, 2.5, 0, 0), 'rocket': (1.6, 2.6, 0, .1)}
 PITCH = {'platform': 16, 'probe': 14, 'observatory': 10, 'telescope': 6, 'person': 5, 'urn': 14}
 for k_, (_, f_, p_) in NEW.items(): FR[k_] = f_; PITCH[k_] = p_
+TESTF = [int(x) for x in os.environ['TESTF'].split(',')] if os.environ.get('TESTF') else None     # nur einzelne Bilder (zum Ansehen)
+REG = {}
+def M(name, fr, pitch=0, anim='sway', **kw):
+    """Modell anmelden: @M('stift', (breite, hoehe, mitte_x, mitte_z), kamera_neigung, anim, frames=60, px=520, ...)"""
+    def deco(f): REG[name] = (f, fr, pitch, dict(id=name, kind=name, anim=anim, **kw)); return f
+    return deco
+import glob, fnmatch
+for f_ in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lager', '*.py'))): exec(compile(open(f_).read(), f_, 'exec'), globals())
+if LAGER:
+    pat = sys.argv[4].split(',') if len(sys.argv) > 4 else ['*']; have = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', '3d', 'props')
+    al = [dict(frames=60, px=520) | v[3] for k, v in REG.items() if k != 'figur'] + [dict(id=f'{r}_{b}', kind='figur', rolle=r, bew=b, anim='person', frames=60, px=520) for b in BEWEGUNG for r in ROLLEN]
+    JOBS = [j for p_ in pat for j in al if fnmatch.fnmatch(j['id'], p_) and not os.path.exists(f"{have}/{j['id']}.json")]
 for J in JOBS:
     d = f"{OUT}/{J['id']}"; os.makedirs(d, exist_ok=True)
     if os.path.exists(f'{d}/meta.json'): continue
@@ -386,15 +399,17 @@ for J in JOBS:
         for ch in J['chars']:
             o, _ = text(ch, fs, f, rig, (0, 0, 0), .15, s, 'LEFT', .02); o.location = (0, 0, 0); shoot(f'{d}/{ord(ch):05d}.png'); M[str(ord(ch))] = F.getlength(ch)/1000; bpy.data.objects.remove(o)
         json.dump(dict(kind=k, px=px, size=[int(round(1.7*px)), int(round(1.9*px))], origin=[(.85-.55)*px, (.95+.32)*px], adv=M), open(f'{d}/meta.json', 'w')); print('PROP', J['id'], len(M), flush=True); continue
-    an = build(J); w, h, cx, cz = FR.get(k, (J.get('w', 3), J.get('hh', 1.4), 0, 0));
+    reg = k in REG and (LAGER or k not in NEW); an = REG[k][0](J) if reg else build(J); w, h, cx, cz = REG[k][1] if reg else FR.get(k, (J.get('w', 3), J.get('hh', 1.4), 0, 0));
     if k == 'bubble': cz = -.12
     if 'frame' in J: w, h, cx, cz = J['frame']     # eigener Ausschnitt
-    px = J.get('px', 640)/max(w, h); stage(); camera(w, h, px, cx, cz, PITCH.get(k, 0)); A = J.get('anim', 'still'); n = J.get('frames', 60) if A != 'still' else 1; amp = J.get('amp', 16); y0 = J.get('yaw', 0)
+    px = J.get('px', 640)/max(w, h); stage(); camera(w, h, px, cx, cz, REG[k][2] if reg else PITCH.get(k, 0)); A = J.get('anim', 'still'); n = J.get('frames', 60) if A != 'still' else 1; amp = J.get('amp', 16); y0 = J.get('yaw', 0)
     for i in range(n):
         u = i/n
-        if A == 'sway': ROOT.rotation_euler = (rad(amp*.25*sn(4*math.pi*u)), rad(amp*.15*cs(2*math.pi*u)), rad(y0+amp*sn(2*math.pi*u)))
+        if A == 'still_an': pass
+        elif A == 'sway': ROOT.rotation_euler = (rad(amp*.25*sn(4*math.pi*u)), rad(amp*.15*cs(2*math.pi*u)), rad(y0+amp*sn(2*math.pi*u)))
         elif A == 'spin': ROOT.rotation_euler = (rad(J.get('tilt', 0)), 0, 2*math.pi*u)
         else: ROOT.rotation_euler = (0, 0, rad(y0))
+        if TESTF is not None and i not in TESTF: continue
         if an: an(u)
         if not os.path.exists(f'{d}/{i:04d}.png'): shoot(f'{d}/{i:04d}.png')
     json.dump(dict(kind=k, frames=n, px=px, size=[S.render.resolution_x, S.render.resolution_y]), open(f'{d}/meta.json', 'w')); print('PROP', J['id'], n, flush=True)
