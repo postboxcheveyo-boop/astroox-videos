@@ -125,7 +125,7 @@ def direct(V):
             P.p("platform", 905 + o, 1136, .22, elf - .35, None, sh=.3); P.figur("urmensch_cheer" if t > mitt else "urmensch_shock", 905 + o, 1131, .60, elf - .25, None, None, phase=.3)
             for i, (x, y, kd) in enumerate(((170, 420, "star"), (910, 380, "confetti"), (240, 860, "spark"), (820, 560, "star"), (540, 300, "confetti"))): P.burst(x, y, mitt + .28 + i * .10, 30, kd, 420, 1., 20 + i, size=.8)
         if t > ox1 - .2:      # das Universum schaut in den Spiegel
-            k = eout((t - ox1 + .2) / .5); gx, gy = 330, 560 + 10 * sn(t * 1.7); P.nebel("nebel_rosa", gx, gy, 330 * k, .7); P.galaxie("galaxie_gold", gx, gy, 285 * k, tilt=30, rot=-12, dreh=14); [P.p("star", gx + (300 + 26 * sn(t * 3 + i)) * cs(t * 1.5 + i * .7), gy + (215 + 20 * cs(t * 2 + i)) * sn(t * 1.5 + i * .7), (.17 + .05 * sn(t * 4 + i * 2)) * k, None, phase=i * .3, sh=.2) for i in range(9)]; P.burst(gx, gy, keine, 24, "heart", 480, 1.2, 35, g=-60); P.eyes(gx, gy, 230, "wow" if t < keine else "love" if t > falt else "happy", t, (.8, .3), ss(ox1 - .1, ox1 + .2, t))
+            k = eout((t - ox1 + .2) / .5); gx, gy = 330, 560 + 10 * sn(t * 1.7); P.nebel("nebel_rosa", gx, gy, 330 * k, .7); P.galaxie("galaxie_gold", gx, gy, 285 * k, tilt=30, rot=-12, dreh=55); P.strahlen(gx, gy, 620 * k, (190, 110, 200), 9, .24 * k, 48); [P.p("star", gx + (300 + 26 * sn(t * 3 + i)) * cs(t * 2.1 + i * .5236), gy + (215 + 20 * cs(t * 2 + i)) * sn(t * 2.1 + i * .5236), (.24 + .06 * sn(t * 4 + i * 2)) * k, None, phase=i * .3, sh=.2) for i in range(12)]; P.burst(gx, gy, keine, 24, "heart", 480, 1.2, 35, g=-60); P.eyes(gx, gy, 230, "wow" if t < keine else "love" if t > falt else "happy", t, (.8, .3), ss(ox1 - .1, ox1 + .2, t))
             if t > ox1 + .1: mx, my = 805, 640 + 8 * sn(t * 2.1); q = back((t - ox1 - .1) / .45, 1.6); P.p("handspiegel", mx, my, 1.0 * q, None, rot=7 + 6 * sn(t * 3.2)); q > .9 and (P.halo(mx + 6, my - 88, 190, (190, 90, 160), .8), P.galaxie("galaxie_gold", mx + 6, my - 88, 135, tilt=30, rot=12, dreh=-14), P.eyes(mx + 6, my - 88, 145, "love" if t > falt else "happy", t, (-.8, .3)))
             P.word("0 FALTEN!", 540, 305, 145, falt - .1, None, "gold", .02, "pop"); P.burst(805, 550, falt, 24, "star", 420, .9, 31, size=.8)
         oxi()
@@ -136,7 +136,7 @@ def direct(V):
     def hot(P, t, oxi):
         s = s0["hot"]; ex = eout((t - s - .12) / .8, 3); wg = ein((t - kern + .25) / .40, 2)
         if wg < 1:
-            P.halo(540, 720, 900 * max(.12, ex), (255, 150, 60), .95 * (1 - wg)); P.halo(540, 720, 420, (255, 240, 200), (.9 - .5 * ex) * (1 - wg) * (1 - .8 * ss(bio - .4, bio, t)))
+            P.halo(540, 720, 900 * max(.12, ex), (255, 150, 60), .95 * (1 - wg) * ss(s, s + .35, t)); P.halo(540, 720, 420, (255, 240, 200), ss(s, s + .35, t) * (.9 - .5 * ex) * (1 - wg) * (1 - .8 * ss(bio - .4, bio, t)))
             for x, y, r, c, ph, f in SU:
                 q = ex; X, Y = 540 + (x - 540) * q + 30 * sn(t * f + ph) * q + 14 * sn(t * f * 2.7 + ph * 2), 720 + (y - 720) * q + 30 * cs(t * f * .9 + ph) * q; X += (X - 540) * 2.4 * wg; Y += (Y - 720) * 2.4 * wg; ball(P, X, Y, r * (.35 + .65 * q), QF[c], 1 - wg, .28)
             n = 1e12 * eout((t - bio + .5) / 1.0, 3); P.tag("mehr als", 540, 480, 52, "dunkel", bio - .1, kern - .48); P.tag(zahl(10 ** (12 * eout((t - bio + .45) / 1.05, 1.6))) + " °C", 540, 600, 72, "rot", bio - .35, kern - .48); P.word("GRAD", 540, 750, 210, grad - .1, kern - .48, "cream", .03, "pop"); hz = s1["hot"]
@@ -156,7 +156,7 @@ def direct(V):
     PH = [(RG.uniform(80, 1000), RG.uniform(300, 1080), RG.uniform(0, 6.3)) for _ in range(9)]
     def atoms(P, t, oxi):
         s = s0["atoms"]; cl_ = ss(dur - .15, dur + .65, t); fog = 1 - cl_; go = max(0, t - lic + .05)
-        P.halo(540, 720, 900, (255, 150, 90), .5 * fog)
+        fog *= ss(s, s + .5, t); P.halo(540, 720, 900, (255, 150, 90), .5 * fog)
         for i, (x, y, r, R, ph) in enumerate(AT):      # Wasserstoff: ein Proton, ein Elektron
             c = ss(n380 + .42 + i * .09, n380 + .92 + i * .09, t); k = back((t - s - .05 - i * .08) / .4, 1.6); x += 26 * sn(t * 3.1 + ph) * (1 - c) + 5 * sn(t + i); y += 22 * cs(t * 2.7 + ph) * (1 - c)
             if k < .02: continue
@@ -240,9 +240,9 @@ def direct(V):
         oxi()
 
     return dict(
-        mood="playful", theme=dict(hook="space", nobang="dusk", age="rose", hot="abend", atoms="gold" if False else "deep", tv="cold", expand="space", center="teal"), trans=dict(nobang="left", age="up", hot="zoom", atoms="left", tv="zoom", expand="right", center="left"),
+        mood="playful", theme=dict(hook="space", nobang="dusk", age="rose", hot="abend", atoms="gold" if False else "deep", tv="cold", expand="space", center="teal"), trans=dict(nobang="left", age="up", hot="left", atoms="left", tv="zoom", expand="right", center="left"),
         scenes=dict(hook=hook, nobang=nobang, age=age, hot=hot, atoms=atoms, tv=tvsz, expand=expand, center=center),
-        cam=[(0, (0, 0, 1.0)), (rau, (0, 10, 1.05), 1.6), (cut, (0, 0, 1.0), .2), (letz, (0, 0, 1.04), 1.2), (s0["nobang"], (0, 0, 1.0), .001), (geht, (0, -10, 1.05), 1.8), (s0["age"], (0, 0, 1.0), .001), (n13, (0, 0, 1.04), 1.8), (wae - .2, (0, 0, 1.0), .3), (elf, (0, 0, 1.06), 1.0), (ox1 - .2, (0, 0, 1.0), .3), (bio - .2, (0, 0, 1.06), .9), (kern - .2, (0, 0, 1.0), .3), (n15 - .2, (0, 0, 1.05), 1.0), (s0["atoms"], (0, 0, 1.0), .001), (n380, (0, 0, 1.05), 1.6), (dur, (0, 0, 1.0), .5), (s0["tv"], (0, 0, 1.0), .001), (gen, (-20, 20, 1.07), 1.0), (ox2 - .3, (0, 0, 1.0), .4), (imm, (0, 0, 1.06), 1.0), (war - .2, (0, 0, 1.0), .3), (ueb, (0, 0, 1.05), 1.0), (also, (0, 0, 1.0), .3)],
+        cam=[(0, (0, 0, 1.0)), (rau, (0, 10, 1.05), 1.6), (cut, (0, 0, 1.0), .2), (letz, (0, 0, 1.04), 1.2), (s0["nobang"], (0, 0, 1.0), .001), (geht, (0, -10, 1.05), 1.8), (s0["age"], (0, 0, 1.0), .001), (n13, (0, 0, 1.04), 1.8), (wae - .2, (0, 0, 1.0), .3), (elf, (0, 0, 1.06), 1.0), (ox1 - .2, (0, 0, 1.0), .3), (ox1 + .5, (0, 0, 1.07), 2.0), (bio - .2, (0, 0, 1.06), .9), (kern - .2, (0, 0, 1.0), .3), (n15 - .2, (0, 0, 1.05), 1.0), (s0["atoms"], (0, 0, 1.0), .001), (n380, (0, 0, 1.05), 1.6), (dur, (0, 0, 1.0), .5), (s0["tv"], (0, 0, 1.0), .001), (gen, (-20, 20, 1.07), 1.0), (ox2 - .3, (0, 0, 1.0), .4), (imm, (0, 0, 1.06), 1.0), (war - .2, (0, 0, 1.0), .3), (ueb, (0, 0, 1.05), 1.0), (also, (0, 0, 1.0), .3)],
         blur=[(cut - .25, cut + .12), (r0 - .15, r0 + .15), (wae - .15, wae + .15), (silv - .1, silv + .2), (lic, los + .5), (es - .2, es + .25), (und - .15, und + .2), (imm, war - .1), (also, also + 1.1), (T - 1.3, T - .8)],
         warp=[(.05, .5), (cut - .2, .6), (r0, 1.4), (s0["hot"] + .1, .6), (lic - .1, 1.7), (s0["tv"], es - s0["tv"]), (imm - .3, war - imm + .3), (also - .1, 1.2)],
         shake=[(rau, 8), (urk, 14), (cut + .05, 14), (dich, 16), (s0["nobang"] + .1, 18), (kein, 16), (aus, 8), (n13 + .9, 8), (silv + .05, 14), (mitt + .3, 10), (falt, 8), (s0["hot"] + .15, 20), (heis, 14), (n15, 9), (dur, 10), (los, 14), (dach, 14), (dli, 8), (cool, 9), (war, 12), (cur + .1, 12), (ckn, 12), (gle, 16), (sitz + .1, 18), (sofa, 12)], rumble=[(rest, cut, 7), (kurz, heis + .3, 8), (lic, los + .5, 6), (imm, war - .1, 7), (also, wo + .2, 5)],

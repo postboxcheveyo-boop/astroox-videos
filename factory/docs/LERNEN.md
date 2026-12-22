@@ -186,3 +186,9 @@ Nächstes Mal besser:
 - Text knapp über 80 s: `--tempo 1.13` statt 1.1 spart gut 1,5 s und klingt noch natürlich.
 - Ein wiederkehrendes Motiv (zwei Zauberhüte für «Trick 1» und «Trick 2») verbindet Anfang und Erklärung besser als ein Zähler.
 - Szenen am Boden mit dichter Atmosphäre: Sterne über `st.stars` in der Szenen-Datei abschalten.
+## Umbau: urknall-3d (22.12.2026, Produktions-Agent 1)
+- Alte «7 Fakten»-Aufnahmen: «Erstens:», «Zweitens:» … lassen sich beim Zusammensetzen (`takes/urknall-3d/mischen.py`) sauber wegschneiden, der Zähler zeigt die Nummer. Danach ist die Reihenfolge der Fakten frei: stärkster Haken zuerst, die Pointe («auch dort, wo du sitzt») zuletzt. 7 alte Zeilen, 10 neue, 3 Oxi-Rufe = 352 Credits, 78,8 s.
+- Eine Klammer mit Gegenstand (Fernseher am Anfang, Sofa mit dem gleichen Fernseher am Schluss) gibt einen natürlichen Loop, ohne dass der letzte Satz darauf verweisen muss.
+- Bildprüfer: Bild und Zahl müssen gleichzeitig stimmen (Atome erst zeigen, wenn der Zähler 380'000 erreicht; Mensch erst, wenn DEZ leuchtet). Oxi mit `legs="tuck"` wirkt auf dem Sofa wie sitzend/hüpfend.
+- Titel mit Zähler: Schrift bis 130 Punkt auf y 300, bis 180 auf y 330, sonst steckt sie hinter «FAKT x / 7». `P.strahlen` und `P.halo` addieren Licht: über hellen Galaxien höchstens a=.25.
+- ffmpeg läuft hier mit crf 15 statt 18: Rauschbilder machen die Datei über 90 MB. Am Schluss mit `-b:v 7800k -preset slow` neu kodieren; einzelne Abschnitte mit `st.render(f0, f1, datei)` ersetzen und im selben Schritt mit trim/concat einsetzen.
