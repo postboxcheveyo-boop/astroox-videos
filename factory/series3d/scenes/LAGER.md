@@ -51,3 +51,7 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 
 ## Lager «Lichtreise k6» (23.12.2026, Beispiel scenes/lichtreise_k6.py)
 - `rolltreppe` (steigt nach rechts, Stufen laufen nach links unten; frame 0..11 = eine Stufe, also `frame=weg*12`), `uhr_kapsel` und `uhr_erde` ohne Zeiger, dazu `zeiger_gross` und `zeiger_klein` (gleiche Mitte, mit `rot` drehen), `mauerstein`, `mauerstein_b` (einzeln, Mauer aus Code), `znacht_alt` (Rösti unter Spinnweben), `eiswand` (Gletscherfront).
+
+## Lager «Lichtreise k2» (22.12.2026, Beispiel scenes/lichtreise_k2.py)
+- `juno`, `cassini` (Raumsonden), `marsebene` (Marsboden, nebeneinander gespiegelt füllt er die Breite), `ringeis` (Eisbrocken der Saturnringe), `sternenstadion` (Fussballplatz als Insel im All), `anzeigetafel` (leere Tafel, Zahl mit `P.count` darauf), `sonnenschalter` (frame 0 = an bis 19 = aus), `zeitfernrohr` (Uhr am Rohr läuft rückwärts).
+- In der Szenen-Datei: `flug(P, name, pos, ziel, fov)` = echter Kameraflug an einem Planeten vorbei, auch über Saturns Ringe; `platz()` = echte Planetenstellung; `foto_sonne()`; Mars-Abstand in Lichtminuten aus der echten Bahn.
