@@ -4123,6 +4123,30 @@
    "typ": "props",
    "datei": "props/schnitt_mond.webm",
    "beschreibung": "P.p(\"schnitt_mond\", ...)"
+  },
+  {
+   "id": "schnitt_eismond",
+   "typ": "props",
+   "datei": "props/schnitt_eismond.webm",
+   "beschreibung": "P.p(\"schnitt_eismond\", ...)"
+  },
+  {
+   "id": "schnitt_jupiter",
+   "typ": "props",
+   "datei": "props/schnitt_jupiter.webm",
+   "beschreibung": "P.p(\"schnitt_jupiter\", ...)"
+  },
+  {
+   "id": "schnitt_saturn",
+   "typ": "props",
+   "datei": "props/schnitt_saturn.webm",
+   "beschreibung": "P.p(\"schnitt_saturn\", ...)"
+  },
+  {
+   "id": "schnitt_sonne",
+   "typ": "props",
+   "datei": "props/schnitt_sonne.webm",
+   "beschreibung": "P.p(\"schnitt_sonne\", ...)"
   }
  ]
 }
