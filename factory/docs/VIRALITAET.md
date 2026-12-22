@@ -27,7 +27,7 @@ Gleiche Tabelle und Gewichte, aber strenger gelesen:
 - **Tempo** = Zuschauerbindung: Alle 45–60 Sekunden etwas Neues (Wendung, Vergleich, Oxi, neues Bild). Die drei Stellen nennen, an denen Zuschauer am ehesten abspringen, mit Vorschlag zum Kürzen oder Umstellen.
 - **Steigerung**: Das stärkste Kapitel kommt im letzten Drittel, nicht am Anfang.
 - **Vergleich**: mindestens einer pro Kapitel.
-- **Ende**: Die Anfangsfrage ist beantwortet, dann Kommentarfrage, dann Verweis auf ein anderes langes Video.
+- **Ende**: Die Anfangsfrage ist beantwortet, dann direkt der Verweis auf ein anderes langes Video.
 - Länge: 1'100–1'250 Wörter. Wiederholungen und Absätze ohne neue Information streichen lassen.
 
 ## Ausgabe des Prüfers

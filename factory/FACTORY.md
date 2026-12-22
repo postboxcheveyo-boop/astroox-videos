@@ -71,7 +71,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 
 ## Ablauf eines Shorts (Skript, Stimme, Abgabe gelten auch für 3D; Punkt 4 nur für alte 2D-Jobs)
 1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
-   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Frage an Zuschauer). **Schluss kurz (seit 17.12.2026):** Die Kommentarfrage höchstens 8 Wörter, danach kein weiterer Satz. Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
+   `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Pointe, keine Frage an die Zuschauer). **Schluss kurz (seit 17.12.2026):** Die Kommentarfrage höchstens 8 Wörter, danach kein weiterer Satz. Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
 2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
 3. **Stimmen-Agent**: Helmut erzählt, Oxi ruft dazwischen (siehe docs/OXI.md). ElevenLabs-Connector `creative_generate_speech`, model `eleven_v4`, generations_count 1:
    - Helmut: voice_id `JiW03c2Gt43XNUQAumRP`, Text = alle Helmut-Zeilen, getrennt durch Leerzeilen.
@@ -117,7 +117,7 @@ Gilt für Jobs mit format «Langes Video». `<name>` nur aus a–z, 0–9 und «
    - Spannungsbogen: Jedes Kapitel endet mit einer offenen Frage oder einem Versprechen für das nächste. Mindestens ein Alltagsvergleich pro Kapitel.
    - Jede Zahl mit Quelle und Rechnung in `factory/lang/<name>/skript.md`.
    - Oxi: ein Satz pro 45–60 s (10–12 insgesamt), mit `_oxi(scene, text)` immer als letzte Zeile der Szene.
-   - Schluss: Frage für die Kommentare, dann die Szene `ende` mit Verweis auf ein anderes langes Video, das bei Erscheinen schon online ist.
+   - Schluss: Die Hauptfrage wird beantwortet (keine Kommentarfrage), dann die Szene `ende` mit Verweis auf ein anderes langes Video, das bei Erscheinen schon online ist.
    - **Ton (seit 17.12.2026):** In `<name>/sound.py` die Musik aus der ElevenLabs-Bibliothek nehmen statt sie zu synthetisieren: `sys.path.insert(0, "/home/claude/fx/assets"); import soundlib as SL`, dann `bed = SL.music_plan([(t0, t1, stimmung), …], TOT)` pro Kapitel (Stimmungen mysterious, upbeat, playful, suspense, epic, warm; nicht zweimal dieselbe direkt hintereinander, ruhige Stellen leiser) und Effekte mit `SL.add(fx_stereo, SL.sfx("impact"), t, g)` (Kategorien in factory/assets/library.json). Ducking unter der Stimme wie in den bisherigen sound.py beibehalten (Musik beim Sprechen ~15 dB unter der Stimme). Synthetische Akzente dürfen ergänzen. Die fertigen Projekte sl, sterne, sonne nie ändern.
    - Phonetik: Zahlen als Wörter, ß im Sprechtext, Sternnamen nach Gehör; angezeigt werden Ziffern, ss und der richtige Name.
 2. **pruefung** – separater Sub-Agent, sieht nur Skript, Quellenliste, geplante Bilder und docs/VIRALITAET.md (inkl. Abschnitt «Lange Videos»). Score ≥ 8.0, höchstens 3 Runden, sonst job.error. job.scriptScore setzen.
