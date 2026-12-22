@@ -48,16 +48,16 @@ def direct(V):
             g = ss(fluA - .3, fluA + .25, t); x = 540 + 95 * sn(t * 1.35 + .3) * (1 - g); y = 800 - 40 * g + 24 * sn(t * 2.1) - 1500 * hoch; sc = lerp(.70, .92, ss(0, .9, t)) + .13 * g; sch = 1 - .5 * hoch
             P.halo(x, y, 620, (255, 236, 190), .45); X, Y, z = P.xy(x, 1120); ov = P.img.copy(); cv2.ellipse(ov, (int(X), int(Y)), (int(300 * sc * sch), int(34 * sc * sch)), 0, 0, 360, (16, 40, 78), -1, cv2.LINE_AA); cv2.addWeighted(ov, .34 * (1 - hoch), P.img, 1 - .34 * (1 - hoch), 0, P.img)
             for s in (-1, 1): P.trail([(x + s * (470 * sc) + s * 9 * j, y - 80 * sc + 16 * j + 5 * sn(t * 9 + j)) for j in range(9, -1, -1)], (255, 250, 240), 9, .55)
-            P.p("flieger_vorn", x, y, sc, None, rot=7 * sn(t * 1.35 + 1.9) * (1 - g), sh=.2)
-            P.word("DU KANNST", 540, 272, 112, -.5, fluA - .45, "cream", .02); P.word("FLIEGEN!", 540, 420, 196, -.45, fluA - .45, "gold", .02, shine=.5); P.burst(x, y, fli + .02, 26, "star", 620, 1., 2, size=.75)
+            P.burst(x, y, fli + .02, 26, "star", 700, 1., 2, size=.75); P.p("flieger_vorn", x, y, sc, None, rot=7 * sn(t * 1.35 + 1.9) * (1 - g), sh=.2)
+            P.word("DU KANNST", 540, 272, 112, -.5, fluA - .45, "cream", .02); P.word("FLIEGEN!", 540, 420, 196, -.45, fluA - .45, "gold", .02, shine=.5);
             if t > fluA - .2:
                 P.word("FLÜGEL", 540, 300, 190, fluA - .12, kein - .2, "blau", .03, "pop"); wk = 1 - hoch
-                for s in (-1, 1): e = eout((t - arm + .35) / .3); pfeil(P, 540 + s * 360, 1075, 540 + s * lerp(360, 350, e), lerp(1075, 905 + 8 * sn(t * 9), e), 17, (90, 205, 255), e * wk)
+                for s in (-1, 1): e = eout((t - arm + .35) / .3); pfeil(P, 540 + s * 262, 1075, 540 + s * lerp(262, 262, e), lerp(1075, 905 + 8 * sn(t * 9), e), 17, (90, 205, 255), e * wk)
                 P.burst(200, 740, fluA + .02, 14, "spark", 300, .7, 3); P.burst(880, 740, fluA + .02, 14, "spark", 300, .7, 4)
         if kein - .1 < t < nur + .2:
             o = 1400 * ein((t - nur + .22) / .32, 2); wob = 5 * sn(t * 30) * (t < mot + .1); P.halo(540 + o, 740, 520, (255, 170, 90), .5); P.p("jetpack", 540 + o + wob, 750, 1.05, kein - .06, inn="drop"); P.p("verbot", 540 + o, 750, 1.16, mot + .05, rot=3 * sn(t * 4)); P.word("KEIN MOTOR", 540, 300, 150, mot - .1, nur - .18, "rot", .02, "pop")
         if nur - .2 < t < wie + .25:       # Anlauf ueber den Titanboden
-            u = (t - nur + .2) / (wie + .15 - nur + .2); x = lerp(-240, 800, u) + 700 * ein((t - wie + .12) / .35, 2); y = 1105 - 520 * ein((t - wie + .12) / .35, 1.6); staub(P, t, x, 1095, 9, .8, 1.3) if t < wie else None; P.p("flieger_lauf", x, y, .86, None, anchor="foot", rot=-14 * ein((t - wie + .2) / .3)); P.trail([(x - 200 - 30 * j, y - 330 + 60 * (j % 3)) for j in range(7, -1, -1)], (235, 245, 255), 8, .4); P.word("NUR ANLAUF!", 540, 320, 158, anl - .22, wie - .12, "cream", .02, "pop")
+            u = (t - nur + .2) / (wie + .15 - nur + .2); x = lerp(-240, 800, u) + 700 * ein((t - wie + .12) / .35, 2); y = 1105 - 520 * ein((t - wie + .12) / .35, 1.6); staub(P, t, x, 1095, 9, .8, 1.3) if t < wie else None; P.p("flieger_lauf", x, y, .86, None, anchor="foot", rot=-14 * ein((t - wie + .2) / .3)); wind(P, t, 640, 1040, 7, 1700, .4); P.word("NUR ANLAUF!", 540, 320, 158, anl - .22, wie - .12, "cream", .02, "pop")
         if t > wie - .12:
             P.word("Wie geht das?", 540, 300, 134, wie, zwei - .12, "cream", .015, "pop"); a = 26 * math.exp(-max(0, t - tri) * 3) * abs(sn((t - tri) * 11)) * (t > tri)
             for x, t_, nr, ph in ((285, zwei - .30, "TRICK 1", 0), (795, zwei - .12, "TRICK 2", 1)):
@@ -69,7 +69,7 @@ def direct(V):
     def titan_(P, t, oxi):
         s = s0["titan"]
         if t < gr2 + .15:
-            z = ss(tit - .22, tit + .25, t); weg = ein((t - gr2 + .22) / .3, 2); o = -1300 * weg; b = 2 * pi * (.17 + (t - s) * .30); R = 400; tx, ty = 540 + R * cs(b), 640 + R * .33 * sn(b); X, Y, r = lerp(tx, 540, z) + o, lerp(ty, 815, z), lerp(46, 248, z); sx, sy, sr = lerp(540, 215, z) + o, lerp(640, 420, z), lerp(150, 84, z)
+            z = ss(tit - .22, tit + .25, t); weg = ein((t - gr2 + .22) / .3, 2); o = -1300 * weg; b = 2 * pi * (.17 + (t - s) * .30); R = 400; tx, ty = 540 + R * cs(b), 640 + R * .33 * sn(b); X, Y, r = lerp(tx, 540, z) + o, lerp(ty, 815, z), lerp(46, 248, z); sx, sy, sr = lerp(540, 190, z) + o, lerp(640, 545, z), lerp(150, 66, z)
             P.bahn(540, 640, R, .33, a=.6 * (1 - z)) if z < .95 else None; vor = sn(b) > 0
             if not vor or z > 0: P.planet("saturn", sx, sy, sr, lon=t * 12, lat=14, sun=(-38, 22))
             if z < .02: P.planet("titan", X, Y, r, lon=t * 20, sun=(-38, 22), glow=(255, 190, 90)); P.label("Titan", X, Y - 78, 46, (255, 226, 160))
@@ -77,10 +77,10 @@ def direct(V):
             else: P.planet("saturn", sx, sy, sr, lon=t * 12, lat=14, sun=(-38, 22)); P.planet("titan", X, Y, r, lon=t * 20, sun=(-38, 22), glow=(255, 190, 90)); P.label("Titan", X, Y - 78, 46, (255, 226, 160))
             if z >= .02:
                 P.halo(X, Y, r * 1.9, (255, 190, 90), .6 * z); [P.halo(X, Y, r * (1.10 + .05 * i), (255, 176, 80), .30 * z) for i in range(3)]
-                for i, (n_, dx, dy, r_, tt) in enumerate((("enceladus", 330, 150, 34, gro - .1), ("mimas", 395, 20, 28, gro), ("callisto", 355, -130, 46, gro + .1), ("europa", -355, 190, 40, gro + .2))):      # kleinere Saturnmonde (Symbolbilder)
+                for i, (n_, dx, dy, r_, tt) in enumerate((("enceladus", 330, -70, 34, gro - .1), ("mimas", 395, 30, 28, gro), ("callisto", 325, -190, 46, gro + .1), ("europa", -345, 130, 40, gro + .2))):      # kleinere Saturnmonde (Symbolbilder)
                     k = back((t - tt) / .4) if t > tt else 0; k > .02 and P.planet(n_, X + dx, Y + dy + 8 * sn(t * 2 + i), r_ * k, lon=t * 20 + i * 70, sun=(-38, 22)); k > .5 and P.eyes(X + dx, Y + dy + 8 * sn(t * 2 + i), r_ * k, "wow", t + i, (-1 if dx > 0 else 1, 0))
                 P.planet("titan", X, Y, r, lon=t * 14, sun=(-38, 22)); P.eyes(X, Y, r, "happy" if t > gro else "wow", t, a=ss(.6, 1, z)); P.p("krone", X + 6, Y - r + 34, .60, sat - .26, None, rot=5 * sn(t * 2.4), anchor="foot", inn="drop") if weg < .9 else None
-            P.word("TITAN", 540, 300, 230, tit - .04, gr2 - .25, "gold", .03); P.burst(540, 740, tit + .05, 34, "spark", 720, .9, 11); P.burst(540, 520, sat + .06, 20, "star", 420, 1., 12, size=.7); P.tag("grösster Saturnmond", 540, 1105, 56, "orange", sat - .1, gr2 - .25)
+            P.word("TITAN", 540, 300, 230, tit - .04, gr2 - .25, "gold", .03); P.burst(540, 740, tit + .05, 34, "spark", 720, .9, 11); P.burst(540, 520, sat + .06, 20, "star", 420, 1., 12, size=.7); P.tag("grösster Saturnmond", 490, 1108, 50, "orange", sat - .1, gr2 - .25)
         if t > gr2 - .2:
             f = 445 / 5150; YB = 985
             for i, (n_, d, nm, zahl, x, tt, md) in enumerate((("titan", 5150, "Titan", "5150 km", 270, gr2 - .16, "happy"), ("mercury", 4879, "Merkur", "4880 km", 745, mer - .42, "sad"), ("moon", 3475, "unser Mond", "3475 km", 960, mer + .22, "wow"))):
@@ -88,7 +88,7 @@ def direct(V):
                 k = back((t - tt) / .5, 1.6) if t > tt else 0; r = d * f / 2 * k * 1.0
                 if k > .02:
                     yy = YB - r - 30 * abs(sn((t - tt) * 7)) * math.exp(-max(0, t - tt) * 2.4); P.planet(n_, x, yy, r, lon=t * 14 + 40, sun=(-38, 22), glow=(255, 190, 90) if not i else None); P.eyes(x, yy, r, md, t, (1 if not i else -1, 0), a=ss(.7, 1, k)); P.label(nm, x, YB + 50, 56, (255, 240, 220), tt + .1); P.label(zahl, x, YB + 108, 46, (255, 200, 120), tt + .2)
-            L_ = 5150 * f; m_ = 4879 * f; e = eout((t - mer) / .4); t > mer and [P.trail([(90 + 90 * j / 6 * 10 * e, y_) for j in range(7)], c_, 5, .8) for y_, c_ in ((YB - L_, (120, 210, 255)), (YB - m_, (230, 220, 230)))]
+            P.tag("+270 km", 508, 560, 46, "blau", mer + .1, rot=-4)
             P.word("GRÖSSER", 540, 300, 160, gr2 - .08, None, "gold", .02, "pop"); P.word("als ein Planet!", 540, 428, 92, w("titan", 0, "Planet") - .1, None, "cream", .012, "pop"); P.burst(745, 760, mer - .1, 18, "spark", 380, .8, 13)
         oxi()
 
@@ -119,7 +119,7 @@ def direct(V):
         oxi()
 
     # ---------------------------------------------------------------- Trick 2: gleicher Absprung (echte Wurfparabel), Waage, Putzeimer
-    GE, GT, V0 = 9.81, 1.352, 2.80; PM = 125.     # Pixel pro Meter
+    GE, GT, V0 = 9.81, 1.352, 2.80; PM = 112.     # Pixel pro Meter
     def sprung(t, g): D = 2 * V0 / g; u = max(0, t) % (D + (.16 if g > 5 else .5)); return max(0, V0 * u - g * u * u / 2) if t > 0 else 0
     def schwer(P, t, oxi):
         s = s0["schwer"]
@@ -131,7 +131,7 @@ def direct(V):
                 P.p("junge_cheer" if h > 25 else "junge_idle", x + o, 1044 - h, .74, s + .2, anchor="foot", inn="drop", sh=.25); P.tag(nm, x + o, 1150, 54, fb, s + .3)
                 if g > 5 and t > t0 + .3: P.tag("40 cm", x + o - 5, 735, 48, "blau", t0 + .3)
                 if g < 5 and h > 200: P.tag("fast 3 Meter", x + o, 900, 48, "orange", t0 + 1.45)
-            P.tag("TRICK 2", 540 + o, 470, 72, "lila", zw2 - .28, kra + .15); P.word("SCHWERKRAFT", 540, 285, 130, kra - .08, sie - .22, "cream", .012, "pop"); P.word("nur 1/7", 540, 300, 210, sie - .12, wieg - .15, "gold", .03, "pop"); P.burst(540, 300, sie, 24, "spark", 520, .8, 31)
+            P.tag("TRICK 2", 540 + o, 470, 72, "lila", zw2 - .28, kra + .15); P.word("SCHWERKRAFT", 540, 285, 130, kra - .08, sie - .22, "cream", .012, "pop"); P.word("nur 1/7", 540, 275, 190, sie - .12, wieg - .15, "gold", .03, "pop"); P.burst(540, 300, sie, 24, "spark", 520, .8, 31)
         if wieg - .2 < t < ox1 + .05:
             m = ss(fue - .15, fue + .35, t); aus = ein((t - ox1 + .35) / .3, 2); xo = 1300 * (1 - eout((t - wieg + .2) / .45)); pl = ss(sos - .1, sos + .35, t)
             for x0, nm, bd, fb, kg in ((lerp(540, -700, m), "Erde", "boden_wiese", "blau", 70), (lerp(1800, lerp(540, 300, pl), m), "Titan", "boden_titan", "orange", 10)):
@@ -139,7 +139,7 @@ def direct(V):
                 if not -500 < x < 1500: continue
                 P.p(bd, x, 1080, .88, None, sh=.3); P.p("waage", x, 1010, .74, None, sh=.3); hp = 0 if kg == 70 else 46 * abs(sn((t - fue) * 2.2)) * (t > k10 + .1); P.p("mann_idle" if kg == 70 else "mann_laugh" if t > k10 else "mann_shock", x, 985 - hp, .92, None, anchor="foot", sh=.25); P.tag(nm, x, 1150, 54, fb)
             if t < fue + .1: P.count(f"{int(70 * eout((t - wieg - .1) / (k70 - wieg)) + .3)} kg", 540, 330, 220, wieg + .1, fue - .15, "cream")
-            else: P.count(f"{int(round(lerp(70, 10, ss(fue + .05, k10 + .05, t))))} kg", lerp(540, 540, pl), 320, 220, fue + .1, ox1 - .3, "gold"); P.tag("fühlt sich so an", 540, 448, 48, "dunkel", k10 + .05, ox1 - .3)
+            else: P.count(f"{int(round(lerp(70, 10, ss(fue + .05, k10 + .05, t))))} kg", lerp(540, 540, pl), 320, 220, fue + .1, ox1 - .3, "gold"); P.tag("fühlt sich so an", 540, 478, 48, "dunkel", k10 + .05, ox1 - .3)
             P.burst(540, 320, k10 + .04, 30, "spark", 640, .9, 32)
             if t > sos: P.word("=", 540, 800, 190, sos + .15, ox1 - .35, "cream", 0, "pop"); P.p("putzeimer", 795 - 1500 * aus, 1100, 1.0, eim - .42, None, anchor="foot", inn="drop", rot=3 * sn(t * 3)); P.burst(795, 760, eim - .08, 22, "ice", 330, .9, 33); P.tag("10 Liter", 800 - 1500 * aus, 1150, 50, "gold", eim + .05)
         if t > ox1 - .3:           # Oxi schwebt, Federn segeln
@@ -177,9 +177,9 @@ def direct(V):
                 staub(P, t, xl, 1080, 8, .7, 1.1); P.p("flieger_lauf_gross" if g else "flieger_lauf", xl, yl - (18 if g else 0), (.98 if g else .84) * pu, None, anchor="foot"); P.halo(xl, 830, 460, (150, 210, 255), .6 * math.exp(-max(0, t - gfl) * 3) if g else 0)
             else:
                 e = t - heb; x = lerp(470, 540, u) + 60 * sn((t - gle) * 1.5) * ss(gle - .2, gle + .4, t) + 1500 * ein((t - ox2 + .55) / .4, 2); y = lerp(850, 720, u) + 26 * sn(t * 2.2); [P.trail([(x + sx * 1 - 34 * j, y + sy + 14 * j * (1 - u) + 6 * sn(t * 8 + j)) for j in range(11, -1, -1)], (255, 250, 238), 9, .55) for sx, sy in ((-390, -30), (300, -130))]; P.halo(x, y, 560, (255, 240, 200), .4); P.p("flieger_flug_gross", x, y, 1.02, None, rot=lerp(-20, 0, ss(ab_, gle, t)) + 5 * sn(t * 1.5), sh=.2)
-            P.word("3x GRÖSSER", 540, 300, 150, dre - .1, gut - .18, "blau", .015, "pop"); P.burst(470, 800, gfl + .02, 36, "star", 620, 1., 43, size=.8)
+            P.word("3x GRÖSSER", 540, 300, 150, dre - .1, gut - .42, "blau", .015, "pop"); P.burst(470, 800, gfl + .02, 36, "star", 620, 1., 43, size=.8)
             for s_ in (-1, 1): e_ = ss(gfl, gfl + .3, t) * (1 - ss(gut - .3, gut, t)); pfeil(P, 470 + s_ * 250, 1140, 470 + s_ * (250 + 110 * e_), 1140, 15, (90, 205, 255), e_)
-            P.count(f"{int(round(lerp(40, 21.6, ss(gut - .1, k20 + .1, t)) - .5))} km/h", 540, 300, 190, gut - .1, dan - .1, "gold"); P.tag("reichen schon!", 540, 435, 56, "gruen", k20 + .25, dan - .1)
+            P.count(f"{int(round(lerp(40, 21.6, ss(gut - .1, k20 + .1, t)) - .5))} km/h", 540, 300, 190, gut - .1, dan - .1, "gold"); P.tag("reichen schon!", 540, 455, 56, "gruen", k20 + .25, dan - .1)
             P.word("ABHEBEN!", 540, 300, 180, heb - .02, gle - .18, "cream", .02, "drop"); P.word("...und gleiten", 540, 300, 128, gle - .1, ox2 - .4, "cream", .015, "pop"); P.burst(470, 1060, heb + .05, 34, "spark", 620, .8, 44)
         if t > ox2 - .3:                     # Oxi mit Fluegeln
             wind(P, t, 520, 1100, 8, 1300 + 1500 * (t > unda), .4); x, y = OXF(t); t < abh and staub(P, t, x - 60, 1170, 9, .8, 1.3); t > abh and P.trail([(x - 26 * j, y - 200 + 30 * j) for j in range(9, -1, -1)], SPUR, 60, .7); P.word("ANLAUF...", 540, 300, 150, ox2 - .02, unda - .12, "cream", .02, "pop"); P.word("ABHEBEN!", 540, 300, 190, abh - .1, None, "gold", .02, "drop"); P.burst(480, 1100, abh, 40, "spark", 760, .9, 45); P.burst(480, 1000, abh + .02, 16, "star", 560, 1., 46, size=.8)
@@ -191,8 +191,8 @@ def direct(V):
         s = s0["haken"]; zi = eout((t - s) / .6)
         if t < dru - .1:
             fr = ss(min_, kal, t); yy = -1200 * ein((t - dru + .42) / .3, 2); z = lerp(0, 1, ss(min_ - .4, k179 + .75, t)); g = lambda c: 1 + c / 179     # Skala: 0 Grad oben, -179 unten
-            P.halo(360, 780, 620, (130, 200, 255), .45); P.skala(s + .1, [(1., "0 °C"), (g(-89), "–89 °C"), (.0, "–179 °C")], 1 - z, 930, 1060, 430, t1=dru - .4) ; z > .45 and P.label("kältester Ort", 720, lerp(1060, 430, g(-89)) + 48, 38, (200, 220, 255), None, dru - .45); z > .45 and P.label("der Erde", 720, lerp(1060, 430, g(-89)) + 92, 38, (200, 220, 255), None, dru - .45)
-            q = 7 * fr * sn(t * 58); P.p("boden_eis", 350, 1080 + yy, .84, s + .05, sh=.3); P.p("flieger_steht", 350 + q, 1035 + yy, .84, s + .1, anchor="foot", inn="drop"); t > kal and P.p("eiswuerfel", 350 + q * .3, 800 + yy, 1.35, kal, rot=2 * sn(t * 3), a=.50, sh=0)
+            P.halo(360, 780, 620, (130, 200, 255), .45); P.skala(s + .1, [(1., "0 °C"), (g(-89), "–89 °C"), (.0, "–179 °C")], 1 - z, 940, 1060, 480, t1=dru - .4) ; z > .45 and P.label("kältester Ort", 765, lerp(1060, 480, g(-89)) + 48, 38, (200, 220, 255), None, dru - .45); z > .45 and P.label("der Erde", 765, lerp(1060, 480, g(-89)) + 92, 38, (200, 220, 255), None, dru - .45)
+            q = 7 * fr * sn(t * 58); P.p("boden_eis", 320, 1080 + yy, .80, s + .05, sh=.3); P.p("flieger_steht", 320 + q, 1035 + yy, .78, s + .1, anchor="foot", inn="drop"); t > kal and P.p("eiswuerfel", 320 + q * .3, 815 + yy, 1.28, kal, rot=2 * sn(t * 3), a=.50, sh=0)
             P.count(f"–{int(179 * z)} °C", 540, 330, 215, min_ - .45, dru - .42, "eis"); P.burst(540, 330, k179 + .75, 34, "ice", 640, 1., 51)
         if dru - .35 < t < abr + .15:
             o = 1300 * (1 - eout((t - dru + .35) / .4)) - 1400 * ein((t - abr + .15) / .3, 2); P.halo(540 + o, 740, 560, (150, 190, 255), .5); P.p("platform_v", 540 + o, 1085, .62, None); P.p("astronaut_visier_idle", 540 + o, 1075, 1.22, None, anchor="foot"); P.word("Druckanzug", 540, 300, 140, dru - .15, abr - .15, "cream", .015, "pop"); P.strike(540, 304, 820, -4, nic - .02, abr - .1); P.p("verbot", 540 + o, 780, 1.10, nic, rot=3 * sn(t * 4)); P.tag("Luftdruck: 1,5× Erde", 540 + o, 1150, 52, "blau", nic + .12)
@@ -233,21 +233,21 @@ def direct(V):
             o = -1300 * ein((t - sta + .22) / .33, 2); kl = back((t - dro + .25) / .5, 1.4) if t > dro - .25 else 0; x, y = 540 + o + 20 * sn(t * 1.5), 700 + 16 * sn(t * 2.3); P.halo(x, y, 680, (120, 180, 255), .5); P.strahlen(x, y, 620 * kl, (255, 210, 150), 14, .35, 9)
             if t < dro + .1: P.planet("earth", 540, 740, 230 * (1 - ein((t - dro + .25) / .3, 2)) * back((t - s) / .4), lon=-95 + 6 * sn(t), lat=32, sun=(-38, 22), glow=(110, 170, 255))
             P.tag("NASA", 540, 470, 92, "blau", nas - .08, dro - .2, rot=-4); kl > .02 and P.p("dragonfly", x, y, .92 * kl, None, rot=3 * sn(t * 1.7)); P.burst(540, 700, dro - .1, 40, "spark", 780, .9, 71)
-            P.word("DRAGONFLY", 540, 300, 168, dra - .1, sta - .2, "gold", .02); P.p("auto", 245 + o, 1075, .50, dra + .22, anchor="foot", inn="drop"); P.tag("so gross wie ein Auto", 610 + o, 1050, 50, "orange", dra + .32)
+            P.word("DRAGONFLY", 540, 300, 168, dra - .1, sta - .2, "gold", .02); P.p("auto", 190 + o, 1080, .48, dra + .22, anchor="foot", inn="drop"); P.tag("so gross wie ein Auto", 530 + o, 1085, 46, "orange", dra + .32)
         if sta - .2 < t < lan + .1:          # Reise
-            k = eout((t - sta + .2) / .45); o = 1300 * (1 - k) - 1400 * ein((t - lan + .2) / .3, 2); A, B = (180 + o, 1000), (845 + o, 520); pt = lambda v: (lerp(A[0], B[0], v) + 120 * sn(pi * v * 2) * (1 - v * .4), lerp(A[1], B[1], v) + 90 * sn(pi * v)); u = ss(j28 - .1, lan - .12, t); P.trail([pt(i / 40) for i in range(41)], (200, 150, 110), 5, .6); P.planet("earth", *A, 118, lon=t * 14 - 60, lat=30, sun=(-38, 22), glow=(110, 170, 255)); P.planet("saturn", B[0] + 40, B[1] - 60, 92, lon=t * 12, lat=14, sun=(-38, 22)); P.planet("titan", *B, 52, lon=t * 20, sun=(-38, 22), glow=(255, 190, 90)); P.label("Titan", B[0] - 20, B[1] + 88, 46, (255, 226, 160))
+            k = eout((t - sta + .2) / .45); o = 1300 * (1 - k) - 1400 * ein((t - lan + .2) / .3, 2); A, B = (180 + o, 1000), (845 + o, 650); pt = lambda v: (lerp(A[0], B[0], v) + 120 * sn(pi * v * 2) * (1 - v * .4), lerp(A[1], B[1], v) + 90 * sn(pi * v)); u = ss(j28 - .1, lan - .12, t); P.trail([pt(i / 40) for i in range(41)], (200, 150, 110), 5, .6); P.planet("earth", *A, 118, lon=t * 14 - 60, lat=30, sun=(-38, 22), glow=(110, 170, 255)); P.planet("saturn", B[0] + 40, B[1] - 60, 92, lon=t * 12, lat=14, sun=(-38, 22)); P.planet("titan", *B, 52, lon=t * 20, sun=(-38, 22), glow=(255, 190, 90)); P.label("Titan", B[0] - 20, B[1] + 88, 46, (255, 226, 160))
             if u > 0: P.trail([pt(max(0, u - .30 + .025 * i)) for i in range(13)], SPUR, 24); a, b = pt(u), pt(min(1, u + .02)); P.halo(*a, 130, (255, 220, 160), .8); P.p("rakete_flug", a[0], a[1], .36, None, rot=math.degrees(math.atan2(b[1] - pt(max(0, u - .02))[1], b[0] - pt(max(0, u - .02))[0])) + 90)
             else: P.p("rakete_flug", A[0], A[1] - 130, .36, sta - .1, rot=20)
-            P.count(str(int(2028 + 6 * u + .02)), 540, 330, 250, j28 - .12, lan - .15, "gold"); P.burst(A[0], A[1] - 90, j28, 26, "spark", 420, .8, 72); P.tag("Start", 250, 330 + 150, 56, "blau", sta - .02, j28 + .5, rot=-5); P.tag("6 Jahre Flug", 330, 700, 52, "dunkel", j28 + .75, lan - .2, rot=-4)
+            P.count(str(int(2028 + 6 * u + .02)), 540, 330, 250, j28 - .12, lan - .15, "gold"); P.burst(A[0], A[1] - 90, j28, 26, "spark", 420, .8, 72); P.tag("Start", 250, 330 + 150, 56, "blau", sta - .02, j28 + .5, rot=-5); P.tag("6 Jahre Flug", 300, 620, 52, "dunkel", j28 + .75, lan - .2, rot=-4)
         if t > lan - .2:                     # Landung auf Titan
-            e = eout((t - lan + .2) / .4); u = ss(lan - .1, j34 + .45, t); y = lerp(330, 855, u) + 5 * sn(t * 9) * (1 - u); P.halo(540, 800, 700, (255, 180, 90), .55 * e); P.p("boden_titan", 540, 1070 + 700 * (1 - e), 1.45, None, sh=.3); u < .98 and [P.trail([(540 + s_ * (160 + 16 * j), 1000 + 6 * j * (j % 2)) for j in range(9)], (120, 190, 240), 9, .35 * u) for s_ in (-1, 1)]
-            staub(P, t, 480, 1010, 8, .6 * ss(.7, 1, u) * (1 - ss(j34 + .7, j34 + 1.5, t)), 1.6); P.p("dragonfly", 540, y, .86, None, rot=3 * sn(t * 2) * (1 - u)); P.word("2034", 540, 320, 260, j34 - .10, None, "gold", .03); P.burst(540, 1000, j34 + .45, 30, "spark", 620, .9, 73); P.tag("Ankunft", 540, 470, 60, "blau", lan - .02)
+            e = eout((t - lan + .2) / .4); u = ss(lan - .1, j34 + .45, t); y = lerp(330, 855, u) + 5 * sn(t * 9) * (1 - u); P.halo(540, 800, 700, (255, 180, 90), .55 * e); P.p("boden_titan", 540, 1070 + 700 * (1 - e), 1.45, None, sh=.3); u < .98 and [P.trail([(540 + s_ * (160 + 16 * j), 1000 - 2 * j) for j in range(9)], (120, 190, 240), 9, .35 * u) for s_ in (-1, 1)]
+            staub(P, t, 480, 1010, 8, .6 * ss(.7, 1, u) * (1 - ss(j34 + .7, j34 + 1.5, t)), 1.6); P.p("dragonfly", 540, y, .86, None, rot=3 * sn(t * 2) * (1 - u)); P.word("2034", 540, 320, 260, j34 - .10, None, "gold", .03); P.burst(540, 1000, j34 + .45, 30, "spark", 620, .9, 73); P.tag("Ankunft", 540, 510, 60, "blau", lan - .02)
         oxi()
 
     # ---------------------------------------------------------------- Ende: Flieger und Drohne sind schon oben, Oxi holt die Fluegel (Bild wie am Anfang)
     def ende(P, t, oxi):
-        titan(P, t, tempo=110); q = ss(ox4 - .2, flg + .2, t); x = lerp(330, 800, q) + 24 * sn(t * 1.6); y = lerp(720, 560, q) + 20 * sn(t * 2.2); k = lerp(.80, .46, q); P.trail([(x - 330 * k - 22 * j, y + 40 * k + 5 * sn(t * 8 + j)) for j in range(9, -1, -1)], (255, 250, 238), 8, .5); P.p("flieger_flug", x, y, k, None, rot=-5 + 4 * sn(t * 1.6), sh=.2)
-        P.p("dragonfly", lerp(860, 250, ss(ox4 - .2, flg, t)), 560 + 18 * sn(t * 1.9), .34, None, rot=4 * sn(t * 2), sh=.2); P.tag("Halt!", 800, 860, 66, "rot", mch - .3, ich - .05, rot=5)
+        titan(P, t, tempo=110); q = ss(ox4 - .2, flg + .2, t); x = lerp(800, 875, q) + 20 * sn(t * 1.6); y = lerp(600, 690, q) + 20 * sn(t * 2.2); k = lerp(.60, .46, q); P.trail([(x - 330 * k - 22 * j, y + 40 * k + 5 * sn(t * 8 + j)) for j in range(9, -1, -1)], (255, 250, 238), 8, .5); P.p("flieger_flug", x, y, k, None, rot=-5 + 4 * sn(t * 1.6), sh=.2)
+        P.p("dragonfly", lerp(170, 195, ss(ox4 - .2, flg, t)), 690 + 18 * sn(t * 1.9), .34, None, rot=4 * sn(t * 2), sh=.2); P.tag("Halt!", 800, 860, 66, "rot", mch - .3, ich - .05, rot=5)
         ox_, oy_ = OXF(t); t > flg - .1 and P.halo(ox_, oy_ - 300, 560, (255, 236, 190), .6 * ss(flg - .1, flg + .2, t)); P.burst(ox_, oy_ - 330, flg, 34, "star", 620, 1.1, 81, size=.8); P.burst(ox_, oy_ - 330, flg + .02, 26, "spark", 700, .9, 82)
         P.word("DU KANNST", 540, 272, 112, flg + .22, None, "cream", .02); P.word("FLIEGEN!", 540, 420, 196, flg + .34, None, "gold", .02)
         oxi()
@@ -257,8 +257,8 @@ def direct(V):
             (s0["schwer"] - .15, (540, 1165, .40), .5), (wieg - .25, (905, 1165, .44), .5), (sos - .1, (545, 1165, .32), .45), (ox1 - .30, (540, 1120, .80), .45, "back"), (ox1 + .55, (540, 1010, .80), .9), (fas + .1, (560, 1070, .80), .9),
             (s0["studenten"] - .15, (390, 1172, .30), .5), (mit - .25, (930, 1165, .44), .5), (s0["flug"] - .15, (120, 640, .32), .5), (mi3 - .2, (905, 1165, .42), .5), (heb - .1, (905, 1100, .42), .4), (gle, (890, 1165, .42), .6),
             (ox2 - .35, (260, 1185, .74), .45, "back"), (ox2 + .5, (480, 1185, .74), 1.2), (abh - .06, (560, 860, .74), .55, "out"), (abh + .5, (600, 930, .74), .5),
-            (s0["haken"] - .15, (640, 1175, .40), .5), (dru - .35, (905, 1165, .44), .5), (abr - .2, (165, 1165, .44), .5), (s0["see"] - .15, (930, 1175, .42), .5), (ox3 - .30, (560, 1185, .74), .45, "back"),
-            (s0["drohne"] - .15, (160, 940, .40), .5), (dro - .2, (900, 1165, .44), .5), (sta - .25, (800, 1165, .44), .5), (ank - .1, (925, 1165, .42), .5), (s0["ende"] - .25, (540, 1190, .78), .45, "back"), (flg + .12, (540, 1040, .78), .55, "out"), (flg + .75, (540, 1080, .78), .6)]
+            (s0["haken"] - .15, (645, 1175, .34), .5), (dru - .35, (905, 1165, .44), .5), (abr - .2, (165, 1165, .44), .5), (s0["see"] - .15, (930, 1175, .42), .5), (met - .3, (540, 1175, .36), .45), (ox3 - .30, (560, 1185, .74), .45, "back"),
+            (s0["drohne"] - .15, (160, 940, .40), .5), (dro - .2, (900, 1165, .44), .5), (sta - .25, (800, 1165, .44), .5), (ank - .1, (925, 1165, .42), .5), (s0["ende"] - .25, (540, 1190, .78), .45, "back"), (flg + .12, (540, 1050, .70), .55, "out"), (flg + .75, (540, 1100, .70), .6)]
     schritte = [ox2 + .25 + .27 * i for i in range(8) if ox2 + .25 + .27 * i < abh - .3]
     return dict(
         mood="playful", counter=None, theme=dict(hook="titan", titan="deep", luft="teal", schwer="rose", studenten="dusk", flug="titan", haken="cold", see="titan", drohne="space", ende="titan"), trans=dict(titan="zoom", luft="left", schwer="up", studenten="left", flug="right", haken="left", see="right", drohne="up", ende="left"),
@@ -282,7 +282,7 @@ def direct(V):
             pos=OPOS,
             face=[(0, "joy"), (fluA, "wow"), (kein, "wow"), (mot + .1, "meh"), (nur, "happy"), (wie, "think"), (zwei, "joy"), (s0["titan"], "happy"), (tit, "wow"), (sat, "joy"), (gr2, "think"), (mer, "wow"), (s0["luft"], "happy"), (luf, "wow"), (sti, "think"), (bod, "happy"), (vie, "wow"), (uns, "joy"), (s0["schwer"], "happy"), (kra, "wow"), (sie, "joy"), (wieg, "think"), (fue, "happy"), (k10, "wow"), (eim, "joy"), (ox1 - .1, "joy"),
                   (s0["studenten"], "happy"), (nac, "think"), (mit, "happy"), (k40, "wow"), (s0["flug"], "joy"), (mi3, "happy"), (gfl, "wow"), (gut, "think"), (heb, "wow"), (gle, "love"), (ox2 - .1, "joy"), (abh, "joy"), (s0["haken"], "wow"), (min_, "sad"), (kal, "wow"), (dru, "think"), (nic, "happy"), (abr, "think"), (bhz, "happy"), (sau, "joy"), (s0["see"], "happy"), (see_, "love"), (nwa, "think"), (met, "wow"), (ox3 - .1, "wow"), (dab, "meh"), (s0["drohne"], "happy"), (dro, "wow"), (dra, "joy"), (sta, "happy"), (j28 + .3, "wow"), (j34 + .4, "joy"), (s0["ende"], "wow"), (ich, "happy"), (flg, "joy")],
-            hops=[.95, fluA, mot + .1, zwei + .1, tit + .05, sat + .1, mer, vie + .4, sie + .05, k10 + .05, eim, k40 + .12, gfl + .05, heb + .05] + schritte + [k179 + .8, nic + .05, sau + .1, met, ox3 + .05, bni - .15, dro, dra + .1, j34 + .5, ox4 + .05, mch], spins=[(tri + .1, .6), (gle + .3, .7), (flg + .75, .8)], props=[["fluegel", ox2 - .35, s1["flug"] + .15], ["fluegel", flg - .06, T + 1]]),
+            hops=[.95, fluA, mot + .1, zwei + .1, tit + .05, sat + .1, mer, vie + .4, sie + .05, k10 + .05, eim, k40 + .12, gfl + .05, heb + .05] + schritte + [k179 + .8, nic + .05, sau + .1, met, ox3 + .05, bni - .15, dro, dra + .1, j34 + .5, ox4 + .05, mch], spins=[(tri + .1, .6), (gle + .3, .7)], props=[["fluegel", ox2 - .35, s1["flug"] + .15], ["fluegel", flg - .06, T + 1]]),
         sfx=[(.02, "whoosh", .34), (.35, "sting", .20), (fli, "hit", .30), (fluA - .1, "whoosh", .28), (fluA, "sparkle", .30), (arm - .3, "pop", .26), (kein - .08, "rocket", .30), (mot + .05, "wrong", .30), (mot + .06, "hit", .32), (nur - .2, "whoosh", .30), (anl - .2, "pop", .28), (wie - .1, "whoosh", .28), (zwei - .28, "hit", .28), (zwei - .10, "hit", .28), (tri, "sparkle", .34),
              (tit - .25, "riser", .20), (tit, "impact", .42), (sat - .02, "hit", .34), (sat + .05, "correct", .26), (gro, "pop", .22), (gr2 - .15, "whoosh", .28), (mer - .2, "hit", .30), (w("titan", 0, "Planet"), "pop", .24),
              (eins, "hit", .26), (luf - .1, "sparkle", .34), (luf, "whoosh", .26), (sti, "pop", .28), (bod - .3, "whoosh", .26), (vie - .2, "riser", .24), (vie + .06, "impact", .40), (dic, "pop", .26), (uns - .1, "boing", .20),
