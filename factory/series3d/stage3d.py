@@ -11,6 +11,7 @@ Farbthema mit Nebel -> 3D-Sterne (rasen bei Uebergaengen) -> Szene (Planeten, Fi
 """
 import os; os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
 import sys, os, json, math, importlib, subprocess, re, ctypes
+if __name__ == "__main__": sys.modules["stage3d"] = sys.modules["__main__"]     # sonst gaebe es zwei Stifte, und bausteine.py haengt am falschen
 import numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -68,6 +69,7 @@ def blit(img, sp, cx, cy, sc=1., rot=0., a=1., ax=None, ay=None, sx=1., tint=(1,
     i = 1 / sc; M = np.array([c * i / sx, s * i / sx, 0, -s * i, c * i, 0], np.float32); M[2] = ax - M[0] * cx - M[1] * cy; M[5] = ay - M[3] * cx - M[4] * cy; M = M / dv; M[2] += .5 / dv - .5; M[5] += .5 / dv - .5
     FX.blit(_p(img), W, H, _p(tex), tex.shape[1], tex.shape[0], _p(M), int(x0) - 1, int(y0) - 1, int(x1) + 2, int(y1) + 2, _f(a), _p(np.array(tint, np.float32)), _f(add))
 
+PRUEF = None
 _props = {}
 def prop(name):
     """Requisite laden (entpackt aus assets/3d/props oder /home/claude/props3d)"""
@@ -149,6 +151,8 @@ class Pen:
         if t0 is not None and inn == "drop": e = t - t0; y -= 900 * (1 - eout(e / .32, 2)) if e < .32 else 26 * math.exp(-(e - .32) * 7) * abs(math.sin((e - .32) * 13));
         if t0 is not None and inn == "pop": rot += (1 - k) * 14
         X, Y, z = s.xy(x, y, d); ay = sp.h * .985 if anchor == "foot" else None
+        if PRUEF is not None:     # --pruef: was liegt halb ausserhalb oder hinter dem Untertitel?
+            w_, h_ = sp.w * sc * z * k, sp.h * sc * z * k; y1 = Y + (h_ * .015 if anchor == "foot" else h_ / 2); y0 = y1 - h_; aus = 1 - max(0, min(W, X + w_ / 2) - max(0, X - w_ / 2)) * max(0, min(H, y1) - max(0, y0)) / max(1, w_ * h_); PRUEF.append((round(t, 2), name, aus, max(0, y1 - 1215) / max(1, h_)))
         if sh: S = sp.shadow(); blit(s.img, S, X + 14 * sc * z * 1.2, Y + 26 * sc * z * 1.2, sc * z * k * 4, rot, sh * a * min(1, k), None if ay is None else S.w / 2, None if ay is None else (ay + 60) / 4)
         blit(s.img, sp, X, Y, sc * z * k, rot, a, None, ay, -1 if flip else 1)
     def planet(s, name, x, y, R, d=1., **k): X, Y, z = s.xy(x, y, d); planet(s.img, name, X, Y, R * z, **k)
@@ -390,5 +394,16 @@ if __name__ == "__main__":
     if "--preview" in a:
         os.makedirs(f"{S.dir}/prev3d", exist_ok=True)
         for t in [float(x) for x in a[a.index("--preview") + 1].split(",")]: cv2.imwrite(f"{S.dir}/prev3d/p_{t:05.2f}.jpg", S.frame(int(round(t * FPS))), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    elif "--pruef" in a:     # Regie-Pruefung ohne Render: python3 stage3d.py <name> --pruef
+        PRUEF = []; ZT = [i * .25 + .1 for i in range(int(S.dur * 4) - 1)]; leer = []
+        for t in ZT: n0 = len(PRUEF); S.raw(t)
+        G = {}
+        for t, n, aus, tief in PRUEF:
+            if .22 < aus < .97: G.setdefault((n, "ragt aus dem Bild"), []).append(t)
+            if tief > .35 and not n.startswith(("boden", "platform")): G.setdefault((n, "liegt hinter dem Untertitel"), []).append(t)
+        for (n, w_), ts in sorted(G.items()):
+            ts = sorted(set(ts))
+            if len(ts) >= 4: print(f"ANSEHEN  {n} {w_}: {len(ts) * .25:.1f} s, zuerst bei {ts[0]:.1f} s")
+        print("Regie-Pruefung fertig")
     elif "--range" in a: i = a.index("--range"); S.audio(); S.render(int(float(a[i + 1]) * FPS), min(S.N, int(float(a[i + 2]) * FPS)), f"{S.dir}/clip.mp4", 23)
     else: S.audio(); S.render(0, S.N, f"{S.dir}/{S.name}-3d.mp4")

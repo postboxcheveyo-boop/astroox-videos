@@ -8,7 +8,7 @@
 3. **Lager ansehen** (Bilder öffnen!): `katalog_bausteine.jpg` (fertige Bildideen), `katalog_figuren*.jpg`, `katalog_requisiten*.jpg`, `katalog_planeten.jpg`. Dann die Szenen füllen: pro Szene 2–4 Bildideen, möglichst aus Bausteinen.
 4. Fehlt etwas: Modell in `../blender/lager/*.py` anmelden (eine Funktion mit `@M(...)`, Beispiele stehen dort), mit `TESTF=0 python3 ../blender/props3d.py /tmp/test lager 7 <name>` ein Probebild rendern und ansehen, dann `python3 ../blender/props3d.py /home/claude/props3d lager 7 <name>` (rund 1 Min.) und ablegen: `python3 ../blender/pack_library.py props /home/claude/props3d`.
    Jede **Figur** gibt es in 12 Bewegungen: `<rolle>_<bewegung>`, z. B. `forscherin_think`. Fehlende Kombination: gleicher Befehl mit diesem Namen. Neue Rolle: eine Zeile in `lager/a_figuren.py`.
-5. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `--preview 1.0,4.0,...` (Bilder ansehen!).
+5. Oxi-Testposen: `python3 stage3d.py <name> --oxi --only 30,120,...` und `--preview 1.0,4.0,...` (Bilder ansehen!). `python3 stage3d.py <name> --pruef` (2 Min.) meldet Requisiten, die aus dem Bild ragen oder hinter dem Untertitel liegen.
 6. Oxis ganze Animation: `nohup python3 stage3d.py <name> --oxi &` (ca. 40 Min. ohne andere Last, zwischengespeichert). Nichts anderes nebenher rendern.
 7. Bewegung prüfen: `--range 4 8`, dann das ganze Video: `nohup python3 stage3d.py <name> &` (ca. 10 Min.) und `python3 check3d.py <name>`.
 
