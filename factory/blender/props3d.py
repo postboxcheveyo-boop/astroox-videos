@@ -4,6 +4,7 @@
  -> OUTDIR/<id>/0000.png ... + OUTDIR/<id>/meta.json (px pro Einheit, Mittelpunkt)
 
 kind: heart, star, probe, envelope, observatory, telescope, urn, platform, vbar, arrowhead, shaft, strike, flag,
+      astro (who neil|buzz, pose stand|hop|hold|turn|sleep), lander, ascent, csm (Mutterschiff), panel (Sicherungstafel), knob, felt, feltcap, etui, hazelnut, glove, screwdriver, bolt, dish, clock (h0,dh), moonfloor, cabin, podium, gavel,
       pill (text,color,ink), bubble (text), sign (text), person (who: venetia|grandpa|clyde), glyphs (chars,color,side), rocket, trophy
 anim: still | sway (weiche Hin-und-her-Drehung, Schleife) | spin (volle Umdrehung) | eigene Bewegung bei person
 Orthografische Kamera, Hauptlicht links oben wie bei Oxi. Keine KI, alles modelliert.
@@ -168,9 +169,136 @@ def person(who):
         for a, h, q in zip(AR, HA, (L, R)): setp(a, q); d = (Vector(q[2])-Vector(q[1])).normalized(); h.location = Vector(q[2])+d*.06
     return anim
 
+# ------------------------------------------------------------------ Mondlandung und Alltag (22.12.2026, filzstift)
+def astro(J):
+    """Apollo-Astronaut mit Gesicht im Glashelm. who neil|buzz, pose stand|hop|hold|turn|sleep (turn: Bilder 0..n einzeln mit frame= ansteuern)"""
+    who, pose = J.get('who', 'buzz'), J.get('pose', 'stand')
+    suit = mat('f1f2f6', .6, coat=.12, bump=.22, bscale=7); grey = mat('8d93a8', .35, metal=.5); dk = mat('2b2f45', .4, metal=.3); blue = mat('3f7fd0', .3, coat=.7); red = mat('e8453f', .3, coat=.7)
+    skin = mat('f6c3a0' if who == 'neil' else 'f0b894', .5, coat=.1, sss=.12); hair = mat('a8793f' if who == 'neil' else 'd9c08a', .55, coat=.25, bump=.25, bscale=14); eye = mat('241a22', .2, coat=1); white = mat('ffffff', .25, coat=.5); pink = mat('ff8f86', .6, coat=0); mouthm = mat('4d1220', .5, coat=0)
+    glass = mat('dfeeff', .04, coat=1, alpha=.13); b = empty(ROOT); H = empty(b, (0, 0, .80))
+    lathe([(0, -.64), (.36, -.62), (.43, -.45), (.45, -.1), (.46, .15), (.38, .34), (.2, .42), (0, .43)], suit, b, sy=.88)
+    box((.86, .36, 1.05), suit, b, (0, .50, .02), bev=.12); box((.80, .30, .24), grey, b, (0, .52, .62), bev=.06)
+    box((.44, .16, .26), grey, b, (0, -.40, .02), bev=.04); [cyl(.055, .06, m, b, (x, -.49, .05), (rad(90), 0, 0), bev=.01) for x, m in ((-.12, red), (0, blue), (.12, red))]; [cyl(.07, .08, m, b, (x, -.37, z), (rad(75), 0, 0), bev=.015) for x, z, m in ((-.2, .27, blue), (.2, .27, red))]
+    for s in (-1, 1): tube([(s*.2, -.36, .27), (s*.46, -.34, .12), (s*.40, .3, -.02)], .035, dk, b)
+    torus(.36, .06, grey, b, (0, 0, .42), scale=(1, .95, .9))
+    [tube([(s*.2, 0, -.5), (s*.21, -.02, -.76), (s*.2, 0, -.98)], .165, suit, b) for s in (-1, 1)]; [torus(.165, .03, grey, b, (s*.2, 0, -.93)) for s in (-1, 1)]; [sph(.18, grey, b, (s*.21, -.07, -1.05), (.98, 1.5, .62)) for s in (-1, 1)]
+    AR = [tube([(0, 0, 0)]*3, .13, suit, b) for _ in range(2)]; HA = [sph(.135, blue if False else grey, b, (0, 0, 0)) for _ in range(2)]
+    sph(.44, skin, H, (0, 0, .12), (1, .94, .98), seg=64); [sph(.085, skin, H, (s*.43, .02, .08), (.55, .9, 1.1)) for s in (-1, 1)]; sph(.055, skin, H, (0, -.43, .06), (1, .9, .85))
+    EY = []
+    for s in (-1, 1): e = empty(H, (s*.15, -.385, .16)); sph(.056, eye, e, (0, 0, 0), (.85, .45, 1.25)); sph(.018, white, e, (-.016, -.025, .032)); EY.append(e)
+    [tube([(s*.15-.06, -.40, .285+(.02 if s < 0 else 0)), (s*.15, -.405, .31), (s*.15+.06, -.395, .285+(.02 if s > 0 else 0))], .015, hair, H) for s in (-1, 1)]; [sph(.065, pink, H, (s*.25, -.34, .01), (1, .35, .7), (0, 0, s*rad(34))) for s in (-1, 1)]
+    tube([(-.07, -.405, -.05), (0, -.415, -.08), (.07, -.405, -.05)], .014, mouthm, H); MO = sph(.062, mouthm, H, (0, -.39, -.075), (1, .4, .8))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.48, segments=96, ring_count=48); o = bpy.context.object; me = o.data
+    import bmesh; bm = bmesh.new(); bm.from_mesh(me); hl = .27 if who == 'neil' else .33
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.y < .02 and v.co.z < hl+.10*v.co.x) or v.co.z < -.10], context='VERTS'); bm.to_mesh(me); bm.free()
+    fin(o, hair, H, (0, .02, .14)); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .06; q.offset = -1; q = o.modifiers.new('ss', 'SUBSURF'); q.levels = q.render_levels = 1
+    if who == 'neil': sph(.16, hair, H, (.10, -.28, .50), (1.7, .7, .5), (0, rad(14), 0))
+    g = sph(.63, glass, H, (0, .0, .13), (1, 1, 1.02), seg=72); g.visible_shadow = False
+    sph(.05, white, H, (-.36, -.44, .46), (1.7, .4, .8), (0, rad(-40), rad(-35)))
+    PE = None
+    if pose == 'hold':
+        PE = empty(b); al = mat('c9ccd8', .28, metal=.85, coat=.3); bk = mat('1a1a22', .35, coat=.6); cyl(.075, .62, al, PE, (0, 0, .30)); cyl(.082, .30, bk, PE, (0, 0, .72)); box((.03, .03, .26), al, PE, (.0, -.10, .70), bev=.01); cyl(.06, .05, bk, PE, (0, 0, -.02))
+    b.scale = (1.06,)*3
+    def anim(u):
+        w = 2*math.pi*u; bl = pose == 'sleep' or .47 < u < .53
+        for e in EY: e.scale = (1, 1, .10 if bl else 1)
+        MO.scale = (1.15, .4, {'sleep': .35+.25*sn(w), 'hold': .9+.3*sn(w*3), 'turn': .3}.get(pose, .25+.75*max(0, sn(w*3))))
+        b.location = (0, 0, 0); b.rotation_euler = (0, rad(2*sn(w)), rad(7*sn(w))); H.rotation_euler = (rad(-3+3*sn(w*2)), rad(5*sn(w)), rad(8*sn(w+1)))
+        L = ((-.42, 0, .22), (-.66, -.08, -.02), (-.62, -.24, -.30+.03*sn(w*2))); R = ((.42, 0, .22), (.66, -.08, -.02), (.62, -.24, -.30-.03*sn(w*2)))
+        if pose == 'hop':
+            h = abs(sn(w)); b.location = (0, 0, .30*h); b.rotation_euler = (rad(-6), rad(7*cs(w)), rad(26)); L = ((-.42, 0, .22), (-.72, -.12, .12+.1*h), (-.80, -.30, .30+.22*h)); R = ((.42, 0, .22), (.72, -.12, .12+.1*h), (.80, -.30, .30+.22*h))
+        elif pose == 'hold': R = ((.42, 0, .22), (.70, -.20, .22), (.66, -.44, .56+.03*sn(w*2))); PE.location = (.66, -.50, .52+.03*sn(w*2)); PE.rotation_euler = (0, rad(10+4*sn(w)), 0)
+        elif pose == 'turn':
+            b.rotation_euler = (0, rad(-5*sn(math.pi*u)), rad(20-150*(u*u*(3-2*u)))); H.rotation_euler = (0, 0, rad(-14*sn(math.pi*u)))
+        elif pose == 'sleep': b.rotation_euler = (0, 0, rad(10)); H.rotation_euler = (rad(4+3*sn(w)), rad(9), 0)
+        for a, h, q in zip(AR, HA, (L, R)): setp(a, q); d = (Vector(q[2])-Vector(q[1])).normalized(); h.location = Vector(q[2])+d*.07
+    return anim
+def _ascent(p, bell=True):     # Oberteil der Mondfaehre
+    G = mat('c3c7d6', .4, metal=.35, coat=.35); D = mat('6b7089', .45, metal=.3); K = mat('23263a', .15, coat=1); W = mat('eceef5', .4, coat=.4); O = mat('e0a02c', .3, metal=.8, bump=.7, bscale=9)
+    cyl(.56, .9, G, p, (0, -.05, .02), (rad(90), 0, 0), bev=.06); box((.62, .7, .62), G, p, (-.62, .1, -.02), bev=.13); box((.62, .7, .62), G, p, (.62, .1, -.02), bev=.13); [sph(.33, O, p, (s*.80, .1, -.12), (1, 1, 1)) for s in (-1, 1)]
+    for s in (-1, 1): outline([(s*.12, .30), (s*.40, .25), (s*.17, .02)] if s > 0 else [(s*.17, .02), (s*.40, .25), (s*.12, .30)], .06, K, p, (0, -.51, 0), .012)
+    box((.36, .06, .34), W, p, (0, -.51, -.24), bev=.05); sph(.03, K, p, (.11, -.56, -.24)); cyl(.2, .2, D, p, (0, .05, .62)); torus(.2, .035, W, p, (0, .05, .72)); box((.5, .5, .14), D, p, (0, .05, .52), bev=.05)
+    for s in (-1, 1): tube([(s*.8, -.1, .2), (s*1.05, -.12, .22)], .03, D, p); box((.12, .12, .12), W, p, (s*1.08, -.12, .22), bev=.02); [cone(.055, .025, .12, D, p, (s*1.08+dx, -.12, .22+dz), (0, r, 0)) for dx, dz, r in ((0, .12, rad(180)), (0, -.12, 0), (s*.12, 0, rad(-90*s)))]
+    e = empty(p, (-.36, -.1, .78)); e.rotation_euler = (rad(60), 0, rad(-15)); lathe([(0, 0), (.1, .02), (.2, .1), (.21, .11), (.19, .11), (0, .03)], W, e, sy=1); tube([(.42, .1, .55), (.44, .1, .95)], .014, D, p); sph(.03, mat('ff3b30', .3, emit=1), p, (.44, .1, .97))
+    if bell: cone(.24, .11, .24, D, p, (0, 0, -.50))
+def b_lander(J):
+    F = mat('e8a52c', .28, metal=.85, coat=.4, bump=1., bscale=7); D = mat('5c6078', .4, metal=.4); G = mat('c9ccd8', .35, metal=.5); o = cyl(1.02, .56, F, None, (0, 0, -.42), (0, 0, rad(22.5)), bev=.05, v=8)
+    o.data.polygons.foreach_set('use_smooth', [False]*len(o.data.polygons)); cone(.34, .16, .3, D, None, (0, 0, -.82)); u = empty(ROOT, (0, 0, .42)); _ascent(u, False)
+    for a in (-90, 0, 90, 180):
+        c, s = cs(rad(a)), sn(rad(a)); q = lambda r, z: (c*r, s*r, z); tube([q(.95, -.2), q(1.3, -.62), q(1.48, -1.12)], .05, G); tube([q(.98, -.62), q(1.2, -.78), q(1.40, -.92)], .03, D); cyl(.23, .06, F, None, q(1.5, -1.17), bev=.02)
+    [tube([(x, -1.04, -.18), (x, -1.22, -.6), (x, -1.42, -1.0)], .018, G) for x in (-.13, .13)]; [tube([(-.13, -1.04-.38*k, -.2-.8*k), (.13, -1.04-.38*k, -.2-.8*k)], .015, G) for k in (.1, .3, .5, .7, .9)]
+    fl = box((.42, .02, .26), mat('ffffff', .5), None, (.58, -.90, -.40), (0, 0, rad(28)), bev=.005); [box((.42, .022, .035), mat('d8323c', .5), None, (.58, -.905, -.40+.115-.075*i), (0, 0, rad(28)), bev=0) for i in range(4)]; box((.18, .026, .14), mat('2b3f8f', .5), None, (.475, -.965, -.34), (0, 0, rad(28)), bev=0)
+def b_ascent(J): _ascent(ROOT)
+def b_csm(J):     # Mutterschiff, Spitze nach links
+    S = mat('c7ccdc', .25, metal=.7, coat=.4); W = mat('eef0f6', .35, coat=.5); D = mat('4a4f68', .4, metal=.5); K = mat('23263a', .15, coat=1); r = (0, rad(90), 0)
+    cyl(.62, 1.35, W, None, (.42, 0, 0), r, bev=.05); [box((1.2, .02, .30), S, None, (.42, -.615+.03*abs(z), z), bev=.006) for z in (0,)]; cone(.62, .17, .85, S, None, (-.70, 0, 0), (0, rad(-90), 0), bev=.06); cyl(.13, .2, D, None, (-1.17, 0, 0), r); cone(.05, .01, .22, W, None, (-1.35, 0, 0), (0, rad(-90), 0))
+    outline([(-.62, .26), (-.48, .30), (-.50, .10), (-.62, .08)], .06, K, None, (0, -.42, 0), .012); cone(.40, .13, .55, D, None, (1.38, 0, 0), (0, rad(-90), 0)); [torus(.63, .02, D, None, (x, 0, 0), r) for x in (-.23, 1.05)]
+    text('USA', .26, mat('d8323c', .4), None, (.45, -.66, 0), .01); e = empty(ROOT, (.95, -.1, -.80)); tube([(0, 0, .25), (0, 0, 0)], .025, D, e); [lathe([(0, 0), (.08, .02), (.15, .08), (.14, .085), (0, .025)], W, e, (x, -.05, -.12), sy=1) for x in (-.14, .14)]
+def b_panel(J):
+    """Sicherungstafel der Mondfaehre; in der Mitte (0,0) fehlt der Knopf: Loch mit Stumpf"""
+    P_ = mat('59607a', .5, metal=.25, coat=.2, bump=.05); fr = mat('343a52', .45, metal=.3); K = mat('17171f', .25, coat=.9); R_ = mat('b9bed0', .25, metal=.8); lab = mat('eef0ff', .4, emit=.25); ye = mat('ffc531', .3, coat=.6, emit=.15)
+    box((3.9, .3, 2.9), fr, None, (0, .1, 0), bev=.16); box((3.62, .3, 2.62), P_, None, (0, .02, 0), bev=.10); [cyl(.06, .06, R_, None, (x, -.15, z), (rad(90), 0, 0), bev=.015) for x in (-1.68, 1.68) for z in (-1.18, 1.18)]
+    for i in range(5):
+        for j in range(3):
+            x, z = (i-2)*.72, (1-j)*.80+.05
+            if i == 2 and j == 1: continue
+            cyl(.17, .08, R_, None, (x, -.15, z), (rad(90), 0, 0), bev=.02); cyl(.095, .34, K, None, (x, -.28, z), (rad(90), 0, 0), bev=.02); cyl(.15, .15, K, None, (x, -.47, z), (rad(90), 0, 0), bev=.045); torus(.135, .022, lab, None, (x, -.385, z), (rad(90), 0, 0)); cyl(.085, .02, mat('5a5f78', .3, coat=.8), None, (x, -.548, z), (rad(90), 0, 0), bev=.006); box((.34, .02, .05), lab, None, (x, -.14, z-.30), bev=.005)
+    z = .05; outline(rrect(.80, .92, .14), .06, ye, None, (0, -.14, z-.05), .02); outline(rrect(.68, .80, .10), .08, P_, None, (0, -.145, z-.05), .02); torus(.19, .045, R_, None, (0, -.19, z+.06), (rad(90), 0, 0)); cyl(.165, .03, mat('05050a', .9, coat=0), None, (0, -.185, z+.06), (rad(90), 0, 0), bev=0)
+    [cone(.055, .012, .10, mat('7a7a8c', .7), None, (dx, -.215, z+.06+dz), (rad(90), 0, 0), bev=.004) for dx, dz in ((-.045, -.03), (.04, .02), (.0, .05), (.02, -.05))]; text('ENG ARM', .135, lab, None, (0, -.20, z-.32), .008)
+def b_knob(J):
+    K = mat('1b1b25', .22, coat=1); R = empty(ROOT); cyl(.42, .34, K, R, (0, 0, .42), bev=.07); torus(.42, .035, mat('eef0ff', .4), R, (0, 0, .50)); [box((.05, .10, .26), K, R, (cs(a)*.41, sn(a)*.41, .40), (0, 0, a+rad(90)), bev=.015) for a in [i*math.pi/7 for i in range(14)]]; cyl(.27, .62, K, R, (0, 0, .02), bev=.03)
+    br = mat('6a6a7c', .8, coat=0); cyl(.262, .05, br, R, (0, 0, -.29), bev=.01); [cone(.09, .015, .10+.13*((i*7) % 5)/5, br, R, (cs(i*1.05)*.17, sn(i*1.05)*.17, -.35), (rad(180), 0, 0), bev=.008) for i in range(6)]; R.rotation_euler = (rad(J.get('rx', 28)), rad(J.get('ry', 24)), 0)
+def _felt(p, L=2.3):
+    al = mat('c9ccd8', .28, metal=.85, coat=.3); bk = mat('1a1a22', .3, coat=.8); r = (0, rad(-90), 0); cyl(.20, L, al, p, (.35, 0, 0), r, bev=.03); cyl(.205, .16, bk, p, (.35+L/2+.05, 0, 0), r, bev=.04); [torus(.202, .012, bk, p, (x, 0, 0), r) for x in (.95, 1.03)]
+    cone(.195, .10, .34, bk, p, (.35-L/2-.16, 0, 0), r, bev=.02); cyl(.075, .10, mat('e9e4d8', .7, coat=0), p, (.35-L/2-.37, 0, 0), r, bev=.01); cone(.072, .03, .17, mat('0c0c12', .9, coat=0), p, (.35-L/2-.50, 0, 0), r, bev=.012); text('ROCKET', .15, bk, p, (.45, -.205, 0), .006)
+def b_felt(J): _felt(ROOT)     # Spitze nach links
+def b_feltcap(J): al = mat('c9ccd8', .28, metal=.85, coat=.3); r = (0, rad(-90), 0); cyl(.225, .85, mat('1a1a22', .3, coat=.8), None, (0, 0, 0), r, bev=.05); box((.70, .03, .09), al, None, (.10, -.25, 0), bev=.01)
+def b_etui(J):
+    B = mat(J.get('color', '2f8fe8'), .55, coat=.2, bump=.18, bscale=16); O = mat('ff8a2a', .4, coat=.5); M = mat('d9dce8', .3, metal=.7); C_ = ['ff3f5a', 'ffc531', '3ecf6b', 'b06cff', 'ff8a2a']
+    for i, x in enumerate((-.92, -.55, .30, .68, 1.02)):
+        a = rad(-10+5*i); e = empty(ROOT, (x, .08*(i % 2), .30)); e.rotation_euler = (0, a, 0); cyl(.12, 1.3, mat(C_[i], .3, coat=.8), e, (0, 0, .15), bev=.01, v=6); cone(.12, .035, .26, mat('f0cf9d', .6), e, (0, 0, .93), bev=.004); cone(.04, .004, .09, mat(C_[i], .4), e, (0, 0, 1.08), bev=.002)
+    if J.get('pen', 1): e = empty(ROOT, (-.14, -.05, .62)); e.rotation_euler = (0, rad(90), 0); e.scale = (.62,)*3; _felt(e)
+    outline(rrect(2.9, 1.25, .34), .85, B, None, (0, 0, -.42), .22); box((2.62, .10, .10), M, None, (0, -.36, .10), bev=.03); [box((.05, .12, .13), mat('8f94a8', .3, metal=.7), None, (-1.24+.124*i, -.37, .10), bev=.01) for i in range(21)]; outline(rrect(.13, .42, .06), .06, O, None, (1.16, -.47, -.10), .02)
+    outline([((.30 if i % 2 == 0 else .14)*sn(i*math.pi/5), (.30 if i % 2 == 0 else .14)*cs(i*math.pi/5)) for i in range(10)], .10, mat('ffd23e', .25, coat=.9), None, (-.62, -.45, -.52), .03)
+def b_hazelnut(J): e = empty(ROOT); e.rotation_euler = (rad(10), rad(16), 0); lathe([(0, .98), (.10, .86), (.42, .66), (.68, .28), (.74, -.10), (.62, -.45), (.50, -.58), (0, -.62)], mat('a8622c', .35, coat=.6, bump=.12, bscale=4), e, sy=1); lathe([(.655, -.38), (.52, -.60), (.30, -.72), (0, -.75)], mat('dcb27a', .7, bump=.2, bscale=18), e, sy=1)
+def b_glove(J):     # Handschuh, Zeigefinger nach rechts
+    W = mat('eceef5', .55, coat=.15, bump=.2, bscale=9); B = mat('5f86c9', .45, coat=.4); G = mat('8d93a8', .3, metal=.6); sph(.52, W, None, (-.35, 0, 0), (1.1, .8, .95)); tube([(-.1, -.12, .22), (.45, -.14, .27), (.95, -.12, .24)], .155, W); sph(.165, B, None, (1.0, -.12, .24), (1.25, 1, 1)); [sph(.19, W, None, (.12, -.30, .06-.21*i), (1.2, 1, .95)) for i in range(3)]; tube([(-.45, -.35, .32), (-.15, -.45, .46), (.12, -.42, .44)], .135, W); cyl(.40, .22, G, None, (-1.0, 0, -.02), (0, rad(90), 0)); cyl(.46, .5, W, None, (-1.35, 0, -.02), (0, rad(90), 0), bev=.08)
+def b_screwdriver(J): r = (0, rad(90), 0); O = mat('ff5a2a', .25, coat=1); cyl(.26, .95, O, None, (-.85, 0, 0), r, bev=.09); [box((.75, .03, .07), mat('2b2f45', .4), None, (-.85, cs(a)*-.255, sn(a)*.255), (a, 0, 0), bev=.012) for a in (-.9, 0, .9)]; M = mat('d3d7e4', .15, metal=.95); cyl(.07, 1.45, M, None, (.30, 0, 0), r, bev=.01); box((.24, .05, .22), M, None, (1.12, 0, 0), bev=.015)
+def b_bolt(J): outline([(.12, 1.0), (-.48, -.08), (-.08, -.08), (-.22, -1.0), (.50, .20), (.08, .20), (.42, 1.0)], .34, mat('ffd428', .2, coat=1, emit=.5), bev=.09)
+def b_dish(J):
+    W = mat('f4f1ea', .35, coat=.5); D = mat('6b7089', .4, metal=.4); O = mat('ff7a26', .4); box((1.1, .8, .28), mat('b9bed0', .5), None, (0, 0, -1.12), bev=.06); cone(.36, .16, .95, W, None, (0, 0, -.55)); sph(.2, O, None, (0, 0, -.05)); e = empty(ROOT, (0, 0, .02)); e.rotation_euler = (rad(38), rad(30), 0)
+    lathe([(0, .08), (.35, .13), (.75, .32), (1.05, .60), (1.09, .60), (1.06, .52), (.76, .22), (.35, .04), (0, 0)], W, e, sy=1); [tube([(cs(a)*.62, sn(a)*.62, .28), (cs(a)*.2, sn(a)*.2, .75), (0, 0, .92)], .022, D, e) for a in (.4, 2.5, 4.6)]; sph(.10, O, e, (0, 0, .95))
+def b_clock(J):
+    W = mat('fff8ea', .4, coat=.6); K = mat('2a1630', .4); O = mat('ff7a26', .25, coat=.9); r = (rad(90), 0, 0); cyl(1.0, .22, W, None, (0, 0, 0), r, bev=.04, v=96); torus(1.02, .11, O, None, (0, -.02, 0), r); [box((.05 if i % 3 else .09, .03, .13 if i % 3 else .20), K, None, (sn(i*math.pi/6)*.80, -.125, cs(i*math.pi/6)*.80), (0, i*math.pi/6, 0), bev=.01) for i in range(12)]
+    h, m = empty(ROOT, (0, -.16, 0)), empty(ROOT, (0, -.20, 0)); box((.10, .04, .55), K, h, (0, 0, .22), bev=.018); box((.065, .04, .82), O, m, (0, 0, .34), bev=.018); cyl(.09, .10, K, None, (0, -.2, 0), r, bev=.02)
+    def anim(u): H_ = J.get('h0', 0)+J.get('dh', 8)*u; h.rotation_euler = (0, H_*math.pi/6, 0); m.rotation_euler = (0, H_*2*math.pi, 0)
+    return anim
+def b_moonfloor(J):
+    """Mondboden bis zum Horizont (Kuppe), 1 = Horizont bei z=0"""
+    from random import Random
+    R = Random(J.get('seed', 5)); RR = 7.0; bpy.ops.mesh.primitive_uv_sphere_add(radius=RR, segments=720, ring_count=360); o = bpy.context.object; CR = []
+    for _ in range(150):
+        r = R.choice((.10, .14, .2, .3, .5)); a = R.uniform(0, 2*math.pi); t = math.acos(R.uniform(.55, 1)); CR.append((Vector((sn(t)*cs(a), sn(t)*sn(a), cs(t)))*RR, r))
+    import numpy as np; me = o.data; n = len(me.vertices); co = np.empty(n*3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); u_ = co/RR; h = np.zeros(n); keep = co[:, 2] > 2
+    for c, r in CR: d = np.linalg.norm(co-np.array(c), axis=1)/r; k = d < 1.7; h[k] += r*np.where(d[k] < 1, -.24*(1-d[k]**2)+.09*d[k]**6, .09*np.exp(-((d[k]-1)/.22)**2))
+    for i in np.nonzero(keep)[0]: v = Vector(u_[i]); h[i] += .05*noise.noise(v*9)+.018*noise.noise(v*34)
+    co += u_*h[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update(); fin(o, mat(J.get('color', 'a7a5b4'), .95, coat=0, bump=.35, bscale=26), None, (0, 0, -RR))
+def b_cabin(J):     # runde Bodenplatte der Kabine mit Mondstaub
+    cyl(1.5, .20, mat('7d86a6', .4, metal=.4, coat=.3), None, (0, 0, 0), bev=.07, v=128); torus(1.5, .04, mat('ffc531', .3, coat=.6), None, (0, 0, .02)); cone(1.1, 1.44, .30, mat('3d4463', .5, metal=.3), None, (0, 0, -.22), bev=.08); du = mat('a9a6b2', 1., coat=0, bump=.6, bscale=22)
+    [sph(r, du, None, (x, y, .09), (1.5, 1.1, .10), (0, 0, x)) for x, y, r in ((0, -.1, .72), (.75, .3, .34), (-.8, .25, .40), (-.45, -.6, .32), (.6, -.65, .3), (.1, .75, .4))]
+    from random import Random; R = Random(2); [sph(R.uniform(.02, .05), du, None, (R.uniform(-1.2, 1.2), R.uniform(-.9, .7), .12)) for _ in range(40)]
+def b_podium(J): V = mat('b3264a', .7, coat=.05, bump=.2, bscale=20); G = mat('ffb728', .2, metal=.4, coat=1, emit=.08); box((1.7, 1.2, .16), G, None, (0, 0, .88), bev=.05); box((1.55, 1.05, .16), V, None, (0, 0, 1.02), bev=.07); box((1.25, .9, 1.7), V, None, (0, 0, -.05), bev=.06); box((1.7, 1.2, .2), G, None, (0, 0, -.98), bev=.05); outline([((.32 if i % 2 == 0 else .15)*sn(i*math.pi/5), (.32 if i % 2 == 0 else .15)*cs(i*math.pi/5)) for i in range(10)], .10, G, None, (0, -.47, .05), .03)
+def b_gavel(J):
+    W = mat('9a5427', .35, coat=.7); G = mat('ffb728', .2, metal=.5, coat=1); cyl(.55, .20, W, None, (-.62, 0, -.92), bev=.05); torus(.55, .03, G, None, (-.62, 0, -.88)); e = empty(ROOT, (.95, 0, -.75)); s = empty(e, (-1.55, 0, .20)); cyl(.075, 1.5, W, e, (-.75, 0, .20), (0, rad(90), 0)); cyl(.30, .78, W, s, (0, 0, 0), bev=.06); [torus(.30, .035, G, s, (0, 0, z)) for z in (-.24, .24)]
+    def anim(u): a = .5-.5*cs(2*math.pi*u); e.rotation_euler = (0, rad(62*a**.8), 0)
+    return anim
+NEW = dict(astro=(astro, (2.7, 3.5, 0, .28), 5), lander=(b_lander, (3.7, 3.0, 0, .0), 10), ascent=(b_ascent, (2.7, 2.0, 0, .15), 8), csm=(b_csm, (3.6, 1.9, .15, -.05), 8), panel=(b_panel, (4.1, 3.3, 0, 0), 12), knob=(b_knob, (1.5, 1.5, .1, .02), 0), felt=(b_felt, (3.4, .66, .10, 0), 6), feltcap=(b_feltcap, (1.1, .7, 0, 0), 6), etui=(b_etui, (3.3, 2.9, 0, .25), 8), hazelnut=(b_hazelnut, (1.8, 2.0, 0, .1), 8), glove=(b_glove, (3.0, 1.5, -.18, 0), 6), screwdriver=(b_screwdriver, (2.8, .8, -.04, 0), 6),
+    bolt=(b_bolt, (1.3, 2.3, 0, 0), 0), dish=(b_dish, (2.9, 2.9, .15, -.05), 6), clock=(b_clock, (2.4, 2.4, 0, 0), 0), moonfloor=(b_moonfloor, (5.4, 4.2, 0, -1.6), 9), cabin=(b_cabin, (3.3, 1.7, 0, -.1), 26), podium=(b_podium, (2.0, 2.5, 0, .02), 10), gavel=(b_gavel, (2.7, 2.7, -.1, .15), 6))
+
 # ------------------------------------------------------------------ Requisiten
 def build(J):
     k = J['kind']; g = lambda n, d: J.get(n, d)
+    if k in NEW: return NEW[k][0](J)
     if k == 'person': return person(J['who'])
     if k == 'heart':
         heart_mesh(mat(g('color', 'ff2f55'), .16, coat=1))
@@ -238,6 +366,7 @@ def shoot(p): S.render.filepath = os.path.abspath(p); bpy.ops.render.render(writ
 FR = {'heart': (2.6, 2.4, 0, .05), 'star': (2.4, 2.4, 0, 0), 'probe': (3.7, 2.7, .2, .22), 'envelope': (2.2, 1.6, 0, 0), 'observatory': (2.5, 2.5, 0, .02), 'telescope': (3.0, 2.8, .25, .1), 'urn': (1.5, 1.6, 0, .05), 'platform': (3.3, 1.5, 0, -.1),
       'person': (2.3, 3.2, 0, .27), 'vbar': (1.0, 3.6, 0, 0), 'arrowhead': (1.1, 1.3, .37, 0), 'shaft': (3.6, .4, 0, 0), 'strike': (3.8, .6, 0, 0), 'flag': (2.4, 2.5, 0, 0), 'rocket': (1.6, 2.6, 0, .1)}
 PITCH = {'platform': 16, 'probe': 14, 'observatory': 10, 'telescope': 6, 'person': 5, 'urn': 14}
+for k_, (_, f_, p_) in NEW.items(): FR[k_] = f_; PITCH[k_] = p_
 for J in JOBS:
     d = f"{OUT}/{J['id']}"; os.makedirs(d, exist_ok=True)
     if os.path.exists(f'{d}/meta.json'): continue
@@ -253,6 +382,7 @@ for J in JOBS:
         json.dump(dict(kind=k, px=px, size=[int(round(1.7*px)), int(round(1.9*px))], origin=[(.85-.55)*px, (.95+.32)*px], adv=M), open(f'{d}/meta.json', 'w')); print('PROP', J['id'], len(M), flush=True); continue
     an = build(J); w, h, cx, cz = FR.get(k, (J.get('w', 3), J.get('hh', 1.4), 0, 0));
     if k == 'bubble': cz = -.12
+    if 'frame' in J: w, h, cx, cz = J['frame']     # eigener Ausschnitt
     px = J.get('px', 640)/max(w, h); stage(); camera(w, h, px, cx, cz, PITCH.get(k, 0)); A = J.get('anim', 'still'); n = J.get('frames', 60) if A != 'still' else 1; amp = J.get('amp', 16); y0 = J.get('yaw', 0)
     for i in range(n):
         u = i/n
