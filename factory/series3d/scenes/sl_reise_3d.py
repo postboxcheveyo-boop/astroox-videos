@@ -144,6 +144,9 @@ def direct(V):
         if Q:
             th = h("hindurch"); q = ss(h("riesig") - .1, th + .45, t); top = lerp(1090, -160, q); R = 1500; LO.schatten(Q, 540, top + R, R, 1., (120, 180, 255), 16); 520 < top + 200 and top > 200 and Q.halo(540, top, 700, (90, 150, 255), .4 * (1 - q)); inn = ss(th + .1, th + .8, t)
             if inn > 0: sterne(Q, 540, 560, 620 * (1.3 - .3 * inn), 430 * (1.3 - .3 * inn), 130, 5, inn); Q.halo(540, 640, 620, (70, 120, 255), .35 * inn)
+            for i in range(12): u = (t * .9 + i * .381) % 1; xx = 70 + 85 * i; Q.trail([(xx, lerp(1130, 230, v)) for v in np.linspace(max(0, u - .13), u, 6)], (255, 190, 130), 8, .6 * sn(u * pi) * ss(h("gleitest"), h("gleitest") + .5, t))
+            for nm, te, xx, gs in (("badeente", h("einfach") - .1, 845, .34), ("donut", h("Und") - .1, 760, .20)):      # faellt gemuetlich mit
+                e = (t - te) / 2.3; 0 < e < 1 and Q.p(nm, xx + 26 * sn(t * 2), lerp(1120, 240, e), gs, rot=50 * sn(t * 1.6), a=ss(0, .12, e) * (1 - ss(.82, 1, e)), sh=.2)
             ay = 680 + 10 * sn(t * 1.7); Q.p("astronaut_idle", 520, ay, .98, rot=3 * sn(t * 1.3), sh=.2, frame=int(t * 30)); Q.p("tasse", 655, ay + 60, .26, rot=6 * sn(t * 1.9), sh=.2)
             for i in range(3): u = (t * .6 + i / 3) % 1; Q.trail([(645 + 12 * i + 9 * sn(v * 6 + t * 3 + i), ay + 22 - 62 * (u + v * .5)) for v in np.linspace(0, 1, 7)], (240, 240, 255), 9, .3 * sn(u * pi))
             if 260 < top < 1120: Q.tag("HORIZONT", 215, top + 6, 50, "blau", h("riesig") + .1)

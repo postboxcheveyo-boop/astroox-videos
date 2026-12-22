@@ -71,3 +71,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - ffmpeg läuft hier mit crf 15 statt 18: Rauschbilder machen die Datei über 90 MB. Am Schluss mit `-b:v 7800k -preset slow` neu kodieren; einzelne Abschnitte mit `st.render(f0, f1, datei)` ersetzen und im selben Schritt mit trim/concat einsetzen.
 - Der Bildprüfer fand: verbotenes Ding und erlaubtes Ding sahen gleich aus (Raumanzug gegen Raumanzug). Was durchgestrichen wird, muss klar anders aussehen. Sprinter ohne Helm in der Titan-Landschaft widersprach der späteren Kälte-Szene: zwei Bildfenster («Titan» / «Erde») lösen das.
 - `render(..., crf=20)` statt 18, wenn viele Körner und Kiesel im Bild sind (sonst knapp 90 MB).
+
+## Umbau: sl-reise-3d (23.12.2026, Produktions-Agent 5, fertig gebaut von 6)
+- `loch3d.py` rechnet Schwarze Löcher mit echten Lichtwegen (`loch`, `schatten`, `gesicht`) und passt in jede Szene. `dehn()` in scenes/sl_reise_3d.py zieht jede Figur zur Nudel.
+- Bildprüfer: Beschriftungen gehören an das bewegte Ding (Schild wandert mit dem Lichtteilchen), nicht als Liste an den Rand. Uhren im Bild müssen die gesprochene Zahl zeigen (`frame=` bei `stoppuhr`). Eine Waage muss gerade stehen, bevor «GLEICH SCHWER» erscheint.
+- Meldet check3d «ruhige Stellen»: Alltagsdinge, die mitfallen (Ente, Donut, Ball), sind lustiger und wirksamer als Kamerazittern.
+- `fertig.py --oxi` meldet am Schluss «OXI FEHLER», wenn nur die Warnung «CUEW initialization failed: Error …» im Log steht: harmlos, zählt «OXIDONE».
