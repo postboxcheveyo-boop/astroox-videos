@@ -15,7 +15,7 @@ Danach geht es mit Score und den 3 wichtigsten Änderungen zur Freigabe an den N
 | Alltagsbezug / Vergleich | 15 % | mindestens ein greifbarer Vergleich (Fussballfeld, Auto, Teelöffel…) |
 | Bildstärke | 10 % | jeder Satz lässt sich in ein klares Bild übersetzen; Einblendung alle 1–2 Sek. möglich |
 | Fakten-Sicherheit | 10 % | jede Zahl mit Quelle; gerundet, aber nicht falsch; keine Gerüchte |
-| Ende / Aktion | 5 % | Loop oder Frage an die Zuschauer (Kommentare); bei Teasern Verweis aufs lange Video |
+| Ende | 5 % | Pointe, die zum Anfang passt (Loop). **Keine** Kommentarfrage, keine Aufforderung; bei Teasern Verweis aufs lange Video |
 
 Gesamt-Score = gewichtete Summe. **Fakten-Sicherheit < 7 → automatisch durchgefallen**, egal wie hoch der Rest ist.
 
@@ -42,3 +42,9 @@ Gleiche Tabelle und Gewichte, aber strenger gelesen:
 - Zahlen nachrechnen, nicht übernehmen (Planeten-Lichtzeiten waren im ersten Entwurf falsch).
 - Sternnamen phonetisch für die Stimme schreiben, angezeigt wird der richtige Name.
 - Bereits geplante oder erstellte Videos werden nicht verändert – der Prüfer gilt nur für neue Videos.
+
+
+## Zusätzlich seit 22.12.2026 (STRATEGIE.md)
+- Der Prüfer nennt zuerst die **eine Hauptfrage** des Videos und die Sekunde der Antwort. Fehlt sie oder ist es eine Liste: Neugier-Lücke höchstens 4 Punkte (gilt nicht für die geplanten 3D-Umbauten der 7-Fakten-Videos).
+- Er prüft die **Steigerung**: Ist jede Stufe grösser oder schlimmer als die davor? Austauschbare Reihenfolge = Tempo höchstens 6.
+- Er vergleicht mit den letzten 15 astroox-Titeln: zu ähnlich = zurück.
