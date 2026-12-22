@@ -1,0 +1,16 @@
+VIDEOS["bethlehem-3d"] = [
+    ('hook', 'Der Stern von Bethlehem war vielleicht gar kein Stern.', 'Der Stern von Bethlehem war vielleicht gar kein Stern.'),
+    ('hook', 'Kein Stern?! Was denn dann?', 'Kein Stern?! Was denn dann?', 'oxi'),
+    ('kepler', 'Verdächtiger Nummer eins: ein Planetentreffen. Johannes Kepler rechnet vor vierhundert Jahren zurück und findet Jupiter und Saturn, sieben vor Christus.', 'Verdächtiger Nummer 1: ein Planetentreffen. Johannes Kepler rechnet vor 400 Jahren zurück und findet Jupiter und Saturn, 7 vor Christus.'),
+    ('dreimal', 'Gleich dreimal in einem Jahr ziehen sie aneinander vorbei, nur zwei Vollmonde auseinander.', 'Gleich dreimal in einem Jahr ziehen sie aneinander vorbei, nur zwei Vollmonde auseinander.'),
+    ('dreimal', 'Denn die Erde überholt sie innen, und für uns laufen beide eine Weile rückwärts.', 'Denn die Erde überholt sie innen, und für uns laufen beide eine Weile rückwärts.'),
+    ('jahr', 'Moment… sieben vor Christus?!', 'Moment… 7 VOR Christus?!', 'oxi'),
+    ('jahr', 'Genau. Jesus kam wohl ein paar Jahre früher zur Welt, als unser Kalender sagt.', 'Genau. Jesus kam wohl ein paar Jahre früher zur Welt, als unser Kalender sagt.'),
+    ('komet', 'Verdächtiger Nummer zwei: ein Komet. Fünf vor Christus notieren Chinas Astronomen einen Besenstern, über siebzig Tage lang.', 'Verdächtiger Nummer 2: ein Komet. 5 vor Christus notieren Chinas Astronomen einen Besenstern, über 70 Tage lang.'),
+    ('komet', 'Oder war das eine Nova? Ein Stern, der plötzlich zehntausendmal heller aufleuchtet?', "Oder war das eine Nova? Ein Stern, der plötzlich 10'000-mal heller aufleuchtet?"),
+    ('komet', 'Planeten, Komet, Nova… ich bin verwirrt!', 'Planeten, Komet, Nova… ich bin verwirrt!', 'oxi'),
+    ('y2020', 'Ein Planetentreffen sahen wir zweitausendzwanzig selbst: Jupiter und Saturn, so nah wie seit fast vierhundert Jahren nicht.', 'Ein Planetentreffen sahen wir 2020 selbst: Jupiter und Saturn, so nah wie seit fast 400 Jahren nicht.'),
+    ('heute', 'Welche Spur stimmt, ist bis heute offen.', 'Welche Spur stimmt, ist bis heute offen.'),
+    ('heute', 'Aber schau an Heiligabend nach oben: Saturn leuchtet schon am frühen Abend. Und gegen neun geht Jupiter auf.', 'Aber schau an Heiligabend nach oben: Saturn leuchtet schon am frühen Abend. Und gegen 9 geht Jupiter auf.'),
+    ('heute', 'Das Paar von damals! Frohe Weihnachten!', 'Das Paar von damals! Frohe Weihnachten!', 'oxi'),
+]
