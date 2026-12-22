@@ -162,7 +162,7 @@ def direct(V):
             u = eout((t - dah + .3) / .55); yy = 1300 * (1 - u); P.sonne(540, 60 + yy, 300); P.halo(540, 400 + yy, 700, (255, 100, 40), .75 + .1 * sn(t * 9))
             for i in range(11): v = (t * 1.0 + i * .37) % 1; P.p("flamme", 60 + i * 97, 455 + yy + 8 * sn(t * 9 + i), .27 + .07 * sn(t * 13 + i * 2), None, a=.95, sh=0)
             P.p("schild_quer", 540, 520 + yy, .86, None); P.halo(540, 900 + yy, 640, (255, 214, 150), .30); P.p("wohnzimmer", 540, 945 + yy, .80, None); P.p("katze", 440, 970 + yy, .27, dah + .45, anchor="foot", inn="drop")
-            P.tag("fast 1000 °C", 540, 330 + yy, 66, "rot", dah - .25, ox2 - .1, rot=2 * sn(t * 9)); P.tag("Schild: nur 11 cm dick", 540, 610 + yy, 44, "dunkel", w("hitze", 2, "es") - .1, ox2 - .1); P.tag("wie im Wohnzimmer", 540, 1115 + yy, 48, "gruen", wohn - .1, ox2 - .2)
+            P.tag("fast 1000 °C", 540, 330 + yy, 66, "rot", dah - .25, ox2 - .1, rot=2 * sn(t * 9)); P.tag("Schild: nur 11 cm dick", 540, 610 + yy, 44, "dunkel", w("hitze", 2, "es") - .1, ox2 - .1); P.tag("wie im Wohnzimmer", 540, 1100 + yy, 48, "gruen", wohn - .1, ox2 - .2)
             for i in range(6): e = t - ox2 - .1 - i * .22; 0 < e < 1.1 and P.p("tropfen", 730 + 190 * sn(i * 2.3) + 60 * e * (1 if i % 2 else -1), 640 + 420 * e * e, .13, None, sh=0)
             if t > ox2: P.word("NEIN DANKE!", 540, 330, 140, ni2 - .05, None, "cream", .02, "pop"); e = max(0, t - ox2 - .15); P.p("koffer", 330 - 760 * e * e, 1100 - 420 * e + 500 * e * e, .42, ox2 - .1, rot=-300 * e)
         oxi()
@@ -204,7 +204,7 @@ def direct(V):
                 if t > stk - .4 and t < dan: f_ = ss(stk - .4, zie, t); d = math.hypot(zx - x, zy - y); l_ = min(d * .62, 60 + 95 / max(.35, q)) * f_; ux, uy = (zx - x) / d, (zy - y) / d; pfeil(P, x + ux * 40, y + uy * 40, x + ux * (40 + l_), y + uy * (40 + l_), 10 + 7 / max(.3, q) * .8, (80, 90, 255), f_ * (1 - ss(TP - .5, TP - .2, t)))
                 sonde(P, x, y, .30 + g * .45, zx, zy, name="parker_glut" if q < .30 else "parker")
             not vor and ding(); P.sonne(zx, zy, 58 * k); P.eyes(zx, zy, 58, "happy" if t < unt else "wow", t); netz(P, True, .8 * k); vor and ding()
-            P.count(zahl(round(v, -3)), 540, 262, 165, jen - .1, None, "gold"); P.word("km/h", 540, 374, 76, jen + .1, None, "cream", .02, "pop"); P.tag("zieht stärker", 225, 655, 46, "rot", stk - .1, und2 - .1, rot=-5); P.tag("wird schneller", 225, 655, 46, "orange", sne - .15, unt - .4, rot=-5); P.tag("MAXIMUM", 540, 1105, 58, "gold", sns - .1, dan + .6); P.burst(zx, zy - 40, TP, 60, "spark", 760, 1., 27); P.tag("und tschüss!", 845, 655, 46, "blau", dan + .35, None, rot=5)
+            P.count(zahl(round(v, -3)), 540, 262, 165, jen - .1, None, "gold"); P.word("km/h", 540, 374, 76, jen + .1, None, "cream", .02, "pop"); P.tag("zieht stärker", 240, 890, 44, "rot", stk - .1, und2 - .1, rot=-5); P.tag("wird schneller", 240, 890, 44, "orange", sne - .15, unt - .4, rot=-5); P.tag("MAXIMUM", 235, 960, 58, "gold", sns - .1, dan + .6); P.burst(zx, zy - 40, TP, 60, "spark", 760, 1., 27); P.tag("und tschüss!", 845, 655, 46, "blau", dan + .35, None, rot=5)
         oxi()
 
     # ------------------------------------------------ Ende: faellt immer vorbei; Oxi nimmt das Flugzeug (Bild wie am Anfang)
