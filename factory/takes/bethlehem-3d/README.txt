@@ -1,0 +1,2 @@
+bethlehem-3d – Aufnahmen 22.12.2026 (eleven_v4, Helmut 474 Credits, Oxi 70 Credits). Helmut Flow 2R1sEU3VwrAZ7xz1UYf7, Oxi Flow TI5eOyDV4Z1xTx63ujq9
+Neu aufbauen in /home/claude/fx/series: mkdir -p bethlehem-3d && cp ../takes/bethlehem-3d/* bethlehem-3d/ ; python3 vo_split.py bethlehem-3d bethlehem-3d/helmut.mp3 --oxi bethlehem-3d/oxi.mp3 --tempo 1.1 ; python3 word_times.py bethlehem-3d && python3 words_el.py bethlehem-3d bethlehem-3d/helmut.mp3 --oxi bethlehem-3d/oxi.mp3 --tempo 1.1 ; python3 ../series3d/mk3d.py bethlehem-3d

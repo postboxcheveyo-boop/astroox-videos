@@ -1172,3 +1172,6 @@ VIDEOS["schnellstes-objekt-3d"] = [
     ('ende', 'Genau, Oxi. Und verfehlt die Sonne jedes Mal.', 'Genau, Oxi. Und verfehlt die Sonne jedes Mal.'),
     ('ende', 'Ich nehm lieber das Flugzeug!', 'Ich nehm lieber das Flugzeug!', 'oxi'),
 ]
+# ---- Neue Videos: je eine eigene Datei lines.d/<name>.py mit VIDEOS["<name>"] = [...] (keine Konflikte, wenn mehrere Agenten gleichzeitig arbeiten)
+import glob as _g, os as _o
+for _f in sorted(_g.glob(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "lines.d", "*.py"))): exec(compile(open(_f, encoding="utf-8").read(), _f, "exec"))
