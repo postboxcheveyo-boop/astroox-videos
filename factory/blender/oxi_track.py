@@ -30,6 +30,16 @@ def _oxifluegel():
         L = [dr(x*.92, z*.92) for x, z in ((.10, .12), (.62, .18), (1.08, .20), (1.36, .12), (1.50, -.06), (1.32, -.26), (1.16, -.46), (.96, -.38), (.82, -.66), (.60, -.56), (.42, -.84), (.10, -.72))]; L = [(s*x, z) for x, z in L]; T.append(ns['outline'](L if s > 0 else L[::-1], .08, B_, e, (0, 0, 0), .035)); T.append(ns['tube']([(x, -.02, z) for x, z in L[:5]], .055, R_, e)); T += [ns['tube']([(L[0][0], -.05, L[0][1]-.05), (L[i][0], -.05, L[i][1])], .026, R_, e) for i in (6, 8, 10)]
     return Gruppe(e, T)
 PROPS['fluegel'] = _oxifluegel()
+# «schal»: roter Winterschal; «schwimmring»: Ring um den Bauch   ["schal", t0, t1]
+def _oxischal():
+    e = bpy.data.objects.new('sc', None); C.objects.link(e); e.parent = body; e.location = (0, 0, .46); A_, B_ = mat('sca', 'e8303f', .8, coat=.05), mat('scb', 'fff3dc', .8, coat=.05); T = [torus(.36, .115, A_, e, (0, 0, .0), scale=(1.05, .95, .85))]
+    for i, (z, y) in enumerate(((-.16, -.43), (-.29, -.475), (-.42, -.50), (-.55, -.51))): T.append(rbox((.24, .09, .135), .035, A_ if i % 2 == 0 else B_, e, (.21+.012*i, y, z), (math.radians(-8), math.radians(-7), 0)))
+    return Gruppe(e, T)
+def _oxiring():
+    e = bpy.data.objects.new('sr', None); C.objects.link(e); e.parent = body; e.location = (0, 0, -.34); T = [torus(.66, .155, mat('sra', 'fff6e6', .25, coat=1), e, (0, 0, 0), scale=(1, .92, 1))]
+    for i in range(6): a = i*math.pi/3+.26; T.append(rbox((.30, .345, .345), .15, mat('srb%d' % i, 'ff3f58', .25, coat=1), e, (.66*math.cos(a), .61*math.sin(a), 0), (0, 0, a+math.pi/2)))
+    return Gruppe(e, T)
+PROPS['schal'] = _oxischal(); PROPS['schwimmring'] = _oxiring()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
