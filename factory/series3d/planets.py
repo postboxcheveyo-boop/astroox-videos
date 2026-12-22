@@ -7,6 +7,7 @@ Texturen: Erde aus factory/blender/textures (three-globe, Lizenz dort), alle and
 prozedural erzeugt (keine KI, keine fremden Bilder) und in factory/assets/3d/planets/ zwischengespeichert.
 Der Sternenhimmel kommt aus sky.npy (aus factory/blender/textures/sky.exr, siehe README).
 """
+import os; os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
 import os, math, ctypes, subprocess
 import numpy as np, cv2
 from PIL import Image

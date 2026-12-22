@@ -9,6 +9,7 @@ Szenen-Datei: scenes/<name>.py (Anleitung: scenes/README.md). Aufbau eines Bilde
 Farbthema mit Nebel -> 3D-Sterne (rasen bei Uebergaengen) -> Szene (Planeten, Figuren, Requisiten, 3D-Schrift)
 -> Oxi -> Vordergrund -> Leuchten -> Fakten-Zaehler -> Untertitel-Kasten mit aktivem Wort.
 """
+import os; os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
 import sys, os, json, math, importlib, subprocess, re, ctypes
 import numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
