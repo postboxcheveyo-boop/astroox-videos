@@ -839,6 +839,452 @@
     "px": 720
    },
    "beschreibung": "Requisite der Buehne v2: P.p(\"venetia\", ...)"
+  },
+  {
+   "id": "panel_apollo",
+   "typ": "props",
+   "datei": "props/panel_apollo.png",
+   "rezept": {
+    "id": "panel_apollo",
+    "kind": "panel",
+    "px": 1100,
+    "yaw": -14
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"panel_apollo\", ...)"
+  },
+  {
+   "id": "panel_loch",
+   "typ": "props",
+   "datei": "props/panel_loch.png",
+   "rezept": {
+    "id": "panel_loch",
+    "kind": "panel",
+    "px": 1000,
+    "yaw": -14,
+    "frame": [
+     1.9,
+     1.9,
+     0,
+     0
+    ]
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"panel_loch\", ...)"
+  },
+  {
+   "id": "knob",
+   "typ": "props",
+   "datei": "props/knob.webm",
+   "rezept": {
+    "id": "knob",
+    "kind": "knob",
+    "px": 420,
+    "anim": "spin",
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"knob\", ...)"
+  },
+  {
+   "id": "felt",
+   "typ": "props",
+   "datei": "props/felt.png",
+   "rezept": {
+    "id": "felt",
+    "kind": "felt",
+    "px": 1000
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"felt\", ...)"
+  },
+  {
+   "id": "feltcap",
+   "typ": "props",
+   "datei": "props/feltcap.png",
+   "rezept": {
+    "id": "feltcap",
+    "kind": "feltcap",
+    "px": 340
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"feltcap\", ...)"
+  },
+  {
+   "id": "etui",
+   "typ": "props",
+   "datei": "props/etui.png",
+   "rezept": {
+    "id": "etui",
+    "kind": "etui",
+    "px": 820
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"etui\", ...)"
+  },
+  {
+   "id": "etui_ohne",
+   "typ": "props",
+   "datei": "props/etui_ohne.png",
+   "rezept": {
+    "id": "etui_ohne",
+    "kind": "etui",
+    "px": 820,
+    "pen": 0
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"etui_ohne\", ...)"
+  },
+  {
+   "id": "hazelnut",
+   "typ": "props",
+   "datei": "props/hazelnut.png",
+   "rezept": {
+    "id": "hazelnut",
+    "kind": "hazelnut",
+    "px": 420
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"hazelnut\", ...)"
+  },
+  {
+   "id": "glove",
+   "typ": "props",
+   "datei": "props/glove.png",
+   "rezept": {
+    "id": "glove",
+    "kind": "glove",
+    "px": 760
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"glove\", ...)"
+  },
+  {
+   "id": "screwdriver",
+   "typ": "props",
+   "datei": "props/screwdriver.png",
+   "rezept": {
+    "id": "screwdriver",
+    "kind": "screwdriver",
+    "px": 760
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"screwdriver\", ...)"
+  },
+  {
+   "id": "bolt",
+   "typ": "props",
+   "datei": "props/bolt.png",
+   "rezept": {
+    "id": "bolt",
+    "kind": "bolt",
+    "px": 420
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"bolt\", ...)"
+  },
+  {
+   "id": "moonfloor",
+   "typ": "props",
+   "datei": "props/moonfloor.png",
+   "rezept": {
+    "id": "moonfloor",
+    "kind": "moonfloor",
+    "px": 1500
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"moonfloor\", ...)"
+  },
+  {
+   "id": "cabin",
+   "typ": "props",
+   "datei": "props/cabin.png",
+   "rezept": {
+    "id": "cabin",
+    "kind": "cabin",
+    "px": 1100
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"cabin\", ...)"
+  },
+  {
+   "id": "podium",
+   "typ": "props",
+   "datei": "props/podium.png",
+   "rezept": {
+    "id": "podium",
+    "kind": "podium",
+    "px": 700
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"podium\", ...)"
+  },
+  {
+   "id": "lander",
+   "typ": "props",
+   "datei": "props/lander.png",
+   "rezept": {
+    "id": "lander",
+    "kind": "lander",
+    "px": 900
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"lander\", ...)"
+  },
+  {
+   "id": "pill_sicherung",
+   "typ": "props",
+   "datei": "props/pill_sicherung.png",
+   "rezept": {
+    "id": "pill_sicherung",
+    "kind": "pill",
+    "text": "SICHERUNG",
+    "color": "ff7a26",
+    "px": 640
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_sicherung\", ...)"
+  },
+  {
+   "id": "pill_spaeter",
+   "typ": "props",
+   "datei": "props/pill_spaeter.png",
+   "rezept": {
+    "id": "pill_spaeter",
+    "kind": "pill",
+    "text": "SPÄTER …",
+    "color": "6a5cff",
+    "px": 560
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_spaeter\", ...)"
+  },
+  {
+   "id": "pill_mutter",
+   "typ": "props",
+   "datei": "props/pill_mutter.png",
+   "rezept": {
+    "id": "pill_mutter",
+    "kind": "pill",
+    "text": "MUTTERSCHIFF",
+    "color": "2f8fe8",
+    "px": 700
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"pill_mutter\", ...)"
+  },
+  {
+   "id": "clock",
+   "typ": "props",
+   "datei": "props/clock.webm",
+   "rezept": {
+    "id": "clock",
+    "kind": "clock",
+    "px": 560,
+    "anim": "own",
+    "frames": 48,
+    "h0": 0,
+    "dh": 8
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"clock\", ...)"
+  },
+  {
+   "id": "gavel",
+   "typ": "props",
+   "datei": "props/gavel.webm",
+   "rezept": {
+    "id": "gavel",
+    "kind": "gavel",
+    "px": 520,
+    "anim": "own",
+    "frames": 20
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"gavel\", ...)"
+  },
+  {
+   "id": "buzz_hop",
+   "typ": "props",
+   "datei": "props/buzz_hop.webm",
+   "rezept": {
+    "id": "buzz_hop",
+    "kind": "astro",
+    "who": "buzz",
+    "pose": "hop",
+    "px": 600,
+    "anim": "own",
+    "frames": 28
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"buzz_hop\", ...)"
+  },
+  {
+   "id": "neil_hop",
+   "typ": "props",
+   "datei": "props/neil_hop.webm",
+   "rezept": {
+    "id": "neil_hop",
+    "kind": "astro",
+    "who": "neil",
+    "pose": "hop",
+    "px": 600,
+    "anim": "own",
+    "frames": 28
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"neil_hop\", ...)"
+  },
+  {
+   "id": "buzz",
+   "typ": "props",
+   "datei": "props/buzz.webm",
+   "rezept": {
+    "id": "buzz",
+    "kind": "astro",
+    "who": "buzz",
+    "pose": "stand",
+    "px": 640,
+    "anim": "own",
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"buzz\", ...)"
+  },
+  {
+   "id": "neil",
+   "typ": "props",
+   "datei": "props/neil.webm",
+   "rezept": {
+    "id": "neil",
+    "kind": "astro",
+    "who": "neil",
+    "pose": "stand",
+    "px": 640,
+    "anim": "own",
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"neil\", ...)"
+  },
+  {
+   "id": "buzz_turn",
+   "typ": "props",
+   "datei": "props/buzz_turn.webm",
+   "rezept": {
+    "id": "buzz_turn",
+    "kind": "astro",
+    "who": "buzz",
+    "pose": "turn",
+    "px": 680,
+    "anim": "own",
+    "frames": 30
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"buzz_turn\", ...)"
+  },
+  {
+   "id": "buzz_stift",
+   "typ": "props",
+   "datei": "props/buzz_stift.webm",
+   "rezept": {
+    "id": "buzz_stift",
+    "kind": "astro",
+    "who": "buzz",
+    "pose": "hold",
+    "px": 720,
+    "anim": "own",
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"buzz_stift\", ...)"
+  },
+  {
+   "id": "buzz_sleep",
+   "typ": "props",
+   "datei": "props/buzz_sleep.webm",
+   "rezept": {
+    "id": "buzz_sleep",
+    "kind": "astro",
+    "who": "buzz",
+    "pose": "sleep",
+    "px": 600,
+    "anim": "own",
+    "frames": 30
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"buzz_sleep\", ...)"
+  },
+  {
+   "id": "neil_sleep",
+   "typ": "props",
+   "datei": "props/neil_sleep.webm",
+   "rezept": {
+    "id": "neil_sleep",
+    "kind": "astro",
+    "who": "neil",
+    "pose": "sleep",
+    "px": 600,
+    "anim": "own",
+    "frames": 30
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"neil_sleep\", ...)"
+  },
+  {
+   "id": "ascent",
+   "typ": "props",
+   "datei": "props/ascent.webm",
+   "rezept": {
+    "id": "ascent",
+    "kind": "ascent",
+    "px": 680,
+    "anim": "sway",
+    "amp": 12,
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"ascent\", ...)"
+  },
+  {
+   "id": "csm",
+   "typ": "props",
+   "datei": "props/csm.webm",
+   "rezept": {
+    "id": "csm",
+    "kind": "csm",
+    "px": 820,
+    "anim": "sway",
+    "amp": 12,
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"csm\", ...)"
+  },
+  {
+   "id": "dish",
+   "typ": "props",
+   "datei": "props/dish.webm",
+   "rezept": {
+    "id": "dish",
+    "kind": "dish",
+    "px": 620,
+    "anim": "sway",
+    "amp": 14,
+    "frames": 40
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"dish\", ...)"
+  },
+  {
+   "id": "descent",
+   "typ": "props",
+   "datei": "props/descent.png",
+   "rezept": {
+    "id": "descent",
+    "kind": "lander",
+    "px": 900,
+    "lower": 1
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"descent\", ...)"
+  },
+  {
+   "id": "paper",
+   "typ": "props",
+   "datei": "props/paper.png",
+   "rezept": {
+    "id": "paper",
+    "kind": "paper",
+    "px": 900,
+    "yaw": -6
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"paper\", ...)"
+  },
+  {
+   "id": "wall",
+   "typ": "props",
+   "datei": "props/wall.png",
+   "rezept": {
+    "id": "wall",
+    "kind": "wall",
+    "px": 1400
+   },
+   "beschreibung": "Requisite der Buehne v2: P.p(\"wall\", ...)"
+  },
+  {
+   "id": "panel_rund",
+   "typ": "props",
+   "datei": "props/panel_rund.png",
+   "beschreibung": "panel_loch mit runden Ecken und hellem Rahmen (Nahaufnahme ENG ARM)"
   }
  ]
 }

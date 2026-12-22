@@ -33,7 +33,7 @@ def direct(V):
     def hook(P, t, oxi):
         P.planet("earth", 940, 455, 74, lon=t * 8 + 20, lat=12, sun=(-38, 24), glow=(120, 180, 255)); floor(P); shadow(P, 660, 1005, 200)
         P.p("lander", 660, 800 + 3 * sn(t * 1.5), .62, None, sh=0)
-        P.word("KEIN HEIMFLUG?", 540, 240, 126, -.55, e0 - .30, "cream", .03, shine=heim)
+        P.word("KEIN HEIMFLUG?", 540, 240, 118, -.55, e0 - .30, "cream", .03, shine=heim)
         x, y, sc = track([(0, (640, 760, .02)), (.42, (540, 690, .80), .5, "back"), (e0 - .28, (-760, 690, .80), .4, "in")], t)
         if t > .42 and x > -650:
             P.halo(x, y, 520, (120, 140, 255), .35); P.p("panel_apollo", x, y, sc, None, rot=1.5 * sn(t * 2)); hx, hy = x + HA[0] * sc, y + HA[1] * sc
@@ -57,10 +57,10 @@ def direct(V):
         if t > da - .5:
             P.p("wall", X, 640, .80, None, sh=.3); P.halo(X, 960, 640, (150, 170, 255), .22); P.p("cabin", X, 1040, .92, None, sh=.3)
             up = ss(kl - .15, kl + .35, t); o3 = ss(ox1 - .2, ox1 + .3, t)
-            P.p("buzz", X - 250 - 40 * up, 1000, .92 * (1 - .12 * up), None, anchor="foot", fps=20, sh=.25, a=1 - .0 * o3) if t < ox1 + .1 else None
+            P.p("buzz", X - 250 - 60 * up, 1000, .92 * (1 - .12 * up), None, anchor="foot", fps=20, sh=.25, a=1 - .0 * o3) if t < ox1 + .1 else None
             kx, ky, ks = track([(0, (X + 90, 985, .30)), (schw - .05, (X + 90, 960, .48), .3, "back"), (kl - .15, (X - 30, 790, .82), .5, "back"), (ox1 - .15, (X - 190, 760, 1.20), .5, "back")], t); P.halo(kx, ky, 300 * ks + 80, (255, 200, 110), .8 * ss(schw - .1, schw + .15, t) * (1 - .3 * up)); P.p("knob", kx, ky + 8 * sn(t * 2) * up, ks, None, fps=16 if t > kl else 0, sh=.35)
             P.burst(X + 90, 960, schw, 20, "star", 330, .8, 7, size=.7)
-            P.p("hazelnut", X + 270, 780 + 8 * sn(t * 2 + 1), 1.08, kl + .12, ox1 - .2, inn="drop", rot=5 * sn(t * 2)); P.label("Haselnuss", X + 270, 515, 60, (255, 226, 190), has - .3, ox1 - .25); P.label("Knopf: 1,3 cm", X - 90, 590, 60, (255, 240, 220), kl + .2, ox1 - .25)
+            P.p("hazelnut", X + 270, 780 + 8 * sn(t * 2 + 1), 1.08, kl + .12, ox1 - .2, inn="drop", rot=5 * sn(t * 2)); P.label("Haselnuss", X + 285, 505, 60, (255, 226, 190), has - .3, ox1 - .25); P.label("Knopf: 1,3 cm", X - 15, 600, 56, (255, 240, 220), kl + .2, ox1 - .25)
             for i, (dx, dy) in enumerate(((-380, 520), (20, 460), (-60, 1010))): P.word("?", X + dx, dy, 170, ox1 + .1 + i * .32, None, "gold", 0, "pop", wave=12)
         oxi()
 
@@ -71,7 +71,7 @@ def direct(V):
             k = ss(sich, trw + .1, t); dead = ss(ohne - .1, ohne + .2, t); path = [(hx, hy + 40), (hx, 880), (hx + 4, 905), (400, 960), (400, 1000)]; full = []
             for a, b in zip(path, path[1:]): full += [(lerp(a[0], b[0], i / 8), lerp(a[1], b[1], i / 8)) for i in range(8)]
             P.halo(PX, PY, 560, (255, 150, 110), .3); P.p("panel_apollo", PX, PY, Z * (1 + .02 * sn(t * 2)), s + .02, rot=1.2 * sn(t * 1.7))
-            P.trail(full, (120, 80, 95), 16, .8 * ss(sich - .1, sich + .2, t))
+            P.trail(full, (60, 110, 150), 16, .8 * ss(sich - .1, sich + .2, t))
             if k > 0 and dead < 1: n = max(2, int(len(full) * k)); P.trail(full[:n], (90, 205, 255), 15, 1 - dead); [P.halo(*full[int((t * 26 + j * 9) % n)], 60, (255, 240, 180), 1 - dead) for j in range(3)]
             P.p("ascent", 400, 1030, .52, sich + .25, fps=20, float_=5); flame(P, 400, 1085, 60, 26, ss(trw, trw + .15, t) * (1 - dead)) if trw < t < ohne + .3 else None
             if t < ohne - .05: x, y, q = track([(0, (hx - 330, 1250, .9)), (geh - .15, (hx, hy, .235), .55)], t); P.p("knob", x, y, q, None, fps=26, frame=None if t < geh + .4 else 0)
@@ -120,7 +120,7 @@ def direct(V):
                 if a < t < b + .4:
                     gx = track([(0, (-420.,)), (a, (hx - 200 - ln,), .55, "back"), (bang - .28, (hx - 20 - ln,), .24), (bang + .06, (hx - 330 - ln,), .3, "out"), (b, (-700.,), .35, "in")], t)[0]; e = max(0, t - bang) if t > bang else 9; P.p(nm, gx + 10 * sn(t * 70) * math.exp(-e * 5), hy - yo * 1.0 + 6 * sn(t * 3), sc, None, rot=-10 * math.exp(-e * 3) if e < 9 else 0)
             spark(P, hx, hy, strom, 4, 1); spark(P, hx, hy, metall + .12, 5, 2)
-            P.word("STROM!", 540, 245, 160, strom - .05, etw - .1, "gold", .025, "pop"); P.strike(300, 790, 420, -24, w("loch", 1, "nicht") + .1, etw - .1); P.word("ERST RECHT NICHT!", 540, 245, 112, schlecht - .05, None, "cream", .02, "pop"); P.strike(330, 700, 520, -24, schlecht + .1)
+            P.word("STROM!", 540, 245, 160, strom - .05, etw - .1, "gold", .025, "pop"); P.strike(320, 750, 420, -24, w("loch", 1, "nicht") + .1, etw - .1); P.word("ERST RECHT NICHT!", 540, 245, 112, schlecht - .05, None, "cream", .02, "pop"); P.strike(330, 700, 520, -24, schlecht + .1)
         oxi()
 
     # ------------------------------------------------ Stift: Schultertasche -> Filzstift -> Klick
@@ -128,9 +128,9 @@ def direct(V):
         s = s0["stift"]
         if t < ox3 + .1:
             out = ein((t - ox3 + .25) / .3, 2) * -900; P.halo(500, 760, 620, (255, 200, 110), .45); P.p("cabin", 500 + out, 1090, .80, None, sh=.3); pull = zieht + .1
-            P.p("buzz", 500 + out, 1070, 1.12, None, anchor="foot", fps=20, sh=.3) if t < pull else P.p("buzz_stift", 500 + out, 1070, 1.12 * (1 + .10 * math.exp(-(t - pull) * 9)), None, anchor="foot", fps=20, sh=.3)
+            P.p("buzz", 500 + out, 1070, 1.03, None, anchor="foot", fps=20, sh=.3) if t < pull else P.p("buzz_stift", 500 + out, 1070, 1.03 * (1 + .10 * math.exp(-(t - pull) * 9)), None, anchor="foot", fps=20, sh=.3)
             P.halo(618, 700, 190, (255, 235, 150), ss(schu - .1, schu + .2, t) * (.7 + .3 * sn(t * 12)) * (1 - ss(pull, pull + .2, t))); P.burst(690, 610, pull, 26, "star", 460, 1., 15, size=.8); P.burst(690, 560, pull, 40, "spark", 520, .8, 16); P.halo(735, 540, 260, (255, 240, 170), .7 * ss(pull, pull + .2, t) * (t < ox3 - .2))
-            P.label("Schultertasche", 800, 760, 52, (255, 232, 200), schu, pull); P.word("FILZSTIFT", 540, 268, 190, filz - .10, ox3 - .15, "gold", .03)
+            P.label("Schultertasche", 815, 700, 52, (255, 232, 200), schu, pull); P.word("FILZSTIFT", 540, 268, 190, filz - .10, ox3 - .15, "gold", .03)
         elif t < vorn - .1 or t < vorn + .25:
             o = ein((t - vorn + .25) / .3, 2) * 1300; r = track([(0, (-60.,)), (ox3, (-14.,), .6, "back")], t)[0] + 3 * sn(t * 2.2); q = back((t - ox3 - .02) / .5, 1.6); P.halo(500, 560, 640, (255, 190, 90), .5); P.p("felt", 540 + o, 480 + 14 * sn(t * 2), .88 * max(.01, q), None, rot=r)
             u = t - ox3 - .45; cx, cy = 540 + (TIP + 90) * .88 * cs(math.radians(r)), 480 + (TIP + 90) * .88 * sn(math.radians(r))
@@ -147,16 +147,16 @@ def direct(V):
     # ------------------------------------------------ Start: Aufstieg, Mutterschiff, Erde
     def start(P, t, oxi):
         s = s0["start"]; up = ein((t - zu - .02) / 1.0, 2.2); fl = ss(zu - .1, zu + .05, t)
-        if t < erst + .55:
-            dn = ein((t - erst + .15) / .6, 2) * 1300; P.planet("earth", 890, 510 + dn * .2, 80, lon=t * 8, lat=12, sun=(-38, 24), glow=(120, 180, 255)); floor(P, 540, 1310 + dn); P.p("descent", 540, 830 + dn, .74, None, sh=0); ax, ay = 540 + 3 * sn(t * 70) * fl, 750 - 620 * up + dn * .15
+        if t < erst + .05:
+            dn = ein((t - erst + .45) / .5, 2) * 1300; P.planet("earth", 890, 510 + dn * .2, 80, lon=t * 8, lat=12, sun=(-38, 24), glow=(120, 180, 255)); floor(P, 540, 1310 + dn); P.p("descent", 540, 830 + dn, .74, None, sh=0); ax, ay = 540 + 3 * sn(t * 70) * fl, 750 - 620 * up + dn * .15
             P.p("pill_spaeter", 540, 250, .95, s + .08, zu - .15) ; P.label("nach 21 Std. 36 Min. auf dem Mond", 540, 352, 50, (255, 232, 200), s + .3, zu - .1)
             if fl > 0:
                 flame(P, ax, ay + 88, 60 + 160 * up, 44, fl); R = np.random.default_rng(6)
                 for i in range(16): u = (t - zu) * R.uniform(.7, 1.3); a = R.uniform(0, math.pi * 2); r = 520 * eout(u, 2) * R.uniform(.4, 1); P.halo(540 + r * cs(a), 960 + dn + r * sn(a) * .28 - 60 * u, 60 + 90 * u, (200, 195, 215), .20 * (1 - ss(.4, 1.3, u)) * (u > 0))
-            P.p("ascent", ax, ay, .74 * .97, None, fps=0, frame=0, sh=0); P.burst(540, 900, zu, 60, "spark", 760, .8, 22) if t > zu else None; P.word("START!", 540, 300, 220, zu, erst - .05, "gold", .02, "pop") if t > zu else None
+            P.p("ascent", ax, ay, .74 * .97, None, fps=0, frame=0, sh=0); P.burst(540, 900, zu, 60, "spark", 760, .8, 22) if t > zu else None; P.word("START!", 540, 300, 220, zu, erst - .35, "gold", .02, "pop") if t > zu else None
         else:
-            m = mut + .42; e = ein((t - haus) / 1.1, 1.6); P.planet("earth", 250 - 40 * e, 480 + 60 * e, 90 + 260 * e, lon=t * 14 + 10, lat=14, sun=(-38, 24), glow=(120, 180, 255)); P.planet("moon", 760, 1560, 520, lon=t * 9, lat=8, sun=(-38, 24), glow=(180, 190, 235))
-            cx, cy, cz = track([(0, (1500, 720, .78)), (erst + .4, (720, 720, .78), .75, "out"), (haus - .05, (330, 560, .16), 1.25, "in")], t); ax, ay, az = track([(0, (-250, 900, .62)), (erst + .4, (270, 735, .62), .95), (haus - .05, (120, 1350, .55), 1.1)], t)
+            m = mut + .36; e = ein((t - haus) / 1.1, 1.6); P.planet("earth", 250 - 40 * e, 480 + 60 * e, 90 + 260 * e, lon=t * 14 + 10, lat=14, sun=(-38, 24), glow=(120, 180, 255)); P.planet("moon", 760, 1560, 520, lon=t * 9, lat=8, sun=(-38, 24), glow=(180, 190, 235))
+            cx, cy, cz = track([(0, (1500, 720, .78)), (erst - .05, (720, 720, .78), .85, "out"), (haus - .05, (330, 560, .16), 1.25, "in")], t); ax, ay, az = track([(0, (-250, 900, .62)), (erst - .05, (255, 735, .62), .85, "out"), (haus - .05, (120, 1350, .55), 1.1)], t)
             P.trail([(cx + 300 * cz + k * 60, cy + k * 26) for k in (5, 4, 3, 2, 1, 0)], (90, 190, 255), 40 * cz + 4, ss(haus - .1, haus + .1, t)); P.p("ascent", ax, ay, az, None, rot=90 + 60 * e, fps=0, frame=0, sh=.3); P.p("csm", cx, cy + 6 * sn(t * 2), cz, None, fps=20, rot=-14 * ss(haus, haus + .4, t), sh=.3)
             P.p("pill_mutter", 560, 1010, .80, mut - .1, haus + .1); P.burst(420, 720, m, 16, "heart", 420, 1., 23, g=-60); P.burst(420, 720, m, 24, "spark", 380, .7, 24); P.word("HEIMFLUG!", 540, 262, 170, haus - .1, None, "gold", .025, "pop")
         oxi()
@@ -170,10 +170,10 @@ def direct(V):
             [P.burst(825, 1050, g0 + .26 + i * .42, 16, "spark", 280, .5, 30 + i) for i in range(3)]
             v = int(857600 * eout((t - fuer + .1) / 1.35, 2.4)); P.count(f"{v // 1000}'{v % 1000:03d}" if v >= 1000 else f"{v}", 540, 275, 230, fuer - .15, dab - .1, "gold"); P.word("Dollar", 540, 415, 110, w("preis", 0, "Dollar") - .25, dab - .1, "cream", .03, "pop"); P.burst(470, 500, w("preis", 0, "Dollar"), 70, "confetti", 760, 1.6, 33, g=620)
         else:
-            P.halo(540, 760, 620, (150, 170, 255), .35); P.p("paper", 520, 800, .92, dab - .02, inn="drop", rot=-3); k = cl((t - trock + .25) / .95); path = lambda u: (300 + 420 * u, 800 + 60 * sn(u * 15) - 40 * u); R = np.random.default_rng(3); n = int(70 * k)
+            P.halo(540, 760, 620, (150, 170, 255), .35); P.p("paper", 510, 850, .92, dab - .02, inn="drop", rot=-3); k = cl((t - trock + .25) / .95); path = lambda u: (290 + 400 * u, 870 + 60 * sn(u * 15) - 40 * u); R = np.random.default_rng(3); n = int(70 * k)
             for i in range(n):
                 if R.random() < .62 * (1 - i / 80) + .08: (x0, y0), (x1, y1) = P.xy(*path(i / 70))[:2], P.xy(*path((i + 1) / 70))[:2]; cv2.line(P.img, (int(x0), int(y0)), (int(x1), int(y1)), (150, 140, 140), 5, cv2.LINE_AA)
-            x, y = path(k); r = -52 + 6 * sn(t * 24) * (0 < k < 1); z = .72; P.p("felt", x - TIP * z * cs(math.radians(r)), y - TIP * z * sn(math.radians(r)), z, dab, rot=r, sh=.4); P.word("eingetrocknet!", 540, 285, 128, trock - .08, s1["preis"] - .05, "gold", .02, "pop")
+            x, y = path(k); r = -52 + 6 * sn(t * 24) * (0 < k < 1); z = .62; P.p("felt", x - TIP * z * cs(math.radians(r)), y - TIP * z * sn(math.radians(r)), z, dab, rot=r, sh=.4); P.word("eingetrocknet!", 540, 260, 128, trock - .08, s1["preis"] - .05, "gold", .02, "pop")
         oxi()
     def etui(P, t, oxi):       # gleiches Bild wie im Hook: Mond, Faehre, Etui - jetzt mit Filzstift
         P.planet("earth", 940, 455, 74, lon=t * 8 + 20, lat=12, sun=(-38, 24), glow=(120, 180, 255)); floor(P); shadow(P, 660, 1005, 200); P.p("lander", 660, 800, .62, None, sh=0); q = etu2 - .1; b = 1 + .08 * math.exp(-max(0, t - q) * 6) * (t > q)

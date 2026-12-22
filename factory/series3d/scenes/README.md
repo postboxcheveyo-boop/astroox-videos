@@ -49,3 +49,10 @@ Requisiten und Figuren: `katalog_*.jpg` (Namen stehen auf den Bildern), Dateien 
 **Zähler:** `counter="FAKT"` (Fakt 1 / 7), ein anderes Wort oder `None` (Geschichten). **Grösse:** Requisiten sind 520 Bildpunkte gross, Figuren stehen gut mit 0.9–1.1; über 1.4 werden sie weich.
 
 Keine KI-Bilder oder KI-Videos (Regel 0). Bestehende geplante Videos nie ändern.
+
+## Lager «Apollo und Alltag» (22.12.2026, Bild katalog_apollo.jpg, Beispiel scenes/filzstift.py)
+- Figuren: `buzz`, `neil` (stehen, 40 Bilder, fps=20), `buzz_hop`, `neil_hop` (Mondhüpfen, fps=22), `buzz_turn` (Drehung, mit `frame=0..29` steuern), `buzz_stift` (hält Stift hoch), `buzz_sleep`, `neil_sleep` (liegend mit rot=-80). Neue Köpfe: `astro()` in props3d.py.
+- Mond und Raumschiffe: `moonfloor` (Mondboden mit Horizont, füllt das Bild bis unten: `P.p("moonfloor", 540, 1347, 1.08, sh=0)`), `lander`, `descent` + `ascent` (getrennt, für den Start), `csm` (Mutterschiff), `wall` + `cabin` (Kabine innen), `panel_apollo`, `panel_loch`, `panel_rund`, `knob`, `dish`.
+- Alltag: `etui`, `etui_ohne`, `felt`, `feltcap`, `paper`, `hazelnut`, `glove`, `screwdriver`, `bolt`, `clock` (frame=0..47 = 0 bis 8 Uhr), `podium`, `gavel` (frame=0..19 = ein Schlag).
+- Achtung Farben: `P.halo` und `P.label` nehmen RGB, `P.trail` nimmt BGR.
+- Ort auf der Erde zeigen: `P.planet("earth", ..., lon=<Längengrad>, lat=<Breitengrad>)` schaut genau auf diese Stelle (USA: lon=-100).
