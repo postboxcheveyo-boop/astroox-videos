@@ -2,12 +2,12 @@
 import json, re, subprocess, sys, os, numpy as np, soundfile as sf
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "../../series"); from lines import VIDEOS
 OUT = ""; SR = 44100; X = {}
-for k in ("alt", "neu"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"helmut_{k}.mp3", "-ac", "1", "-ar", str(SR), "/tmp/_m.wav"], check=True); X[k] = (sf.read("/tmp/_m.wav")[0], [w for w in json.load(open(f"helmut_{k}.words.json")) if w["type"] == "word"])
+for k in ("alt", "neu", "neu2"): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"helmut_{k}.mp3", "-ac", "1", "-ar", str(SR), "/tmp/_m.wav"], check=True); X[k] = (sf.read("/tmp/_m.wav")[0], [w for w in json.load(open(f"helmut_{k}.words.json")) if w["type"] == "word"])
 z = lambda s: re.sub(r"[^0-9a-zäöü]", "", s.lower().replace("ß", "ss")); A, W, t = [], [], 0.
 for L in VIDEOS["finsternis2027-3d"]:
     if len(L) > 3: continue
     ziel = z(L[1]); ok = False
-    for k in ("neu", "alt"):
+    for k in ("neu2", "neu", "alt"):
         x, ws = X[k]
         for i in range(len(ws)):
             if z(ws[i]["text"]) == "~": continue

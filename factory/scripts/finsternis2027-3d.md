@@ -13,6 +13,8 @@ Text: `series/lines.d/finsternis2027-3d.py`. Regie: `series3d/scenes/finsternis2
 - Zürich: nächste totale Finsternis am 3.9.2081.
 - Sicheln: Lücken im Laub wirken wie Lochkameras (NASA).
 
+- Rekord gilt nur für totale Finsternisse: Die ringförmige vom 26.1.2028 dauert rund 10 min (NASA). Ganz dunkel wird es in Spanien nur im äussersten Süden (Tarifa, Málaga, Ceuta).
+
 ## Quellen
 - https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027
 - https://astronomie.info/finsternisse/2027-08-02/
