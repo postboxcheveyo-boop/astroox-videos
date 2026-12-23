@@ -46,3 +46,10 @@ Thumbnail: 1) Astronaut im Campingstuhl von hinten, riesiger blauer Schein um di
 - https://profiles.wustl.edu/en/publications/blue-moons-and-martian-sunsets/ (Ehlers u. a., Streuung)
 
 Prüfer (unabhängiger Sub-Agent): Runde 1 7.9 (Frage fehlte im Haken, Kamerafehler doppelt), Runde 2 8.4. Faktencheck durch separaten Sub-Agenten: Streuung, Dunkelheit ohne Staub und Dämmerung genauer formuliert.
+
+Bildprüfung (zwei unabhängige Sub-Agenten): Runde 1 sechs Stellen verbessert (Streuung, Haar, Sonnengrösse, Tag/Abend-Vergleich, heller Punkt, Stiefel), Runde 2 «abgabereif»; danach noch Titel «ABEND: BLAU» statt «MACHT BLAU», Fussabdruck und −70 °C klarer.
+
+## Posting
+- YouTube-Titel: Auf dem roten Planeten geht die Sonne blau unter 🔵 #shorts
+- Caption: Tagsüber gelbbraun, abends blau: Auf dem Mars ist der Sonnenuntergang genau umgekehrt 😳 Wer ist schuld? Drei Verdächtige, ein Täter 🔍 #mars #sonnenuntergang #weltall #planeten #curiosity #fakten #wissen #fy #fürdich
+- Quellen: https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/ · https://www.jpl.nasa.gov/images/a-moment-frozen-in-time · https://www.jpl.nasa.gov/news/nasa-mars-rover-curiosity-sees-evening-star-earth/ · https://www.jpl.nasa.gov/images/pia16913-steady-temperatures-at-mars-gale-crater/

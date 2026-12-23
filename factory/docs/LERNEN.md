@@ -159,3 +159,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Vor dem fertigen Rendern der Modelle die Regie mit wenigen Probebildern (`TESTF`) ansehen und prüfen lassen: Der Bildprüfer fand so 4 Modellfehler, bevor sie voll gerechnet waren.
 - Abdunkeln oder Einfärben über die ganze Bildbreite in einem Abschnitt, der hereinfährt, gibt harte Sprünge: über die Zeit einblenden oder die Weichzeichnung ins Teil selbst legen (`auge()`, `kopf()`).
 - Augenfarbe und Seite (links/rechts) müssen in Nahaufnahme und Figur gleich sein, sonst wirkt es wie eine andere Person.
+## Fabrik-Short: mars-sonnenuntergang (Produktions-Agent 1, 23.12.2026)
+- Erklärvideo als Krimi: drei Verdächtige vor der Messwand der Polizei (Kamera, Luft, Staub), Oxi mit Detektivhut. Die Warum-Frage muss schon im zweiten Satz fallen, sonst fehlt laut Prüfer das Ziel der Spuren.
+- Titel in Grossbuchstaben immer ohne Zusammenhang lesen: «MACHT BLAU» klang nach blaumachen, jetzt «ABEND: BLAU».
+- Eine Figur von hinten nie vor die Sonne setzen, um die es geht: Sonne links, Zuschauer rechts. Der Kraterrand verdeckt sonst auch die tiefe Sonne (`KANTE`).
+- `fertig.py <name>` erst starten, wenn im Oxi-Log «OXIDONE» steht. «LAEUFT NOCH» direkt davor heisst nicht fertig: Der Render nahm sonst nur die Testposen (9 Min. verloren). Auf einen Prozess nie mit `pgrep -f` in derselben Zeile warten, es findet sich selbst.
+- Dunkle Nachtszenen gelten in check3d als ruhig: langsame Kamerafahrt, treibender Staub und Sternschnuppen lösen es.
