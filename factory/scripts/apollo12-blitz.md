@@ -38,3 +38,8 @@ Thumbnail-Ideen: Mondrakete in dunklen Wolken, Blitz fährt mitten durch, «2x G
 - Landung 24.11.1969 im Pazifik, zehn Tage nach dem Start, drei Hauptschirme.
 
 Prüfer (unabhängiger Sub-Agent mit Faktencheck): Runde 1 7,9 (Hook abgesichert, geladene Wolken ergänzt, Verschweigen ergänzt), Runde 2 8,5.
+
+## Posting
+- YouTube-Titel: Kein Gewitter. Und trotzdem trafen zwei Blitze die Mondrakete ⚡ #shorts
+- Caption: Weit oben über Florida, kein Gewitter, und trotzdem schlägt es zweimal in die Mondrakete ein ⚡😳 1969 rettete ein Schalter, den fast niemand kannte, den Flug von Apollo 12. Und wer war schuld am Blitz? #apollo12 #mondrakete #weltall #wahregeschichte #fakten #wissen #fy #fürdich
+- Quellen: https://www.nasa.gov/history/afj/ap12fj/a12-lightningstrike.html · https://www.nasa.gov/wp-content/uploads/static/history/afj/ap12fj/pdf/a12-analysis-lightning-19720066106.pdf · https://honeysucklecreek.net/msfn_missions/Apollo_12_mission/hl_apollo12.html · https://aerospaceweb.org/question/spacecraft/q0140.shtml

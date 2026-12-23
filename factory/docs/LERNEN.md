@@ -133,3 +133,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Faktencheck: Nachtseite von KELT-9b ist 2300 bis 2900 °C, nicht «rund 2000», und der Planet verdampft trotz Schweif nicht ganz. Darum im Text «über» und «wohl».
 - `git add` mit einem fehlenden Pfad bricht ganz ab, ohne etwas hinzuzufügen: Pfade einzeln hinzufügen und danach `git status` ansehen.
 - `stage3d.py --oxi --only` braucht Bildnummern (Sekunde mal 30), keine Sekunden.
+
+## Fabrik-Short: apollo12-blitz (Produktions-Agent 1, 23.12.2026)
+- Der NASA-Untersuchungsbericht gab den besten Haken: sechs Stunden lang kein Blitz, die Rakete löste ihn selbst aus. So bleibt eine Frage bis zum Schluss offen, die Schalter-Rettung ist nur die Mitte.
+- Schrift braucht mindestens 0,8 s, bis der nächste Abschnitt sie wegwischt: `P.teil` fängt 0,3 s vor seiner Zeit an zu wischen. Titel darum auf ein früheres Wort legen, nicht auf das letzte des Satzes. Das fand der Bildprüfer an vier Stellen.
+- Alles, was der Auflösung widerspricht, vorher aus dem Bild nehmen: In der geladenen Wolke blitzte es zuerst ohne Rakete, jetzt zeigt sie nur Plus und Minus.
+- Oxis Animation erst starten, wenn die erste Bildprüfung eingebaut ist: Geänderte Plätze und Posen kosteten nachher 541 neue Bilder (16 Min.).
