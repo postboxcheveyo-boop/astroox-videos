@@ -46,12 +46,17 @@ def _(J):     # Augen frei: Bild 0 zu, ab 12 offen und strahlend
     def f(u):
         an(.1); q = max(0, min(1, (u*40-4)/8)); _wmimik(T_, u, (.9*(1-q),)*2, .15, .02, .2); [setattr(e.location, 'z', .33+.055*q) for e in T_['BR']]; setp(T_['smile'], [(-.12-.03*q, -.452, -.10+.02*q), (0, -.474, -.15-.03*q), (.12+.03*q, -.452, -.10+.02*q)]); T_['smile'].hide_render = False; T_['smile'].data.bevel_depth = .016+.007*q; T_['H'].rotation_euler = (rad(-4-3*q), rad(4*sn(2*math.pi*u*2)), 0)
     return f
-@M('astro_klopft', (2.6, 3.0, .0, .30), 4, anim='still_an', px=900, frames=20, step=1)
+@M('wein_astro_brennt', (1.75, 1.75, 0, .92), 3, anim='still_an', px=1000, frames=20, step=1)
+def _(J):     # ein Auge (im Bild links, mit flip rechts) zugekniffen und geroetet, das andere schaut besorgt
+    an, T_, _ = _wkopf('ev1', False); H = T_['H']; _whaube(H); sph(.15, mat('ee7f6c', .6, coat=.05), H, (-.17, -.400, .125), (1.12, .45, .95)); D_ = mat('241a22', .3, coat=.6); [tube([(-.17-.085, -.462, .15), (-.17, -.492, .118), (-.17+.085, -.480, .15)], .019, D_, H), tube([(-.17-.105, -.448, .185), (-.17-.075, -.466, .155)], .013, D_, H)]; T_['EY'][0].children[0].hide_render = T_['EY'][0].children[1].hide_render = True; tr = sph(.05, _wwasser(), H, (-.27, -.455, .10), (1, .7, 1.1))
+    def f(u): an(.1); w = 2*math.pi*u; _wmimik(T_, u, (.90+.05*sn(w*2), .05), .9, .55, 1.); T_['BR'][0].location.z = .275; H.rotation_euler = (rad(-2+2*sn(w)), rad(4*sn(w)), rad(4*sn(2*w))); tr.scale = (1+.15*sn(w*2), .7, 1.1-.1*sn(w*2))
+    return f
+@M('astro_klopft', (2.3, 2.3, .0, .62), 4, anim='still_an', px=1000, frames=20, step=1)
 def _(J):     # will sich das Auge reiben, der Handschuh prallt aussen an der Scheibe ab (Bild 0/10 = Aufprall)
-    an, T_, _ = _wkopf('ev1', False); H = T_['H']; _whaube(H); gl = sph(.52, mat('dff2ff', .03, coat=1, alpha=.16), H, (0, -.10, .09), (1, 1, .93), seg=72); W_ = _wwasser(); tr = sph(.10, W_, H, (-.17, -.50, .13), (1.1, .6, 1.05)); rot_ = mat('ff5a4a', .6, coat=.1); [tube([(-.17-.10*s, -.455, .06), (-.17, -.475, .035), (-.17+.10*s, -.455, .06)], .012, rot_, H) for s in (1,)]
+    an, T_, _ = _wkopf('ev1', False); H = T_['H']; _whaube(H); gl = sph(.50, mat('bfe6ff', .02, coat=1, alpha=.24, emit=.10), H, (0, -.24, .09), (1, 1, .93), seg=72); LG_ = mat('ffffff', .2, emit=1.6); [tube([(-.30*q, -.24-.505*cs(rad(38))*1.02, .09+.40*q), (-.12*q, -.24-.50*.93, .09+.455*q), (.06*q, -.24-.50*.90, .09+.46*q)], .012, LG_, H) for q in (1., .86)]; W_ = _wwasser(); tr = sph(.10, W_, H, (-.17, -.50, .13), (1.1, .6, 1.05)); rot_ = mat('ff5a4a', .6, coat=.1); [tube([(-.17-.10*s, -.455, .06), (-.17, -.475, .035), (-.17+.10*s, -.455, .06)], .012, rot_, H) for s in (1,)]
     def f(u):
         an(.1); k = abs(sn(2*math.pi*u)); _wmimik(T_, u, (.86, 0), .9, .5); T_['b'].rotation_euler = (0, 0, rad(3)); H.rotation_euler = (rad(3*(1-k)), rad(-3*(1-k)), 0); q = 1-k
-        T_['arms'](((-.33, 0, .22), (-.66, -.36, .34-.05*k), (-.42-.14*k, -.86-.10*k, .88-.12*k)), ((.33, 0, .22), (.58, -.16, .02), (.66, -.34, .26+.10*k)))
+        T_['arms'](((-.33, 0, .22), (-.72, -.50, .34-.05*k), (-.40-.16*k, -1.02-.10*k, .92-.14*k)), ((.33, 0, .22), (.58, -.16, .02), (.66, -.34, .26+.10*k)))
     return f
 @M('gum_junge', (1.9, 1.75, .0, .90), 3, anim='still_an', px=1000, frames=40, step=2)
 def _(J):     # Kaugummiblase waechst vor dem Mund (Bild 0-38)
@@ -98,7 +103,7 @@ def _(J):     # riesiges Auge, fuellt das Bild: Bild 0 klar, 38 feuerrot und zug
             if min(q for _, q in qs) > .84: bm.faces.new([v for v, _ in qs])
     bm.to_mesh(me); bm.free(); fin(pl, sk); m_ = pl.modifiers.new('s', 'SUBSURF'); m_.levels = m_.render_levels = 1
     hair = mat('4a3020', .6, coat=.15, bump=.8, bscale=7); brow = [tube([(-1.12, -.36, 1.02+d), (-.62, -.52, 1.26+d), (.05, -.55, 1.33+d), (.66, -.48, 1.22+d), (1.10, -.32, 1.0+d)], r, hair) for d, r in ((0, .105), (.09, .085))]
-    LU, LD = empty(E), empty(E); capmesh(1.045, lambda v: v.z < .0 or v.y > .35, lid, LU, (0, 0, 0), (1.03, 1.02, 1.), thick=.05); capmesh(1.045, lambda v: v.z > .0 or v.y > .35, lid, LD, (0, 0, 0), (1.03, 1.02, 1.), thick=.05)
+    LU, LD = empty(E), empty(E); capmesh(1.045, lambda v: v.z < .0 or v.y > .35, lid, LU, (0, 0, 0), (1.03, 1.02, 1.), thick=.05); capmesh(1.030, lambda v: v.z > .0 or v.y > .35, sk, LD, (0, 0, 0), (1.03, 1.02, 1.), thick=.05)
     [tube([(1.05*sn(a)*cs(.02), -1.05*cs(a), .01), (1.20*sn(a), -1.24*cs(a), -.02), (1.33*sn(a), -1.36*cs(a), .14)], .022, hair, LU) for a in [rad(-62+124*i/10) for i in range(11)]]
     vm = mat('d8202a', .3, coat=.8); rr = __import__('random').Random(5); VE = []
     for i in range(22):
@@ -108,7 +113,7 @@ def _(J):     # riesiges Auge, fuellt das Bild: Bild 0 klar, 38 feuerrot und zug
     A0, A1 = srgb('ffffff'), srgb('ff8f86')
     def f(u):
         q = min(1, u*40/38); w = 2*math.pi*u; wb.default_value = tuple(a+(b-a)*q for a, b in zip(A0, A1)); G.rotation_euler = (rad(3*sn(w*3)*(1-.4*q)), 0, rad(6*sn(w*2)*(1-.4*q)))
-        for i, v in enumerate(VE): v.data.bevel_depth = .0005+.0145*max(0, min(1, q*1.6-(i % 5)*.12))
+        for i, v in enumerate(VE): v.data.bevel_depth = .0005+.0095*max(0, min(1, q*1.6-(i % 5)*.12))
         zu = q**1.3; LU.rotation_euler = (rad(-40+27*zu+3*sn(w*8)*q), 0, 0); LD.rotation_euler = (rad(38-22*zu-2*sn(w*8)*q), 0, 0)
         for i, b in enumerate(brow): b.location = (0, 0, -.10*zu)
     return f
