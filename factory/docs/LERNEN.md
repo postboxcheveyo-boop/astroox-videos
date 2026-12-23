@@ -139,3 +139,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Schrift braucht mindestens 0,8 s, bis der nächste Abschnitt sie wegwischt: `P.teil` fängt 0,3 s vor seiner Zeit an zu wischen. Titel darum auf ein früheres Wort legen, nicht auf das letzte des Satzes. Das fand der Bildprüfer an vier Stellen.
 - Alles, was der Auflösung widerspricht, vorher aus dem Bild nehmen: In der geladenen Wolke blitzte es zuerst ohne Rakete, jetzt zeigt sie nur Plus und Minus.
 - Oxis Animation erst starten, wenn die erste Bildprüfung eingebaut ist: Geänderte Plätze und Posen kosteten nachher 541 neue Bilder (16 Min.).
+
+## Umbau: mars-einheiten-3d (Produktions-Agent 2, 23.12.2026)
+- Lange Pausen innerhalb alter Aufnahmen lassen sich in `mischen.py` auf 0,27 s kürzen (samt Wortzeiten): spart rund 3 s, ohne hörbaren Schnitt. Zusammen mit Streichen und Tempo 1.165 wurden aus 90 s 79,5 s.
+- Eine Einheit braucht ein Ding: 1 Newton = 1 Apfel, 1 Pfund = 4,45 Äpfel. Strahl, Apfelreihe und Waage zeigen dann dasselbe Verhältnis, ohne Erklärung. Beide Einheiten müssen gleichzeitig im Bild stehen, sonst versteht man den Fehler ohne Ton nicht.
+- Der Bildprüfer fand: Die Sonde zerbrach und war in der nächsten Einstellung wieder ganz. Was kaputtgeht, bleibt in allen folgenden Bildern kaputt, oder es glüht vorher nur. Geplante Bahnen am Planeten vorbei zeichnen, nie über die Scheibe.
+- Einen Oxi-Render nie mit `kill` abbrechen, ohne danach die zuletzt geschriebenen PNG zu prüfen: Zwei halb geschriebene Bilder liessen den nächsten Lauf nach 80 Min. abbrechen (mit cv2.imread suchen, löschen, `--oxi` nochmals).

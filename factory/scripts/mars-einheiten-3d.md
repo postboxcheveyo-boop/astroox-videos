@@ -42,3 +42,8 @@ Umbau von `mars-einheiten` · Datei `mars-einheiten-3d.mp4` · Sendetag 12.1.202
 - https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
 - https://spectrum.ieee.org/why-the-mars-probe-went-off-course
 - https://www.jpl.nasa.gov/news/press_kits/mcoarrivehq.pdf
+
+## Posting
+- **Termin:** Di 12.1.2027, 18:00 (ersetzt `mars-einheiten.mp4`)
+- **YouTube-Titel:** Die 125-Millionen-Dollar-Panne mit Pfund und Newton 🚀💥 #shorts
+- **Caption:** Eine Mars-Sonde für rund 125 Millionen Dollar – verloren wegen Pfund und Newton 🚀💥 Ein Team rechnete amerikanisch, das andere metrisch. #nasa #mars #panne #raumfahrt #weltall #space #fakten #wissen #fy #fürdich
