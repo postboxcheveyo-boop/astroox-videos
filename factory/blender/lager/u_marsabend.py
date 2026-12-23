@@ -94,12 +94,12 @@ def _ustiefel(par):
     W_ = _c('f0eee8', .5, .3, bump=.15, bscale=20); G_ = _c('8d93a8', .5, .3); B_ = _c('3f6fd8', .4, .5); S_ = _c('4a4f66', .6, .2); lathe([(0, -.1), (.46, -.1), (.50, .1), (.48, .8), (.54, 1.9), (0, 1.9)], W_, par, (-.32, 0, .1), 1); [torus(.50, .05, W_, par, (-.32, 0, z)) for z in (.55, .85, 1.15)]; torus(.52, .06, B_, par, (-.32, 0, 1.5)); sph(1, W_, par, (.12, 0, -.10), (.98, .50, .40), seg=64); box((2.0, .98, .20), S_, par, (.10, 0, -.42), bev=.09); [box((.12, 1.0, .12), S_, par, (-.75+.28*i, 0, -.55), bev=.03) for i in range(7)]; torus(.50, .05, G_, par, (.42, 0, -.05), (0, rad(62), 0), (1, .98, 1)); box((.14, 1.04, .10), B_, par, (-.1, 0, .16), bev=.03)
 @M('stiefel', (2.9, 3.2, .05, .65), 8, anim='still', px=1000)
 def _(J): _ustiefel(empty(None))
-@M('fussabdruck', (4.1, 2.9, 0, -.05), 40, anim='still', px=1200)
+@M('fussabdruck', (4.1, 3.3, 0, -.05), 54, anim='still', px=1200)
 def _(J):     # Abdruck einer Stiefelsohle im weichen Boden (Rand laeuft aus)
     import numpy as np; nx, ny = 520, 320; V_ = []
     for y in np.linspace(-1.9, 1.9, ny):
         for x in np.linspace(-1.95, 1.95, nx):
-            w = .44+.12*sn((x+.9)*1.7); u = max(abs(x)-1.05, 0); d = (u*u+max(abs(y)-w*.45, 0)**2)**.5-w*.55; i = min(1, max(0, -d/.05)); rl = .5+.5*math.tanh(6*sn(x*20)); rand_ = math.exp(-(d/.10)**2)*(d > -.02); re = max(0, 1-((x/1.95)**4+(y/1.9)**4)); z = -.13*i+.075*i*rl*(abs(d) > .07)+.07*rand_+.025*noise.noise(Vector((x*2, y*2, 1)))+.012*noise.noise(Vector((x*11, y*11, 4))); V_.append((x*(1-.05*(1-re)), y, z-.10*(1-re)))
+            el = lambda cx, rx, ry: ((((x-cx)/rx)**2+(y/ry)**2)**.5-1)*min(rx, ry); d = min(el(-.82, .46, .46), el(.42, .86, .60), max(abs(x+.30)-.42, abs(y)-.33)); i = min(1, max(0, -d/.05)); rl = .5+.5*math.tanh(6*sn(x*20)); rand_ = math.exp(-(d/.10)**2)*(d > -.02); re = max(0, 1-((x/1.95)**4+(y/1.9)**4)); z = -.13*i+.075*i*rl*(abs(d) > .07)+.07*rand_+.025*noise.noise(Vector((x*2, y*2, 1)))+.012*noise.noise(Vector((x*11, y*11, 4))); V_.append((x*(1-.05*(1-re)), y, z-.10*(1-re)))
     o = _ugitter(V_, nx, ny, _c('a85530', .92, .03, bump=.3, bscale=50)); import bmesh; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.x/1.85)**2+(v.co.y/1.8)**2 > 1+.10*noise.noise(v.co*2.5)], context='VERTS'); bm.to_mesh(o.data); bm.free()
 @M('tiefkuehler', (3.8, 3.4, .42, .1), 10, anim='sway', amp=7, px=900)
 def _(J):     # Tiefkuehlschrank, Tuer offen, Eis und Erbsen

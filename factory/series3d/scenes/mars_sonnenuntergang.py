@@ -44,7 +44,7 @@ def abend(P, e, sx=540, hor=900, K=26., glow=1., rein=0., sterne=0., boden=True,
     R = 27 if pal == "mars" else 40; sk = hor - (KANTE if pal == "mars" else 0); sy = sk - e * K; F = P; dx = -P.cam[0]; alt_ = P.img.copy() if abs(dx) > 60 else None; legen(P, himmelbild(e, sx, sy, sk, glow, rein, pal, gr), sk, u)
     if sterne > .02:
         for x, y, q, w in _st:
-            X, Y, z = F.xy(x * 1080, y * (hor - 30)); f = sterne * (.35 + .65 * q) * (.8 + .2 * sn(P.t * 3 + w * 40)) * ss(0, 160, hor - Y); v = tuple(float(c * f) for c in ((255, 236, 220), (220, 235, 255))[int(w * 9) % 2]); xi, yi, r = int(X), int(Y), 1.2 + 2.0 * q * q
+            X, Y, z = F.xy(x * 1080, y * (hor - 30)); f = sterne * (.35 + .65 * q) * (.62 + .38 * sn(P.t * (3 + 4 * w) + w * 40)) * ss(0, 160, hor - Y); v = tuple(float(c * f) for c in ((255, 236, 220), (220, 235, 255))[int(w * 9) % 2]); xi, yi, r = int(X), int(Y), 1.2 + 2.0 * q * q
             if 6 < xi < 1074 and 6 < yi < 1900: s_ = P.img[yi - 5:yi + 6, xi - 5:xi + 6]; m = np.zeros_like(s_); cv2.circle(m, (int((X - xi + 5) * 16), int((Y - yi + 5) * 16)), int(r * 16), v, -1, cv2.LINE_AA, 4); s_[:] = cv2.add(s_, m)
     if sonne and e > -2.2: X, Y, z = P.xy(sx, sy); c = (255, 250, 240) if pal == "mars" else (150, 226, 255); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(R * z * 16), c, -1, cv2.LINE_AA, 4)
     if ring > .02: X, Y, z = P.xy(sx, sy); q = P.img.copy(); [cv2.ellipse(q, (int(X * 16), int(Y * 16)), (int((R * 1.52 + 5) * z * 16),) * 2, 0, i * 30 + P.t * 20, i * 30 + 18 + P.t * 20, (40, 140, 255), 8, cv2.LINE_AA, 4) for i in range(12)]; cv2.addWeighted(q, ring, P.img, 1 - ring, 0, P.img)
@@ -67,9 +67,18 @@ def _boden_schein(P, sx, hor, col, a):
 def _glitzer(P, sx, hor, a):     # Sonnenstrasse auf dem Meer
     r = np.random.default_rng(3)
     for i in range(70): v = r.random() ** 1.5; y = hor + 12 + 560 * v; w = (18 + 150 * v) * r.uniform(.4, 1); x = sx + r.uniform(-1, 1) * (30 + 150 * v) + 14 * sn(P.t * 2 + i); f = .5 + .5 * sn(P.t * (3 + 3 * r.random()) + i * 1.7); X, Y, z = P.xy(x, y); f > .25 and cv2.ellipse(P.img, (int(X * 8), int(Y * 8)), (int(w * f * 8 * .6), int((2 + 6 * v) * 8 * f)), 0, 0, 360, (96, 170, 255), -1, cv2.LINE_AA, 3)
+def nachhall(P):
+    """alter Untertitel blendet kurz aus, statt mit einem Schlag zu verschwinden (heller Hintergrund)"""
+    for c in P.st.cap:
+        e = (P.t - c["t1"]) / .16
+        if 0 <= e < 1: sp = P.st.cap_img(c, len(c["w"]) - 1); S3.blit(P.img, sp, 540, 1165 + sp.h / 2, 1., 0, 1 - e)
+def schnuppe(P, t0, x, y, dx=330, dy=120):
+    """Sternschnuppe"""
+    u = (P.t - t0) / .55
+    if 0 < u < 1: P.trail([(x + dx * max(0, u - .30 * (1 - i / 7)), y + dy * max(0, u - .30 * (1 - i / 7))) for i in range(8)], (255, 240, 220), 9, sn(pi * u))
 def ruhig(P, k=.62, a=1140):
     """unter dem Untertitel sanft dunkler"""
-    H = P.img.shape[0]; g = 1 - (1 - k) * np.clip((np.arange(a, H) - a) / 260, 0, 1)[:, None, None]; g = (g * 255).astype(np.uint8).repeat(3, 2); z = P.img[a:H]; z[:] = cv2.multiply(z, np.broadcast_to(g, z.shape), scale=1 / 255)
+    H = P.img.shape[0]; g = 1 - (1 - k) * np.clip((np.arange(a, H) - a) / 260, 0, 1)[:, None, None]; g = (g * 255).astype(np.uint8).repeat(3, 2); z = P.img[a:H]; z[:] = cv2.multiply(z, np.broadcast_to(g, z.shape), scale=1 / 255); nachhall(P)
 def staub(P, n=60, a=.6, y0=250, y1=1150, seed=2, col=(236, 170, 110), v=26, zu=None, k=0., gr=1.):
     """treibende Koernchen; zu = (x, y): werden dorthin gesaugt (k = 0..1)"""
     r = np.random.default_rng(seed)
@@ -124,13 +133,14 @@ def direct(V):
         if Q:
             k = ss(b - .25, b + .45, t); e = lerp(3.4, 1.0, ss(0, un + .5, t)) - .35 * ss(wa, tae, t); abend(Q, e, 455, 860, glow=.34 + .86 * k + .06 * sn(t * 5) * k, gr=.98 + .14 * k); tp(Q, "zuschauer", 800, 1168, .66, bt(e, .30), foot=True)
             if b < t < b + 1.2: u = (t - b) / 1.2; q = P.img.copy(); X, Y, z = Q.xy(455, 768 - e * 26); [cv2.circle(q, (int(X), int(Y)), int(60 + 620 * eout(cl(u * 1.25 - .2 * i), 2)), (255, 196, 130), 5, cv2.LINE_AA) for i in range(3)]; cv2.addWeighted(q, .5 * (1 - u) ** 1.5, P.img, 1 - .5 * (1 - u) ** 1.5, 0, P.img)
-            Q.word("ROTER PLANET", 540, 330, 140, -.6, b - .12, "rot", .015, shine=.5, maxw=960); Q.word("BLAUE SONNE?!", 540, 330, 148, b - .02, wa - .05, "blau", .018, "pop", maxw=980); Q.word("WARUM?", 540, 330, 190, wa - .02, None, "gold", .03, "pop")
+            staub(Q, 34, .5, 330, 1100, col=(206, 150, 112), v=34, gr=.7); Q.word("ROTER PLANET", 540, 330, 140, -.6, b - .12, "rot", .015, shine=.5, maxw=910); Q.word("BLAUE SONNE?!", 540, 330, 148, b - .02, wa - .05, "blau", .018, "pop", maxw=920); Q.word("WARUM?", 540, 330, 190, wa - .02, None, "gold", .03, "pop")
         Q = P.teil(cut, None, "unten")
         if Q:
             hoch = ss(fu - .55, fu - .15, t); st_ = tae + .42; y = 905 - 640 * (1 - ein((t - tae + .1) / .5, 2)) if t < st_ else 905 - 1150 * hoch; Q.halo(540, 900, 620, (255, 214, 150), .30 + .25 * hoch); Q.p("fussabdruck", 540, 980, .74, None, sh=.5)
-            dk = .55 * (1 - hoch); X, Y, z = Q.xy(540, 985); q = P.img.copy(); cv2.ellipse(q, (int(X), int(Y)), (330, 120), 0, 0, 360, (10, 6, 14), -1, cv2.LINE_AA); q = cv2.GaussianBlur(q[max(0, int(Y) - 260):int(Y) + 260], (0, 0), 24); s_ = P.img[max(0, int(Y) - 260):int(Y) + 260]; dk > .03 and s_.shape == q.shape and cv2.addWeighted(q, dk, s_, 1 - dk, 0, s_)
+            if "dk" not in _c: yy, xx = np.mgrid[0:160, 0:400].astype(np.float32); m = np.zeros((160, 400, 4), np.uint8); m[..., 3] = 200 * np.clip(1 - ((xx - 200) / 195) ** 2 - ((yy - 80) / 78) ** 2, 0, 1) ** 1.2; _c["dk"] = S3.Spr(m)
+            X, Y, z = Q.xy(540, 985); S3.blit(P.img, _c["dk"], X, Y, 1.9 * z, 0, .85 * (1 - hoch) * ss(tae - .1, st_, t))     # Schatten des Stiefels
             Q.p("stiefel", 540 + 330 * hoch, y - 165, .70, None, rot=-7 * hoch - 4 * (t < st_), sh=.45); Q.burst(540, 990, st_, 26, "spark", 460, .7, 3, col=((60, 110, 190), (120, 170, 230)), g=120); [wolk(Q, 540 + q * 230, 1010, st_, i) for i, q in enumerate((-1, 1))]
-            if t > fu - .2: Q.halo(540, 960, 330, (255, 200, 90), .55 + .2 * sn(t * 8)); Q.word("?", 540, 830, 330, fu - .16, None, "gold", 0, "pop", wave=10)
+            if t > fu - .2: Q.halo(540, 640, 300, (255, 200, 90), .55 + .2 * sn(t * 8)); Q.word("?", 540, 620, 300, fu - .16, None, "gold", 0, "pop", wave=10)
             Q.word("DER TÄTER", 540, 300, 150, tae + .15, None, "cream", .025)
         ruhig(P); oxi()
 
@@ -151,7 +161,7 @@ def direct(V):
             e = lerp(4.6, 1.04, ss(so - .1, ho_ + .05, t)) - .5 * ss(n90, h.z + .6, t); abend(Q, e, 455, 860, glow=.46, ring=ss(so + .15, so + .5, t) * (1 - ss(no - .3, no, t))); tp(Q, "zuschauer", 800, 1168, .66, bt(e, .30), foot=True)
             if so + .2 < t < no: sy = 768 - e * 26; Q.tag("Sonne bei uns", 455, sy - 128, 42, "weiss", so + .3, no - .2)
             if t > ho_: X = 455; Q.trail([(X + q * 330 * eout((t - ho_) / .4) * i / 6, 769) for q in (1,) for i in range(-6, 7)], (255, 220, 170), 5, .6 * (1 - ss(no, no + .4, t)))
-            Q.p("stoppuhr", 205, 400, .56, no - .1, inn="drop", frame=int(max(0, t - no) * 6)); n = 90 - int(max(0, t - n90)); Q.count(f"{n}", 560, 330, 230, n90 - .12, None); Q.word("SEKUNDEN", 625, 480, 104, h("Sekunden") - .12, None, "gold", .015, "pop", maxw=620)
+            staub(Q, 34, .5, 330, 1100, col=(206, 150, 112), v=34, gr=.7); Q.p("stoppuhr", 205, 400, .56, no - .1, inn="drop", frame=int(max(0, t - no) * 6)); n = 90 - int(max(0, t - n90)); Q.count(f"{n}", 560, 330, 230, n90 - .12, None); Q.word("SEKUNDEN", 625, 480, 104, h("Sekunden") - .12, None, "gold", .015, "pop", maxw=620)
         ruhig(P); oxi()
 
     # ------------------------------------------------ Blau: der Schein geht auf; Farbeimer; Fenster-Vergleich
@@ -163,7 +173,7 @@ def direct(V):
             for i in range(3):
                 u = (t - ru - .42 * i) / .9
                 if 0 < u < 1: q = P.img.copy(); X, Y, z = Q.xy(455, 768); cv2.ellipse(q, (int(X), int(Y)), (int(40 + 480 * u), int(40 + 480 * u)), 0, 180, 360, (255, 210, 150), 7, cv2.LINE_AA); cv2.addWeighted(q, .7 * (1 - u), P.img, 1 - .7 * (1 - u), 0, P.img)
-            Q.word("DA!", 540, 340, 230, da - .06, ru + .35, "cream", .03, "pop"); Q.word("BLAU!", 540, 340, 230, bl - .1, None, "blau", .03, "pop")
+            staub(Q, 34, .5, 330, 1100, col=(206, 150, 112), v=34, gr=.7); Q.word("DA!", 540, 340, 230, da - .06, ru + .35, "cream", .03, "pop"); Q.word("BLAU!", 540, 340, 230, bl - .1, None, "blau", .03, "pop")
         Q = P.teil(o1, be, "rechts", "links")
         if Q:
             Q.halo(300, 620, 480, (90, 170, 255), .5); Q.halo(800, 620, 480, (255, 130, 60), .5); w = h("Farben"); ve = h("vertauscht"); s = ss(ve - .1, ve + .35, t); x1, x2 = lerp(190, 890, s), lerp(890, 190, s); hu = 190 * sn(pi * s); Q.p("farbeimer_blau", x1, 540 - hu, .50, o1 + .1, inn="drop", rot=6 * sn(t * 4)); Q.p("farbeimer_orange", x2, 540 + hu * .5, .50, w - .15, inn="drop", rot=-6 * sn(t * 4 + 1))
@@ -187,13 +197,13 @@ def direct(V):
         if Q:
             e = lerp(3.0, -1.2, ss(de, au, t)); abend(Q, e, 760, 930, glow=1.0); tp(Q, "curiosity", 400, 1172, .66, bt(e, .42), foot=True, frame=int(t * 30))
             for i in range(4):
-                t0 = cu - .15 + .46 * i; x, y = 165 + 250 * i, 505 + 14 * (i % 2)
+                t0 = cu - .15 + .46 * i; x, y = 165 + 250 * i, 482 + 14 * (i % 2)
                 if t > t0:
                     q = eout((t - t0) / .4); X0, Y0 = 530, 760; e_ = (3.2, 1.6, .5, -.6)[i]; sp = prop("sofortbild")["spr"][0]; s_ = .24 * q; x_, y_ = lerp(X0, x, q), lerp(Y0, y, q); r_ = lerp(40, (-5, 3, -2, 5)[i], q); tp(Q, "sofortbild", x_, y_, s_, sh=.35, rot=r_); kb = ("fb", i)
                     if kb not in _c: _c[kb] = S3.Spr(np.dstack([himmelfeld(360, 360, e_, "mars", hf=.70, glow=1.05), np.full((360, 360), 255, np.uint8)]))
                     X, Y, z = Q.xy(x_, y_); a_ = math.radians(r_); of = -79 * s_; S3.blit(P.img, _c[kb], X - of * sn(a_), Y + of * cs(a_), 2.18 * 343.75 * s_ / 360 * z, r_, ss(t0 + .2, t0 + .7, t))
                     b_ = t - t0
-                    if b_ < .22: Q.halo(529, 740, 520, (255, 255, 255), 1 - b_ / .22)
+                    if b_ < .34: Q.halo(529, 740, 400, (255, 255, 255), .75 * ss(0, .10, b_) * (1 - ss(.10, .34, b_)))
             Q.word("2015", 540, 276, 160, j15 - .1, None, "gold", .03)
         Q = P.teil(au - .12, None, "rechts")
         if Q:
@@ -254,9 +264,9 @@ def direct(V):
         if Q:
             k = ss(mr, rot_, t); Q.planet("mars", 540, 720, 300 * (1 + .03 * (t - de)), lon=20 + 16 * t, lat=8, sun=(-34, 18), glow=(255, 120, 70)); r = np.random.default_rng(9)
             for i in range(70): a = r.uniform(0, 6.283) + t * r.uniform(.5, 1.1); d = 330 + 150 * r.random(); f = sn(a); Q.p("staubkorn_klein", 540 + d * cs(a), 720 + d * .34 * f - 60 * cs(a), .05 + .05 * r.random() + .03 * f, None, sh=0, phase=r.random() * 2, a=1.) if not (f < 0 and abs(d * cs(a)) < 285) else None
-            Q.word("MACHT ROT", 540, 330, 170, rot_ - .15, None, "rot", .025)
+            Q.word("MARS: ROT", 540, 330, 170, rot_ - .15, None, "rot", .025)
         Q = P.teil(m2 - .14, None, "rechts")
-        if Q: k = ss(m2, bl + .2, t); e = lerp(.8, -1.0, k); abend(Q, e, 540, 900, glow=.7 + .55 * k, gr=1.1 + .55 * k); staub(Q, 46, y0=300, y1=880, col=(170, 190, 226), gr=1.2); Q.halo(850, 650, 260, (120, 190, 255), .4); Q.p("korn_froh", 850, 640 + 14 * sn(t * 2.4), .40, None, rot=8 * sn(t * 2), sh=.3); Q.word("MACHT BLAU", 540, 330, 170, bl - .3, None, "blau", .02, "pop")
+        if Q: k = ss(m2, bl + .2, t); e = lerp(.8, -1.0, k); abend(Q, e, 540, 900, glow=.7 + .55 * k, gr=1.1 + .55 * k); staub(Q, 46, y0=300, y1=880, col=(170, 190, 226), gr=1.2); Q.halo(850, 650, 260, (120, 190, 255), .4); Q.p("korn_froh", 850, 640 + 14 * sn(t * 2.4), .40, None, rot=8 * sn(t * 2), sh=.3); Q.word("ABEND: BLAU", 540, 330, 160, bl - .45, None, "blau", .02, "pop", maxw=920)
         ruhig(P); oxi()
 
     # ------------------------------------------------ Nacht: zwei Stunden Daemmerung, dann kaelter als der Tiefkuehler
@@ -267,8 +277,8 @@ def direct(V):
             k = ss(h.a + .2, stu + .3, t); e = lerp(-1.6, -14.5, k); abend(Q, e, 480, 880, glow=1.1, sterne=ss(.45, 1, k), gr=1.15); tp(Q, "zuschauer", 810, 1168, .66, bt(e, .28), foot=True); m = int(120 * ss(h.a + .1, zw + .1, t)); Q.p("stoppuhr", 215, 410, .54, h.a + .05, frame=int(t * 60) % 60); Q.count(f"{m // 60}:{m % 60:02d} h", 610, 390, 200, h.a + .1, None)
         Q = P.teil(di - .14, None, "rechts")
         if Q:
-            himmel(P, Q, "m_kalt"); k = ss(ei - .3, m70 + .1, t); z_ = 3.5 * sn(t * 46) * ss(ru, m70, t); Q.p("tiefkuehler", 330 + z_, 720, .62, None, sh=.45); Q.tag("−18 °C", 280, 1050, 62, "blau", di + .1); g = int(round(-70 * k)); X = 760; Q.p("thermometer", X, 700, 1.02, None, sh=.4, frame=0); A, B = Q.xy(X, 860), Q.xy(X, 860 - 300 * (1 - .93 * k)); C0 = Q.xy(X, 560); cv2.line(P.img, (int(C0[0] * 8), int(C0[1] * 8)), (int(A[0] * 8), int(A[1] * 8)), (236, 232, 226), 27, cv2.LINE_AA, 3); cv2.line(P.img, (int(A[0] * 8), int(A[1] * 8)), (int(B[0] * 8), int(B[1] * 8)), (62, 52, 232) if k < .5 else (232, 140, 52), 24, cv2.LINE_AA, 3)
-            P.extrem("kaelte", .75 * k); Q.word("EISIG!", 540, 320, 170, ei - .1, ru + .1, "eis", .025); Q.count(f"{'–' if g < 0 else ''}{abs(g)} °C", 740, 330 if t > ru + .1 else 430, 190, ru + .1, None, "eis", maxw=560)
+            himmel(P, Q, "m_kalt"); k = ss(ei - .3, m70 + .1, t); z_ = 3.5 * sn(t * 46) * ss(ru, m70, t); Q.p("tiefkuehler", 330 + z_, 720, .62, None, sh=.45); Q.tag("Gefrierfach −18 °C", 240, 1055, 38, "blau", di + .1); g = int(round(-70 * k)); X = 760; Q.p("thermometer", X, 700, 1.02, None, sh=.4, frame=0); A, B = Q.xy(X, 860), Q.xy(X, 860 - 300 * (1 - .93 * k)); C0 = Q.xy(X, 560); cv2.line(P.img, (int(C0[0] * 8), int(C0[1] * 8)), (int(A[0] * 8), int(A[1] * 8)), (236, 232, 226), 40, cv2.LINE_AA, 3); cv2.line(P.img, (int(A[0] * 8), int(A[1] * 8)), (int(B[0] * 8), int(B[1] * 8)), (62, 52, 232) if k < .5 else (232, 140, 52), 26, cv2.LINE_AA, 3)
+            P.extrem("kaelte", .75 * k * (1 - ss(h.z - .42, h.z - .06, t))); Q.word("EISIG!", 540, 320, 170, ei - .1, ru + .1, "eis", .025); Q.count(f"{'–' if g < 0 else ''}{abs(g)} °C", 690, 330, 165, ru + .1, None, "eis", maxw=520)
         ruhig(P); oxi()
 
     # ------------------------------------------------ der helle Punkt
@@ -278,12 +288,16 @@ def direct(V):
         abend(P, -17.5, 540, 900, glow=1., sterne=.9 - .3 * k); y = PY + sink * .6
         if t < o1 + .2: tp(P, "zuschauer_zeigt" if t > au else "zuschauer", 430, 1168, .66, bt(-17, .30), foot=True)
         if k > .02: funkel(P, PX, y, 15 * back(k, 2.5), k, k=1 + .25 * sn(t * 5)); m = ss(he, he + .4, t); m > .02 and funkel(P, PX + 78, y + 40, 6.5, m * .9, k=.5)
-        P.tag("Was ist das?", 540, 310, 62, "dunkel", he - .1, o1); [P.trail([(PX + 130 * cs(a) * (1 + .3 * (1 - i / 5)), y + 130 * sn(a) * (1 + .3 * (1 - i / 5))) for i in range(6)], (255, 230, 190), 6, .7 * (1 - ss(je + .5, o1, t))) for a in [i * pi / 4 + t * .3 for i in range(8)] if t > je]
+        P.tag("Was ist das?", 540, 262, 62, "dunkel", he - .1, o1); [P.trail([(PX + 130 * cs(a) * (1 + .3 * (1 - i / 5)), y + 130 * sn(a) * (1 + .3 * (1 - i / 5))) for i in range(6)], (255, 230, 190), 6, .7 * (1 - ss(je + .5, o1, t))) for a in [i * pi / 4 + t * .3 for i in range(8)] if t > je]
+        schnuppe(P, h.a + .55, 700, 330); schnuppe(P, o1 + .55, 860, 300, -330, 130); schnuppe(P, o1 + 1.5, 160, 330, 300, 90)
+        if t > o1: P.burst(PX, y, h("Hause"), 16, "heart", 300, 1.0, 8, size=.5)
         ruhig(P); oxi()
 
     # ------------------------------------------------ Ende: die Erde, und dort geht die Sonne rot unter
     def ende(P, t, oxi):
-        h = EN; di, er, ir, do, ge, so, un, i_, ro = h("die"), h("Erde"), h("Irgendwo"), h("dort"), h("gerade"), h("Sonne"), h("unter"), h("In"), h("Rot"); cut = so - .22
+        h = EN; weg = 1 - ss(0, .42, t - h.a)
+        if weg > .01: q = P.img.copy(); abend(P, -17.5, 540, 900, glow=1., sterne=.6); cv2.addWeighted(P.img, weg, q, 1 - weg, 0, P.img)
+        di, er, ir, do, ge, so, un, i_, ro = h("die"), h("Erde"), h("Irgendwo"), h("dort"), h("gerade"), h("Sonne"), h("unter"), h("In"), h("Rot"); cut = so - .22
         Q = P.teil(h.a, cut, None, "links")
         if Q:
             k = eout((t - h.a) / .9, 3); R = lerp(12, 330, k) * (1 + .03 * (t - h.a)); y = lerp(PY, 730, k); Q.planet("earth", 540, y, R, lon=10 + 9 * t, lat=14, sun=(-72, 10), glow=(110, 170, 255)); Q.halo(540, y, R * 1.5, (120, 180, 255), .25); a = 1.1 * t; Q.planet("moon", 540 + 440 * cs(-.5 + .1 * t) * k, y - 260 * k, R * .273, lon=10, sun=(-60, 10)) if k > .3 else None
