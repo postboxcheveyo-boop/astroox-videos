@@ -25,7 +25,8 @@ def aussen(n, rest):
     Z = open(L).read().strip().splitlines()
     if lebt(pid): print("LAEUFT NOCH:", Z[-1] if Z else "startet", "\n-> denselben Befehl nochmals aufrufen"); return 2
     os.path.exists(P) and os.remove(P)
-    if art == "oxi": fehler = any("Traceback" in z for z in Z) or not any("OXIDONE" in z for z in Z)     # Blender warnt harmlos «Error opening the library» (keine Grafikkarte); print("\n".join(Z[-12:] if fehler else Z[-1:])); print("OXI", "FEHLER" if fehler else "FERTIG"); return int(fehler)
+    if art == "oxi": fehler = any("Traceback" in z for z in Z) or not any("OXIDONE" in z for z in Z)     # Blender warnt harmlos «Error opening the library» (keine Grafikkarte)
+    if art == "oxi": print("\n".join(Z[-12:] if fehler else Z[-1:])); print("OXI", "FEHLER" if fehler else "FERTIG"); return int(fehler)
     i = next((i for i, z in enumerate(Z) if "Traceback" in z), None); print("\n".join(Z[i:][-14:] if i is not None else [z for z in Z if z.startswith(("ANSEHEN", "PROBLEM", "OK", "ERGEBNIS", "Kontaktbogen", "GERENDERT", "Bogen", "FERTIG"))])); return int(i is not None)
 def bogen(bilder, f, b=300, sp_=6):
     import cv2, numpy as np; M = []

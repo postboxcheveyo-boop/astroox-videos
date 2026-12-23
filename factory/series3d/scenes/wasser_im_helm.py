@@ -29,6 +29,16 @@ def rohr(P, W_, th, voll=(70, 170, 255), k=1., a_=1., leer=(62, 72, 104), tempo=
     linie(P, W_, th + 12, (206, 216, 236)); linie(P, W_, th, leer); n = int(len(W_) * cl(k))
     if n > 1: linie(P, W_[:n], th - 4, voll); [P.halo(*W_[int(((P.t * tempo + i / punkte) % 1) * (n - 1))], th * 1.1, (225, 245, 255), .75) for i in range(punkte)]
     linie(P, W_, max(3, th * .16), (240, 248, 255), -th * .27)
+def boden(P, y):
+    """glaenzender Boden: alles ueber der Linie y spiegelt sich dunkel darunter"""
+    k = int(P.xy(540, y)[1]); H, W = P.img.shape[:2]
+    if 60 < k < H - 4: n = min(H - k, k); m = P.img[k - n:k][::-1].astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), 5); g = np.linspace(.62, .16, n)[:, None, None]; P.img[k:k + n] = np.clip(m * g + np.array((52, 30, 18)) * (1 - g), 0, 255).astype(np.uint8)
+def kegel(P, x, y, L, grad, breit, a, col=(255, 236, 180)):
+    """weicher Lichtkegel einer Helmlampe (grad = Richtung, breit = halber Oeffnungswinkel)"""
+    X, Y, z = P.xy(x, y); L *= z; q = .25; H, W = P.img.shape[:2]; w, h = int(W * q), int(H * q); m = np.zeros((h, w), np.float32); g, b = math.radians(grad), math.radians(breit)
+    A = [(X, Y)] + [(X + L * cs(g + b * k), Y + L * sn(g + b * k)) for k in np.linspace(-1, 1, 9)]; cv2.fillPoly(m, [np.array([[px * q * 8, py * q * 8] for px, py in A], np.int32)], 1., cv2.LINE_AA, 3)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = np.hypot(xx - X * q, yy - Y * q) / (L * q); m = cv2.GaussianBlur(m, (0, 0), 5) * np.clip(1 - d, 0, 1) ** 1.3 * a; m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    P.img[:] = np.clip(P.img + m * np.array(col[::-1], np.float32), 0, 255).astype(np.uint8)
 def tropf(P, x, y0, y1, n=3, per=.62, s=.34):
     for i in range(n):
         u = (P.t / per + i) % n / n; q = u * n * per
@@ -66,20 +76,20 @@ def direct(V):
         h = Z["ort"]; lu, dr, st, mn, hk, ns = h("Luca"), h("draussen"), h("Raumstation"), h("44"), h("Hinterkopf"), h("nass")
         Q = P.teil(h.a, h[1] - .1, None, "links")
         if Q:
-            erde(Q, 1720, 800, 20); q = eout((t - h.a) / 3.6, 2); ix, iy = 560 + 60 * (1 - q), 560 - 10 * q; Q.p("iss", ix, iy, 1.22 + .06 * q, None, sh=0, fps=12); ax, ay = track([(0, (ix + 90, iy + 70, .0)), (lu - .35, (640, 905, .56), .8, "out")], t)[:2]; s = track([(0, (.05,)), (lu - .35, (.56,), .8, "out")], t)[0]
+            erde(Q, 1720, 800, 20); q = eout((t - h.a) / 3.6, 2); ix, iy = 560 + 60 * (1 - q), 596 - 10 * q; Q.p("iss", ix, iy, 1.22 + .06 * q, None, sh=0, fps=12); ax, ay = track([(0, (ix + 90, iy + 70, .0)), (lu - .35, (640, 905, .56), .8, "out")], t)[:2]; s = track([(0, (.05,)), (lu - .35, (.56,), .8, "out")], t)[0]
             if s > .08: seil(Q, weg([(ix + 40, iy + 60), (ix - 60, iy + 190), (ax - 150, ay - 60), (ax - 20, ay + 30)]), 8); Q.p("astronaut_float", ax, ay + 8 * sn(t * 2), s, None, sh=.25); Q.p("schluessel", ax + 118, ay - 40, .001, None)
-            Q.word("JULI 2013", 540, 262, 160, h("Juli") - .1, None, "gold", .03); Q.tag("Luca Parmitano", 700, 1085, 46, "orange", h("Parmitano") - .15, None); Q.burst(ax, ay, dr, 18, "star", 260, .8, 6, size=.7); Q.halo(ix, iy, 420, (255, 230, 170), .35 * math.exp(-max(0, t - st) * 3) * (t > st))
+            Q.word("JULI 2013", 540, 262, 160, h("Juli") - .1, None, "gold", .03); Q.tag("Luca Parmitano", 700, 1085, 46, "orange", h("Parmitano") - .15, None); Q.burst(ax, ay - 90, dr, 12, "star", 230, .6, 6, size=.55); Q.halo(ix, iy, 420, (255, 230, 170), .35 * math.exp(-max(0, t - st) * 3) * (t > st))
         Q = P.teil(h[1] - .1, None, "rechts")
         if Q:
-            wa = track([(0, (.0,)), (hk - .35, (.62,), 1.5), (h[2], (1.,), 1.8)], t)[0]; z = track([(0, (1.12,)), (hk - .1, (1.26,), .9)], t)[0]; hx, hy = 560, 780; Q.halo(hx, hy, 640, (90, 170, 255), .35); helm(Q, hx, hy, z, wa, name="helm_seite")
+            wa = track([(0, (.0,)), (hk - .35, (.62,), 1.5), (h[2], (1.,), 1.8)], t)[0]; z = track([(0, (1.12,)), (hk - .1, (1.26,), .9)], t)[0]; pl = 125 * ss(h[2] - .35, h[2] + .15, t); hx, hy = 560 + pl, 780; Q.halo(hx, hy, 640, (90, 170, 255), .35); helm(Q, hx, hy, z, wa, name="helm_seite")
             Q.p("stoppuhr", 190, 400, .52 * (1 + .03 * sn(t * 19) * (t < mn + .9)), h[1] + .05, inn="drop"); Q.count(f"{int(44 * ss(h[1], mn + .75, t))}", 420, 262, 190, h[1] + .05, h[2] - .1); Q.label("Minuten", 755, 278, 78, (255, 236, 210), h("Minuten") - .1, h[2] - .1)
-            Q.halo(hx + 130 * z, hy - 60, 210, (70, 190, 255), .75 * ss(hk - .1, hk + .2, t) * (.75 + .25 * sn(t * 8))); pfeil(Q, 1010, 470, hx + 215 * z, hy - 150, hk - .1); Q.tag("nass!", 930, 420, 58, "blau", ns - .1, h[2] - .1, rot=5)
+            Q.halo(hx + 130 * z, hy - 60, 210, (70, 190, 255), .75 * ss(hk - .1, hk + .2, t) * (.75 + .25 * sn(t * 8))); pfeil(Q, 1010 + .3 * pl, 470 - .5 * pl, hx + 215 * z - .35 * pl, hy - 150 - .5 * pl, hk - .1); Q.tag("nass!", 930, 420, 58, "blau", ns - .1, h[2] - .1, rot=5)
         oxi()
 
     # ------------------------------------------------ Spur 1: Trinkbeutel; der Pegel steigt weiter
     def spur1(P, t, oxi):
         h = Z["spur1"]; tb, do, me = h("Trinkbeutel"), h("Doch"), h("mehr"); q = ss(do - .25, do + .2, t); f = h.z - .95
-        P.halo(lerp(540, 270, q), 690, 460, (255, 190, 120), .4); P.p("trinkbeutel", lerp(540, 262, q), 705 + 10 * sn(t * 2), lerp(1.02, .74, q), h("sein") - .1, rot=-6 * q + 3 * sn(t * 2.2), inn="drop"); 
+        P.halo(lerp(540, 270, q), 690, 460, (255, 190, 120), .4); P.silhouette("trinkbeutel", 540, 705, 1.02, t_auf=tb - .12) if t < do - .27 else P.p("trinkbeutel", lerp(540, 262, q), 705 + 10 * sn(t * 2) * q, lerp(1.02, .74, q), None, rot=-6 * q + 3 * sn(t * 2.2) * q)
         if tb < t < do + .1: [P.p("tropfen", 540 + 118 + 26 * i + 60 * ((t * .8 + i * .33) % 1), 470 - 130 * ((t * .8 + i * .33) % 1), .22, sh=0, a=1 - (t * .8 + i * .33) % 1) for i in range(3)]
         R = P.teil(do - .05, None, "rechts")
         if R:
@@ -129,7 +139,7 @@ def direct(V):
             k = ss(so - .5, ut + .25, t); n = ss(ut - .3, ut + .35, t); sx, sy = 770, lerp(500, 1010, k); Q.halo(sx, sy, 620, (255, 170, 80), .9 * (1 - n)); Q.sonne(sx, sy, 118 * (1 - .25 * k), a=1.) if sy < 985 else None
             erde(Q, 1690, 800, 30, sun=(lerp(-10, 96, k), lerp(40, 10, k))); Q.trail([(540 + 806 * cs(a), 1690 + 806 * sn(a)) for a in np.linspace(-1.95, -.75, 30)], (90, 170, 255), 9, (1 - n) * .9)
             Q.p("iss", 300, 420, .62, None, sh=0, fps=12, a=1); ax, ay = 520, 800; Q.p("astronaut_leine", ax, ay + 8 * sn(t * 2), .62, None, sh=.2); P.extrem("dunkel", .55 * n)
-            Q.halo(ax + 150, ay - 60, 170, (255, 240, 180), .7 * n); Q.trail([(ax + 160 + 330 * u, ay - 60 + 30 * u) for u in (1, .8, .6, .4, .2, 0)], (150, 225, 255), 34, .45 * n)
+            Q.halo(ax + 150, ay - 60, 170, (255, 240, 180), .7 * n); kegel(Q, ax + 175, ay - 75, 430, 4, 17, .55 * n)
             if t > ut: funk(Q, 360, 500, ax + 70, ay - 130, 1. if t < stk - .1 else 0.); Q.blase("Luca, hörst du …" if t < stk - .12 else "Lu… krrz … du", 700, 380, 52, h("Der") - .1, None, -1)
         Q = P.teil(w2 - .08, None, "zoom")
         if Q:
@@ -143,7 +153,7 @@ def direct(V):
         Q = P.teil(h.a, w2 - .1, None, "links")
         if Q:
             k = ss(h.a, w2, t); ax = lerp(330, 500, k); ay = 735 + 10 * sn(t * 2.3); s = lerp(.42, .74, ss(si - .4, zu + .3, t)); lx, ly = lerp(1120, 900, ss(si - .4, zu + .3, t)), lerp(560, 560, k); Q.halo(lx, ly, 420, (255, 180, 90), .6 * ss(si - .5, zu, t)); Q.p("schleuse_aussen", lx, ly, s, None, sh=.2)
-            W_ = weg([(-80, 905), (ax - 200, 868), (ax + 40, ay + 118), (ax + 205, ay + 84), (lx - 130 * s / .74, ly + 60)], 90); seil(Q, W_, 15, 0); Q.p("astronaut_leine", ax, ay, .98, None, sh=.3); P.extrem("dunkel", .50); Q.halo(ax + 240, ay - 90, 260, (255, 240, 180), .75); Q.trail([(ax + 260 + 420 * u, ay - 90 - 40 * u) for u in (1, .8, .6, .4, .2, 0)], (140, 215, 250), 62, .30); Q.halo(lx - 40, ly, 260, (255, 180, 90), .55 * ss(si - .2, zu, t))
+            W_ = weg([(-80, 905), (ax - 200, 868), (ax + 40, ay + 118), (ax + 205, ay + 84), (lx - 130 * s / .74, ly + 60)], 90); seil(Q, W_, 15, 0); Q.p("astronaut_leine", ax, ay, .98, None, sh=.3); P.extrem("dunkel", .50); Q.halo(ax + 240, ay - 90, 260, (255, 240, 180), .75); kegel(Q, ax + 255, ay - 95, 520, -6, 18, .50); Q.halo(lx - 40, ly, 260, (255, 180, 90), .55 * ss(si - .2, zu, t))
             u = (t * 1.1) % 1; g = W_[int(u * 89)]; Q.halo(g[0], g[1], 60, (255, 220, 160), .9 * ss(si - .1, si + .2, t)); Q.word("FAST BLIND", 540, 262, 146, h("Fast") - .1, si - .2, "cream", .03); Q.tag("Sicherungsleine", 330, 1010, 52, "orange", si - .1, None, rot=-2)
         Q = P.teil(w2 - .1, None, "rechts")
         if Q:
@@ -160,7 +170,7 @@ def direct(V):
         h = Z["rettung"]; sch, hi, he, ab, w2, li, wa, pe, vo = h("schafft"), h("hinein"), h("Helm"), h("ab"), h[1], h("1,5"), h("Wasser"), h("PET"), h("voll")
         Q = P.teil(h.a, w2 - .08, None, "oben")
         if Q:
-            hb = he - .02; Q.p("schleuse_innen", 540, 700, 1.13, None, frame=29 * ss(hi - .35, hi + .28, t), sh=0); fx, fs = track([(0, (540, .10)), (h.a + .15, (470, .92), hi - h.a - .2, "out")], t); fy = lerp(630, 1130, ss(h.a + .1, hi, t))
+            hb = he - .02; Q.p("schleuse_innen", 540, 700, 1.13, None, frame=29 * ss(hi - .35, hi + .28, t), sh=0); boden(Q, 1395); fx, fs = track([(0, (540, .10)), (h.a + .15, (470, .92), hi - h.a - .2, "out")], t); fy = lerp(630, 1130, ss(h.a + .1, hi, t))
             if t < hb: Q.p("astronaut_float", fx, fy, fs, None, anchor="foot", sh=.3)
             else:
                 u = t - hb; Q.p("astronaut_nass", 470, 1130, .98 * (1 + .07 * math.exp(-u * 8)), None, anchor="foot", sh=.35); Q.p("raumhelm", 470 + 330 * eout(u / 1.4), 640 - 330 * eout(u / 1.2) + 20 * sn(t * 2), .66, None, rot=120 * eout(u / 1.5), sh=.3); Q.burst(470, 690, hb, 34, "spark", 520, .8, 9, col=((255, 200, 110), (255, 245, 225)))
@@ -169,10 +179,10 @@ def direct(V):
             Q.p("frau_cheer", 850, 1130, .80, hi + .05, anchor="foot", inn="drop"); Q.tag("Luke zu", 250, 300, 50, "gruen", hi + .12, None, rot=-4); Q.word("HELM AB!", 580, 262, 1, 99, None)
         Q = P.teil(w2 - .08, None, "unten")
         if Q:
-            f = 39 * track([(0, (.02,)), (li - .1, (.55,), wa - li + .2), (pe - .15, (1.,), vo - pe + .15)], t)[0]; bx, by = 700, 715; Q.halo(bx, by, 560, (90, 180, 255), .5); Q.p("petflasche", bx, by, .94, None, frame=f, sh=.4); Q.p("raumhelm", 250, 600 + 12 * sn(t * 1.8), .80, None, rot=62 + 4 * sn(t * 2), sh=.35)
+            f = 39 * track([(0, (.02,)), (li - .1, (.55,), wa - li + .2), (pe - .15, (1.,), vo - pe + .15)], t)[0]; bx, by = 700, 715; Q.halo(bx, by, 560, (90, 180, 255), .5); Q.p("petflasche", bx, by, .94, None, frame=f, sh=.4); Q.p("raumhelm", 250, 480 + 12 * sn(t * 1.8), .78, None, rot=62 + 4 * sn(t * 2), sh=.35)
             for i in range(8):
-                u = (t * .75 + i / 8) % 1; X = lerp(335, bx, u); Y = 560 - 330 * sn(pi * min(1, u * .86)) + 20; t < vo + .1 and Q.p("wasserkugel", X, Y - 20, .13 * (1 - .35 * u) * min(1, u * 9), None, phase=i * .2, sh=.15, a=1 - ss(.9, 1, u))
-            Q.word("1,5 LITER", 330, 905, 116, li - .1, None, "gold", .03, "pop", maxw=520); Q.label("bis zu", 235, 800, 58, (255, 236, 210), h("bis") - .1, None); Q.burst(bx, by, vo, 30, "star", 480, .9, 7, size=.8)
+                u = (t * .75 + i / 8) % 1; X = lerp(335, bx, u); Y = 470 - 240 * sn(pi * min(1, u * .86)) + 20; t < vo + .1 and Q.p("wasserkugel", X, Y - 20, .13 * (1 - .35 * u) * min(1, u * 9), None, phase=i * .2, sh=.15, a=1 - ss(.9, 1, u))
+            Q.word("1,5 LITER", 300, 812, 112, li - .1, None, "gold", .03, "pop", maxw=470); Q.label("bis zu", 235, 712, 58, (255, 236, 210), h("bis") - .1, None); Q.burst(bx, by, vo, 30, "star", 480, .9, 7, size=.8)
         oxi()
 
     # ------------------------------------------------ Loesung: Kuehlanzug, Trommel, Wasser in der Atemluft
@@ -239,7 +249,7 @@ def direct(V):
                          (K.a, (540, 1165, .34), "think", "think", dict(zu=(300, 800))), (K("tropft"), None, "point", "wow", dict(zu=(850, 750))), (K("Es"), "rechts", "sideL", "wow", dict(zu=(600, 640))), (K("Gelee") - .1, None, "hold", "love", dict(zu=(270, 940))), (K("wegwischen") - .1, "klein_links", "shrug", "sad", dict(zu=(560, 720))),
                          (B.a, "klein_links", "shock", "wow", dict(zu=(570, 700))), (B("Dann"), "klein_rechts", "sad", "sad", dict(zu=(700, 700))), (B("stockt"), None, "talk", "wow", dict(zu=(520, 560))), (B[1] - .1, "klein_links", "hug", "sad", dict(zu=(540, 720))),
                          (L.a, "klein_rechts", "hug", "sad", dict(zu=(500, 740))), (L("Sicherungsleine"), None, "sideL", "think", dict(zu=(650, 760))), (L[1] - .1, "klein_links", "think", "think", dict(zu=(560, 720))), (L("Loch") - .05, None, "shock", "wow", dict(zu=(640, 700), huepf=True)),
-                         (R.a, "klein_links", "up", "wow", dict(zu=(500, 800))), (R("Helm"), None, "up", "joy", dict(zu=(470, 760), huepf=True)), (R[1] - .1, "klein_links", "side", "wow", dict(zu=(700, 700))), (R("voll"), None, "shock", "wow", dict(zu=(700, 640), huepf=True)),
+                         (R.a, "klein_links", "up", "wow", dict(zu=(500, 800))), (R("Helm"), None, "up", "joy", dict(zu=(470, 760), huepf=True)), (R[1] - .1, "klein_links", "side", "wow", dict(zu=(700, 700))), (R("voll"), None, "point", "wow", dict(zu=(700, 640))),
                          (LO.a, "klein_links", "think", "think", dict(zu=(540, 700))), (LO("Kühlung"), None, "point", "joy", dict(zu=(540, 760), huepf=True)), (LO("Winzige") - .1, "klein_rechts", "sideL", "think", dict(zu=(540, 720))), (TR, None, "shock", "wow", dict(zu=(540, 700))), (LO("Kühlwasser"), (560, 1165, .34), "point", "think", dict(zu=(700, 600))), (LO("Atemluft"), None, "shock", "wow", dict(zu=(760, 480), huepf=True)),
                          (WO.a, "klein_links", "think", "think", dict(zu=(540, 640))), (WO("Helm"), None, "shock", "wow", dict(zu=(700, 720))), (WO("Schuld") - .1, "klein_links", "side", "meh", dict(zu=(400, 700))), (WO("Trinkbeutel") + .2, None, "up", "joy", dict(zu=(400, 650), huepf=True)),
                          (E.a, "klein_links", "think", "think", dict(zu=(540, 700))), (E("Schnorchel") - .05, None, "shock", "wow", dict(zu=(540, 700), huepf=True))],
