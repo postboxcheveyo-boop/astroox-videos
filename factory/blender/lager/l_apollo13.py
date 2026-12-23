@@ -1,6 +1,6 @@
 """Apollo 13 und der Bastelfilter (23.12.2026, Short apollo13-filter): Raumschiff mit angedockter Mondfaehre, Filter im Schnitt, Bastelbau, Steckspiel, Socken, Handtuch, CO2"""
 CREW.update(jack=dict(hair='2b1a12', style='scheitel', skin='hell', h=1.10), fred=dict(hair='d9953f', style='kurz', skin='hell', h=1.07))
-for w_, a_ in [('jack', a) for a in ('shock', 'cheer', 'float', 'hold')] + [('fred', a) for a in ('sad', 'cheer', 'float')] + [('jim', 'sad'), ('jim', 'shock')]:
+for w_, a_ in [('jack', a) for a in ('shock', 'cheer', 'float', 'talk')] + [('fred', a) for a in ('sad', 'cheer', 'float')] + [('jim', 'sad'), ('jim', 'shock')]:
     M(f'{w_}_{a_}', (2.6, 3.55, 0, .37), 5, anim='person')(lambda J, w_=w_, a_=a_: _crew(w_, a_))
 def _a3farbe(m, h): m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = h if not isinstance(h, str) else srgb(h)
 def _a3mix(a, b, k): A_, B_ = srgb(a), srgb(b); return tuple(A_[i]+(B_[i]-A_[i])*k for i in range(3))+(1,)
@@ -42,16 +42,16 @@ def _(J):     # eckiger Filter aufgeschnitten: links und rechts Filterstoff, in 
     W = _c('e4e8f2', .4, .5); D = _c('232a45', .7, .05); gm = _c(G0, .75, .05, bump=1., bscale=16); box((2.6, .08, 2.3), D, None, (0, .55, 0), bev=.02); [box((.16, 1.0, 2.5), W, None, (s*1.32, .1, 0), bev=.05) for s in (-1, 1)]; [_noisy(box((.90, .7, 1.75), gm, None, (s*.76, .15, 0), bev=.06), .02, 5, 3+s) for s in (-1, 1)]
     import random; r = random.Random(3)
     for i in range(150): s = r.choice((-1, 1)); sph(r.uniform(.045, .075), _c(r.choice(('35c99a', '2ab086', '5fe0b4')), .6, .3), None, (s*(.76+r.uniform(-.40, .40)), -.21, r.uniform(-.83, .83)), seg=12)
-    [box((.05, .75, 1.80), W, None, (s*.285, .13, 0), bev=.015) for s in (-1, 1)]; [box((1.02, .9, .13), W, None, (s*.80, .1, -1.02), bev=.04) for s in (-1, 1)]; [box((.07, .9, .2), _c('ff7a26', .35, .8), None, (s*.30, .08, -1.02), bev=.02) for s in (-1, 1)]; [box((.05, .9, .07), W, None, (s*(.5+.2*i), .1, z), bev=.01) for s in (-1, 1) for i in range(4) for z in (.95,)]
+    [box((.05, .75, 1.80), W, None, (s*.285, .13, 0), bev=.015) for s in (-1, 1)]; [box((.09, .9, .13), W, None, (s*(.46+.19*i), .1, -1.02), bev=.03) for s in (-1, 1) for i in range(5)]; [box((.07, .9, .2), _c('ff7a26', .35, .8), None, (s*.30, .08, -1.02), bev=.02) for s in (-1, 1)]; [box((.05, .9, .07), W, None, (s*(.5+.2*i), .1, z), bev=.01) for s in (-1, 1) for i in range(4) for z in (.95,)]
 def _a3filter(e, hoehe=1.3):     # eckiger Filter wie filter_eckig, gruene Fenster vorn und rechts
     W = _c('e4e8f2', .4, .5); gm = _c(G0, .7, .1, bump=.9, bscale=26); R_ = _c('8d93a8', .4); box((1.5, 1.5, hoehe), W, e, bev=.07); box((1.16, .05, hoehe-.36), gm, e, (0, -.755, 0), bev=.02); box((.05, 1.16, hoehe-.36), gm, e, (.755, 0, 0), bev=.02); [box((1.56, 1.56, .10), R_, e, (0, 0, s*(hoehe/2-.06)), bev=.03) for s in (-1, 1)]
 @M('filter_loch', (3.0, 3.0, 0, 0), 0, anim='still_an', px=860, frames=40)
 def _(J):     # Filter kippt: Bild 0 von vorn, 39 = Boden mit dem Loch zur Kamera
-    e = empty(None); f = empty(e); _a3filter(f); cyl(.36, .08, _c('0c0a14', .95, 0), f, (0, 0, -.65), bev=.01); torus(.38, .07, _c('ff7a26', .3, .9, emit=.25), f, (0, 0, -.68)); [cyl(.045, .05, _c('8d93a8', .3, metal=.6), f, (x, y, -.68)) for x in (-.6, .6) for y in (-.6, .6)]
+    e = empty(None); f = empty(e); _a3filter(f); cyl(.36, .08, _c('0c0a14', .95, 0), f, (0, 0, -.65), bev=.01); torus(.38, .07, _c('ff7a26', .3, .9, emit=.25), f, (0, 0, -.68)); [cyl(.045, .05, _c('8d93a8', .3, metal=.6), f, (x, y, -.68)) for x in (-.6, .6) for y in (-.6, .6)]; [cyl(.048, .03, _c('2a3150', .9, 0), f, (-.56+.16*i, -.56+.16*j, -.66), bev=0, v=16) for i in range(8) for j in range(8) if .50 < math.hypot(-.56+.16*i, -.56+.16*j) and not (i in (0, 7) and j in (0, 7))]
     def an(u): k = _a3s(0, .95, u); e.rotation_euler = (rad(16-88*k), 0, 0); f.rotation_euler = (0, 0, rad(-26+20*k))
     return an
 @M('bastelbau', (3.7, 3.5, .25, .22), 14, anim='still_an', px=960, frames=60)
-def _(J):     # der Notfilter entsteht: 0-14 Kartonbogen, 10-26 Sack, 24-40 roter Schlauch, 36-59 Klebeband
+def _(J):     # der Notfilter entsteht: 0-13 Sack, 12-25 Kartonbogen, 24-40 roter Schlauch, 36-59 Klebeband
     e = empty(None); e.rotation_euler = (0, 0, rad(-24)); _a3filter(e, 1.15)
     K_ = empty(e); n = 9; km = _c('d9a766', .75, .05, bump=.25, bscale=20)
     for i in range(n): a = math.pi*(i+.5)/n; box((.30, 1.15, .035), km, K_, (.70*cs(a), 0, .575+.40*sn(a)), (0, rad(90)-a, 0), bev=.008)
@@ -68,7 +68,7 @@ def _(J):     # der Notfilter entsteht: 0-14 Kartonbogen, 10-26 Sack, 24-40 rote
     for x, dl in ((-.45, 2), (.50, 3)): b_ = empty(e, (x, -.88, .12)); b_.rotation_euler = (0, rad(5 if x < 0 else -6), 0); box((.20, .03, 1.45), tm, b_, bev=.012); T_.append((b_, .60+.10*dl))
     b_ = empty(e, (.10, -.17, 1.06)); torus(.20, .07, tm, b_); torus(.24, .06, tm, b_, (0, 0, -.10)); T_.append((b_, .92))
     def an(u):
-        k = _a3s(0, .22, u); K_.location = (-2.4*(1-k), 0, 1.4*(1-k)); K_.scale = (max(.001, _a3s(0, .06, u)),)*3; k = _a3s(.16, .42, u); S_.location = (0, 0, 2.6*(1-k)); S_.scale = (max(.001, _a3s(.16, .20, u)),)*3; k = _a3s(.40, .64, u); H_.location = (2.2*(1-k), 0, .9*(1-k)); H_.scale = (max(.001, _a3s(.40, .45, u)),)*3
+        k = _a3s(0, .22, u); S_.location = (0, 0, 1.5*(1-k)); S_.scale = (max(.001, _a3s(0, .10, u)),)*3; k = _a3s(.20, .42, u); K_.location = (0, 0, 1.2*(1-k)); K_.scale = (max(.001, _a3s(.20, .28, u)),)*3; k = _a3s(.40, .64, u); H_.location = (2.2*(1-k), 0, .9*(1-k)); H_.scale = (max(.001, _a3s(.40, .45, u)),)*3
         for b_, t0 in T_: k = _a3s(t0, t0+.07, u); b_.scale = (max(.001, 1+.7*(1-k)),)*3 if k > 0 else (.001,)*3
     return an
 # ------------------------------------------------ Bastelsachen
@@ -131,6 +131,8 @@ def _(J):     # weht leicht; eine Ecke ist abgeschnitten
     return an
 @M('handtuch_pfropf', (1.7, 1.5, 0, 0), 0, amp=12, px=420)
 def _(J): _noisy(sph(.55, _c('7fd0f2', .9, .02, bump=.9, bscale=40), None, (0, 0, 0), (1, .8, .85), seg=64), .20, 2.6, 5); [tube([(-.42, -.26, .12-.2*i), (0, -.52, .22-.2*i), (.42, -.28, .10-.2*i)], .045, _c('ffffff', .9, .02)) for i in range(2)]
+@M('socke_pfropf', (1.7, 1.5, 0, 0), 0, amp=12, px=420)
+def _(J): _noisy(sph(.55, _c('f6f3ec', .85, .05, bump=.8, bscale=30), None, (0, 0, 0), (1, .8, .85), seg=64), .20, 2.6, 9); [tube([(-.44, -.24, .16-.26*i), (0, -.52, .26-.26*i), (.44, -.26, .14-.26*i)], .075, _c('e8453f', .85, .05, bump=.6, bscale=30)) for i in range(2)]
 @M('meerboden', (5.4, 4.2, 0, -1.3), 9, anim='still', px=1500)
 def _(J):     # offenes Meer bis zum Horizont, fuellt das Bild wie moonfloor
     import numpy as np; RR = 7.0; bpy.ops.mesh.primitive_uv_sphere_add(radius=RR, segments=720, ring_count=360); o = bpy.context.object; me = o.data; n = len(me.vertices); co = np.empty(n*3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); u_ = co/RR; h = np.zeros(n)
