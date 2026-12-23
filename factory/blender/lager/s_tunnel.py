@@ -22,15 +22,19 @@ def _tufall(bart=0):
 def _(J): return _tufall()
 @M('sp_bart', (3.5, 3.7, 0, .28), 4, anim='still_an', px=900, step=2)
 def _(J): return _tufall(1)
-@M('sp_haengt', (2.6, 4.7, 0, .42), 4, anim='still_an', px=1100, step=2)
-def _(J):     # haengt an beiden Haenden (Griffhoehe z = 2.0), Beine strampeln, blickt zur Seite
+def _tuhaengt(bart=0):     # haengt an beiden Haenden, Beine strampeln, blickt zur Seite
     an, T_ = _tuspr()
+    if bart: W_ = _c('f6f6fa', .7, .1, bump=.5, bscale=16); H = T_['H']; [sph(r_, W_, H, (x, y, z), (1, .7, 1.25)) for x, y, z, r_ in ((-.26, -.36, -.22, .16), (.26, -.36, -.22, .16), (0, -.44, -.30, .20), (-.14, -.46, -.46, .19), (.14, -.46, -.46, .19), (0, -.46, -.68, .20), (.03, -.44, -.92, .15), (.06, -.40, -1.10, .10))]; [sph(.11, W_, H, (s*.10, -.485, -.045), (1.3, .45, .55), (0, s*rad(16), 0)) for s in (-1, 1)]
     def f(u):
         an(.1); w = 2*math.pi*u; T_['b'].location = (0, 0, -.10); T_['b'].rotation_euler = (rad(-4), rad(5*sn(w)), rad(10+4*sn(w))); T_['H'].rotation_euler = (rad(-10+4*sn(2*w)), rad(-5*sn(w)), rad(10*sn(w)))
         T_['arms'](((-.32, 0, .24), (-.70, -.12, .80), (-.52, -.16, 1.62)), ((.32, 0, .24), (.70, -.12, .80), (.52, -.16, 1.62)))
         for i, sd in enumerate((-1, 1)): c_ = sn(2*w+(0 if sd < 0 else 2.9)); _tubein(T_, i, sd, (sd*.20, -.16-.14*c_, -.76), (sd*.22, .05+.20*c_, -1.02), 20*c_)
-        _tmund(T_, .6)
+        _tmund(T_, .6 if not bart else .1)
     return f
+@M('sp_haengt', (2.6, 4.7, 0, .42), 4, anim='still_an', px=1100, step=2)
+def _(J): return _tuhaengt()
+@M('sp_haengt_bart', (2.6, 4.7, 0, .42), 4, anim='still_an', px=900, step=2)
+def _(J): return _tuhaengt(1)
 @M('sp_steigt', (3.0, 3.9, 0, .38), 4, anim='still_an', px=1000, step=2)
 def _(J):     # schwebt oben an: Arme leicht offen, Beine locker, staunt
     an, T_ = _tuspr(); m_ = T_['m']
@@ -45,7 +49,7 @@ def _(J):     # sitzt mit Schlafmaske im Flugsitz, Decke ueber den Beinen, Kopf 
     an, T_ = _tuspr(); S_ = _c('2d3f74', .6, .25, bump=.2); K = _c('f4f1ea', .5, .3); G_ = _c('b9bed0', .35, .6, metal=.3); D_ = _c('e8453f', .75, .1, bump=.4, bscale=14); b = T_['b']; H = T_['H']
     box((1.50, .42, 2.25), S_, None, (0, .62, .05), (rad(-6), 0, 0), bev=.18); box((1.0, .30, .55), K, None, (0, .52, 1.12), (rad(-6), 0, 0), bev=.12); [sph(.26, S_, None, (s*.66, .46, 1.02), (.7, 1, 1.35)) for s in (-1, 1)]; box((1.46, 1.35, .40), S_, None, (0, -.15, -1.02), bev=.14)
     [(box((.24, 1.25, .16), S_, None, (s*.86, -.14, -.42), bev=.06), box((.16, .9, .52), G_, None, (s*.86, -.10, -.74), bev=.05)) for s in (-1, 1)]; [box((.12, .9, .55), G_, None, (s*.5, -.05, -1.46), bev=.04) for s in (-1, 1)]
-    box((1.30, .95, .30), D_, None, (0, -.55, -.62), (rad(10), 0, 0), bev=.14); [(tube([(s*.26, -.62, -.60), (s*.28, -1.0, -.72), (s*.27, -1.06, -1.05), (s*.26, -1.04, -1.42)], .30, D_), [torus(.305, .022, K, None, (s*.27, -1.06, -1.0-.17*i), (0, 0, 0)) for i in range(3)]) for s in (-1, 1)]
+    box((1.36, 1.0, .40), D_, None, (0, -.55, -.66), (rad(8), 0, 0), bev=.18); box((1.36, .46, 1.12), D_, None, (0, -.98, -1.02), (rad(-5), 0, 0), bev=.21); [box((1.365, .47, .045), K, None, (0, -.98, z), (rad(-5), 0, 0), bev=.02) for z in (-.95, -1.10, -1.25)]; [cyl(.022, .13, K, None, (-.55+.10*i, -1.16, -1.62), bev=.005, v=12) for i in range(12)]
     M_ = _c('5a35c8', .5, .5); outline([(-.44, .03), (-.36, .17), (-.10, .18), (0, .12), (.10, .18), (.36, .17), (.44, .03), (.36, -.12), (.12, -.13), (0, -.05), (-.12, -.13), (-.36, -.12)], .12, M_, H, (0, -.50, .12), .05); [tube([(s*(.05+.06*0)+s*.10, -.575, .13), (s*.20, -.585, .09), (s*.29, -.565, .13)], .018, K, H) for s in (-1, 1)]
     [sph(.15, _c('f4f1ea', .4), None, (s*.24, -1.20, -1.62), (.95, 1.5, .7)) for s in (-1, 1)]
     def f(u):
@@ -104,7 +108,7 @@ def _(J):
     import bmesh; o = sph(R_, B, None, (0, .02, 0), (1, .5, 1), seg=128); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -.03], context='VERTS'); bm.to_mesh(o.data); bm.free(); torus(R_*.992, .055, B, None, (0, .0, 0), (rad(90), 0, 0)); lay = [(.985, 'b2381c', .02, 0), (.895, 'd9501c', .05, .06), (.546, 'ff9a1f', .08, .55), (.191, 'fff0a8', .13, 1.5)]
     for i, (q, col, d, em) in enumerate(lay): m = _c(col, .55, .25, bump=.55 if i < 3 else .1, bscale=(5, 3.5, 4, 6)[i], emit=em); cyl(q*R_, .5, m, None, (0, -.02-d+.25, 0), (rad(90), 0, 0), bev=.035, v=160)
     for a, w_, c_ in ((62, 15, 0), (95, 24, 2), (140, 18, 0), (188, 13, 1), (225, 20, 0), (281, 10, 1), (318, 16, 0), (12, 12, 2)):     # Kontinente am Rand
-        for k in range(int(w_)): q = rad(a+(k-w_/2)*1.2); sph(.105+.035*r.random(), G_[c_], None, ((R_-.03)*cs(q), -.03, (R_-.03)*sn(q)), (1, 1.2, 1), seg=20)
+        n = max(5, int(w_/3)); A = [rad(a+(k/(n-1)-.5)*w_*1.25) for k in range(n)]; o = tube([((R_-.005)*cs(q), -.04, (R_-.005)*sn(q)) for q in A], .085, G_[c_]); [setattr(b, 'radius', (1-abs(2*k/(n-1)-1)**3)**.5*(.85+.35*r.random())+.12) for k, b in enumerate(o.data.splines[0].bezier_points)]
 @M('bohrkopf', (3.0, 3.7, 0, -.1), 6, anim='still_an', px=800, frames=39)
 def _(J):     # Bohrkopf: Bild 0 kalt, 12 rotgluehend, 38 Pfuetze
     A = mat('9aa2b8', .28, metal=.5, coat=.6); D = mat('5c647c', .3, metal=.45, coat=.5); Y = _c('ffb52e', .35, .6); cyl(.34, 1.3, A, None, (0, 0, 1.0)); [torus(.35, .05, D, None, (0, 0, .55+.32*i)) for i in range(4)]; cone(.86, .38, .5, D, None, (0, 0, .15), (math.pi*0, 0, 0)); cyl(.86, .16, Y, None, (0, 0, -.16), bev=.04)
