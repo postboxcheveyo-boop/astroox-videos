@@ -51,6 +51,14 @@ def _oxibrille():
     T += [ns['tube']([(s*.56, -.30, .43), (s*.70, -.12, .43), (s*.72, .10, .43)], .05, D_, e) for s in (-1, 1)]
     T.append(ns['tube']([(.30, -.62, -.02), (.62, -.52, .06), (.80, -.26, .36), (.83, -.10, .82), (.80, -.06, 1.22)], .062, S_, e)); T.append(ns['tube']([(.806, -.065, 1.12), (.80, -.06, 1.24), (.798, -.058, 1.30)], .080, mat('tbo', 'ff5a2a', .3, coat=.8), e)); return Gruppe(e, T)
 PROPS['taucherbrille'] = _oxibrille()
+# «regenhut»: gelber Regenhut; «headset»: Kopfhoerer mit Mikrofon wie in Houston   ["regenhut", t0, t1]
+def _oxihut():
+    e = bpy.data.objects.new('rh', None); C.objects.link(e); e.parent = head; e.location = (0, .05, .80); e.rotation_euler = (math.radians(-13), 0, 0); Y_, D_ = mat('rhg', 'ffc81f', .25, coat=.9), mat('rhd', 'e09a10', .35, coat=.7); T = [sphere(1, Y_, e, (0, .06, 0), (.86, .90, .085), seg=64), sphere(1, Y_, e, (0, .02, .06), (.60, .60, .42), seg=64), torus(.60, .045, D_, e, (0, .02, .08), scale=(1, 1, 1)), torus(.865, .035, D_, e, (0, .06, 0), scale=(1, 1.045, 1))]
+    return Gruppe(e, T)
+def _oxiheadset():
+    e = bpy.data.objects.new('hs', None); C.objects.link(e); e.parent = head; e.location = (0, 0, .43); D_, O_ = mat('hsd', '2b2f45', .35, coat=.6), mat('hso', 'c9cedb', .3, coat=.8); T = [ns['tube']([(-.66, .04, .02), (-.52, .04, .50), (0, .04, .70), (.52, .04, .50), (.66, .04, .02)], .05, D_, e)]; T += [sphere(1, D_, e, (s*.66, .02, 0), (.12, .20, .22), seg=40) for s in (-1, 1)]; T += [sphere(1, O_, e, (s*.74, .02, 0), (.07, .12, .13), seg=32) for s in (-1, 1)]
+    T += [ns['tube']([(.68, -.10, -.08), (.56, -.52, -.28), (.26, -.70, -.34)], .026, D_, e), sphere(.06, D_, e, (.24, -.71, -.34), seg=24)]; return Gruppe(e, T)
+PROPS['regenhut'] = _oxihut(); PROPS['headset'] = _oxiheadset()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
