@@ -227,6 +227,7 @@ def direct(V):
     def fahrt(t): return ss(rand + .10, hund + .05, t)
 
     # ================================================= Andromeda
+    VF = False
     def andromeda(P, t, oxi):
         nacht = 1 - ss(A6 + .5, ox2 + .6, t); schleier(P, (7, 7, 34), .80 * nacht)
         # 1: die Milchstrasse bleibt zurueck, Andromeda waechst
@@ -238,18 +239,21 @@ def direct(V):
         # 2: 25 Milchstrassen hintereinander (echter Massstab)
         Q = P.teil(A2, A3, "zoom", "links")
         if Q:
-            d = 250.; y = 840; n = 25 * ss(z25 - .05, weg + .02, t) ** 1.15; vx = lerp(-240, 930, ss(0, 3, n)) - d * n; e = 1 - ss(weg - .25, weg + .1, t); Q.halo(540, y, 1100, (110, 110, 255), .30); leuchten(Q, [[(max(-480, vx), y), (vx + d * n, y)]], (255, 214, 120), 8, .8)      # Kamera faehrt mit
+            d = 250.; y = 840; n = 25 * ss(z25 - .05, weg + .02, t) ** 1.15; vx = lerp(330, 930, ss(0, 3, n)) - d * n; e = 1 - ss(weg - .25, weg + .1, t); Q.halo(540, y, 1100, (110, 110, 255), .30); leuchten(Q, [[(max(-480, vx), y), (vx + d * n, y)]], (255, 214, 120), 8, .8)      # Kamera faehrt mit
             for i in range(26):
                 x = vx + d * i
                 if not -640 < x < 1720: continue
                 if i == 25: Q.halo(x, y, 420, (170, 150, 255), .6); Q.galaxie("galaxie_andromeda", x, y, 190, 66, -30, 4); continue
                 k = back((n - i + 1.2) / .9, 1.6); k > .02 and Q.galaxie("galaxie", x, y, 124 * k, 60, -14, 10, 1. if i == 0 else .62 + .38 * math.exp(-abs(x - 930) / 260))
             Q.tag("Milchstrasse", vx + 10, y + 145, 44, "blau", A2 + .1); Q.tag("Andromeda", vx + d * 25, y + 185, 48, "lila", weg - .35); fx = vx + d * n; Q.halo(fx, y, 150, (255, 230, 150), .9 * e)
-            Q.word("2,5 MILLIONEN", 800, 410, 180, z25 - .06, None, "gold", .02, "pop", maxw=1200); Q.word("LICHTJAHRE", 800, 580, 140, A("Lichtjahre") - .06, None, "cream", .02, "pop", maxw=1000); Q.tag("25 Milchstrassen hintereinander" if n > 24.9 else f"Milchstrasse Nr. {max(1, int(n + .02))}", 330, y + 250, 50, "dunkel", z25 + .1)
+            Q.word("2,5 MILLIONEN", 800, 410, 180, z25 - .06, None, "gold", .02, "pop", maxw=1200); Q.word("LICHTJAHRE", 800, 580, 140, A("Lichtjahre") - .06, None, "cream", .02, "pop", maxw=1000); Q.tag("25 Milchstrassen hintereinander" if n > 24.9 else f"Milchstrasse Nr. {max(1, int(n + .02))}", 330, y + 250, 50, "dunkel", z25 + .42)
         # 3: Nacht auf der Alp: ein blasser Fleck
         Q = P.teil(A3, A4, "rechts", "oben")
         if Q:
             kz = ss(klein - .3, fleck + .2, t); fx, fy = 330, 500; c = Q.cam; Q.cam = (c[0] - 50 * kz, c[1] - 40 * kz, c[2] * (1 + .09 * kz), c[3], c[4]); himmel(Q, [(0, (6, 10, 40)), (.4, (18, 34, 92)), (.7, (52, 78, 150)), (1, (52, 78, 150))], 210, 21); Q.halo(-40, 380, 900, (90, 110, 210), .22); X, Y, z = Q.xy(fx, fy); m = np.zeros((160, 240, 3), np.float32); yy, xx = np.mgrid[0:160, 0:240]; b = math.radians(-32); u = ((xx - 120) * cs(b) + (yy - 80) * sn(b)) / 62; v = (-(xx - 120) * sn(b) + (yy - 80) * cs(b)) / 20; m[:] = (np.exp(-(u * u + v * v)) * 150 + np.exp(-(u * u * 9 + v * v * 3)) * 90)[..., None] * np.array([1., .95, .92]); blit(P.img, S3.Spr(np.dstack([m, np.zeros((160, 240))]).astype(np.float32), True), X, Y, z * (1.15 + .02 * sn(t * 2)), 0, .62 + .3 * kz, add=1.)
+            for q, x, y, l in ((A3 + .15, 1150, 330, 700), (A3 + 1.15, 700, 300, 420), (klein + .9, 1380, 420, 520)):      # Sternschnuppen
+                u = (t - q) / .75
+                if 0 < u < 1: spur(Q, [(x - l * u + 26 * j, y + .42 * l * u - 11 * j) for j in range(9, -1, -1)], (235, 240, 255), 11, sn(pi * u)); Q.halo(x - l * u, y + .42 * l * u, 60, (230, 238, 255), sn(pi * u))
             land(Q, "almnacht", 0); wx, wy = 4.0 * 168 + 540, 1040; Q.halo(1100, 985, 260, (255, 200, 110), .45); [Q.halo(1235 + 12 * sn(t * .8 + i), 720 - ((t * 60 + i * 55) % 220), 60 + 22 * i, (190, 200, 235), .16) for i in range(4)]
             Q.p("maedchen_point", 130, 1135, .66, None, anchor="foot", sh=.35, flip=False); off = ein(cl((t - ohne - .25) / .5), 2); Q.p("telescope", 620 + 900 * off, 1050 - 260 * off, .62, None, rot=70 * off, sh=.3); t < ohne + .8 and Q.p("verbot", 620 + 900 * off, 1030 - 260 * off, .60, ohne - .08, None, rot=70 * off, sh=.2)
             kr = ss(klein - .15, klein + .35, t); kr > 0 and Q.bahn(fx, fy, 128 + 5 * sn(t * 5), .82, (255, 210, 120), .95, kr, 7); Q.tag("Andromeda, ohne Fernrohr", fx + 470, fy - 10, 48, "gold", klein + .15)
@@ -257,7 +261,7 @@ def direct(V):
         Q = P.teil(A4, A5, "unten", "links")
         if Q:
             himmel(Q, [(0, (16, 12, 56)), (.3, (66, 34, 104)), (.58, (214, 96, 84)), (.72, (255, 186, 110))], 110, 14); gx, gy = 260, 450; Q.halo(gx, gy, 300, (170, 150, 255), .7); Q.galaxie("galaxie_andromeda", gx, gy, 190, 68, -28, 5); land(Q, "savanne"); u = cl((t - fl2 + .1) / (A5 - fl2 + .1)); f = lambda j: (lerp(gx + 40, 1400, j), 450 - 70 * sn(pi * j) + 60 * j); t > fl2 - .1 and spur(Q, [f(u * j / 24) for j in range(25)], (255, 224, 140), 13, .85); t > fl2 - .12 and photon(Q, *f(u), 36, "happy")
-            Q.p("urmensch", 420, 1150, .78, None, anchor="foot", sh=.35); Q.tag("vor 2,5 Millionen Jahren", 310, 600, 46, "gold", A("dieses"))
+            [Q.p("vogel", 1560 - 330 * (t - A4) + 80 * abs(i - 2), 540 + 44 * (i - 2) + 10 * sn(t * 4 + i), .27, None, sh=0, phase=i * .3, flip=VF) for i in range(5)]; Q.p("urmensch", 420, 1150, .78, None, anchor="foot", sh=.35); Q.tag("vor 2,5 Millionen Jahren", 310, 600, 46, "gold", A("dieses"))
             for i, (nm, x, q) in enumerate((("frau_wave", 890, dich - .22), ("junge_wave", 1120, dich + .12))):
                 k = back((t - q) / .35, 1.7)
                 if k > .02: X, Y, z = Q.xy(x, 1150); sp = prop(nm)["spr"]; sp = sp[int(t * 30) % len(sp)]; s = .96 * z * k; Q.halo(x, 930, 270, (255, 255, 255), .35); blit(P.img, sp, X, Y, s, 0, .78, None, sp.h * .985, tint=(.22, .12, .20))
