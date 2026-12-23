@@ -103,7 +103,7 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 ## Lager «Apollo 12 / Blitz» (23.12.2026, Beispiel scenes/apollo12_blitz.py)
 - `mondrakete` (Saturn V gross und scharf, 1500 px, ohne Flamme; mit `rakete(P, x, y, s, rot, mood, flamme, schweif)` samt Flamme, Feuerschweif und Gesicht), `startplatz` (nasse Betonfläche mit Wiese, füllt das Bild wie moonfloor), `eiffelturm` (Fusspunkt = Anker «foot», 330 m im Massstab).
 - Technik: `kippschalter` (SCE: Bild 0 NORMAL bis 38 AUX), `schalterwand` (Wand voller Schalter, füllt das Bild), `warntafel_aus` + `warntafel_an` (über `warn(P, x, y, s, n)` mit n Lampen), `sicherungskasten` (Bild 0 alle drin, 12/24/36 = eine, zwei, drei draussen), `konsole` (Pult in Houston, Bildschirm über `pult()`), `abbruchknopf` (0–19 gedrückt), `steckdosen` (zwei) + `stecker`, `fallschirmpaket`, `salatschuessel` (Zahlensalat).
-- Figuren: `aaron_*` (think, point, cheer), `flugdir_shock`, `flugdir_pst` (hält sich den Mund zu), `pete_*` (ratlos = Schulterzucken, shock, cheer), `alan_*` (shock, point, cheer), `dick_*` (shock, cheer). Oxi-Requisiten `regenhut` und `headset`.
+- Figuren: `aaron_*` (think, point, cheer), `flugdir_shock`, `flugdir_pst` (hält sich den Mund zu), `pete_*` (ratlos = Schulterzucken, shock, cheer), `alan_*` (shock, point, cheer, wave), `dick_*` (shock, cheer, wave). Oxi-Requisiten `regenhut` und `headset`.
 - Helfer in der Szene: `blitz()` (verzweigter Blitz entlang von Punkten), `regen()`, `decke()` (dunkle Wolkendecke), `zugw()`, `qualm()` (Startwolken), `kegel()` (Suchscheinwerfer), `roentgen()` (runder Durchblick), `zeichen()` (Plus und Minus), `ziffer()` (einzelne 3D-Ziffer).
 
 **Heissester Planet KELT-9b (heissester-planet, 23.12.2026)**
