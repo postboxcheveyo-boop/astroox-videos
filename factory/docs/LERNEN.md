@@ -152,3 +152,10 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Bei Rennen («30-mal schneller») die Strecke nur einmal laufen und am Ziel warten lassen; mehrere Runden lesen sich im Standbild als falsches Verhältnis.
 - `cam`-Zoom vergrössert auch `P.fixed`: Titel in diesen Szenen rund 15 % kleiner setzen, vor dem Render eine Vorschau am Zoom-Ende ansehen.
 - Glühende Kugel mit Flecken liest sich immer als Sonne. Für den Erdkern den Schnitt durch die Erde (`halb()`) gross zeigen.
+
+## Fabrik-Short: weinen-im-all (Produktions-Agent 2, 23.12.2026)
+- Der NASA-Missionsbericht dreht die bekannte Geschichte um: Nicht das Ventil half Hadfield, sondern seine eigenen Tränen. Missionsberichte der Shuttles liegen als PDF bei ibiblio.org, der wichtige Teil steckt oft weit hinten. So wurde die Ursache zugleich die Rettung (Haken und Pointe).
+- Eine Folge, die sich verändert (Kugel wächst, wandert, bedeckt beide Augen), als EINE Bildreihe mit fester Bildnummer rendern: Sie lässt sich in jeder Szene vor, zurück und in jedem Tempo abspielen, das ersetzt viele einzelne Teile. Wasser aus Metabällen, durchsichtig mit Fresnel statt echter Brechung.
+- Vor dem fertigen Rendern der Modelle die Regie mit wenigen Probebildern (`TESTF`) ansehen und prüfen lassen: Der Bildprüfer fand so 4 Modellfehler, bevor sie voll gerechnet waren.
+- Abdunkeln oder Einfärben über die ganze Bildbreite in einem Abschnitt, der hereinfährt, gibt harte Sprünge: über die Zeit einblenden oder die Weichzeichnung ins Teil selbst legen (`auge()`, `kopf()`).
+- Augenfarbe und Seite (links/rechts) müssen in Nahaufnahme und Figur gleich sein, sonst wirkt es wie eine andere Person.

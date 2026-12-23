@@ -15,7 +15,7 @@ def _weich(name, f):     # Schultern laufen unten weich ins Dunkle aus, statt ab
     return _c[k]
 def kopf(P, name, x, y, s, f, rot=0., a=1., tint=(1, 1, 1), sh=.3):     # Hadfields linkes Auge zuerst (Missionsbericht): alle Astronauten-Koepfe gespiegelt
     sx = -1 if name.startswith("wein_astro") else 1
-    n = prop(name)["n"]; sp = _weich(name, int(cl(f, 0, n - 2)) if n > 1 else 0); X, Y, z = P.xy(x, y)
+    n = prop(name)["n"]; sp = _weich(name, int(f) % 20 if n == 20 else int(cl(f, 0, n - 2))); X, Y, z = P.xy(x, y)
     if sh: S = sp.shadow(); S3.blit(P.img, S, X + 16 * s * z, Y + 26 * s * z, s * z * 4, rot, sh * a)
     S3.blit(P.img, sp, X, Y, s * z, rot, a, sx=sx, tint=tint)
 def wackel(t, f, b=.8): return f + b * sn(t * 5.2) + .4 * sn(t * 8.7)     # Kugel lebt auch, wenn sie nicht waechst
@@ -26,9 +26,13 @@ def himmel(P, name, k=1.):
     key = ("h", name)
     if key not in _c: a, b = (np.array(S3.THEMES[name][i][::-1], np.float32) for i in (0, 1)); g = np.linspace(0, 1, 1920)[:, None, None]; _c[key] = np.repeat((a * (1 - g) + b * g).astype(np.uint8), 1080, 1)
     cv2.addWeighted(_c[key], k, P.img, 1 - k, 0, P.img)
+def _braun(im):     # Iris braun wie die dunklen Augen der Figur (Modell ist blau)
+    h, w = im.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; B, R = im[..., 0], im[..., 2]; m = np.clip((B - R - 18) / 30, 0, 1) * (np.hypot(xx - w / 2, yy - h * .5) < w * .19); m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8)[..., None]
+    im[..., :3] = im[..., :3] * (1 - m) + B[..., None] * np.array((.20, .40, .68), np.float32) * m
 def auge(P, f, x=540, y=725, s=1.25, a=1.):
-    X, Y, z = P.xy(x, y); q = prop("auge_makro"); S3.blit(P.img, q["spr"][int(cl(f, 0, 38)) % q["n"]], X, Y, s * z, 0, a)
-    H = P.img.shape[0]; g = ss_(1040, 1420, np.arange(H)) * a; P.img[:] = (P.img * (1 - g)[:, None, None] + np.array((38, 16, 44)) * g[:, None, None]).astype(np.uint8)
+    X, Y, z = P.xy(x, y); f = int(cl(f, 0, 38)); k = ("auge", f)
+    if k not in _c: im = prop("auge_makro")["spr"][f].m[0].astype(np.float32); n = im.shape[0]; _braun(im); _c[k] = S3.Spr(im * (1 - ss_(n * .70, n * .93, np.arange(n)))[:, None, None], True)
+    S3.blit(P.img, _c[k], X, Y, s * z, 0, a)
 def ss_(a, b, x): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def oben(P, k=.62):     # oben abdunkeln, damit die Schrift auf hellen Flaechen lesbar bleibt
     n = 470; g = (1 - k * (1 - ss_(250, n, np.arange(n)))); P.img[:n] = (P.img[:n] * g[:, None, None]).astype(np.uint8)
@@ -92,14 +96,14 @@ def direct(V):
         h = TR; t1, t2 = h[1] - .14, h("Wie") - .12
         Q = P.teil(h.a, t1, None, "links")
         if Q:
-            ku, al, bl, kl = h("kullert"), h("All"), h("bleibt"), h("kleben"); X = int(cl(Q.xy(540, 0)[0], 0, 1080)); re = ss(h("Im") - .25, h("Im") + .1, t); bild = P.img.copy(); himmel(Q, "tag", 1.)
-            Q.p("boden_wiese", 262, 1150, .66, None, sh=0); kopf(Q, "wein_maedchen", 268, 760, .60, 0)
-            for i in range(3):     # Traenen kullern die Wange hinunter und fallen
-                u = (t - ku + .15) / .95 - i * .62
+            ku, al, bl, kl = h("kullert"), h("All"), h("bleibt"), h("kleben"); X = int(cl(Q.xy(540, 0)[0], 0, 1080)); X0 = int(cl(Q.xy(-4, 0)[0], 0, 1080)) if t < h.a + .5 else 0; re = ss(h("Im") - .25, h("Im") + .1, t); bild = P.img.copy(); himmel(Q, "tag", 1.); [tp(Q, "wolke", (i * 330 + t * 170) % 900 - 180, 560 + 70 * (i % 2) - 40 * (i == 2), .34 + .08 * (i % 2)) for i in range(3)]
+            Q.p("boden_wiese", 262, 1150, .66, None, sh=0); kopf(Q, "wein_maedchen", 268, 760 + 14 * abs(sn(t * 6.5)), .60, 0, 6 * sn(t * 6.5))
+            for i in range(8):     # Traenen kullern die Wange hinunter und fallen
+                u = (t - ku + .95) / .80 - i * .50
                 if 0 < u < 1: yy = 770 + 80 * min(u, .45) / .45 + 330 * max(0, (u - .45) / .55) ** 2; Q.p("tropfen", 206 - 14 * sn(min(u, .45) * 3), yy, .12 + .05 * min(1, u * 3), sh=0); 
-                if 1 <= u < 1.4: Q.burst(196, 1130, ku - .15 + .95 * (1 + i * .62), 8, "spark", 90, .35, i, col=((255, 210, 140), (255, 240, 220)))
-            Q.pfeil(62, 660, 62, 660 + 270 * eout((t - ku) / .6), 18, (60, 150, 255), 1.) if t > ku else None; P.img[:, X:] = bild[:, X:]; f = 1 + 11 * ss(al, kl, t) + 2 * ss(kl, t1, t)
-            kopf(Q, "wein_maedchen", 812, 760 + 9 * sn(t * 2), .60, wackel(t, f, .6) if t > al else 0, 4 * sn(t * 1.4)); cv2.line(P.img, (X, 0), (X, 1920), (255, 255, 255), 12); Q.tag("Erde", 270, 400, 64, "gruen", h.a + .05); Q.tag("Weltall", 812, 400, 64, "lila", h.a + .15); Q.tag("klebt!", 880, 1080, 60, "blau", kl - .1, rot=-5); Q.halo(757, 772, 150 * re, (110, 200, 255), .5 * ss(bl, bl + .3, t))
+                if 1 <= u < 1.4: Q.burst(196, 1130, ku - .95 + .80 * (1 + i * .50), 14, "spark", 90, .35, i, col=((255, 210, 140), (255, 240, 220)))
+            Q.pfeil(62, 660, 62, 660 + 270 * eout((t - ku) / .6), 18, (60, 150, 255), 1.) if t > ku else None; P.img[:, X:] = bild[:, X:]; P.img[:, :X0] = bild[:, :X0]; f = 1 + 11 * ss(al, kl, t) + 2 * ss(kl, t1, t)
+            kopf(Q, "wein_maedchen", 812, 750 + 34 * sn(t * 2.6), .60, wackel(t, f, .6) if t > al else 0, 11 * sn(t * 2.2)); cv2.line(P.img, (X, 0), (X, 1920), (255, 255, 255), 12); Q.tag("Erde", 270, 400, 64, "gruen", h.a + .05); Q.tag("Weltall", 812, 400, 64, "lila", h.a + .15); Q.tag("klebt!", 880, 1080, 60, "blau", kl - .1, rot=-5); [Q.halo(560 + (i * 173) % 520, 520 + (i * 211 + t * 30) % 600, 14, (160, 230, 255), .8) for i in range(9)]; Q.halo(757, 772, 150 * re, (110, 200, 255), .5 * ss(bl, bl + .3, t))
         Q = P.teil(t1, t2, "rechts", "links")
         if Q:
             wa, kg, ws = h("wächst"), h("Kugel"), h("Wasser"); f = track([(0, (5.,)), (wa - .1, (13.,), .6), (kg - .05, (20.,), .7)], t)[0]; z = track([(0, (1.35,)), (wa, (1.75,), 1.8)], t)[0]; x, y = 540 + 92 * z * .75, 690; Q.halo(500, 690, 640, (60, 170, 220), .4); kopf(Q, "wein_maedchen", x, y, z, wackel(t, f, .9), 2 * sn(t * 1.5))
@@ -127,10 +131,10 @@ def direct(V):
         if Q:
             br = h("brennt"); tf = br - .16; f = track([(0, (0.,)), (tf + .02, (36.,), .9, "out")], t)[0]; auge(Q, f + (1.6 * sn(t * 19) if t > br + .5 else 0), s=1.28 + .06 * ss(t1, t2, t)); e = t - tf
             if e < 0: u = cl(1 + e / .42); tp(Q, "tropfen", 560, 770 - 840 * (1 - u) ** 1.3, .46, (.35, 1.25, .75), 180 * 0, f=0)
-            Q.burst(560, 780, tf, 40, "spark", 560, .8, 3, col=((60, 230, 150), (200, 255, 225))); oben(P, .5); Q.word("BRENNT!", 540, 225, 170, br - .02, None, "weiss", .02); [Q.halo(330 + 105 * i, 690 - 80 * ((t * 1.6 + i * .3) % 1), 60 * (1 - (t * 1.6 + i * .3) % 1), (255, 90, 40), .5) for i in range(5) if t > br]
+            Q.burst(560, 780, tf, 40, "spark", 560, .8, 3, col=((60, 230, 150), (200, 255, 225))); oben(P, .5 * ss(t1 - .1, t1 + .3, t) * (1 - ss(t2 - .35, t2 - .02, t))); Q.word("BRENNT!", 540, 225, 170, br - .02, None, "weiss", .02); [Q.halo(330 + 105 * i, 690 - 80 * ((t * 1.6 + i * .3) % 1), 60 * (1 - (t * 1.6 + i * .3) % 1), (255, 90, 40), .5) for i in range(5) if t > br]
         Q = P.teil(t2, t3, "rechts", "unten")
         if Q:
-            pu, sc = h("Putzmittel"), h("Helmscheibe"); hx, hy = 540, 740; Q.halo(hx, hy, 620, (120, 230, 120), .3); kopf(Q, "wein_astro_brennt", hx, hy, 1.22, (t * 20) % 18); ex, ey = hx + 128, hy - 62
+            pu, sc = h("Putzmittel"), h("Helmscheibe"); hx, hy = 540, 740; Q.halo(hx, hy, 620, (120, 230, 120), .3); kopf(Q, "wein_astro_brennt", hx, hy, 1.22, (t * 20) % 20); ex, ey = hx + 128, hy - 62
             for i, (dx, dy, r) in enumerate(((-120, -265, .10), (40, -285, .13), (175, -240, .11), (-235, -150, .09), (-60, -225, .07), (262, -110, .08), (110, -210, .07))):      # Schlieren und Tropfen innen an der Scheibe
                 q = back((t - t2 - .10 - .07 * i) / .3); yy = 26 * max(0, t - t2 - .4) * (1 + .5 * (i % 3)); q > 0 and (Q.trail([(hx + dx, hy + dy + yy * k) for k in (0, .5, 1)], (120, 235, 150), 9, .35), tp(Q, "wasserkugel", hx + dx, hy + dy + yy, r * q, (.35, 1.25, .70)))
             u = ein((t - sc + .05) / .50, 2); bx, by = lerp(hx - 95, ex, u), lerp(hy - 190, ey, u) - 60 * sn(pi * u); t > pu - .15 and seife(Q, bx, by, lerp(.34, .13, u) * back((t - pu + .15) / .35) * (1 - ss(.95, 1, u)), rot=-200 * u * (1 - u)); Q.burst(ex, ey, sc + .45, 22, "spark", 280, .5, 8, col=((60, 230, 150), (200, 255, 225))); Q.tag("Putzmittel", 540, 290, 66, "gruen", pu - .1, rot=-3)
@@ -143,7 +147,7 @@ def direct(V):
         if Q:
             re, ge = h("Reiben"), h("geht"); d = .36; f0 = (t - re) / d * 10 if t > re - .18 else -5; Q.halo(540, 700, 640, (255, 120, 110), .3); e = ((t - re) % d) if t > re else 9; n = int((t - re) / d) if t > re else -1; Q.p("astro_klopft", 540 + 7 * sn(t * 80) * math.exp(-e * 14), 745, 1.0, None, frame=f0 % 20, sh=.35, flip=True); kx, ky = 540 + 160, 600
             for i in range(5): Q.burst(kx, ky, re + d * i, 18, "spark", 330, .4, 20 + i, col=((255, 220, 140), (255, 250, 235)))
-            if n >= 0: q = e / d; [Q.trail([(kx + (60 + 190 * q) * (1 + .25 * j) * cs(a), ky + (60 + 190 * q) * (1 + .25 * j) * sn(a)) for a in np.linspace(0, 6.3, 30)], (255, 235, 200), 8, (1 - q) * .8) for j in range(2)]; Q.word("TOCK!", 850, 430 + 14 * n, 96 * (1 + .25 * math.exp(-e * 12)), re - .02, None, "weiss", 0, "pop", maxw=330)
+            if n >= 0: q = e / d; [Q.trail([(kx + (60 + 190 * q) * (1 + .25 * j) * cs(a), ky + (60 + 190 * q) * (1 + .25 * j) * sn(a)) for a in np.linspace(0, 6.3, 30)], (255, 235, 200), 8, (1 - q) * .8) for j in range(2)]; Q.word("TOCK!", 885, 505 + 14 * n, 88 * (1 + .25 * math.exp(-e * 12)), re - .02, None, "weiss", 0, "pop", maxw=330)
             Q.word("REIBEN?", 540, 262, 150, h("Nur") - .05, ge - .15, "gold", .02); Q.word("GEHT NICHT!", 540, 262, 146, ge - .02, None, "rot", .02)
         oxi()
 
@@ -155,20 +159,20 @@ def direct(V):
             idee, ve, oe, dr, hi = h("Idee"), h("Ventil"), h("öffnen"), h("Dreck"), h("hinausblasen"); f = track([(0, (0,)), (oe - .25, (38,), .95)], t)[0]; vx, vy, s = track([(0, (745, 2300, .5)), (ve - .35, (745, 800, .53), .45, "back")], t)
             Q.p("gluehbirne", 540 - 270 * ss(ve - .4, ve, t), 700 - 210 * ss(ve - .4, ve, t), 1.05 - .55 * ss(ve - .4, ve, t), idee - .35, dr - .25, sh=.3); t < ve and Q.strahlen(540, 700, 430, (255, 210, 90), 12, .5); Q.word("IDEE 1", 540, 275, 150, h.a + .2, None, "gold", .02)
             vk = ss(ve - .35, ve + .05, t)
-            if vk > .02: kopf(Q, "wein_astro_brennt", 235 - 500 * (1 - vk), 900, .56, (t * 20) % 18); ax, ay = 235 + 176, 900 - 60; vk > .9 and ([Q.trail([(ax, ay), (vx - 240, vy + q * 225)], (255, 235, 200), 8, .8) for q in (-1, 1)], Q.halo(ax, ay, 60, (255, 220, 120), .8))
-            Q.p("ventil_gross", vx, vy, s, None, frame=f, sh=.4); t > oe + .55 and [duese(Q, vx + 175 * cs(a), vy + 175 * sn(a), math.degrees(a), 400, oe + .55, .25, 9) for a in (.4, 1.45, 2.6, 3.8, 5.0, 5.9)]; Q.burst(vx, vy, oe + .55, 26, "spark", 420, .6, 4)
+            if vk > .02: kopf(Q, "wein_astro_brennt", 235 - 500 * (1 - vk), 900, .56, (t * 20) % 20); ax, ay = 235 + 176, 900 - 60; vk > .9 and ([Q.trail([(ax, ay), (vx - 240, vy + q * 225)], (255, 235, 200), 8, .8) for q in (-1, 1)], Q.halo(ax, ay, 60, (255, 220, 120), .8))
+            Q.p("ventil_gross", vx, vy, s, None, frame=f, sh=.4); t > oe + .55 and [duese(Q, vx + 175 * cs(a), vy + 175 * sn(a), math.degrees(a), 400, oe + .55, .25, 9) for a in (.4, 1.45, 2.6, 3.8, 5.0, 5.9)]; Q.tag("Ventil", vx - 75, 1075, 60, "orange", ve - .05); Q.burst(vx, vy, oe + .55, 26, "spark", 420, .6, 4)
             if t > dr - .3:      # so war es gedacht: der Dreck fliegt hinaus
                 k = back((t - dr + .3) / .35, 1.5); Q.p("gedankenwolke", 285, 500, .42 * k, None, sh=.3); u = ein((t - hi - .05) / .6, 2); u < 1 and seife(Q, 275 + 260 * u, 505 - 90 * u, .20 * k * (1 - .5 * u), 1 - ss(.7, 1, u), rot=160 * u); t > hi - .15 and [Q.trail([(170 + 60 * j + 220 * ((t * 2.2 + i * .33) % 1), 465 + 40 * i) for j in range(3)], (255, 235, 210), 7, .7) for i in range(3)]
         Q = P.teil(t1, t2, "unten", "links")
         if Q:
-            zi, al = h("zischt"), h("All"); e = max(0, t - zi); erde(Q, 1750, 800, -40); x, y = 420 - 70 * eout(e / 1.2), 730 + 8 * sn(t * 2); kopf(Q, "wein_astro_brennt", x, y, .92, (t * 20) % 18, -7 * eout(e / .8)); t > zi - .1 and (duese(Q, x + 330, y - 40, -14, 560, zi - .1, .20, 44), duese(Q, x + 330, y - 40, -14, 420, zi - .1, .08, 20)); Q.word("ZISCH!", 640, 275, 170, zi - .05, None, "eis", .03); Q.tag("Sauerstoff", 820, 450, 58, "blau", h("Sauerstoff") - .1, rot=-4)
+            zi, al = h("zischt"), h("All"); e = max(0, t - zi); erde(Q, 1750, 800, -40); x, y = 420 - 70 * eout(e / 1.2), 730 + 8 * sn(t * 2); kopf(Q, "wein_astro_brennt", x, y, .92, (t * 20) % 20, -7 * eout(e / .8)); t > zi - .1 and (duese(Q, x + 330, y - 40, -14, 560, zi - .1, .20, 44), duese(Q, x + 330, y - 40, -14, 420, zi - .1, .08, 20)); Q.word("ZISCH!", 640, 275, 170, zi - .05, None, "eis", .03); Q.tag("Sauerstoff", 820, 450, 58, "blau", h("Sauerstoff") - .1, rot=-4)
             [Q.p("wasserkugel", x + 380 + 520 * ((e * 1.3 + i * .2) % 1), y - 60 - 150 * ((e * 1.3 + i * .2) % 1) + 50 * sn(i * 2.), .05 + .02 * (i % 2), sh=0, a=1 - (e * 1.3 + i * .2) % 1) for i in range(5) if e > .1]
         Q = P.teil(t2, None, "rechts")
         if Q: nochrot(Q, t, h)
         oxi()
     def nochrot(Q, t, h):      # Auge brennt weiter; geht ohne Schnitt in die naechste Szene ueber
         br, we = VE("brennt"), VE("weiter"); auge(Q, 35 + 2.4 * sn(t * 17), s=1.30); [Q.halo(300 + 120 * i, 680 - 90 * ((t * 1.6 + i * .3) % 1), 66 * (1 - (t * 1.6 + i * .3) % 1), (255, 90, 40), .5) for i in range(5)]
-        oben(Q, .5); aus = ss(KU.a + .1, KU.a + .5, t); seife(Q, 830 + 500 * aus, 960 + 14 * abs(sn(t * 7)), .40 * back((t - br + .2) / .35), rot=6) if t > br - .2 and aus < 1 else None; Q.word("BRENNT WEITER!", 540, 225, 122, we - .25, KU.a + .12, "weiss", .02)
+        oben(Q, .5 * ss(VE("Doch") - .2, VE("Doch") + .2, t) * (1 - ss(KU("Die") - .5, KU("Die") - .16, t))); aus = ss(KU.a + .1, KU.a + .5, t); seife(Q, 830 + 500 * aus, 960 + 14 * abs(sn(t * 7)), .40 * back((t - br + .2) / .35), rot=6) if t > br - .2 and aus < 1 else None; Q.word("BRENNT WEITER!", 540, 225, 122, we - .25, KU.a + .12, "weiss", .02)
 
     # ------------------------------------------------ Kugel: traent und traent, kriecht ueber die Nase, schwappt hinueber
     def kugel(P, t, oxi):
@@ -195,8 +199,8 @@ def direct(V):
         erde(P, 1500, 640, -70); P.p("iss", 560 + 14 * sn(t), 560, 1.10, None, sh=0, frame=0); P.p("roboterarm", 560 + 12 + 225, 560 - 66 - 232, .45, None, sh=0, frame=38); P.p("glove", 210 + 16 * sn(t * 2.4), 950 + 14 * cs(t * 2), .72, None, rot=-18, sh=.2); P.p("glove", 890 - 16 * sn(t * 2.1), 960 + 14 * sn(t * 2), .72, None, rot=18, flip=True, sh=.2)
         unscharf(P, k); H, W = P.img.shape[:2]
         if "vis" not in _c: yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx - 540) / 560, (yy - 700) / 760); _c["vis"] = np.repeat((np.clip(1 - (d - .82) / .26, .08, 1) * 255).astype(np.uint8)[..., None], 3, 2)
-        cv2.multiply(P.img, _c["vis"], P.img, 1 / 255)      # Rand der Helmscheibe
-        P.word("BLIND", 540, 275, 200, bl - .08, o - .55, "weiss", .03); P.tag("erzählt er später", 540, 430, 54, "dunkel", er - .1, o - .55); dunkel(P, .965 * nacht)
+        vv = ss(h.a - .02, h.a + .45, t); cv2.multiply(P.img, cv2.addWeighted(_c["vis"], vv, np.full_like(_c["vis"], 255), 1 - vv, 0), P.img, 1 / 255)      # Rand der Helmscheibe
+        P.word("BLIND", 540, 275, 200, bl - .08, o - .55, "weiss", .03); P.tag("erzählt er später", 540, 430, 64, "dunkel", er - .1, o - .55); dunkel(P, .965 * nacht)
         if t > o - .3:      # Oxis Taschenlampe sucht im Dunkeln und erwischt den Uebeltaeter am Lichtschalter
             a = ss(o - .3, o, t); fu = o + .62; w = math.radians(track([(0, (-88.,)), (o - .1, (-22.,), .5), (fu - .25, (-51.,), .3, "out")], t)[0] + 2.5 * sn(t * 5)); lx, ly = 470, 900; m = np.zeros((480, 270), np.float32); L = 1500; cv2.fillPoly(m, [np.array([[lx / 4, ly / 4]] + [[(lx + L * cs(w + q)) / 4, (ly + L * sn(w + q)) / 4] for q in np.linspace(-.43, .43, 9)], np.float32).astype(np.int32)], 1.); yy, xx = np.mgrid[0:480, 0:270].astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), 5) * np.clip(1 - np.hypot(xx - lx / 4, yy - ly / 4) / (L / 4), 0, 1) ** .5
             m = cv2.resize(m, (W, H))[..., None] * a; dk_ = P.img.copy(); P.img[:] = (70, 100, 125); hu = 40 * abs(sn((t - fu) * 9)) * math.exp(-max(0, t - fu) * 1.6) if t > fu else 0; Pf = P.fixed; Pf.p("sonnenschalter", 845, 590, SCHALT, None, frame=18, sh=.4); seife(Pf, 650, 560 - hu, .50); P.img[:] = np.clip(dk_ + P.img * m * 1.05, 0, 255).astype(np.uint8); P.halo(320, 760, 420, (255, 225, 170), .30 * a)
@@ -229,8 +233,9 @@ def direct(V):
             Q.tag("Putzmittel", 300, 300, 58, "gruen", t1 + .1, mi + .2); Q.tag("Tränen", 790, 300, 58, "blau", nt - .1)
         Q = P.teil(t2, None, "rechts")
         if Q:
-            mn, wi, bs = h("30"), h("wird"), h("besser"); v = eout((t - t2 - .05) / (h("Minuten") - t2), 2); f = 37 * (1 - ss(wi - .25, bs + .15, t)); rund(Q, 655, 760, 345, lambda P_: auge(P_, f + (1.5 * sn(t * 17) if f > 20 else 0), 655, 770, .72)); Q.p("stoppuhr", 180, 560, .66 * (1 + .03 * sn(t * 19) * (v < .99)), t2 + .05, inn="drop", frame=int(30 * v)); Q.count(f"{int(round(30 * v))}", 420, 268, 190, t2 + .05); Q.label("Minuten", 735, 284, 84, (255, 240, 215), h("Minuten") - .1)
+            mn, wi, bs = h("30"), h("wird"), h("besser"); v = eout((t - t2 - .05) / (h("Minuten") - t2), 2); f = 37 * (1 - ss(wi - .25, bs + .15, t)); rund(Q, 655, 760, 345, lambda P_: auge(P_, f + (1.5 * sn(t * 17) if f > 20 else 0), 655, 770, .72)); Q.p("stoppuhr", 180, 560, .66 * (1 + .03 * sn(t * 19) * (v < .99)), t2 + .05, inn="drop", frame=int(30 * v)); Q.count(f"{int(round(30 * v))}", 420, 268, 190, t2 + .05); Q.label("Minuten", 735, 284, 84, (255, 240, 215), t2 + .05)
             Q.burst(655, 760, bs + .05, 30, "star", 460, .8, 6, size=.7); Q.tag("besser!", 800, 1075, 62, "gruen", bs - .1, rot=-5)
+        t < h.a + .6 and dunkel(P, .965 * (1 - ss(h.a, h.a + .50, t)))      # das Licht geht wieder an
         oxi()
 
     # ------------------------------------------------ Ende: Kugel zieht sich zurueck, Augen frei; Oxi weint mit
@@ -247,7 +252,7 @@ def direct(V):
                 if 0 < u < 1: held(Q, lerp(-150, 330 + 190 * i, u), y - 60 - 240 * sn(pi * u) + 40 * i, .34, 20 * (1 - u))
         Q = P.teil(t1, None, "rechts")
         if Q:
-            hi = h("hilft"); Q.planet("earth", 560, 400, 520, lon=40 + t * 3, lat=20, sun=(-36, 30)); Q.p("issmodul", 540, 778, 1.20, None, sh=0); held(Q, 780, 720 - 46 * abs(sn((t - hi) * 7)) * math.exp(-max(0, t - hi) * 1.2), .86, 5 * sn(t * 4)); Q.halo(780, 720, 380, (120, 200, 255), .3)
+            hi = h("hilft"); Q.planet("earth", 560, 400, 520, lon=40 + t * 3, lat=20, sun=(-36, 30)); Q.p("issmodul", 540, 778, 1.20, None, sh=0); held(Q, 750, 720 - 46 * abs(sn((t - hi) * 7)) * math.exp(-max(0, t - hi) * 1.2), .86, 5 * sn(t * 4)); Q.halo(780, 720, 380, (120, 200, 255), .3)
             oben(P, .62 * ss(t1 - .1, t1 + .25, t)); Q.word("HEULEN HILFT!", 540, 275, 138, h("Heulen") - .05, None, "gold", .02); Q.burst(780, 640, hi, 34, "confetti", 560, 1.1, 8); Q.burst(420, 700, hi + .12, 9, "heart", 330, 1.2, 9, size=.7); [Q.p("wasserkugel", 200 + 170 * i + 14 * sn(t * 1.6 + i), 420 + 130 * (i % 2) + 40 * sn(t * 1.1 + i * 2), .06 + .03 * (i % 3), sh=.1) for i in range(5)]
         oxi()
 
@@ -263,9 +268,9 @@ def direct(V):
                      (EN.a, (150, 1165, .42), "sad", "sad", dict(zu=(550, 700))), (EN("wuschen"), None, "up", "wow", dict(zu=(550, 700))), (EN("frei"), None, "thumbs", "joy", dict(zu=(550, 700), huepf=True)), (EN[1] - .28, (330, 1185, .80), "fly", "joy", dict(zu=(700, 640), huepf=True))],
                  hops=[], spins=[(EN("hilft") + .45, .8)])
     return dict(
-        mood="suspense", counter=None, theme=dict(hook="space", traene="teal", ort="space", ventil="rose", kugel="cold", blind="deep", wende="gold", ende="dusk"), trans=dict(traene="zoom", ort="left", ventil="right", kugel="none", blind="zoom", wende="none", ende="left"),
+        mood="suspense", counter=None, theme=dict(hook="space", traene="teal", ort="space", ventil="rose", kugel="cold", blind="deep", wende="gold", ende="dusk"), trans=dict(traene="left", ort="left", ventil="right", kugel="none", blind="up", wende="none", ende="left"),
         scenes=dict(hook=hook, traene=traene, ort=ort_, ventil=ventil, kugel=kugel, blind=blind, wende=wende, ende=ende),
-        cam=[(0, (0, 0, 1.0)), (KU("Und", 2) - .1, (0, 0, 1.0), .01), (KU("Und", 2), (0, 0, 1.05), 1.6), (BL.a, (0, 0, 1.0), .01), (WE("Weiterweinen"), (0, 0, 1.04), 1.0), (WE[1] - .1, (0, 0, 1.0), .3)],
+        cam=[(0, (0, 0, 1.0)), (TR.a + .1, (0, 0, 1.05), 2.2), (TR[1] - .2, (0, 0, 1.0), .3), (KU("Und", 2) - .1, (0, 0, 1.0), .01), (KU("Und", 2), (0, 0, 1.05), 1.6), (BL.a, (0, 0, 1.0), .01), (WE("Weiterweinen"), (0, 0, 1.04), 1.0), (WE[1] - .1, (0, 0, 1.0), .3)],
         shake=[(BL[1] + .62, 6), (HK("nicht"), 8), (HK("Sicht"), 9), (TR("Auge") + .30, 9), (OR("brennt") - .14, 14), (OR("Helmscheibe") + .45, 6)] + [(OR("Reiben") + .36 * i, 8) for i in range(4)] + [(VE("öffnen") + .55, 9), (KU("schwappt") + .2, 14), (WE("Knopf") + .22, 7), (WE("Arzt") + .22, 7), (WE("Weiterweinen"), 11), (EN("wuschen") + .45, 7)],
         rumble=[(VE("zischt"), VE("Doch") - .1, 4)], blur=[], warp=[(.05, .5)], flash=[(KU("schwappt") + .2, .10)],
         oxi=O, sfx=ton("weinen-im-all", dazu=[(.02, "whoosh", .30)]))

@@ -7,4 +7,4 @@ def bild(P, t, oxi):
     for x, y, s, r in ((150, 760, .30, 60), (905, 720, .22, -50), (960, 1420, .26, -120), (420, 1560, .20, 160)): P.p("tropfen", x, y, s, None, frame=0, rot=r, sh=.3)
     P.word("NICHT", 540, 270, 270, -3, None, "rot", 0, wave=0, shine=-9); P.word("WEINEN!", 540, 500, 236, -3, None, "cream", 0, wave=0, shine=-9); oxi()
 st.D["scenes"]["hook"] = bild; st.D["theme"]["hook"] = "cold"; st.D["cam"] = [(0, (0, 0, 1.))]; st.D["shake"] = []; st.D["flash"] = []; st.D["rumble"] = []; st.D["blur"] = []; st.D["warp"] = []; st.D["oxi"]["hops"] = []; st.D["oxi"]["pos"] = [(0, (200, 1740, .62))]
-cv2.imwrite(f"{S.REPO}/weinen-im-all.png", st.frame(int(t * 30)), [cv2.IMWRITE_PNG_COMPRESSION, 9]); print("ok")
+cv2.imwrite(f"{S.REPO}/weinen-im-all-3d.png", st.frame(int(t * 30)), [cv2.IMWRITE_PNG_COMPRESSION, 9]); print("ok")
