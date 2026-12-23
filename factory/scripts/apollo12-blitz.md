@@ -6,7 +6,7 @@ Thumbnail-Ideen: Mondrakete in dunklen Wolken, Blitz fährt mitten durch, «2x G
 
 | Szene | Wer | Text (angezeigt) | Bild |
 |---|---|---|---|
-| hook | Helmut | Zweimal schlägt der Blitz in die Mondrakete ein. Dabei gibt es gar kein Gewitter! | Mondrakete steigt durch graue Regenwolken; Blitz fährt durch Rakete und Feuerschweif bis zum Startturm (1x), zweiter bleibt in der Wolke (2x); dann Zähler «6 STUNDEN VORHER: 0 BLITZE» |
+| hook | Helmut | Zweimal schlägt der Blitz in die Mondrakete ein. Dabei gibt es gar kein Gewitter! | Mondrakete steigt durch graue Regenwolken; Blitz fährt durch Rakete und Feuerschweif bis zum Startturm (1x), zweiter bleibt in der Wolke (2x); dann Zähler «6 STUNDEN LANG: 0 BLITZE» |
 | hook | Oxi | Woher kommt dann der Blitz?! | Oxi gross im Regenmantel, Fragezeichen |
 | ort | Helmut | November 1969: Apollo 12 startet im Regen. | Startrampe, Regen, Rakete hebt ab, Jahreszahl |
 | blitz | Helmut | Nach 36 Sekunden knallt es. Kurz darauf nochmal. | Stoppuhr läuft, bei 36 s und 52 s je ein Einschlag |

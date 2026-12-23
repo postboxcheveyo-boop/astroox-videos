@@ -126,7 +126,7 @@ def direct(V):
 
     # ------------------------------------------------ Hook: zwei Einschlaege, aber kein Gewitter
     def hook(P, t, oxi):
-        h = H; da, ke, ge, o1 = h("Dabei") - .05, h("kein"), h("Gewitter"), h[1] - .22
+        h = H; da, ke, ge, o1 = h("Dabei") - .05, h("kein"), h("Gewitter"), h[1] - .05
         Q = P.teil(h.a, da, None, "unten")
         if Q:
             zugw(Q, 420, 7, .85, (.62, .54, .50), 1.3); g = max(math.exp(-max(0, t - q) * 7) * (t >= q) for q in QU); x, y, s = 540 + 5 * sn(t * 47), 760 - 24 * t, .53
@@ -136,8 +136,8 @@ def direct(V):
             Q.word("VOM BLITZ", 540, 300, 150, -.6, None, "cream", .02, shine=.5); Q.word("GETROFFEN!", 540, 425, 138, -.6, None, "gold", .02, shine=.8)
         Q = P.teil(da, o1, "oben", "links")
         if Q:
-            himmel2(Q, (96, 110, 140), (176, 190, 212)); Q.p("startplatz", 540, 1330, 1.10, None, sh=0); decke(Q, 520, 8, .8, (.86, .82, .80), 2); Q.p("startrampe", 850, 1085, .50, None, anchor="foot", sh=.3); Q.p("gewitterwolke", 440, 740, 1.05, da + .05, inn="drop", rot=2 * sn(t * 3)); Q.strike(440, 750, 520, -32, ke); Q.strike(440, 750, 520, 32, ke + .10)
-            Q.tag("6 STUNDEN VORHER: 0 BLITZE", 440, 1080, 41, "dunkel", h("gibt") - .05, None); regen(P, .30, 80); Q.word("KEIN GEWITTER", 540, 330, 128, ke - .05, None, "rot", .012, maxw=960)
+            himmel2(Q, (96, 110, 140), (176, 190, 212)); Q.p("startplatz", 540, 1330, 1.10, None, sh=0); decke(Q, 520, 8, .8, (.86, .82, .80), 2); Q.p("startrampe", 850, 1085, .50, None, anchor="foot", sh=.3); Q.p("gewitterwolke", 440, 740, 1.05, da + .05, inn="drop", rot=2 * sn(t * 3)); Q.strike(440, 750, 520, -32, h("es") + .05); Q.strike(440, 750, 520, 32, h("es") + .15)
+            Q.tag("6 STUNDEN LANG: 0 BLITZE", 440, 1080, 44, "dunkel", da + .12, None); regen(P, .30, 80); Q.word("KEIN GEWITTER", 540, 330, 128, h("gibt") - .10, None, "rot", .012, maxw=960)
         Q = P.teil(o1, None, "rechts")
         if Q:
             Q.halo(720, 640, 560, (255, 214, 110), .7); Q.strahlen(720, 640, 560, (255, 206, 110), 14, .35, 16); Q.p("blitz", 720, 640 + 14 * sn(t * 3), 1.35, None, rot=6 * sn(t * 4)); [Q.word("?", x, y, em, o1 + .15 + .16 * i, None, "gold" if i % 2 else "cream", 0, "pop", wave=12) for i, (x, y, em) in enumerate(((925, 400, 210), (520, 380, 170), (960, 860, 150)))]; decke(Q, 170, 8, 1.0, (.52, .44, .42), 1); regen(P, .26, 70)
@@ -192,12 +192,13 @@ def direct(V):
 
     # ------------------------------------------------ John Aaron kennt das Muster; SCE auf AUX
     def aaron(P, t, oxi):
-        h = AA; ke, sal, te, ja, zu, l1, ste, sce, aux, o1 = h("kennt"), h("Salat"), h("Test"), h("Jahr"), h("Jahr") - .15, h[1] - .02, h("Stellt"), h("SCE"), h("AUX"), h[2] - .06
+        h = AA; ke, sal, te, ja, zu, l1, ste, sce, aux, o1 = h("kennt"), h("Salat"), h("Test"), h("Jahr"), h("zuvor") - .06, h[1] - .02, h("Stellt"), h("SCE"), h("AUX"), h[2] - .06
         Q = P.teil(h.a, l1, None, "links")
         if Q:
-            Q.p("aaron_think" if t < zu + .1 else "aaron_point", 330, 1170, 1.10, None, anchor="foot", sh=.4); Q.tag("John Aaron", 330, 610, 56, "orange", h("John") - .05, sal - .45); g = eout((t - zu + .12) / .34); y = 440 + 6 * sn(t * 2)
-            if t > te - .2: a = back((t - te + .2) / .4, 1.4); karte(Q, lerp(795, 580, g) + 900 * (1 - min(1, a)), y + 26 * (1 - g), .92, 77, "TEST, 1 JAHR ZUVOR" if g < .3 else None, "lila", 4 * (1 - g))
-            if t > sal - .35: a = back((t - sal + .35) / .4, 1.4); karte(Q, lerp(285 if t > te - .4 else 540, 500, g) if t > te - .2 else lerp(640, 285, ss(te - .5, te - .2, t)), lerp(-300, y, min(1, a)) - 0 * g, .92 if t > te - .2 else lerp(1.1, .92, ss(te - .5, te - .2, t)), 77, "HEUTE" if g < .3 else None, "rot", -4 * (1 - g))
+            Q.p("aaron_think" if t < zu + .1 else "aaron_point", 330, 1170, 1.10, None, anchor="foot", sh=.4); Q.tag("John Aaron", 330, 610, 56, "orange", h("John") - .05, sal - .58); g = eout((t - zu + .12) / .34); y = 440 + 6 * sn(t * 2)
+            t2 = sal + .42; k2 = ss(t2 - .34, t2, t)
+            if t > t2 - .24: a = back((t - t2 + .24) / .4, 1.3); karte(Q, lerp(795, 540, g) + 900 * (1 - min(1, a)), y + 26 * (1 - g), .92, 77, "TEST, 1 JAHR ZUVOR" if g < .3 else None, "lila", 4 * (1 - g))
+            if t > sal - .50: a = back((t - sal + .50) / .4, 1.4); karte(Q, lerp(lerp(640, 285, k2), 540, g), lerp(-300, y, min(1, a)), lerp(1.1, .92, k2) + .06 * math.exp(-max(0, t - zu - .2) * 6) * (t > zu + .2), 77, "HEUTE" if g < .3 else None, "rot", -4 * (1 - g))
             t > zu + .2 and Q.halo(540, 450, 500, (120, 255, 170), .55 * math.exp(-(t - zu - .2) * 3)); Q.burst(540, 450, zu + .22, 40, "star", 460, .8, 6, size=.6); Q.word("DASSELBE!", 690, 712, 128, zu + .16, None, "gruen", .012, "pop", maxw=480)
         Q = P.teil(l1, o1, "rechts", "links")
         if Q:
@@ -213,11 +214,11 @@ def direct(V):
         h = SC; ah, ab, al, fi, sch, kl, l1, da, zu, ba, sq = h("Ahnung"), h("Aber") - .05, h("Alan"), h("findet"), h("Schalter"), h("Klick"), h[1] + .15, h("Die") - .05, h("zurück"), h("bald"), h("Stromquellen")
         Q = P.teil(h.a, ab, None, "links")
         if Q:
-            X, Y, z = Q.xy(540, 850); S3.blit(P.img, prop("wall")["spr"][0], X, Y, 1.36 * z, 0, 1., tint=(.62, .60, .62)); Q.halo(540, 640, 560, (255, 230, 190), .4); Q.p("pete_ratlos", 540, 1165, 1.34, None, anchor="foot", sh=.4); Q.tag("Kommandant", 540, 470, 58, "blau", h("Kommandant") - .1, None); [Q.word("?", x, y, em, h("keine") - .1 + .13 * i, None, "gold", 0, "pop", wave=12) for i, (x, y, em) in enumerate(((235, 640, 190), (850, 600, 210), (900, 880, 140)))]; Q.word("KEINE AHNUNG", 540, 310, 128, ah - .15, None, "cream", .012, maxw=960)
+            X, Y, z = Q.xy(540, 850); S3.blit(P.img, prop("wall")["spr"][0], X, Y, 1.36 * z, 0, 1., tint=(.62, .60, .62)); Q.halo(540, 640, 560, (255, 230, 190), .4); Q.p("pete_ratlos", 540, 1165, 1.34, None, anchor="foot", sh=.4); Q.tag("Kommandant", 540, 470, 58, "blau", h("Kommandant") - .1, None); [Q.word("?", x, y, em, h("keine") - .1 + .13 * i, None, "gold", 0, "pop", wave=12) for i, (x, y, em) in enumerate(((235, 640, 190), (850, 600, 210), (900, 880, 140)))]; Q.word("KEINE AHNUNG", 540, 310, 128, h("hat") - .15, None, "cream", .012, maxw=960)
         Q = P.teil(ab, kl - .22, "rechts", "zoom")
         if Q:
-            tx, ty = 560 + .30 * 276 * 1.25, 840; W_ = [(ab, (260, 420)), (al, (820, 520), .4), (al + .42, (300, 900), .4), (fi, (850, 980), .35), (sch - .25, (tx, ty), .35)]; lx, ly = track(W_, t); f = ss(sch - .1, sch + .15, t); Q.p("schalterwand", 560, 840, 1.25, None, sh=0); f > 0 and cv2.circle(P.img, tuple(int(v * 8) for v in Q.xy(tx, ty)[:2]), int(96 * 8 * back(f)), (60, 200, 255), 14, cv2.LINE_AA, 3); kegel(Q, lx, ly, lerp(210, 260, f), .80)
-            Q.p("alan_point" if t > al - .1 else "alan_shock", 260, 1170, .92, None, anchor="foot", sh=.4); Q.tag("Alan Bean", 260, 690, 50, "orange", al - .05, None); Q.tag("DA!", tx + 30, ty - 160, 84, "gold", sch, None, rot=6)
+            tx, ty = 560 + .30 * 276 * 1.25, 840; W_ = [(ab, (260, 420)), (al, (820, 520), .4), (al + .42, (300, 900), .4), (fi - .05, (850, 980), .3), (sch - .42, (tx, ty), .3)]; lx, ly = track(W_, t); f = ss(sch - .22, sch, t); Q.p("schalterwand", 560, 840, 1.25, None, sh=0); f > 0 and cv2.circle(P.img, tuple(int(v * 8) for v in Q.xy(tx, ty)[:2]), int(96 * 8 * back(f)), (60, 200, 255), 14, cv2.LINE_AA, 3); kegel(Q, lx, ly, lerp(210, 260, f), .80)
+            Q.p("alan_point" if t > al - .1 else "alan_shock", 260, 1170, .92, None, anchor="foot", sh=.4); Q.tag("Alan Bean", 260, 690, 50, "orange", al - .05, None); Q.tag("DA!", tx + 30, ty - 160, 84, "gold", sch - .12, None, rot=6)
         Q = P.teil(kl - .22, l1, "zoom", "oben")
         if Q:
             c = kl + .14; fr = min(38, 2 * round(19 * ein((t - c + .10) / .12, 2))) if t > c - .10 else 0; e = max(0, t - c); Q.halo(540, 700, 760, (255, 214, 120), .5 + .5 * math.exp(-e * 5) * (t > c)); Q.p("kippschalter", 540, 710 + 16 * math.exp(-e * 9) * sn(e * 40) * (t > c), .95, None, frame=fr, sh=.5); Q.burst(540, 830, c, 46, "spark", 560, .8, 3, col=((90, 210, 255), (230, 250, 255))); Q.word("KLICK!", 540, 262, 190, c - .02, None, "gold", .008, "pop")
@@ -241,7 +242,7 @@ def direct(V):
         if Q:
             Q.halo(540, 800, 720, (120, 170, 255), .5); Q.p("kapsel", 540, 850, 1.34, None, sh=.4); k = back((t - pr + .15) / .4, 1.4) if t > pr - .15 else 0; ry = lerp(740, 640, ss(pr + .1, ge, t)); rx = 540 + 120 * sn((t - pr) * 4) * (1 - ss(pr + .3, ge + .1, t))
             def inn(R): R.p("fallschirmpaket", 540, 640, .58, None, sh=.3); R.halo(540, 640, 220, (255, 220, 150), .3)
-            k and roentgen(Q, rx, ry, 205, inn, k); [Q.word("?", x, y, 170, fa + .1 + .12 * i, None, "gold", 0, "pop", wave=12) for i, (x, y) in enumerate(((225, 560), (860, 560)))]; b0 = h("eins"); blitz(Q, [(760, 120), (640, 330), (560, 470), (540, 560)], b0, .7, 41, 11, 4); Q.word("BLITZSCHADEN?", 540, 310, 124, b0 - .02, ge - .32, "gold", .010, maxw=960); Q.word("GEHEN SIE AUF?", 540, 310, 124, ge - .05, None, "cream", .012, maxw=960); Q.tag("Fallschirme", 540, 800, 50, "orange", fa, None); Q.tag("Prüfen? Unmöglich!", 540, 1130, 54, "rot", h("niemand"), ge - .1)
+            k and roentgen(Q, rx, ry, 205, inn, k); [Q.word("?", x, y, 170, fa + .1 + .12 * i, None, "gold", 0, "pop", wave=12) for i, (x, y) in enumerate(((225, 560), (860, 560)))]; b0 = h("eins"); w0 = 1 - ss(ge - .5, ge - .1, t); w0 > .01 and decke(Q, 230, 8, 1.1, (.56, .48, .46), 2, 14, w0); blitz(Q, [(760, 120), (640, 330), (560, 470), (540, 560)], b0, .7, 41, 11, 4); Q.word("BLITZSCHADEN?", 540, 310, 124, b0 - .02, ge - .32, "gold", .010, maxw=960); Q.word("GEHEN SIE AUF?", 540, 310, 124, ge - .05, None, "cream", .012, maxw=960); Q.tag("Fallschirme", 540, 800, 50, "orange", fa, None); Q.tag("Prüfen? Unmöglich!", 540, 1130, 54, "rot", h("niemand"), ge - .1)
         Q = P.teil(l1, un, "rechts", "unten")
         if Q:
             Q.planet("earth", 890, 1010, 330, lon=-70 + 6 * t, lat=20, sun=(-30, 25), glow=(110, 170, 255)); Q.planet("moon", 220, 560, 130, lon=10, lat=5, sun=(-40, 20)); u = lerp(.10, .84, eout((t - l1) / (un - l1 + .2), 1.6)); B = lambda q: (lerp(750, 320, q), lerp(830, 610, q) - 330 * q * (1 - q)); Q.trail([B(max(0, u - .5 + .025 * i)) for i in range(20)], (255, 220, 140), 12, .9); x, y = B(u); x2, y2 = B(u + .02); w = math.degrees(math.atan2(y2 - y, x2 - x)) - 180; sp = prop("csm")["spr"]; sp = sp[int(t * 24) % len(sp)]; teil_(Q, sp, x, y, .62, w, 1, .3)
@@ -284,7 +285,7 @@ def direct(V):
         if Q:
             k = ss(l1 + .1, wa + .2, t); P.halo(540, 640, 800, (120, 160, 255), .4); r = np.random.default_rng(8); sp = prop("wolke")["spr"][0]; [teil_(Q, sp, 540 + dx + 8 * sn(t * 1.3 + i), 700 + dy, s, 0, 1, .35 * (i == 0), tint=(.66, .56, .52)) for i, (dx, dy, s) in enumerate(((0, 40, 1.75), (-250, 70, 1.25), (250, 70, 1.25), (0, -110, 1.3)))]
             for i in range(20): p = i % 2 == 0; X = 540 + (-330 + 660 * ((i // 2) + .5) / 10); a = l1 + .15 + .05 * i; y0 = 720 + r.uniform(-90, 90); Y = lerp(y0, (560 if p else 850) + 24 * sn(i * 1.7), ss(wa - .1, el + .25, t)); t > a and zeichen(Q, X + 6 * sn(t * 4 + i), Y + 5 * sn(t * 5 + i * 2), 34 * back((t - a) / .3), p)
-            g_ = ss(gl - .2, gl + .1, t); Q.halo(540, 560, 420, (255, 110, 80), g_ * (.35 + .12 * sn(t * 21))); Q.halo(540, 860, 420, (100, 160, 255), g_ * (.4 + .12 * sn(t * 27))); regen(P, .26, 70); Q.word("GELADEN!", 540, 305, 160, gl - .1, None, "blau", .014)
+            g_ = ss(gl - .2, gl + .1, t); Q.halo(540, 560, 420, (255, 110, 80), g_ * (.35 + .12 * sn(t * 21))); Q.halo(540, 860, 420, (100, 160, 255), g_ * (.4 + .12 * sn(t * 27))); regen(P, .26, 70); Q.word("GELADEN!", 540, 305, 160, wa - .05, None, "blau", .014)
         Q = P.teil(l2, None, "rechts")
         if Q:
             by, m_ = 1110, 1.20; X0, XE = 340, 760; top = by - 600 * m_; rs = 111 * m_ / 1430; k = eout((t - fe + .1) / .7); himmel2(Q, (40, 48, 84), (112, 126, 160)); linie(Q, [(-200, by + 4), (1300, by + 4)], 10, (196, 208, 236)); decke(Q, 200, 8, .95, (.56, .48, .46), 2)
@@ -294,7 +295,7 @@ def direct(V):
             for i in range(6): q = bz + .05 + .62 * i; blitz(Q, [(rx - 60, 180), (rx, top), (rx + 6, ry + 80), (rx - 8, by - 260), (rx + 4, by)], q, .62, 60 + i * 3, 7, 3, 1)
             hoe = 330 * m_; es = hoe / (1300 / 4.2 * 3.96) ; Q.p("eiffelturm", XE, by + 5 - 0, es, fs - .1, anchor="foot", inn="drop", sh=.3)
             if t > do - .05: a = ss(do - .05, do + .25, t); sp = prop("eiffelturm")["spr"][0]; X, Y, z = Q.xy(XE, by - hoe - hoe / 2 - 700 * (1 - a) * 0); S3.blit(P.img, sp, X, Y, es * z, 0, .62 * a, tint=(1.3, 1.2, 1.1))
-            bz + .0 < t and [linie(Q, L__, 7, (255, 236, 200)) for L__ in ([(238, top), (238, by)], [(218, top), (258, top)], [(218, by), (258, by)])]; Q.tag("rund 600 m", 182, by - 330, 42, "rot", bz + .1, None); Q.tag("330 m", XE + 190, by - 170, 50, "blau", fs + .35, None); Q.tag("Rakete", X0 + 165, ry, 42, "weiss", l2 + .3, None); Q.tag("Feuerschweif", X0 + 185, by - 350, 42, "orange", fe, ei - .5 if 0 else None); Q.word("BLITZABLEITER", 540, 300, 120, bz - .08, fs - .1, "gold", .01, maxw=940); Q.word("FAST DOPPELT!", 540, 300, 124, do - .1, None, "gold", .01, maxw=940)
+            bz + .0 < t and [linie(Q, L__, 7, (255, 236, 200)) for L__ in ([(238, top), (238, by)], [(218, top), (258, top)], [(218, by), (258, by)])]; Q.tag("rund 600 m", 182, by - 330, 42, "rot", bz + .1, None); Q.tag("Grössenvergleich", 560, 1152, 36, "dunkel", l2 + .1, None); regen(P, .24, 90, y1=by); Q.tag("je 330 m", XE + 178, by - 170, 44, "blau", fs + .35, None); Q.tag("Rakete", X0 + 165, ry, 42, "weiss", l2 + .3, None); Q.tag("Feuerschweif", X0 + 185, by - 350, 42, "orange", fe, ei - .5 if 0 else None); Q.word("BLITZABLEITER", 540, 300, 120, bz - .08, fs - .1, "gold", .01, maxw=940); Q.word("FAST DOPPELT!", 540, 300, 124, do - .1, None, "gold", .01, maxw=940)
         ruhig(P, .74); oxi()
 
     # ------------------------------------------------ Pointe
@@ -307,7 +308,7 @@ def direct(V):
         trans=dict(ort="left", blitz="up", salat="left", aaron="right", schalter="zoom", schirm="left", meer="up", loesung="left", ende="right"),
         scenes=dict(hook=hook, ort=ort_, blitz=blitz_, salat=salat, aaron=aaron, schalter=schalter, schirm=schirm, meer=meer, loesung=loesung, ende=ende),
         cam=[(0, (0, 0, 1.0)), (QU[0], (0, -10, 1.05), .2), (H("Dabei") - .1, (0, 0, 1.0), .3), (OR.a, (0, 0, 1.0), .01), (OR("Apollo"), (0, 0, 1.04), 2.4), (BL.a, (0, 0, 1.0), .01), (S1, (0, 0, 1.05), .15), (BL("Die") - .1, (0, 0, 1.0), .3), (SA.a, (0, 0, 1.0), .01), (SA("Dort"), (0, -10, 1.06), 1.8), (AA.a, (0, 0, 1.0), .01), (SC.a, (0, 0, 1.0), .01), (SC("Klick") - .1, (0, 0, 1.06), .3), (SC[1] + .05, (0, 0, 1.0), .3), (FS.a, (0, 0, 1.0), .01), (FS[2], (0, 0, 1.05), 3.2), (ME.a, (0, 0, 1.0), .01), (LO.a, (0, 0, 1.0), .01), (LO("selbst"), (0, -10, 1.06), .3), (LO[1] - .1, (0, 0, 1.0), .3), (EN.a, (0, 0, 1.0), .01)],
-        shake=[(QU[0], 20), (QU[1], 26), (H("kein"), 9), (S1, 26), (S2, 26), (BL("fliegen"), 9), (BL("raus"), 9), (BL("wie") + .12, 11), (SA("Zahlensalat"), 7), (SA("Abbruch"), 12), (AA("Jahr") + .05, 8), (SC("Klick") + .14, 18), (SC[1] + .47, 8), (FS("eins"), 12), (FS("Gefahr") + .1, 8), (ME("Alle"), 8), (ME("drei"), 8), (ME("Fallschirme"), 8), (LO("selbst"), 12), (LO("Blitzableiter"), 12), (EN("Rakete") + .75, 18)],
+        shake=[(QU[0], 20), (QU[1], 26), (H("es") + .05, 9), (S1, 26), (S2, 26), (BL("fliegen"), 9), (BL("raus"), 9), (BL("wie") + .12, 11), (SA("Zahlensalat"), 7), (SA("Abbruch"), 12), (AA("zuvor") + .14, 8), (SC("Klick") + .14, 18), (SC[1] + .47, 8), (FS("eins"), 12), (FS("Gefahr") + .1, 8), (ME("Alle"), 8), (ME("drei"), 8), (ME("Fallschirme"), 8), (LO("selbst"), 12), (LO("Blitzableiter"), 12), (EN("Rakete") + .75, 18)],
         rumble=[(OR("startet") - .3, OR.z, 7), (BL.a, BL("Die") - .2, 2.5)], blur=[], warp=[], flash=[(QU[0], .10), (QU[1], .13), (S1, .13), (S2, .13), (SC("Klick") + .14, .10), (EN("Rakete") + .75, .10)],
         oxi=oxi_plan(V, [(H.a, (150, 1165, .44), "shock", "wow", dict(zu=(540, 700), huepf=True)), (QU[1], None, "hug", "wow", dict(zu=(540, 700), huepf=True)), (H("Dabei"), (930, 1165, .40), "shrug", "think", dict(zu=(440, 740))), (H[1] - .28, (300, 1185, .82), "think", "wow", dict(zu=(720, 560), huepf=True)),
                          (OR.a, (150, 1165, .42), "point", "happy", dict(zu=(540, 720))), (OR("Apollo") - .1, (200, 1165, .44), "hold", "happy", dict(zu=(480, 700))), (OR("startet"), None, "up", "wow", dict(zu=(480, 400), huepf=True)),
