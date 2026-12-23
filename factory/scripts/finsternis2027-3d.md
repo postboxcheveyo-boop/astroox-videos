@@ -22,4 +22,5 @@ Text: `series/lines.d/finsternis2027-3d.py`. Regie: `series3d/scenes/finsternis2
 - https://science.nasa.gov/feature/solar-eclipse-guide/
 
 ## Posting
-- **YouTube-Titel und Caption:** siehe job.post
+- **YouTube-Titel:** Das musst du dir 2027 eintragen: 2. August 🌑 #shorts
+- **Caption:** Trag dir den 2. August 2027 ein 🌑☀️ Sonnenfinsternis auch in der Schweiz – und ein Rekord in Ägypten. Wo schaust du zu? #sonnenfinsternis #sofi2027 #astronomie #weltall #fakten #wissen #fy #fürdich

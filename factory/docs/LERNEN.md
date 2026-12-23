@@ -81,3 +81,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Ein am Nutzungslimit abgebrochener Lauf liess sich ohne Verlust übernehmen, weil Aufnahmen, `mischen.py` und Regie mit `V.wt` im Repo lagen: Tempo 1.1 auf 1.15 (82,5 auf 79,6 s) verschob alle Bilder von selbst mit.
 - `fertig.py --oxi` meldet «OXI FEHLER» auch bei der harmlosen Blender-Warnung «CUEW initialization failed: Error opening the library». Steht «OXIDONE» da, ist alles gut.
 - Bild gegen Text prüfen: Konfetti spritzte aus dem Schwarzen Loch, gleich nach «kommt nie wieder heraus». Effekte (`burst`) bei einem Loch nie in die Mitte setzen; Lichtblitze (`halo`) vor dem Ring zeichnen, sonst wird der Schatten braun.
+
+## Umbau: finsternis2027-3d (Produktions-Agenten 4 und 5, 23.12.2026)
+- Rekorde bei Finsternissen: immer «totale» dazusagen, ringförmige dauern länger (26.1.2028 rund 10 min). «Spanien» war zu pauschal, ganz dunkel wird es nur im Süden. Beides fand erst der Bildprüfer, darum ihm immer auch den Text geben.
+- Eine Abdunklung über das ganze Bild (`nacht`) endet mit der Szene schlagartig und gibt «harte Sprünge»: am Anfang der nächsten Szene dieselbe Abdunklung in 0,45 s ausblenden. Bildfüllende Wände kommen mit «left» statt «up» herein, Böden blenden ein.
+- `fertig.py --oxi` meldet «OXI FEHLER», wenn im Protokoll nur die GPU-Warnung «CUEW … Error opening» steht. Entscheidend ist die Zeile «OXIDONE».
