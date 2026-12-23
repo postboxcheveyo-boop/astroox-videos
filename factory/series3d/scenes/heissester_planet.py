@@ -102,37 +102,36 @@ def blasen(P, x, y, b, h, k, seed=2, n=16):
 
 def direct(V):
     Z = worte(V); T = V.dur; H, D, E, W, K, A, N, G, U, X_ = (Z[k] for k in ("hook", "da", "eisen", "wolfram", "keramik", "wasser", "nacht", "stern", "wende", "ende"))
-    STUFEN = [(E("Bratpfanne") - .2, 20), (E("schmilzt") + .15, 1538), (E("Dampf") + .1, 2862), (W("3400") + .75, 3400), (K("4000") + .15, 4000), (K("Kein") + .5, 4300)]
-    test = lambda P: P.anzeige(STUFEN, "°C")
+    STUFEN = [(E("Bratpfanne") - .2, 20), (E("schmilzt") + .15, 1538), (E("kocht") + .08, 2862)]; STUF_K = [(K("Labor") - .3, 20), (K("Schluss") + .1, 2000), (K("4000") + .15, 4000), (K("Kein") + .5, 4300)]
 
     def hook(P, t, oxi):
         kf = ss(H("meisten") - .1, H("Sterne") + .5, t); raus = ein((t - H("Was") + .15) / .35)
-        for i, (x, y, r, nm) in enumerate(((165, 640, 92, "stern_rot"), (930, 620, 100, "stern_rot"), (300, 1015, 0.01, "stern_rot"), (905, 890, 84, "stern_orange"))):
+        for i, (x, y, r, nm) in enumerate(((165, 640, 92, "stern_rot"), (930, 620, 100, "stern_rot"), (300, 1015, 0.01, "stern_rot"), (905, 890, 84, "stern_rot"))):
             s_ = -1 if x < 540 else 1; px = x + s_ * (46 * kf + 420 * raus) + 5 * sn(t * 23 + i) * kf; P.sonne(px, y + 8 * sn(t * 1.6 + i), r * (1 - .14 * kf), nm); P.eyes(px, y + 8 * sn(t * 1.6 + i), r * .92, "happy" if t < H("heisser") else "sad", t + i, (-s_, .1))
         glutregen(P, .8)
-        R = 235 * (1 + .10 * back((t - H("heisser")) / .4, 2)) - 26 * ss(H("Was") - .2, H("Was") + .2, t); wi = 18 + 7 * sn(t * .5); yk = 760 - 66 * ss(H("Was") - .2, H("Was") + .2, t); kelt(P, 540, yk, R, wi); P.eyes(540, yk + 6, R * .92, "wow" if H("heisser") - .1 < t < H("Was") else "happy", t, (.0, .1)); P.tag("KELT-9b", 540, yk + R + 40, 60, "orange", .35)
+        R = 235 * (1 + .10 * back((t - H("heisser")) / .4, 2)) - 26 * ss(H("Was") - .2, H("Was") + .2, t); wi = 18 + 7 * sn(t * .5); yk = 760 - 66 * ss(H("Was") - .2, H("Was") + .2, t); kelt(P, 540, yk, R, wi); P.eyes(540, yk + 6, R * .92, "wow" if H("heisser") - .1 < t < H("Was") else "happy", t, (.0, .1)); P.tag("KELT-9b", 540, yk + R + 40, 60, "orange", .35, H("Was") - .3)
         P.word("HEISSER ALS DIE", 540, 292, 118, -9, H("Was") - .35, "gold", 0, maxw=960); P.word("MEISTEN STERNE", 540, 418, 118, -9, H("Was") - .35, "cream", 0, maxw=960)
-        for i, (nm, x, y, s_, f) in enumerate((("pfanne_ei", 250, 1010, .36, None), ("birne_alt", 540, 1040, .30, 6), ("keramik", 835, 1010, .30, 0))): P.p(nm, x + 8 * sn(t * 2 + i), y + 12 * sn(t * 3 + i * 2), s_, H("Was") + .10 + .24 * i, None, inn="drop", frame=f, rot=6 * sn(t * 2.4 + i))
+        for i, (nm, x, y, s_, f) in enumerate((("pfanne_ei", 375, 1045, .34, None), ("birne_alt", 640, 1030, .32, 6), ("keramik", 880, 1035, .30, 0))): P.p(nm, x + 8 * sn(t * 2 + i), y + 12 * sn(t * 3 + i * 2), s_, H("Was") + .10 + .24 * i, None, inn="drop", frame=f, rot=6 * sn(t * 2.4 + i))
         P.word("WAS ÜBERSTEHT DAS?", 540, 330, 128, H("Was") - .02, None, "cream", .022, "pop", maxw=980); oxi()
 
     def da(P, t, oxi):
         Q = P.teil(D.a, D[1] - .1, None, "links")
         if Q:
             kl = ss(D("Lava") - .35, D("Lava") + .1, t); xk, yk, rk = lerp(600, 830, kl), lerp(760, 400, kl), lerp(330, 118, kl); Q.strahlen(xk, yk, rk * 2.1, (255, 150, 60), 14, .35 * (1 - .4 * kl)); kelt(Q, xk, yk, rk, 12 + 5 * sn(t)); Q.eyes(xk, yk + 6, rk * .9, "happy", t, (-.6 * kl, .4 * kl))
-            v = int(4300 * ss(D("Tagseite") + .2, D("4300") + .55, t)); v = v // 10 * 10; Q.tag("TAGSEITE", 540, 268, 54, "orange", D("Tagseite") - .1, D("Lava") - .3); Q.count(f"{v} °C", lerp(540, 540, kl), 372, 190, D("Tagseite") + .2, D("Lava") - .3, "gold")
+            v = int(4300 * ss(D("Tagseite") + .2, D("4300") + .55, t)); v = v // 10 * 10; Q.tag("TAGSEITE", 540, 252, 54, "orange", D("Tagseite") - .1, D("Lava") - .3); Q.count(f"{v} °C", 540, 396, 190, D("Tagseite") + .2, D("Lava") - .3, "gold")
             if t > D("Lava") - .3:
                 e = D("Lava") - .2; h_ = 590; kk = eout((t - e - .15) / .7); k2 = eout((t - e - .3) / .9); gr = back((t - e) / .4, 1.5)
-                saeule(Q, 555, 1120, h_ * gr, 92, kk * 1200 / 4300, (255, 90, 40)); saeule(Q, 830, 1120, h_ * gr, 92, k2, (255, 196, 80)); Q.p("vulkan", 290, 1125, .68, e, None, anchor="foot", inn="drop"); Q.tag("Lava", 290, 1090, 52, "rot", D("Lava") + .1); Q.tag("1200 °C", 555, 905, 50, "rot", D("1200") - .1); Q.tag("4300 °C", 830, 640, 56, "gold", e + .9)
+                saeule(Q, 555, 1120, h_ * gr, 92, kk * 1200 / 4300, (255, 90, 40)); saeule(Q, 830, 1120, h_ * gr, 92, k2, (255, 196, 80)); Q.p("vulkan", 290, 1125, .68, e, None, anchor="foot", inn="drop"); Q.tag("Lava", 290, 1090, 52, "rot", D("Lava") + .1); Q.tag("1200 °C", 555, 905, 50, "rot", D("gerade")); Q.tag("4300 °C", 830, 640, 56, "gold", e + .9)
         Q = P.teil(D[1] - .1, None, "rechts", None)
         if Q:
             S_ = [(150, 545, "stern_rot", 62), (345, 520, "stern_rot", 56), (735, 525, "stern_rot", 60), (930, 550, "stern_rot", 54), (140, 745, "stern_rot", 58), (940, 750, "stern_rot", 62), (325, 745, "stern_rot", 50), (755, 750, "stern_orange", 76), (300, 975, "sun", 88), (790, 985, "stern_weiss", 104)]; zw = D("rote"); kp = D("Und", 1)
             for i, (x, y, nm, r) in enumerate(S_):
                 t0 = D("meisten") - .15 + .085 * i; k = back((t - t0) / .4, 2)
                 if t < t0: continue
-                rot_ = nm == "stern_rot"; hop = 24 * abs(sn((t - zw - i * .07) * 9)) * math.exp(-max(0, t - zw - i * .07) * 3) if rot_ and t > zw + i * .07 else 0; f = 1 if rot_ else 1 - .10 * ss(zw, zw + .4, t); rr = r * k * f * (1 - .12 * ss(kp, kp + .4, t) * rot_); Q.sonne(x, y - hop, rr, nm, a=1 if rot_ else 1 - .45 * ss(zw, zw + .4, t))
+                rot_ = nm == "stern_rot"; hop = 24 * abs(sn((t - zw - i * .07) * 9)) * math.exp(-max(0, t - zw - i * .07) * 3) if rot_ and t > zw + i * .07 else 0; f = 1 if rot_ else 1 - .10 * ss(zw, zw + .4, t); rr = r * k * f * (1 - .12 * ss(kp, kp + .4, t) * rot_); Q.sonne(x, y - hop, rr, nm, a=1 if rot_ else 1 - .78 * ss(zw, zw + .4, t))
                 if rot_: Q.eyes(x, y - hop, rr * .95, "happy" if t < kp + .1 else "sad", t + i, (cl((540 - x) / 300, -1, 1), .1))
             if t > kp - .2: k = back((t - kp + .2) / .45, 1.8); Q.strahlen(540, 640, 300 * k, (255, 170, 80), 12, .5); kelt(Q, 540, 660, 118 * k, 14); Q.eyes(540, 664, 108 * k, "happy", t)
-            Q.word("7 VON 10", 540, 300, 150, D("kleine") - .1, kp - .3, "rot", .03, "pop"); Q.word("SIE SIND KÜHLER", 540, 300, 118, kp + .05, None, "cream", .025, "pop", maxw=940); Q.tag("höchstens 3600 °C", 540, 408, 50, "rot", D("kühler") - .15); Q.tag("4300 °C", 540, 800, 50, "gold", kp + .25)
+            Q.word("7 VON 10", 540, 300, 150, D("kleine") - .1, kp - .3, "rot", .03, "pop"); Q.word("SIE SIND KÜHLER", 540, 300, 118, kp + .05, None, "cream", .025, "pop", maxw=940); Q.tag("Rote Zwerge: höchstens 3600 °C", 540, 408, 46, "rot", D("kühler") - .15); Q.tag("4300 °C", 540, 800, 50, "gold", kp + .25)
             Q.tag("Rote Zwerge", 540, 420, 52, "rot", zw, kp - .3)
         oxi()
 
@@ -155,7 +154,7 @@ def direct(V):
             Q.tag("EISEN", 540, 268 + 30, 60, "blau", E("Eisen") - .1, E("schmilzt") - .15); Q.word("SCHMILZT", 540, 410, 170, E("schmilzt") - .06, E("kocht") - .2, "gold", .02, "pop"); Q.word("KOCHT", 540, 410, 190, E("kocht") - .06, E("wird") - .15, "rot", .02, "pop"); Q.word("DAMPF!", 540, 410, 210, E("Dampf") - .1, None, "cream", .02, "pop")
             ruhig(Q)
         Q = P.teil(E[1] - .12, E[2] - .15, "rechts", "links")
-        if Q: glutregen(Q, .8); Q.halo(740, 640, 420, (255, 110, 40), .45); Q.p("pfannenstiel", 745, 640 + 10 * sn(t * 3), .95, E[1] + .02, None); [tp(Q, "eisen_tropfen", 0, 0, 0)]; dampf(Q, 620, 800, E[1], 12, gr=.8, dauer=1.2, breit=90, hoch=260, bis=E[2] - .6)
+        if Q: glutregen(Q, .8); Q.halo(740, 640, 440, (255, 110, 40), .45); Q.p("pfanne_rest", 765, 690 + 10 * sn(t * 3), .72, E[1] + .02, None, fps=20, rot=-6 + 3 * sn(t * 9)); dampf(Q, 560, 640, E[1], 12, gr=.7, dauer=1.2, breit=70, hoch=240, bis=E[2] - .6)
         Q = P.teil(E[2] - .15, None, "rechts", None)
         if Q:
             tl = E("Forscher"); te = E("Eisendampf"); kelt(Q, 800, 455, 128, 60 - 8 * sn(t * .6)); Q.eyes(800, 458, 116, "wow" if t > te else "happy", t, (-.7, .5))
@@ -166,7 +165,7 @@ def direct(V):
             if ks > 0: spektrum(Q, 560, 1035, 850, 170, ks, cl((t - te + .15) / .8))
             Q.tag("Licht vom Planeten", 797, 735, 40, "dunkel", E("fanden") + .1); Q.tag("EISEN", 797, 985, 66, "blau", te + .15); [Q.p("pfeil", x, 925 - 0, .12, te + .3 + .1 * i, None, rot=-90, frame=0, sh=0) for i, x in enumerate((640, 775))]
             Q.tag("KELT-9b", 800, 290, 44, "orange", E("Kein") + .1); Q.word("ECHT!", 300, 400, 150, E("Kein") - .05, None, "gold", .03, "pop")
-        if t < E[1] - .2: test(P)
+        if t < E[1] - .2: P.anzeige(STUFEN, "°C")
         oxi()
 
     def wolfram(P, t, oxi):
@@ -174,59 +173,62 @@ def direct(V):
         if Q:
             g = ss(W("aus") - .1, W("Glühbirne") + .5, t); Q.strahlen(540, 640, 620, (255, 210, 120), 16, .55 * g); Q.halo(540, 640, 640, (255, 190, 90), .6 * g); Q.p("birne_alt", 540, 745, .96, W.a + .02, None, inn="drop", frame=int(18 * g)); Q.halo(540, 622, 190, (255, 200, 110), .85 * g)
             Q.tag("WOLFRAM", 805, 470, 62, "blau", W("Wolfram") - .05); k = eout((t - W("Wolfram") - .1) / .3); k > 0 and linie(Q, [(770, 512), (lerp(770, 625, k), lerp(512, 602, k))], 8, (255, 255, 255))
-        Q = P.teil(t2, None, "rechts", None)
+        t3 = W("schmilzt") - .02; Q = P.teil(t2, t3, "rechts", "zoom")
         if Q:
-            yT = lambda g_: 1105 - 690 * g_ / 3400; ta, tb = W("Metall") - .2, W("aus", 2) + .15; tc, td = W("Doch"), W("3400") + .75; temp = 0 if t < ta else lerp(0, 2500, cl((t - ta) / (tb - ta))) if t < tb else lerp(2500, 3400, ss(tc, td, t)); yp = yT(temp)
-            M_ = (("BLEI", 327, 250, "bleisoldat", .30), ("GOLD", 1064, 760, "goldbarren", .40), ("EISEN", 1538, 270, "pfanne", .36), ("WOLFRAM", 3400, 690, "birne_alt", .44)); weg = {}
+            yT = lambda g_: 1105 - 655 * g_ / 3400; ta, tb = W("Metall") - .2, W("aus", 2) + .15; tc, td = W("Doch"), W("3400") + .75; temp = 0 if t < ta else lerp(0, 2500, cl((t - ta) / (tb - ta))) if t < tb else lerp(2500, 3400, ss(tc, td, t)); yp = yT(temp)
+            M_ = (("BLEI", 327, 250, "bleisoldat", .30), ("GOLD", 1064, 760, "goldbarren", .40), ("EISEN", 1538, 270, "pfanne", .36), ("WOLFRAM", 3400, 690, "birne_alt", .36)); weg = {}
             for i, (nm, g_, x, r_, s_) in enumerate(M_):
                 y = yT(g_); tm = ta + (tb - ta) * g_ / 2500 if g_ < 2500 else td; weg[nm] = tm; e = t - tm; Q.p("shaft", x, y, .001); X0, X1 = x - 175, x + 175; k = eout((t - t2 - .05 * i) / .4)
                 linie(Q, [(x - 175 * k, y + 4), (x + 175 * k, y + 4)], 14, (250, 244, 255)); linie(Q, [(x - 170 * k, y + 9), (x + 170 * k, y + 9)], 5, (170, 150, 190))
-            pegel(Q, yp + 4)
+            pegel(Q, yp + 4, ss(t2 - .28, t2 + .05, t))
             for i, (nm, g_, x, r_, s_) in enumerate(M_):
                 y = yT(g_); e = t - weg[nm]; t0 = t2 + .10 + .10 * i; w_ = 1 - ein((e - .5) / .5)
                 if nm == "WOLFRAM":
-                    f = 20 * ss(ta, td, t) + 18 * ss(td + .1, W("das") + .35, t); g = ss(ta, td, t); Q.p(r_, x, y - 40, s_, t0, None, frame=int(f), inn="drop"); Q.halo(x, y - 92, 150 + 90 * g, (255, 200, 110), .8 * g); Q.burst(x, y - 90, td + .15, 26, "spark", 260, .7, 3); Q.strahlen(x, y - 90, 300, (255, 210, 120), 12, .5 * g)
+                    f = 20 * ss(ta, td, t) + 18 * ss(td + .1, W("das") + .35, t); g = ss(ta, td, t) * (1 - .72 * ss(td + .25, td + .8, t)); Q.p(r_, x, y - 34, s_, t0, None, frame=int(f), inn="drop"); Q.halo(x, y - 80, 150 + 90 * g, (255, 200, 110), .8 * g); Q.burst(x, y - 80, td + .15, 26, "spark", 260, .7, 3); Q.strahlen(x, y - 80, 300, (255, 210, 120), 12, .5 * g)
                 elif nm == "GOLD": e < .12 and Q.p(r_, x, y - 62, s_, t0, None, inn="drop"); e >= .12 and tp(Q, "pfanne", x - 20, y - 24, .36 * w_, frame=lerp(28, 38, cl(e / .4)), tint=(.8, 1.05, 1.1))
                 elif nm == "EISEN": tp(Q, r_, x + 16, y - 48 + 24 * ss(0, .5, e), s_ * w_ * back((t - t0) / .4), frame=lerp(0, 38, cl((e + .15) / .55)))
                 else: tp(Q, r_, x, y - 100, s_ * w_ * back((t - t0) / .4), frame=38 * cl((e + .05) / .5))
                 dampf(Q, x, y - 10, weg[nm] + .35, 7, gr=.6, dauer=.9, breit=110, hoch=170, seed=i); tx = x + 330 if x < 540 else x - 330
                 if nm != "WOLFRAM": Q.tag(f"{nm} {g_} °C", x + (372 if x < 500 else -372), y - 34, 40, "dunkel" if e < 0 else "rot", t0 + .1)
                 else: Q.tag("WOLFRAM 3400 °C", 300, y - 34, 42, "blau" if e < 0 else "rot", t0 + .1)
-            Q.p("krone", 690, yT(3400) - 206, .001); ruhig(Q, .60)
-        test(P); oxi()
+            ruhig(Q, .60); P.anzeige([(t2 + .1, 20 + int(temp) // 10 * 10 if temp < 3390 else 3400)], "°C")
+        Q = P.teil(t3, None, "zoom", None)
+        if Q:
+            f = lerp(21, 37, ss(t3 + .02, W("das") + .15, t)); g = 1 - .75 * ss(t3 + .3, W("das") + .2, t); glutregen(Q, 1.); Q.strahlen(540, 640, 640, (255, 180, 90), 16, .5 * g); Q.halo(540, 660, 660, (255, 130, 50), .55); tp(Q, "birne_alt", 540, 770, 1.12, frame=f); Q.halo(540, 626, 200, (255, 200, 110), .7 * g); Q.burst(540, 626, t3 + .25, 34, "spark", 420, .9, 4); Q.word("SCHMILZT!", 540, 345, 170, t3 + .1, None, "rot", .02, "pop"); P.anzeige([(0, 3400)], "°C")
+        oxi()
 
     def keramik(P, t, oxi):
         t2 = K("Kein") - .12; Q = P.teil(K.a, t2, None, "links")
         if Q:
             tm = K("4000"); g = ss(K("Labor"), tm, t); f = 14 * ss(K("aus"), K("Schluss"), t) + 10 * ss(K("Schluss"), tm, t) + 14 * ss(tm, tm + .85, t); ze = 5 * sn(t * 34) * ss(K("Schluss"), tm, t) * (t < tm + .3); glutregen(Q, .3 + .7 * g)
-            for i in range(7): q = .34 + .50 * ss(K("aus"), tm, t); Q.p("feuer", 190 + 117 * i, 1140 + 6 * sn(t * 9 + i), q * (1 + .12 * sn(t * 12 + i * 2)), None, anchor="foot", sh=0, rot=6 * sn(t * 8 + i)) if t > K("aus") - .2 else None
-            Q.halo(540, 700, 560, (255, 130, 40), .6 * g); xk = 540 + ze; Q.p("keramik", xk, 700, .84, K.a + .05, None, inn="drop", frame=int(f)); kf = ein((t - tm - .05) / .55, 2); yk = 372 + 500 * kf + 10 * sn(t * 3) * (1 - kf)
+            for i in range(7): q = .34 + .50 * ss(K("aus"), tm, t); tp(Q, "feuer", 190 + 117 * i, 1140 + 6 * sn(t * 9 + i), q * (1 + .12 * sn(t * 12 + i * 2)), (.30, 1.0, 1.18), 6 * sn(t * 8 + i), foot=True, sh=0) if t > K("aus") - .2 else None
+            Q.halo(540, 700, 560, (255, 130, 40), .6 * g); xk = 540 + ze; Q.p("keramik", xk, 700, .84, K.a + .05, None, inn="drop", frame=int(f)); kf = ein((t - tm + .20) / .60, 2); yk = 372 + 500 * kf + 10 * sn(t * 3) * (1 - kf)
             if t > K("Rekord") - .1: e = (t - K("Rekord") + .1) / .4; tp(Q, "krone", xk + 20 * kf, lerp(-200, yk, back(cl(e), 1.1)), .42 * (1 - ein((t - tm - .6) / .4)), rot=-9 + 40 * kf, frame=int(t * 30) % 60 if kf == 0 else 0)
-            Q.p("forscher_talk" if t < tm else "forscher_shock", 140, 1140, .58, K("Labor") - .35, None, anchor="foot", inn="drop"); Q.tag("REKORD-KERAMIK", 540, 975, 58, "blau", K("Keramik") - .05 if False else K("Rekord") + .25, tm - .2); Q.word("SCHLUSS!", 540, 420, 180, tm + .12, None, "rot", .02, "pop"); Q.burst(540, 760, tm + .05, 40, "spark", 480, .9, 3); dampf(Q, 540, 860, tm + .4, 14, gr=1.1, dauer=1.2, breit=300, hoch=360)
+            Q.p("forscher_talk" if t < tm else "forscher_shock", 140, 1140, .58, K("Labor") - .35, None, anchor="foot", inn="drop"); Q.tag("REKORD-KERAMIK", 540, 975, 58, "blau", K("Keramik") - .05 if False else K("Rekord") + .25, tm - .2); Q.word("SCHLUSS!", 540, 350, 180, tm + .12, None, "rot", .02, "pop"); Q.burst(540, 760, tm + .05, 40, "spark", 480, .9, 3); dampf(Q, 540, 860, tm + .4, 14, gr=1.1, dauer=1.2, breit=300, hoch=360)
         Q = P.teil(t2, None, "rechts", None)
         if Q:
             glutregen(Q, 1.); B = (("pfanne", 230, "EISEN", .46, 40, K("bekannter")), ("birne_alt", 540, "WOLFRAM", .42, 0, K("Stoff")), ("keramik", 850, "KERAMIK", .42, 0, K("bleibt")))
             for i, (nm, x, tx, s_, dy, ts) in enumerate(B):
                 linie(Q, [(x - 145, 812), (x + 145, 812)], 16, (250, 244, 255)); Q.halo(x, 740, 220, (255, 130, 50), .5); f = lerp(24, 38, ss(t2, ts + .1, t)); Q.p(nm, x, {0: 760, 1: 640, 2: 728}[i], s_, None, frame=int(f)); dampf(Q, x, 770, t2 + .2 * i, 9, gr=.62, dauer=1.2, breit=90, hoch=240, bis=T, seed=i + 3); Q.tag(tx, x, 872, 44, "dunkel", t2 + .1); Q.stempel("WEG", x, 660, ts, None, "rot", 78, -12)
-            Q.word("NICHTS BLEIBT FEST", 540, 385, 150, K("bleibt") + .1, None, "cream", .02, "pop", maxw=980); Q.tag("bei normalem Druck", 540, 975, 42, "dunkel", K("bleibt") + .4)
-        test(P); oxi()
+            Q.word("NICHTS BLEIBT FEST", 540, 385, 150, K("bleibt") + .1, None, "cream", .02, "pop", maxw=980); Q.tag("bei normalem Druck", 480, 985, 42, "dunkel", K("bleibt") + .4)
+        P.anzeige(STUF_K, "°C"); oxi()
 
     def wasser(P, t, oxi):
         t2 = A[1] - .15; Q = P.teil(A.a, t2, None, "links")
         if Q:
-            kelt(Q, 890, 455, 200, 14); Q.eyes(890, 460, 180, "happy", t, (-.7, .7)); ts = A("Wasser") - .3; k = eout((t - ts) / .35, 2); xs, ys = 735, 850
-            Q.p("spritze", 640, 905 + 5 * sn(t * 30) * (k > 0), .62, A.a + .05, None, rot=-38, inn="pop")
-            if k > 0: strahl(Q, (xs + 12, ys - 22), (850, 590), k, t); dampf(Q, 850, 575, ts + .22, 16, (1., 1., 1.), .95, .9, 2, 210, 240, bis=t2 + .3)
+            kelt(Q, 850, 440, 190, 14); Q.eyes(850, 445, 170, "happy", t, (-.7, .7)); ts = A("Wasser") - .3; k = eout((t - ts) / .35, 2); xs, ys = 698, 800
+            Q.p("spritze", 603, 855 + 5 * sn(t * 30) * (k > 0), .62, A.a + .05, None, rot=-38, inn="pop")
+            if k > 0: strahl(Q, (xs + 12, ys - 22), (815, 575), k, t); dampf(Q, 815, 560, ts + .22, 16, (1., 1., 1.), .95, .9, 2, 210, 240, bis=t2 + .3)
         Q = P.teil(t2, None, "rechts", None)
         if Q:
             tr = A("zerreisst"); tz = A("Wasser", 2) ; za = ss(tr - .1, tz, t); ab = eout((t - tz) / .7, 2); zi = 9 * za * (1 - ab); sh = t > tr - .15; glutregen(Q, .5 + .5 * za); r = np.random.default_rng(3)
             for i in range(7):     # kleine Molekuele dahinter, sie zerfallen auch
-                x, y = ((130, 420), (930, 440), (110, 900), (970, 880), (330, 330), (760, 320), (540, 1080))[i]; q = eout((t - tz - .10 - .09 * i) / .8, 2); y += 12 * sn(t * 1.7 + i); s_ = .17; w = i * 1.1 + t * .4; m = "shock" if t > tz - .1 else "froh"
+                x, y = ((130, 420), (930, 440), (110, 900), (970, 880), (80, 640), (1000, 660), (300, 1090))[i]; q = eout((t - tz - .03 * i) / .8, 2); y += 12 * sn(t * 1.7 + i); s_ = .17; w = i * 1.1 + t * .4; m = "shock" if t > tz - .1 else "froh"
                 for j, an in ((1, w - .91), (2, w + .91)): d_ = 64 + 190 * q; tp(Q, f"atom_h_{m}", x + d_ * cs(an), y + d_ * sn(an), s_ * .72, sh=0, frame=0, a=1 - .5 * q)
                 tp(Q, f"atom_o_{m}", x, y, s_, sh=0, frame=0, a=1 - .3 * q)
             ox_, oy_ = 540 + zi * sn(t * 47), 640 + zi * cs(t * 39) - 40 * ab; f = "shock" if sh else "froh"; k = back((t - t2) / .45, 1.4); an = math.radians(52)
             for s_ in (-1, 1): d_ = 268 + 30 * za + 170 * ab; hx, hy = ox_ + s_ * d_ * sn(an) * 1.0, oy_ + d_ * cs(an) + 30 * ab; ab < .1 and linie(Q, [(ox_, oy_), (hx, hy)], 44 - 26 * za, (255, 236, 200)); tp(Q, f"atom_h_{f}", hx, hy, .50 * k, rot=s_ * 26 * ab); Q.tag("H", hx, hy - 165 * 1, 60, "weiss", tz + .5 + .1 * (s_ > 0))
-            tp(Q, f"atom_o_{f}", ox_, oy_, .72 * k); Q.tag("O", ox_, oy_ - 212, 60, "rot", tz + .45); Q.burst(540, 720, tz, 44, "spark", 560, .9, 6); Q.tag("H2O", 540, 345, 66, "blau", t2 + .1, tr - .1); Q.word("ZERRISSEN!", 540, 330, 170, tz + .02, None, "gold", .02, "pop", maxw=960)
+            tp(Q, f"atom_o_{f}", ox_, oy_, .72 * k); Q.tag("O", ox_ + 235, oy_ - 90, 60, "rot", tz + .45); Q.burst(540, 720, tz, 44, "spark", 560, .9, 6); Q.tag("H2O", 540, 345, 66, "blau", t2 + .1, tr - .1); Q.word("ZERRISSEN!", 540, 305, 170, tz + .02, None, "gold", .02, "pop", maxw=960)
         oxi()
 
     def nacht(P, t, oxi):
@@ -234,12 +236,12 @@ def direct(V):
         if Q:
             u = ss(N("ab") - .25, N("Nachtseite") + .55, t); w = 180 * u; xs = 540 - 760 * sn(math.radians(w) * .5 + .0) - 120; hv = cs(math.radians(w)); xs = 540 - 620 * sn(math.radians(w)) if False else lerp(-190, 540, ss(.15, .95, u)); Q.halo(xs, 670, 700 * (1 - .35 * u), (170, 200, 255), .75)
             if u < .96: Q.sonne(xs, 670, 190, "stern_blau")
-            kelt(Q, 540, 712, 282, w, 1., .9 - .3 * u); Q.eyes(540, 717, 258, "happy" if t < N("Nachtseite") else "sleep" if False else "happy", t, (0, .1)) if u < .35 else None
+            kelt(Q, 540, 735, 262, w, 1., .9 - .3 * u); Q.eyes(540, 740, 240, "happy" if t < N("Nachtseite") else "sleep" if False else "happy", t, (0, .1)) if u < .35 else None
             if u > .75:     # Zipfelschatten: schmaler heller Rand vom Stern dahinter
-                X, Y, z = Q.xy(540, 712); L = np.zeros((480, 270, 3), np.uint8); cv2.circle(L, (int(X / 4), int(Y / 4)), int(284 * z / 4), (255, 214, 170), 2, cv2.LINE_AA); Q.img[:] = cv2.add(Q.img, cv2.resize(cv2.GaussianBlur(L, (0, 0), 3), (Q.img.shape[1], Q.img.shape[0])))
-            Q.tag("NACHTSEITE", 540, 285, 66, "lila", N("Nachtseite") - .05); Q.word("ÜBER 2000 °C", 540, 392, 122, N("Auch") - .05, None, "rot", .025, "pop")
+                X, Y, z = Q.xy(540, 735); L = np.zeros((480, 270, 3), np.uint8); cv2.circle(L, (int(X / 4), int(Y / 4)), int(264 * z / 4), (255, 214, 170), 2, cv2.LINE_AA); Q.img[:] = cv2.add(Q.img, cv2.resize(cv2.GaussianBlur(L, (0, 0), 3), (Q.img.shape[1], Q.img.shape[0])))
+            Q.tag("NACHTSEITE", 540, 262, 62, "lila", N("Nachtseite") - .05); Q.word("ÜBER 2000 °C", 540, 390, 122, N("Auch") - .05, None, "cream", .025, "pop")
             tf = N("deine") - .15
-            if t > tf: tp(Q, "pfanne", 560, lerp(-200, 810, back(cl((t - tf) / .4), 1.1)), .80, frame=lerp(4, 38, ss(N("Pfanne") - .1, N("schmelzen") + .4, t))); Q.halo(520, 780, 420, (255, 110, 40), .45 * ss(N("Pfanne"), N("schmelzen"), t)); dampf(Q, 520, 830, N("schmelzen") + .1, 12, gr=.9, dauer=1., breit=260, hoch=260)
+            if t > tf: tp(Q, "pfanne", 560, lerp(-200, 810, back(cl((t - tf) / .4), 1.1)), .80, frame=lerp(6, 34, ss(N("deine") + .15, N("schmelzen") + .3, t))); Q.halo(520, 780, 420, (255, 110, 40), .45 * ss(N("Pfanne"), N("schmelzen"), t)); dampf(Q, 520, 830, N("schmelzen") + .1, 12, gr=.9, dauer=1., breit=260, hoch=260)
         Q = P.teil(t2, None, "rechts", None)
         if Q: glutregen(Q, .8); kelt(Q, 800, 470, 210, 172, 1., .9); Q.eyes(800, 475, 190, "happy", t, (-.6, .7)); Q.p("nachttisch", 830, 1140, .58, t2 + .05, None, anchor="foot", inn="drop"); Q.p("wecker", 830, 815, .34, t2 + .2, None, inn="drop", rot=7 * sn(t * 40) * (t > t2 + .6), frame=10)
         oxi()
@@ -259,8 +261,8 @@ def direct(V):
             ts = G("Himmel") - .1; k = eout((t - ts) / .75, 3); ys = lerp(1750, 800, k); Q.halo(540, ys, 900, (150, 190, 255), .75 * k); Q.sonne(540, ys, 455, "stern_blau")
             xw, yw = 540, 330; Q.p("wolkenmeer", 540, 1330, .86, None, sh=0) if False else None
             wolkenboden(P, 1 - eout((t - t2 + .25) / .5), t)
-            kd = back((t - G("am") + .1) / .4, 2); X, Y, z = Q.xy(330, 285); t > G("am") - .1 and (cv2.circle(Q.img, (int(X), int(Y)), int(30 * kd), (120, 50, 20), -1, cv2.LINE_AA), halo(Q.img, X, Y, 46 * kd, (255, 190, 60), .8), cv2.circle(Q.img, (int(X * 8), int(Y * 8)), int(6.5 * 8 * kd), (120, 226, 255), -1, cv2.LINE_AA, 3)); Q.tag("unsere Sonne", 585, 285, 50, "orange", G("am")); t > G("am") and linie(Q, [(356, 285), (412, 285)], 6, (255, 255, 255))
-            Q.dim(90, 990, 690, G("70-mal") - .15, None); Q.word("70-MAL SO BREIT", 540, 820, 132, G("70-mal") - .05, None, "cream", .02, "pop", maxw=840); ruhig(Q, .7)
+            kd = back((t - G("am") + .1) / .4, 2); X, Y, z = Q.xy(330, 285); t > G("am") - .1 and (halo(Q.img, X, Y, 26 * kd, (255, 170, 40), .7), cv2.circle(Q.img, (int(X * 8), int(Y * 8)), int(6.5 * 8 * kd), (120, 226, 255), -1, cv2.LINE_AA, 3)); Q.tag("die Sonne bei uns", 625, 285, 48, "orange", G("am")); t > G("am") and linie(Q, [(356, 285), (412, 285)], 6, (255, 255, 255))
+            Q.dim(90, 990, 690, G("70-mal") - .15, None); Q.tag("70-mal so breit", 540, 830, 100, "dunkel", G("70-mal") - .05); ruhig(Q, .7)
         oxi()
 
     def wende(P, t, oxi):
@@ -272,37 +274,39 @@ def direct(V):
             Q.tag("Erde", 830, 600, 48, "blau", U("riesige"), U("Und", 2) - .2); Q.word("GASKUGEL", 540, 330, 160, U("Gaskugel") - .1, U("Und", 2) - .15, "gold", .025, "pop"); Q.word("DAMPFT DAVON!", 560, 330, 136, U("dampft") - .06, None, "rot", .02, "pop", maxw=940)
         Q = P.teil(t2, None, "rechts", None)
         if Q:
-            te = U("Eiffelturm") - .32; kelt(Q, 230, 440, 128, -40); Q.eyes(230, 444, 116, "sad", t, (.6, .5)); wind(Q, 230, 440, 128, .55, 110, laenge=420); ld = te + .30; e = t - ld; wi = -11 * (1 - ss(t2, t2 + .1, 0)) if e < 0 else -11 * math.exp(-e * 3.2) * cs(e * 9); q = math.radians(wi); cx, cy = 610, 985
+            te = U("Eiffelturm") - .32; kelt(Q, 230, 440, 128, -40); Q.eyes(230, 444, 116, "sad", t, (.6, .5)); wind(Q, 230, 440, 128, .45, 110, laenge=170); ld = te + .30; e = t - ld; wi = -11 * (1 - ss(t2, t2 + .1, 0)) if e < 0 else -11 * math.exp(-e * 3.2) * cs(e * 9); q = math.radians(wi); cx, cy = 610, 985
             Q.p("wippe_fuss", cx, 1140, .80, None, anchor="foot"); b = 300; ax, ay = cx - b * cs(q), cy - b * sn(q); bx, by = cx + b * cs(q), cy + b * sn(q); tp(Q, "wippe_brett", cx, cy, .80, rot=wi)
             ga = ss(U("Sekunde") - .3, U("10'000") + .5, t); sp = weich()
             for i, (dx, dy, s_) in enumerate(((0, -70, .62), (-88, -58, .48), (90, -56, .48), (-42, -140, .46), (48, -146, .44), (0, -206, .34))): k = back((ga * 7 - i) / 1.2, 1.6) if ga * 7 > i else 0; X, Y, z = Q.xy(ax + dx + 5 * sn(t * 2 + i), ay + dy + 5 * sn(t * 2.6 + i * 2)); k > .02 and S3.blit(Q.img, sp, X, Y, s_ * k * z, 0, .97, tint=(.46, .70, 1.08))
             for i in range(5):      # jede Sekunde ein Schub Gas
                 u = (t - t2 - .1 - i * .9) / .8; X, Y, z = Q.xy(lerp(300, ax, cl(u)), lerp(480, ay - 120, cl(u)) - 160 * cl(u) * (1 - cl(u))); 0 < u < 1 and S3.blit(Q.img, sp, X, Y, .30 * z * (1 - .3 * u), 0, .9 * ss(0, .15, u) * (1 - ss(.85, 1, u)), tint=(.46, .70, 1.08))
             if t > te: a = cl((t - te) / .30); Q.p("eiffelturm", bx, lerp(300, by - 14, a * a) , .40, None, anchor="foot", rot=wi * .6)
-            Q.burst(bx, by - 10, ld, 24, "spark", 300, .7, 4); v = int(10000 * ss(U("mindestens"), U("10'000") + .5, t)); v = v // 100 * 100; Q.p("stoppuhr", 470, 330, .30, U("Sekunde") - .1, None); Q.tag("pro Sekunde", 725, 320, 54, "orange", U("Sekunde")); vt = f"{v // 1000}'{v % 1000:03d}" if v >= 1000 else str(v); Q.count(f"{vt} t", 725, 455, 150, U("mindestens") - .05, None, "gold", maxw=560)
-            Q.tag("Eiffelturm", bx + 10, 1100, 46, "blau", ld + .15); Q.tag("Gas", ax - 10, 1100, 46, "orange", U("Gas") - .1)
+            Q.burst(bx, by - 10, ld, 24, "spark", 300, .7, 4); v = int(10000 * ss(U("mindestens"), U("10'000") + .5, t)); v = v // 100 * 100; Q.p("stoppuhr", 480, 325, .27, U("Sekunde") - .1, None); Q.tag("pro Sekunde", 725, 320, 54, "orange", U("Sekunde")); vt = f"{v // 1000}'{v % 1000:03d}" if v >= 1000 else str(v); Q.count(f"mind. {vt} t", 712, 465, 100, U("mindestens") - .05, None, "gold", maxw=640)
+            Q.tag("Eiffelturm", bx - 30, 1100, 42, "blau", ld + .15); Q.tag("Gas", ax - 10, 1100, 46, "orange", U("Gas") - .1)
         oxi()
 
     def ende(P, t, oxi):
-        t2, t3 = X_[1] - .12, X_[2] - .15; Q = P.teil(X_.a, t2, None, "links")
+        t2, t3 = X_[1] - .12, X_[2] + .12; Q = P.teil(X_.a, t2, None, "links")
         if Q:
             ta, tv = X_("bläht"), X_("verschluckt"); u = ss(ta - .1, tv + .55, t); R = lerp(130, 820, u ** 1.35); xs = lerp(300, 200, u); f = ss(ta, ta + .8, t); px = 835; kp = 1 - ein((t - tv - .12) / .35); Q.halo(xs, 660, R * 1.8, (int(lerp(170, 255, f)), int(lerp(200, 90, f)), int(lerp(255, 50, f))), .6)
             kp > 0 and (kelt(Q, px + 5 * sn(t * 37) * f, 660, 84 * kp, -60), Q.eyes(px + 5 * sn(t * 37) * f, 662, 78 * kp, "wow" if t > ta else "happy", t, (-1, 0)))
-            f < 1 and Q.sonne(xs, 660, R, "stern_blau"); f > .01 and Q.sonne(xs, 660, R, "stern_rot", a=f); Q.eyes(lerp(xs, 330, u), 660, min(R, 330) * .9, "happy" if t < tv else "wow" if t < tv + .55 else "happy", t, (.8, 0)); Q.tag("in ferner Zukunft", 540, 285, 50, "dunkel", X_("Irgendwann") - .05); Q.word("GLUCK!", 690, 440, 170, tv + .42, None, "cream", .03, "pop", maxw=600); Q.burst(800, 660, tv + .3, 34, "spark", 380, .8, 5); ruhig(Q, .66)
+            f < 1 and Q.sonne(xs, 660, R, "stern_blau"); f > .01 and Q.sonne(xs, 660, R, "stern_rot", a=f); Q.eyes(lerp(xs, 330, u), 660, min(R, 330) * .9, "happy" if t < tv else "wow" if t < tv + .55 else "happy", t, (.8, 0)); Q.tag("in ferner Zukunft", 540, 285, 50, "dunkel", X_("Irgendwann") - .05); Q.word("GLUCK!", 690, 440, 170, tv + .42, None, "cream", .03, "pop", maxw=600); ruhig(Q, .66)
         Q = P.teil(t2, t3, "rechts", "links")
         if Q:
-            glutregen(Q, .7); I_ = (("pfanne", 170, 470, .32, 0, X_("Was") + .28), ("birne_alt", 415, 465, .31, 14, X_("übersteht")), ("keramik", 660, 470, .29, 0, X_("diese")), ("wasser", 910, 470, .24, 0, X_("Hitze")))
+            glutregen(Q, .7); I_ = (("pfanne", 170, 470, .32, 0, X_("Was") + .28), ("birne_alt", 415, 465, .31, 14, X_("übersteht")), ("keramik", 660, 470, .29, 0, X_("diese")), ("wasser", 895, 470, .24, 0, X_("Hitze")))
             for i, (nm, x, y, s_, f, ts) in enumerate(I_):
                 y += 6 * sn(t * 2 + i)
                 if nm == "wasser": [tp(Q, "atom_h_froh", x + q * 74, y + 58, s_ * .72, frame=0) for q in (-1, 1)]; tp(Q, "atom_o_froh", x, y - 12, s_, frame=0)
                 else: Q.p(nm, x, y, s_, None, frame=f)
                 Q.p("kreuz", x + 52, y + 62, .24, ts, None)
-            tn = X_("Nicht"); tp_ = X_("Planet") + .12; k = 1 + .06 * sn(t * 5) * (t > tn); Q.strahlen(540, 800, 520, (255, 160, 70), 14, .5 * ss(tn - .4, tn, t)); kp = 1 - .30 * ss(tp_, tp_ + .5, t); k *= kp; wind(Q, 540, 800, 185 * k, ss(tn, tp_ + .3, t), 190, laenge=620); kelt(Q, 540, 800, 185 * k, 20); Q.eyes(540, 806, 168 * k, "happy" if t < tn else "wow" if t < tp_ else "sad", t, (0, -.4)); Q.p("kreuz", 650, 910, .46, tp_ + .05, None); Q.burst(540, 800, tp_ + .05, 40, "spark", 520, .9, 8); Q.word("NICHTS?", 540, 285, 0.1, 999); Q.word("NICHT EINMAL ER", 540, 290, 132, tn - .05, None, "cream", .025, "pop", maxw=940)
+            tn = X_("Nicht"); tp_ = X_("Planet") + .12; k = 1 + .06 * sn(t * 5) * (t > tn); Q.strahlen(540, 800, 520, (255, 160, 70), 14, .5 * ss(tn - .4, tn, t)); kp = 1 - .30 * ss(tp_, tp_ + .5, t); k *= kp; wind(Q, 540, 800, 185 * k, ss(tn, tp_ + .3, t), 190, laenge=620); kelt(Q, 540, 800, 185 * k, 20); Q.eyes(540, 806, 168 * k, "wow" if t < tp_ else "sad", t, (0, -.4)); Q.p("kreuz", 650, 910, .46, tp_ + .05, None); Q.burst(540, 800, tp_ + .05, 40, "spark", 520, .9, 8); Q.word("NICHTS?", 540, 285, 0.1, 999); Q.word("NICHT EINMAL ER", 540, 290, 132, tn - .05, None, "cream", .025, "pop", maxw=940)
         Q = P.teil(t3, None, "rechts", None)
         if Q:
-            H_, W_ = Q.img.shape[:2]; X, Y, z = Q.xy(540, 720); sp = prop("sauna")["spr"][0]; s_ = 1.10; x0 = int(max(0, X - sp.w * s_ * z / 2)); y1 = int(Y + sp.h * s_ * z / 2) - 6
-            if y1 < H_: Q.img[max(0, y1):, x0:min(W_, int(X + sp.w * s_ * z / 2))] = (22, 44, 74)
-            y0 = int(Y - sp.h * s_ * z / 2) + 6; Q.img[:max(0, y0), x0:min(W_, int(X + sp.w * s_ * z / 2))] = (40, 78, 124); S3.blit(Q.img, sp, X - 130 * z, Y, s_ * z, 0, 1.); dampf(Q, 860, 1000, t3 - .8, 16, (1., 1., 1.), 1.0, 2.0, 4, 240, 560, bis=T + 1); dampf(Q, 420, 1150, t3 - 1.2, 10, (1., 1., 1.), .9, 2.4, 6, 380, 420, bis=T + 1); Q.tag("80 °C", 800, 420, 92, "gruen", X_("Sauna") - .1); ruhig(Q, .60)
+            H_, W_ = Q.img.shape[:2]; X, Y, z = Q.xy(190, 760); sp = prop("sauna")["spr"][0]; s_ = 1.35; x0 = int(max(0, X - sp.w * s_ * z / 2)); x1 = int(min(W_, X + sp.w * s_ * z / 2)); y1 = int(Y + sp.h * s_ * z / 2) - 6
+            if y1 < H_ and x1 > x0: Q.img[max(0, y1):, x0:x1] = (34, 72, 120)
+            S3.blit(Q.img, sp, X, Y, s_ * z, 0, 1.); ya = max(0, y1 - 130)
+            if y1 > ya and x1 > x0 and ya < H_: yb = min(H_, y1 + 6); f = np.clip((np.arange(ya, yb) - ya) / 130, 0, 1)[:, None, None]; Q.img[ya:yb, x0:x1] = (Q.img[ya:yb, x0:x1] * (1 - f) + np.array((34, 72, 120)) * f).astype(np.uint8)
+            dampf(Q, 860, 1000, t3 - .8, 16, (1., 1., 1.), 1.0, 2.0, 4, 240, 560, bis=T + 1); dampf(Q, 420, 1150, t3 - 1.2, 10, (1., 1., 1.), .9, 2.4, 6, 380, 420, bis=T + 1); Q.tag("80 °C", 800, 420, 92, "gruen", X_("Sauna") - .1); ruhig(Q, .60)
         oxi()
 
     L_ = "links"; R_ = "rechts"
@@ -313,14 +317,14 @@ def direct(V):
         cam=[(0, (0, 0, 1.0)), (H("heisser"), (0, -10, 1.05), .4), (H("Was") - .2, (0, 0, 1.0), .4), (D.a, (0, 0, 1.0), .01), (D("4300"), (0, 0, 1.05), 1.), (D("Lava") - .3, (0, 0, 1.0), .4), (E.a, (0, 0, 1.0), .01), (E("Dampf"), (0, -10, 1.05), .6), (E[1] - .2, (0, 0, 1.0), .3), (W.a, (0, 0, 1.0), .01), (W("Glühbirne"), (0, -40, 1.10), 1.), (W("Kein") - .3, (0, 0, 1.0), .3), (K.a, (0, 0, 1.0), .01), (K("4000"), (0, 0, 1.05), .7), (K("Kein") - .3, (0, 0, 1.0), .3), (A.a, (0, 0, 1.0), .01), (A("zerreisst"), (0, 0, 1.05), .8), (A("einzelne"), (0, 0, 1.0), .4), (N.a, (0, 0, 1.0), .01), (G.a, (0, 0, 1.0), .01), (U.a, (0, 0, 1.0), .01), (U("dampft"), (30, 0, 1.05), .6), (U[1] - .3, (0, 0, 1.0), .3), (X_.a, (0, 0, 1.0), .01), (X_("Nicht"), (0, 0, 1.0), .1), (X_("Planet"), (0, 0, 1.05), .5), (X_[2] - .3, (0, 0, 1.0), .2)],
         shake=[(H("heisser"), 9), (D("4300") + .55, 12), (E("Bratpfanne") + .1, 9), (E("Dampf"), 12), (W("3400") + .8, 12), (K("4000") + .05, 14), (K("bekannter") + .05, 7), (K("Stoff") + .05, 7), (K("bleibt") + .05, 7), (A("Wasser", 2), 14), (N("deine") + .2, 7), (G("Stern"), 8), (U("dampft"), 8), (U("Eiffelturm") - .02, 14), (X_("verschluckt") + .3, 16), (X_("Planet") + .12, 14)],
         rumble=[(E("schmilzt"), E("Dampf") + .4, 3), (W("Doch"), W("3400") + .8, 4), (K("Schluss"), K("4000"), 5), (X_("bläht"), X_("verschluckt"), 4)], blur=[], warp=[(.05, .5)], flash=[(W("3400") + .8, .10), (A("Wasser", 2), .08)],
-        oxi=oxi_plan(V, [(H.a, L_, "wave", "happy", dict(zu=(540, 760))), (H("heisser"), None, "shock", "wow", dict(zu=(540, 740), huepf=True)), (H("Was") - .1, (150, 1165, .36), "think", "think", dict(zu=(540, 900))),
-                         (D.a, (180, 1165, .50), "point", "wow", dict(zu=(620, 700))), (D("4300") + .4, None, "shock", "wow", dict(zu=(620, 700), huepf=True)), (D("Lava") - .3, (110, 1165, .34), "side", "think", dict(zu=(300, 1000))), (D[1] - .1, (540, 1165, .40), "up", "joy", dict(zu=(540, 600))), (D("rote"), None, "point", "happy", dict(zu=(300, 560))), (D("Und"), None, "thumbs", "wow", dict(zu=(540, 640), huepf=True)),
+        oxi=oxi_plan(V, [(H.a, L_, "wave", "happy", dict(zu=(540, 760))), (H("heisser"), None, "shock", "wow", dict(zu=(540, 740), huepf=True)), (H("Was") - .1, (130, 1165, .36), "think", "think", dict(zu=(540, 900))),
+                         (D.a, (180, 1165, .50), "point", "wow", dict(zu=(620, 700))), (D("4300") + .4, None, "shock", "wow", dict(zu=(620, 700), huepf=True)), (D("Lava") - .3, (110, 1165, .34), "side", "think", dict(zu=(300, 1000))), (D[1] - .1, (540, 1165, .34), "up", "joy", dict(zu=(540, 600))), (D("rote"), None, "point", "happy", dict(zu=(300, 560))), (D("Und"), None, "thumbs", "wow", dict(zu=(540, 640), huepf=True)),
                          (E.a, (170, 1165, .46), "hold", "joy", dict(zu=(540, 720))), (E("schmilzt"), None, "shock", "wow", dict(zu=(540, 720), huepf=True)), (E("wird"), None, "sad", "sad", dict(zu=(540, 700))), (E[1] - .26, (330, 1185, .82), "shock", "sad", dict(zu=(740, 640), huepf=True)), (E[2] - .1, (575, 1165, .28), "side", "happy", dict(zu=(790, 850))), (E("Eisendampf"), None, "up", "wow", dict(zu=(790, 850), huepf=True)),
                          (W.a, (175, 1165, .48), "point", "joy", dict(zu=(540, 640))), (W("Kein") - .1, (950, 1165, .34), "pointL", "think", dict(zu=(600, 900))), (W("Doch"), None, "up", "wow", dict(zu=(690, 420))), (W("schmilzt"), None, "shock", "wow", dict(zu=(690, 420), huepf=True)),
-                         (K.a, (930, 1165, .46), "pointL", "joy", dict(zu=(540, 640))), (K("Schluss"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)), (K("Kein") - .1, (540, 1165, .30), "shrug", "sad", dict(zu=(540, 700))),
-                         (A[0] - .26, (330, 1185, .82), "point", "joy", dict(zu=(850, 520), huepf=True)), (A[1] - .1, (110, 1165, .32), "shock", "wow", dict(zu=(540, 640))), (A("einzelne"), None, "sad", "sad", dict(zu=(540, 640))),
+                         (K.a, (930, 1165, .46), "pointL", "joy", dict(zu=(540, 640))), (K("Schluss"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)), (K("Kein") - .1, (965, 1165, .30), "shrug", "sad", dict(zu=(540, 700))),
+                         (A[0] - .26, (330, 1185, .82), "point", "joy", dict(zu=(850, 520), huepf=True)), (A[1] - .1, (540, 1165, .30), "shock", "wow", dict(zu=(540, 640))), (A("einzelne"), None, "sad", "sad", dict(zu=(540, 640))),
                          (N.a, (170, 1165, .44), "point", "happy", dict(zu=(540, 650))), (N("Auch"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)), (N[1] - .26, (330, 1185, .82), "shrug", "wow", dict(zu=(760, 520), huepf=True)),
-                         (G.a, (930, 1165, .44), "pointL", "meh", dict(zu=(380, 640))), (G("Viel"), None, "shock", "wow", dict(zu=(380, 640))), (G("und") - .1, (150, 1165, .36), "up", "wow", dict(zu=(540, 700))), (G("70-mal"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)),
+                         (G.a, (620, 1165, .34), "pointL", "meh", dict(zu=(380, 640))), (G("Viel"), None, "shock", "wow", dict(zu=(380, 640))), (G("und") - .1, (150, 1165, .36), "up", "wow", dict(zu=(540, 700))), (G("70-mal"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)),
                          (U.a, (900, 1165, .46), "pointL", "think", dict(zu=(430, 690))), (U("Gaskugel"), None, "up", "wow", dict(zu=(430, 690), huepf=True)), (U("dampft"), None, "wave", "sad", dict(zu=(430, 690))), (U[1] - .1, (120, 1165, .33), "think", "think", dict(zu=(560, 700))), (U("Eiffelturm") - .05, None, "shock", "wow", dict(zu=(890, 800), huepf=True)),
                          (X_.a, (930, 1165, .42), "sideL", "think", dict(zu=(300, 660))), (X_("verschluckt"), None, "shock", "wow", dict(zu=(700, 660), huepf=True)), (X_[1] - .1, (150, 1165, .42), "think", "think", dict(zu=(540, 600))), (X_("Nicht"), None, "shrug", "sad", dict(zu=(540, 800))), (X_[2] - .26, (400, 1185, .86), "up", "joy", dict(zu=(700, 640), huepf=True))],
                      hops=[], spins=[], props=[["feuerwehrhelm", A.a - .1, A[1] - .1], ["schlafmuetze", N[1] - .3, G.a + .02], ["saunahut", X_[2] - .35, T + 1]]),

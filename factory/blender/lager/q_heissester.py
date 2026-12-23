@@ -1,5 +1,5 @@
 """Heissester Planet (23.12.2026, Short heissester-planet-3d): Bratpfanne schmilzt, alte Gluehbirne mit Wolframdraht, Keramikblock schmilzt,
-Atome mit Gesicht (H, O), Schlauchspritze, Sauna (innen), Pfannenstiel. (Eiffelturm: p_apollo12.py)"""
+Atome mit Gesicht (H, O), Schlauchspritze, Sauna (innen), halbe Pfanne (pfanne_rest). (Eiffelturm: p_apollo12.py)"""
 def _qglut(ms):
     """Leuchtstoffe: g(k) faerbt von kalt (0) ueber rot und orange nach gelbweiss (1)"""
     S0 = [m.node_tree.nodes['Principled BSDF'].inputs for m in ms]; c0 = [tuple(i['Base Color'].default_value) for i in S0]; st = [(0, None, 0), (.25, 'a01400', .30), (.55, 'f03c04', .42), (.8, 'ff8410', .50), (1, 'ffb428', .58)]
@@ -32,10 +32,16 @@ def _(J):     # Pfanne mit Spiegelei und lachendem Gesicht im Ei
     A = mat('4b5268', .34, metal=.35, coat=.7, bump=.05, bscale=60); I = mat('343a4c', .30, metal=.3, coat=.8); H_ = _c('c8703a', .4, .7, bump=.1); e = _qpfanne((A, I, H_)); W_ = _c('fffdf6', .25, .9); K = _c('2b1a12', .2, 1)
     sph(1, W_, e, (-.05, .02, -.04), (.72, .66, .06), seg=64); sph(.34, W_, e, (.42, -.32, -.04), (1, 1, .16)); sph(.30, W_, e, (-.50, .34, -.04), (1, 1, .18)); sph(.32, _c('ffb21e', .12, 1, emit=.12), e, (-.02, .02, .02), (1, 1, .55))
     [sph(.045, K, e, (-.02+s*.11, -.10, .175), (1, 1, .7)) for s in (-1, 1)]; tube([(-.10, -.20, .135), (-.02, -.245, .110), (.06, -.20, .135)], .018, K, e)
-@M('pfannenstiel', (3.0, 2.2, .1, 0), 6, amp=14, px=640)
-def _(J):     # alles, was von der Pfanne uebrig ist: Stiel mit geschmolzenem, gluehendem Ende
-    A = mat('4b5268', .34, metal=.35, coat=.7); H_ = _c('c8703a', .4, .7, bump=.1); G_ = mat('ff5a10', .3, coat=.6, emit=.9); e = empty(None); e.rotation_euler = (0, rad(-28), 0); tube([(-.95, 0, 0), (0, 0, .02), (1.0, 0, 0)], .12, A, e); tube([(-.25, 0, .01), (.85, 0, .005)], .19, H_, e); torus(.15, .06, A, e, (1.20, 0, 0), (rad(90), 0, 0))
-    sph(.24, G_, e, (-1.0, 0, 0), (1.2, 1, .9)); sph(.13, G_, None, (-1.02, 0, -.86), (.85, .85, 1.2)); tube([(-.90, 0, -.46), (-.98, 0, -.66), (-1.02, 0, -.82)], .06, G_)
+@M('pfanne_rest', (4.1, 3.3, .70, -.35), 24, anim='still_an', px=820, frames=24)
+def _(J):     # halbe Pfanne: links weggeschmolzen, gluehender, tropfender Rand
+    import bmesh; A = mat('4b5268', .34, metal=.35, coat=.7, bump=.05, bscale=60); I = mat('343a4c', .30, metal=.3, coat=.8); H_ = _c('c8703a', .4, .7, bump=.1); G_ = mat('ffa21e', .25, coat=.6, emit=.55); R_ = mat('e23a06', .3, coat=.5, emit=.35); _qpfanne((A, I, H_)); xs = -.50
+    for q, co in _vnbacken():
+        bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:], plane_co=(xs, 0, 0), plane_no=(-1, .12, .15), clear_outer=True); bm.to_mesh(q.data); bm.free()
+    z = lambda y: -.53+.32*max(0, (abs(y)-.92)/.30); ys = [-1.27+.195*i for i in range(14)]; o = tube([(xs+.05*sn(y*7), y, z(y)) for y in ys], .10, G_); [setattr(b, 'radius', 1+.45*sn(i*2.3)) for i, b in enumerate(o.data.splines[0].bezier_points)]; o = tube([(xs+.13+.04*sn(y*9), y, z(y)+.02) for y in ys], .085, R_)
+    D_ = [(sph(.105, G_, None, (0, 0, -9)), y, k) for y, k in ((-1.05, 0), (-.62, .36), (-.2, .7))]; [tube([(xs, y, -.55), (xs-.02, y-.01, -.78), (xs-.01, y, -1.0+.12*i)], .055, G_) for i, y in enumerate((-1.05, -.62, -.2))]
+    def an(u):
+        for i, (o, y, k) in enumerate(D_): q = (u+k) % 1; o.location = (xs-.01, y, -.98+.12*i-1.0*q*q); r = min(1, q*6)*min(1, (1-q)*5); o.scale = (r, r, r*(1.15+.4*q))
+    return an
 def _qbirne():
     """Edison-Birne; gibt Drahtstoff, Drahtteile und Glasstoff zurueck"""
     G_ = mat('ffeccc', .03, coat=1, alpha=.13, emit=.10); M_ = _c('d6a24a', .22, .8, metal=.6); D = _c('2b2f45', .3, .8); W_ = mat('6d7488', .3, metal=.5, coat=.6); S_ = _c('aeb6c8', .3, .6, metal=.5)
