@@ -196,8 +196,8 @@ def direct(V):
             Q.halo(-262, 603, 210, (150, 140, 255), .6); a = Q.xy(-262, 603); cv2.circle(P.img, (int(a[0]), int(a[1])), int(136 * a[2]), (214, 236, 255), -1, cv2.LINE_AA); cv2.circle(P.img, (int(a[0]), int(a[1])), int(127 * a[2]), (60, 22, 26), -1, cv2.LINE_AA); gala(Q, 1, -225, 560, 74, 1., False, t * 8); Q.tag("Oxi bei Andromeda", -215, 775, 34, "dunkel", R5 + .15)
             s = f"{int(j):,}".replace(",", "'"); Q.count(s, 540, 440, 230, R("Erde", 1) - .1, None, "gold", maxw=1200); Q.tag("Jahre sind auf der Erde vergangen", 540, 590, 48, "dunkel", R("Erde", 1) + .1)
         Q = P.teil(R6, None, "unten", None)
-        if Q:      # der Znacht ist kalt
-            Q.halo(960, 720, 700, (255, 170, 90), .45); Q.strahlen(960, 700, 640, (255, 200, 140), 14, .30, 6); w = 1 + .02 * math.exp(-max(0, t - R("Znacht")) * 6) * sn(t * 50); Q.p("znacht_alt", 960, 790, .84 * w, None, sh=.4); r = np.random.default_rng(7)
+        if Q:      # das Abendessen ist kalt
+            Q.halo(960, 720, 700, (255, 170, 90), .45); Q.strahlen(960, 700, 640, (255, 200, 140), 14, .30, 6); w = 1 + .02 * math.exp(-max(0, t - R("Abendessen")) * 6) * sn(t * 50); Q.p("znacht_alt", 960, 790, .84 * w, None, sh=.4); r = np.random.default_rng(7)
             for i in range(34): q = r.uniform(.4, 1); Q.halo(430 + r.uniform(0, 1050), (r.uniform(300, 1100) + 26 * t * q) % 850 + 290, 9 * q + 4, (255, 235, 210), .5 * q)      # Staub
             Q.tag("kalt seit Millionen Jahren", 960, 400, 54, "blau", R("viel") - .1, None, -3); Q.stempel("ZU SPÄT!", 1240, 950, R("spät"), None, "rot", 80, -10)
         oxi()

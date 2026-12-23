@@ -128,7 +128,7 @@ _oxi("lichttag", "Tschüss, Voyager! Wink mal!")
 _oxi("eis", "Brrr! Hier ist ja alles tiefgefroren!")
 _oxi("planet", "Hallo, Nachbarn! Jemand zu Hause?")
 _oxi("andromeda", "Zweieinhalb Millionen?! Sind wir bald da?", "2,5 Millionen?! Sind wir bald da?")
-_oxi("rand", "Dann komm ich ja viel zu spät zum Znacht!")
+_oxi("rand", "Dann komm ich ja viel zu spät zum Abendessen!")
 
 
 def shown(spoken, sh):

@@ -124,7 +124,7 @@ Langes Video · Projekt `factory/long/lichtreise` · Prüfer-Score: Runde 1 **7.
 | rand | Helmut | Und den Rand? Den gibt es vermutlich gar nicht. Soweit Forscher wissen, hat das Universum keine Kante, an die du klopfen kannst. |
 | rand | Helmut | Und noch etwas Verrücktes: Je näher du der Lichtgeschwindigkeit kommst, desto langsamer tickt deine eigene Uhr. Bei genau Lichtgeschwindigkeit bliebe sie sogar ganz stehen. |
 | rand | Helmut | Fast so schnell wie Licht könntest du Andromeda in einem Menschenleben erreichen. Doch auf der Erde wären dann 2,5 Millionen Jahre vergangen. |
-| rand | Oxi | Dann komm ich ja viel zu spät zum Znacht! |
+| rand | Oxi | Dann komm ich ja viel zu spät zum Abendessen! |
 | frage | Helmut | Würdest du einsteigen, auch ohne Rückkehr? Schreib es in die Kommentare. |
 | ende | Helmut | Und was passiert, wenn du in Jupiter fällst? Das Video dazu findest du hier. Abonniere, damit du nichts verpasst. |
 

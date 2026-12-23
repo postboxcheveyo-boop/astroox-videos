@@ -238,7 +238,7 @@ def direct(V):
             for q in (-1, 1): Q.halo(gx + q * 640, 445, 330, (255, 244, 200), .5 + .1 * sn(t * 9 + q))
             if t > b0: P.trail([Q.fixed.xy(0, 0) and (lerp(gx - 60, gx + 625, max(0, u - .3 + .03 * i)), lerp(1000, 900, max(0, u - .3 + .03 * i)) - 250 * sn(pi * max(0, u - .3 + .03 * i))) for i in range(11)], (255, 255, 255), 14, .7 * (1 - ss(.9, 1, u)))
             Q.p("fussball", bx, by - 60 * abs(sn((t - C4) * 6)) * (t < b0), .13, None, rot=(t - b0) * 620 if t > b0 else 0); Q.burst(gx + 600, 860, b0 + .55, 60, "confetti", 620, 1.4, 5, g=260)
-            v = int(80 * ss(C4, lang + .02, t)); Q.p("anzeigetafel", gx, 478, .56, C4 + .02, None, inn="drop"); Q.count(f"{v}:00", gx, 485, 150, C4 + .3, None, "gold", maxw=460); Q.tag("Spielzeit: 90 Minuten", gx, 1112, 46, "dunkel", RI("einmal") - .1); Q.blase("Tor!", 1290, 640, 62, b0 + .58, None, -1)
+            v = int(90 * cl((t - C4 - .1) / (lang + .25 - C4 - .1))); Q.p("anzeigetafel", gx, 478, .56, C4 + .02, None, inn="drop"); Q.count(f"{v}:00", gx, 485, 150, C4 + .3, None, "gold", maxw=460); Q.tag("Ein Spiel: 90 Minuten", gx, 1112, 46, "dunkel", RI("einmal") - .1); Q.tag("Licht: 80 Min.", -215, 775, 50, "orange", C4 + .15); Q.blase("Tor!", 1290, 640, 62, b0 + .58, None, -1)
         # 5: Neptun, der aeusserste Planet; weit hinten die Sonne mit allen Bahnen
         Q = P.teil(C5, None, "zoom", None)
         if Q:
