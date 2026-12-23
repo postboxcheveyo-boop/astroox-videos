@@ -89,8 +89,8 @@ def direct(V):
         Q = P.teil(ta, tb, "rechts", "oben")
         if Q:
             hit = h("Umrechnung") + .04; e = t - hit; zit = 16 * math.exp(-6 * e) * sn(e * 60) if e > 0 else 0; Q.halo(560, 760, 620, (150, 110, 255), .35)
-            rechner(Q, 600 + zit, 795, .70, ["669'000'000", "km"] if e < 0 else ["FEHLER!"], rot=5 + zit * .3, rgb=(20, 60, 40) if e < 0 else (200, 30, 24)); Q.word("UMRECHNUNG", 540, 282, 140, h("Umrechnung") - .22, None, "rot")
-            if e < 0: k = ein((t - ta + .15) / (hit - ta + .15), 1.6); sonde(Q, lerp(-420, 330, k), lerp(330, 560, k), .50, lerp(-30, 6, k))
+            rechner(Q, 630 + zit, 795, .70, ["669'000'000", "km"] if e < 0 else ["FEHLER!"], rot=5 + zit * .3, rgb=(20, 60, 40) if e < 0 else (200, 30, 24)); Q.word("UMRECHNUNG", 540, 282, 140, h("Umrechnung") - .22, None, "rot")
+            if e < 0: k = ein((t - ta + .15) / (hit - ta + .15), 1.6); sonde(Q, lerp(-420, 330, k), lerp(170, 540, k), .50, lerp(-30, 6, k))
             else: sonde(Q, 330 - 420 * e, 560 - 260 * e + 820 * e * e, .50, 6 - 260 * e)
             Q.burst(470, 560, hit, 34, "spark", 520, .8, 5); Q.burst(470, 560, hit + .03, 14, "star", 380, .9, 6)
         Q = P.teil(tb, None, "unten")
@@ -112,22 +112,22 @@ def direct(V):
         oxi()
 
     def duesen(P, t, oxi):     # nur ein Fluegel: Sonnenlicht dreht die Sonde, kleine Duesen drehen sie zurueck
-        h = DU; t1 = h("muss") - .05; x, y, s = 470, 760, .66; tj = h("fast"); P.sonne(110, 330, 96); zy = .62
-        sch = 20 * ss(h("sitzt") - .1, t1 + .1, t); k = 0.
+        h = DU; t1 = h("muss") - .05; x, y, s = 470, 760, .66; tj = h("fast"); P.sonne(950, 330, 92); zy = .62
+        sch = 27 * ss(h("sitzt") - .1, t1 + .1, t); k = 0.
         if t > tj:
-            u = (t - tj) / zy; n = int(u); f = u - n; sch = 20 * (1 - ss(.12, .55, f)) if n >= 0 else 20; sch = 20 * ss(.62, 1., f) if f > .62 else sch; k = ss(.05, .14, f) * (1 - ss(.42, .58, f))
+            u = (t - tj) / zy; n = int(u); f = u - n; sch = 27 * (1 - ss(.12, .55, f)) if n >= 0 else 27; sch = 27 * ss(.62, 1., f) if f > .62 else sch; k = ss(.05, .14, f) * (1 - ss(.42, .58, f))
         r = sch + 1.5 * sn(t * 2)
         for i in range(5):      # Lichtteilchen druecken auf den Fluegel
             for j in range(3):
-                q = (t * .85 + i * .2 + j * .33) % 1; dst = am(x, y, s, r, 200 + 130 * i, -100 + 20 * j); X_, Y_ = lerp(175, dst[0], q), lerp(385, dst[1], q); P.trail([(X_ - (dst[0] - 175) * .05 * m, Y_ - (dst[1] - 385) * .05 * m) for m in (2, 1, 0)], (110, 225, 255), 9, .85 * sn(pi * q))
+                q = (t * .85 + i * .2 + j * .33) % 1; dst = am(x, y, s, r, 230 + 100 * i, -150 + 10 * j); X_, Y_ = lerp(905, dst[0], q), lerp(410, dst[1], q); P.trail([(X_ - (dst[0] - 905) * .07 * m, Y_ - (dst[1] - 410) * .09 * m) for m in (2, 1, 0)], (110, 225, 255), 9, .95 * sn(pi * q))
         g = ss(h("nur") - .1, h("nur") + .2, t) * (1 - ss(tj - .3, tj, t))
         if g > .02:      # hier fehlt der zweite Fluegel
             for i in range(3): a_ = [am(x, y, s, r, -(150 + 180 * i + dx), dy) for dx, dy in ((0, -230), (165, -230), (165, 55), (0, 55), (0, -230))]; W_ = [(lerp(a_[m][0], a_[m + 1][0], q), lerp(a_[m][1], a_[m + 1][1], q)) for m in range(4) for q in np.linspace(0, 1, 30)]; weg(P, W_, 1, (190, 205, 255), 6, True, g)
             P.word("?", *am(x, y, s, r, -400, -80), 170, h("nur") - .05, tj - .35, "eis", inn="pop")
-        if k > .02: schub(P, *am(x, y, s, r, 205, -140), r, 130, k, 15); schub(P, *am(x, y, s, r, -205, 200), 180 + r, 130, k, 15)      # Gegendrehung: oben nach rechts, unten nach links ausstossen
-        sonde(P, x, y, s, r, still=True); P.tag("Solarpanel", *am(x, y, s, r, 440, 60), 50, "blau", h("Solarpanel") - .05, h("nur") - .1); P.word("NUR EINE SEITE", 620, 290, 106, h("nur") - .1, t1 - .1, "cream")
+        if k > .02: schub(P, *am(x, y, s, r, 205, -140), r, 200, k, 22); schub(P, *am(x, y, s, r, -205, 200), 180 + r, 200, k, 22)      # Gegendrehung: oben nach rechts, unten nach links ausstossen
+        sonde(P, x, y, s, r, still=True); P.tag("Solarpanel", *am(x, y, s, r, 440, 60), 50, "blau", h("Solarpanel") - .05, h("nur") - .1); P.word("NUR EINE SEITE", 435, 290, 106, h("nur") - .1, t1 - .1, "cream", maxw=730)
         if sch > 3 and t < tj: a0 = np.linspace(-.9, .5, 26); W_ = [(x + 390 * cs(q), y + 390 * sn(q)) for q in a0]; m = cl((t - h("sitzt")) / .5); weg(P, W_, m, (255, 170, 70), 11); q = W_[max(1, int(25 * m))]; q0 = W_[max(0, int(25 * m) - 2)]; m > .2 and P.pfeil(q0[0], q0[1], q[0] - (q[1] - q0[1]) * .4, q[1] + 16, 12, (70, 170, 255))
-        if t > tj: n = int((t - tj) / zy) + 1; P.word("TAG", 560, 300, 150, tj - .05, None, "gold", inn="pop"); P.count(str(n), 800, 300, 170, tj + zy * (n - 1), None, "cream"); P.tag("kleine Düsen", 300, 1040, 50, "blau", h("kleine") - .05)
+        if t > tj: n = int((t - tj) / zy) + 1; P.word("TAG", 330, 300, 150, tj - .05, None, "gold", inn="pop"); P.count(str(n), 570, 300, 170, tj + zy * (n - 1), None, "cream"); P.tag("kleine Düsen", 640, 1080, 54, "blau", h("kleine") - .05)
         oxi()
 
     def teams(P, t, oxi):     # Firma rechnet, NASA steuert
@@ -141,7 +141,9 @@ def direct(V):
                 u = ((t - tr) * .7 + i / 9) % 1; t > tr + .3 and Q.label(f"{r.uniform(.2, 4.9):.1f}".replace(".", ","), 700 + 200 * r.uniform(0, 1) + 14 * sn(t * 3 + i), 745 - 230 * u, 44, (140, 255, 170), d=1.) if sn(pi * u) > .25 else r.uniform() + r.uniform()
         Q = P.teil(t1, None, "rechts")
         if Q:
-            Q.p("boden_wueste", 330, 1050, .86, None, sh=0); Q.p("nasahaus", 300, 800, .82, None, frame=int(8 + 6 * sn(t * 1.5))); Q.planet("mars", 900, 420, 118, lon=300 + t * 8, glow=(255, 130, 70)); W_ = [(lerp(lerp(330, 380, u), lerp(380, 830, u), u), lerp(lerp(640, 330, u), lerp(330, 400, u), u)) for u in np.linspace(0, 1, 80)]; k = ss(h("Flugbahn") - .1, h("Ingenieure") + .1, t); weg(Q, W_, 1, (190, 200, 255), 6, True, .55); weg(Q, W_, k * .93, (120, 235, 160), 10); i = int(79 * k * .9); sonde(Q, *W_[i], .20, -40 + 40 * k)
+            Q.p("boden_wueste", 330, 1050, .86, None, sh=0); Q.p("nasahaus", 300, 800, .82, None, frame=int(8 + 6 * sn(t * 1.5))); Q.planet("mars", 900, 420, 118, lon=300 + t * 8, glow=(255, 130, 70)); W_ = [((1 - u) ** 2 * -40 + 2 * u * (1 - u) * 420 + u * u * 800, (1 - u) ** 2 * 500 + 2 * u * (1 - u) * 405 + u * u * 425) for u in np.linspace(0, 1, 80)]; k = ss(h.a, h.z + .4, t); k = .30 + .42 * ss(t1, h.z, t); weg(Q, W_, 1, (190, 200, 255), 6, True, .7); weg(Q, W_, k, (120, 235, 160), 10); i = int(79 * k)
+            for q in range(5): u = (t * 1.1 + q / 5) % 1; a_, b_ = (372, 668), (W_[i][0], W_[i][1] + 40); Q.halo(lerp(a_[0], b_[0], u), lerp(a_[1], b_[1], u), 30, (110, 210, 255), .95 * sn(pi * u))
+            sonde(Q, *W_[i], .24, -4)
             Q.p("ingenieurin_point", 700, 1130, 1.05, h("Ingenieure") - .25, None, anchor="foot", inn="drop"); Q.word("NASA", 400, 285, 190, h("NASA") - .15, None, "blau")
         oxi()
 
@@ -151,12 +153,9 @@ def direct(V):
         if t > tq: p = .5 + .5 * sn(t * 8); P.halo(x + 9, y + 172 * s, 230 * s, (255, 90, 60), .10 + .12 * p); lcd(P, "Einheit: ?", x + 9, y + 172 * s, 92 * s * (1 + .05 * p) * back((t - tq) / .3, 2), (205, 40, 30), rot)
 
     def einheit(P, t, oxi):     # gleiche Zahl, zwei Einheiten
-        h = EI; t1 = h[1] - .14; P.halo(300, 720, 480, (120, 230, 255), .30); blatt(P, 300, 745, .82, t, h.a, h("Werte") - .1, h("in") - .05); Q = P.teil(h.a, t1, None, "oben")
-        if Q:
-            w = h("Pfund") - .02; Q.p("ingenieur_talk" if t > h("liefert") else "ingenieur_hold", 800, 1130, 1.12, None, anchor="foot"); Q.word("PFUND!", 765, 292, 150, w - .1, None, "gold", maxw=560); Q.p("pfundgewicht", 800, 465, .42, w - .05, None, inn="drop", frame=0); Q.tag("Denver", 940, 1040, 44, "orange", h.a + .3)
-        Q = P.teil(t1, None, "unten")
-        if Q:
-            w = h("Newton") - .02; Q.p("ingenieurin_talk", 800, 1130, 1.12, None, anchor="foot"); Q.word("NEWTON!", 765, 292, 150, w - .1, None, "blau", maxw=560); Q.tag("metrisch", 800, 480, 56, "blau", h("metrisch") - .08, w - .1); Q.p("apfel", 800, 462, .36, w - .02, None, inn="drop", frame=0); Q.tag("Pasadena", 935, 1040, 44, "blau", t1 + .3)
+        h = EI; t1 = h[1] - .14; P.halo(540, 700, 480, (120, 230, 255), .30); blatt(P, 540, 700, .62, t, h.a, h("Werte") - .1, h("in") - .05, 0); w = h("Pfund") - .02; n = h("Newton") - .02; m = h("metrisch") - .08
+        P.p("ingenieur_talk" if h("liefert") < t < t1 else "ingenieur_idle", 160, 1130, 1.0, None, anchor="foot"); P.tag("Denver", 165, 1105, 42, "orange", h.a + .3); P.word("PFUND", 255, 292, 150, w - .1, None, "gold", maxw=430); P.p("pfundgewicht", 160, 480, .40, w - .05, None, inn="drop", frame=0)
+        P.p("ingenieurin_talk", 920, 1130, 1.0, t1, None, anchor="foot", inn="drop"); P.tag("Pasadena", 910, 1105, 42, "blau", t1 + .3); P.tag("metrisch", 900, 480, 48, "blau", m, n - .1); P.word("NEWTON", 800, 292, 150, n - .1, None, "blau", maxw=470); P.p("apfel", 920, 480, .34, n - .02, None, inn="drop", frame=0)
         oxi()
 
     def rezept(P, t, oxi):     # 200 Zucker: Schaelchen oder Berg (im Massstab)
@@ -165,11 +164,11 @@ def direct(V):
             fuell(Q, "kuechenwand", 800, 1.17); k = ss(tb - .15, tb + .2, t); yy = 1135
             Q.p("koch_think" if t < h("Pfund") + .1 else "koch_shock", lerp(800, 430, k), yy + 22 - 60 * k, lerp(1.22, .80, k), None, anchor="foot", sh=.3)
             Q.p("rezeptkarte", 345, 745, .74, h("Rezept") - .2, tb - .05, rot=-4, inn="drop"); z = h("200") - .1; q = cl((t - z) / .15) * (1 - ss(tb - .15, tb, t)); Q.halo(350, 838, 360 * (1 + .08 * sn(t * 9)), (255, 210, 80), .38 * q); Q.word("200 WAS?", 540, 300, 150, h("Zucker") - .1, tb - .1, "cream")
-            Q.p("zuckerschale", 118, yy - 40, .25, tb + .05, None, inn="drop"); w = h("Pfund") - .06; Q.p("zuckerberg", 705, yy - 290, .60, w, None, inn="drop", sh=.35); Q.tag("200 Gramm", 178, 900, 48, "blau", h("Gramm") + .02); Q.tag("200 Pfund", 705, 400, 74, "rot", w + .18, rot=-3); Q.burst(705, yy - 20, w + .28, 40, "ice", 620, .9, 4)
+            Q.p("zuckerschale", 118, yy - 40, .25, tb + .05, None, inn="drop"); w = h("Pfund") - .06; Q.p("zuckerberg", 705, yy - 290, .60, w, None, inn="drop", sh=.35); Q.tag("200 Gramm", 178, 900, 48, "blau", h("Gramm") + .02); Q.tag("200 Pfund Zucker", 690, 400, 62, "rot", w + .18, rot=-3); Q.burst(705, yy - 20, w + .28, 40, "ice", 620, .9, 4)
             tiefe(Q, 1150, .5)
         Q = P.teil(tc, None, "rechts")
         if Q:      # beide schauen auf die Zahl, niemand fragt
-            blatt(Q, 540, 700, .62, t, 0, 0, 0, 0); Q.p("ingenieur_idle", 200, 1130, 1.0, None, anchor="foot"); Q.p("ingenieurin_idle", 880, 1130, 1.0, None, anchor="foot"); Q.blase("Passt!", 205, 500, 54, h("Keiner") + .05, None, -1); Q.blase("Passt!", 875, 500, 54, h("hakt"), None, 1); Q.word("KEINER FRAGT", 540, 290, 128, h("Keiner") - .05, None, "rot")
+            blatt(Q, 540, 700, .62, t, 0, 0, 0, 0); Q.p("ingenieur_idle", 200, 1130, 1.0, None, anchor="foot"); Q.p("ingenieurin_idle", 880, 1130, 1.0, None, anchor="foot"); Q.blase("Pfund!", 205, 500, 54, h("Keiner") + .05, None, -1); Q.blase("Newton!", 860, 500, 50, h("hakt"), None, 1); Q.word("KEINER FRAGT", 540, 290, 128, h("Keiner") - .05, None, "rot")
         oxi()
 
     def faktor(P, t, oxi):     # Strahl und Aepfel im Verhaeltnis 1 : 4,45
@@ -194,7 +193,7 @@ def direct(V):
             fuell(Q, "kontrollraum", 832, 1.02); A, B = bahn(0), bahn(.17); u = ss(h.a + .2, tb - .1, t); Q.sonne(CX, CY, 34)
             for R_ in (1., 1.5): linie(Q, [(CX + RE_ * R_ * cs(w) * 1.42, CY + RE_ * R_ * sn(w)) for w in np.linspace(0, 2 * pi, 90)], 3, (110, 130, 190), .7)
             Q.planet("earth", *A[0], 24, lon=0); Q.planet("mars", *A[-1], 26, lon=300, glow=(255, 120, 60)); weg(Q, A, 1, (110, 240, 150), 6, True); weg(Q, B, u, (255, 90, 70), 9); i = int(119 * u); sonde(Q, *B[i], .17, -20, sh=0); m = int(9.4 * u); Q.tag(("DEZ 98", "JAN 99", "FEB 99", "MÄR 99", "APR 99", "MAI 99", "JUN 99", "JUL 99", "AUG 99", "SEP 99")[m], 175, 185, 44, "dunkel", None)
-            Q.tag("geplant", 400, 812, 38, "gruen", h.a + .5); Q.tag("wirklich", 700, 812, 38, "rot", h("driftet")); Q.label("Abweichung stark übertrieben", 540, 862, 27, (170, 185, 230)); Q.word("VOM KURS AB!", 420, 1010, 128, h("vom") - .1, None, "rot", maxw=740); tiefe(Q, 1150, .5)
+            Q.tag("geplant", 390, 792, 40, "gruen", h.a + .5); Q.tag("wirklich", 700, 792, 40, "rot", h("driftet")); Q.label("Abweichung stark übertrieben", 540, 850, 40, (215, 225, 255)); Q.word("VOM KURS AB!", 420, 1010, 128, h("vom") - .1, None, "rot", maxw=740); tiefe(Q, 1150, .5)
         Q = P.teil(tb, tc, "rechts", "oben")
         if Q:
             Q.p("ingenieur_think", 330, 1130, 1.08, None, anchor="foot"); Q.p("ingenieurin_think", 760, 1130, 1.02, None, anchor="foot", flip=True, phase=.7); d = h("Hinweise") - .1
@@ -203,7 +202,7 @@ def direct(V):
             for i in range(3): w = h("niemand") + .3 * i; Q.word("?", (120, 960, 545)[i], (740, 740, 760)[i], 120, w, None, "eis", inn="pop")
         Q = P.teil(tc, None, "unten")
         if Q:      # unterwegs: gruen am Mars vorbei, rot mitten hinein
-            Q.planet("mars", 850, 560, 235, lon=300 + t * 6, glow=(255, 120, 60)); u = cl((t - tc) / (h.z - tc)); A = [(60 + 9.6 * i, 930 - 6.35 * i + .0 * i) for i in range(100)]; B = [(60 + 6.2 * i, 930 - 2.5 * i) for i in range(100)]; A = [(lerp(60, 960, q), 900 - 720 * q + 100 * q * q) for q in np.linspace(0, 1, 90)]; weg(Q, A, 1, (110, 240, 150), 8, True); weg(Q, B, .70 + .27 * u, (255, 80, 60), 10); i = int(99 * (.70 + .27 * u)); sonde(Q, *B[i], .26, -14); Q.tag("Plan", 640, 330, 46, "gruen", tc + .15)
+            Q.planet("mars", 880, 600, 200, lon=300 + t * 6, glow=(255, 120, 60)); u = cl((t - tc) / (h.z - tc)); qb = lambda a, b, c: [((1 - q) ** 2 * a[0] + 2 * q * (1 - q) * b[0] + q * q * c[0], (1 - q) ** 2 * a[1] + 2 * q * (1 - q) * b[1] + q * q * c[1]) for q in np.linspace(0, 1, 100)]; A = qb((60, 880), (620, 430), (1010, 330)); B = qb((60, 892), (560, 560), (735, 475)); weg(Q, A, 1, (110, 240, 150), 8, True); weg(Q, B, .62 + .32 * u, (255, 80, 60), 10); i = int(99 * (.62 + .32 * u)); sonde(Q, *B[i], .26, -14); Q.tag("Plan", 880, 292, 46, "gruen", tc + .15)
         oxi()
 
     def ankunft(P, t, oxi):     # Jubel im Kontrollraum, dann die wahre Hoehe
@@ -216,7 +215,7 @@ def direct(V):
         oxi()
     def diagramm(P, t, h, vz=0., teil2=False):
         u150, u60 = AN("150") - .12, AN("60") - .08; ta = AN("Tatsächlich"); g = VE("85") - .12; gl = ss(g, g + .8, t) if teil2 else 0
-        limb(P, (t - AN[1]) * 1.2, 1., gl); k = eout((t - u150) / .5, 2) if t > u150 else 0; hlinie(P, 150, k, (110, 240, 150), 8, True); P.tag("Plan: 150 km", 735, hoch(150, 735) + 54, 52, "gruen", u150 + .1)
+        limb(P, (t - AN[1]) * 1.2, 1., gl); k = eout((t - u150) / .5, 2) if t > u150 else 0; hlinie(P, 150, k, (110, 240, 150), 8, True); P.tag("Plan: 150 km", 650, hoch(150, 650) + 54, 52, "gruen", u150 + .1)
         x = 90 + 205 * max(0, t - AN[1]) if t < ta else 90 + 205 * (ta - AN[1]) + 60 * (t - ta); xg = (x - 60) % 1500 if t < ta else x; a = 1 - .55 * ss(ta - .1, ta + .2, t)
         if t < ta + .1 or not teil2: sonde(P, lerp(60, 370, eout((t - AN[1]) / 2.6, 2)) + 14 * max(0, t - ta), hoch(150, 540) - 6 + (0 if t < ta else 0), .24, 6, a if t > ta else 1, sh=.2) if t > AN[1] - .1 else None
         f = eout((t - ta) / .45, 3) if t > ta else 0
@@ -224,31 +223,31 @@ def direct(V):
             hlinie(P, 60, f, (255, 90, 70), 8); xx = lerp(-160, 620, eout((t - ta) / (VE.a - ta), 2)) if not teil2 else 620 + 26 * (t - VE.a); hz = gl; zit = 7 * hz * sn(t * 62); y = hoch(60, xx)
             if hz > .03: P.komet(xx - 14, y + zit, 74 * (.6 + .6 * hz), 172, .95 * hz, False, None, 6.); P.halo(xx, y, 230, (255, 140, 60), .75 * hz)
             m = tuple(lerp(1, q, hz * (.75 + .25 * sn(t * 21))) for q in GLUT); sonde(P, xx, y + zit, .30, 8 + 5 * hz * sn(t * 40), 1, m, sh=.25 * (1 - hz)); P.tag("Echt: 60 km" if t > u60 else "Echt: ?", 230 if not teil2 else 210, hoch(60, 230) - 4, 58, "rot", ta + .1)
-        for km in (0, 50, 100, 150): P.label(f"{km} km" if km else "Boden", 990, hoch(km, 990) + (4 if km else 26), 30, (255, 236, 220)); linie(P, [(1036, hoch(km, 1040)), (1072, hoch(km, 1072))], 5, (255, 236, 220))
+        for km in (0, 50, 100, 150): P.label(f"{km} km" if km else "Boden", 960, hoch(km, 960) + (4 if km else -30), 42, (255, 236, 220)); linie(P, [(1036, hoch(km, 1040)), (1072, hoch(km, 1072))], 5, (255, 236, 220))
 
     def verglueht(P, t, oxi):     # zu tief: glueht, verschwindet hinter dem Mars, Funkstille
-        h = VE; tb, tc = h[1] - .14, h("und") - .02; Q = P.teil(h.a, tb, None, "links")
+        h = VE; tb, tc = h[1] - .14, h("meldet") - .06; Q = P.teil(h.a, tb, None, "links")
         if Q:
             diagramm(Q, t, AN, 0, True); g = h("85") - .12; hlinie(Q, 85, eout((t - g) / .4, 2) if t > g else 0, (255, 200, 80), 12); Q.tag("Minimum: 85 km", 300, hoch(85, 300) - 54, 54, "gold", g + .1); Q.word("ZU TIEF!", 560, 262, 170, h("überlebt") - .05, None, "rot"); w = h("nicht") - .05; e = t - w
             if e > 0: x, y = 620 + 26 * (t - h.a), hoch(60, 640); brocken(Q, "mco_fluegel", x - 60 - 420 * e, y - 130 - 160 * e + 260 * e * e, .30, -420 * e, 1, GLUT); brocken(Q, "mco_antenne", x - 120 - 300 * e, y - 60 - 330 * e + 260 * e * e, .28, 380 * e, 1, GLUT); Q.burst(x, y - 20, w, 34, "spark", 480, .9, 8)
         Q = P.teil(tb, tc, "rechts", "links")
         if Q:      # hinter den Mars
-            u = (t - tb) / (tc - tb); f = lambda q: (lerp(-40, 760, q), 640 - 150 * sn(pi * cl(q)) ** 1.); q = 1.02 * eout(u * 1.05, 1.4); T_ = [f(q - .016 * i) for i in range(16, -1, -1)]; Q.trail(T_, (70, 150, 255), 26, 1.); Q.halo(*f(q), 130, (255, 170, 80), .95); Q.planet("mars", 700, 640, 330, lon=300 + t * 5, glow=(255, 120, 60)); Q.word("WEG?", 300, 300, 170, h("Mars") - .1, None, "cream", inn="pop")
+            gl = h("hinter") + .05; q = lerp(0, 1, cl((t - tb) / (gl - tb))) if t < gl else 1 + (t - gl) * 1.6; f = lambda q: (lerp(-60, 440, q), lerp(660, 452, q) - 60 * sn(pi * cl(q)) * .5); g = ss(.72, .92, q); T_ = [f(q - .014 * i) for i in range(16, -1, -1)]; g > .02 and Q.trail(T_, (70, 150, 255), 24, g); g > .02 and Q.halo(*f(q), 120, (255, 170, 80), .95 * g); q < 1.2 and sonde(Q, *f(q), .17, -20, 1, tuple(lerp(1, v, g) for v in GLUT), sh=0); Q.planet("mars", 700, 640, 330, lon=300 + t * 5, glow=(255, 120, 60)); Q.word("WEG?", 255, 300, 170, h("hinter") + .2, None, "cream", inn="pop")
         Q = P.teil(tc, None, "rechts")
         if Q:
-            fuell(Q, "kontrollraum", 832, 1.02); w = h("nie") - .05; am_ = 1 - ss(h("meldet") - .1, w, t); W_ = [(x, 545 + am_ * 120 * sn(x * .055 + t * 16) * sn(x * .013 - t * 5) + 3 * sn(x * .4 + t * 40)) for x in range(80, 1002, 6)]; ro = am_ < .1; linie(Q, W_, 18, (255, 80, 60) if ro else (90, 255, 150), .25); linie(Q, W_, 7, (255, 110, 90) if ro else (130, 255, 170)); Q.word("KEIN SIGNAL", 540, 330, 132, w, None, "rot", inn="pop")
+            fuell(Q, "kontrollraum", 832, 1.02); w = h("nie") - .05; am_ = 1 - ss(h("sich") - .05, w, t); W_ = [(x, 545 + am_ * 120 * sn(x * .055 + t * 16) * sn(x * .013 - t * 5) + 3 * sn(x * .4 + t * 40)) for x in range(80, 1002, 6)]; ro = am_ < .1; linie(Q, W_, 18, (255, 80, 60) if ro else (90, 255, 150), .25); linie(Q, W_, 7, (255, 110, 90) if ro else (130, 255, 170)); Q.word("KEIN SIGNAL", 540, 330, 132, w, None, "rot", inn="pop")
             Q.p("ingenieur_shock" if t < w + .1 else "ingenieur_sad", 800, 1140, .95, None, anchor="foot"); Q.p("ingenieurin_shock" if t < w + .3 else "ingenieurin_sad", 975, 1140, .90, None, anchor="foot", phase=.5); z = h("Pfund") - .1; Q.p("pfundgewicht", 580, 905, .50, z, None, inn="drop", frame=0); Q.burst(580, 1040, z + .28, 24, "spark", 380, .7, 3); tiefe(Q, 1150, .5)
         oxi()
 
     def wort(P, t, oxi):     # mal 4,45: dann stimmt die Waage
-        h = WO; m = h("mal") - .04; f = h("4,45") - .06; P.halo(300, 740, 480, (150, 255, 200), .22); zl = ["1 Pfund", "= ? Newton"] if t < m else ["1 Pfund", "x"] if t < f + .1 else ["1 Pfund x 4,45", "= 4,45 Newton"]
+        h = WO; m = h("mal") - .04; f = h("4,45") - .06; P.halo(300, 740, 480, (150, 255, 200), .22); zl = ["1 Pfund", "= ? Newton"] if t < m else ["1", "x"] if t < f + .1 else ["1 x 4,45", "="] if t < f + .5 else ["1 Pfund =", "4,45 Newton"]
         rechner(P, 285, 760, .60, zl, rot=-4, an=[(3, 1, m), (0, 2, f), (1, 4, f + .12), (0, 2, f + .24), (1, 2, f + .36), (3, 4, f + .5)])
-        z0 = h("einzige") - .1; g = lerp(-11, 0, back((t - f - .55) / .6, 2.) if t > f + .55 else 0); cx, cy, L = 800, 965, 205; r = math.radians(g); P.p("wippe_fuss", cx, cy + 88, .46, None); P.p("wippe_brett", cx, cy, .50, None, rot=g)
+        z0 = h("einzige") - .1; g = lerp(-11, 0, back((t - f - .55) / .6, 2.) if t > f + .55 else 0); cx, cy, L = 778, 965, 205; r = math.radians(g); P.p("wippe_fuss", cx, cy + 88, .46, None); P.p("wippe_brett", cx, cy, .50, None, rot=g)
         pt = lambda d: (cx + d * cs(r), cy + d * sn(r)); a_ = pt(-165); P.p("pfundgewicht", a_[0], a_[1] - 88, .30, z0, None, inn="drop", frame=0, rot=g); b = 62
         for i in range(5): tt = z0 + .2 if i == 0 else f + .05 + .11 * i; dx, dy = ((120, 0), (182, 0), (243, 0), (151, 52), (208, 50))[i]; q = pt(dx); P.p("apfel" if i < 4 else "apfelstueck", q[0] + dy * sn(r), q[1] - 42 - dy * cs(r), b / 400, tt, None, frame=0, inn="drop", rot=g, sh=.25)
-        P.word("UMRECHNEN!", 540, 285, 135, h("Umrechnung") - .1, m - .1, "cream"); P.word("x 4,45", 540, 300, 210, m, None, "gold"); P.tag("1 Newton = etwa 1 Apfel", 820, 1125, 34, "blau", z0 + .4)
+        P.word("UMRECHNEN!", 540, 285, 135, h("Umrechnung") - .1, m - .1, "cream"); P.word("x 4,45", 540, 300, 210, m, None, "gold"); P.tag("1 Newton = etwa 1 Apfel", 800, 1125, 34, "blau", z0 + .4)
         gt = h("gerettet") - .2
-        if t > gt: u = (t - gt) / (T - gt); X_ = lerp(1250, 720, eout(u, 2)); P.planet("mars", 860, 590, 92, lon=300 + t * 8, glow=(255, 120, 60), a=cl((t - gt) / .3)) if False else None; w = -2.6 + 1.5 * (t - gt); sx, sy = 815 + 190 * cs(w), 610 + 62 * sn(w); vorn = sn(w) > 0; k = back((t - gt) / .4, 1.6); draw = lambda: sonde(P, sx, sy, .17 * k, -10, sh=0); not vorn and draw(); P.planet("mars", 815, 610, 100 * k, lon=300 + t * 8, glow=(255, 120, 60)); vorn and draw()
+        if t > gt: u = (t - gt) / (T - gt); X_ = lerp(1250, 720, eout(u, 2)); P.planet("mars", 860, 590, 92, lon=300 + t * 8, glow=(255, 120, 60), a=cl((t - gt) / .3)) if False else None; w = -2.6 + 1.5 * (t - gt); sx, sy = 800 + 150 * cs(w), 610 + 62 * sn(w); vorn = sn(w) > 0; k = back((t - gt) / .4, 1.6); draw = lambda: sonde(P, sx, sy, .17 * k, -10, sh=0); not vorn and draw(); P.planet("mars", 800, 610, 96 * k, lon=300 + t * 8, glow=(255, 120, 60)); vorn and draw()
         P.burst(800, 900, f + 1.0, 40, "confetti", 560, 1.3, 6)
         oxi()
 
@@ -257,16 +256,16 @@ def direct(V):
         scenes=dict(hook=hook, start=start, duesen=duesen, teams=teams, einheit=einheit, rezept=rezept, faktor=faktor, drift=drift, ankunft=ankunft, verglueht=verglueht, wort=wort),
         cam=[(0, (0, 0, 1.0)), (HO("Umrechnung"), (0, 0, 1.0)), (HO[1] - .2, (0, 0, 1.04)), (HO[1] + .2, (0, 0, 1.0)), (ST_.a, (0, 0, 1.0)), (ST_.z, (0, 0, 1.03)), (DU.a + .2, (0, 0, 1.0)), (VE.a, (0, 0, 1.0)), (VE[1] - .2, (0, 0, 1.05)), (VE[1] + .1, (0, 0, 1.0)), (WO.a, (0, 0, 1.0)), (T, (0, 0, 1.02))],
         shake=[(HO("Umrechnung") + .04, 14), (HO("Fehlers") + .22, 12), (RE("Pfund") + .24, 16), (VE("nicht") - .05, 12), (VE("Pfund") + .2, 9)], blur=[], warp=[(.02, 1.6)], flash=[(HO("Umrechnung") + .04, .35)],
-        oxi=oxi_plan(V, [(HO.a, "links", "side", "wow", dict(zu=(560, 700))), (HO("scheiterte"), (930, 1165, .42), "shock", "wow", dict(zu=(500, 600))), (HO[1], (130, 1165, .44), "think", "sad", dict(zu=(540, 800))), (HO("Dollar"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)),
+        oxi=oxi_plan(V, [(HO.a, "links", "side", "wow", dict(zu=(560, 700))), (HO("scheiterte"), (130, 1165, .42), "shock", "wow", dict(zu=(500, 600))), (HO[1], (130, 1165, .44), "think", "sad", dict(zu=(540, 800))), (HO("Dollar"), None, "shock", "wow", dict(zu=(540, 700), huepf=True)),
                          (ST_.a, (930, 1165, .46), "wave", "joy", dict(zu=(420, 700))), (ST_("startet") - .2, None, "up", "wow", dict(zu=(420, 300))),
-                         (DU.a, (930, 1165, .44), "sideL", "think", dict(zu=(600, 720))), (DU("fast"), None, "up", "joy", dict(zu=(470, 760))),
+                         (DU.a, (130, 1165, .42), "side", "think", dict(zu=(600, 720))), (DU("fast"), None, "up", "joy", dict(zu=(470, 760))),
                          (TE.a, (130, 1165, .42), "side", "happy", dict(zu=(600, 800))), (TE("berechnet"), None, "point", "happy", dict(zu=(800, 850))), (TE[1], (940, 1165, .44), "sideL", "happy", dict(zu=(500, 700))),
-                         (EI.a, (560, 1165, .40), "think", "think", dict(zu=(300, 700))), (EI("Pfund"), None, "point", "happy", dict(zu=(800, 500))), (EI("Newton"), None, "shrug", "wow", dict(zu=(800, 460))),
+                         (EI.a, (540, 1165, .36), "think", "think", dict(zu=(300, 700))), (EI("Pfund"), None, "point", "happy", dict(zu=(800, 500))), (EI("Newton"), None, "shrug", "wow", dict(zu=(800, 460))),
                          (RE.a, (560, 1165, .42), "pointL", "think", dict(zu=(345, 760))), (RE("Pfund"), (930, 1165, .46), "shock", "wow", dict(zu=(640, 700))), (RE[2] - .1, (540, 1165, .44), "shrug", "sad", dict(zu=(540, 640))),
                          (FA.a, (965, 1165, .40), "sideL", "wow", dict(zu=(500, 860))), (FA("4,5"), None, "shock", "wow", dict(zu=(600, 860), huepf=True)), (FA("Navigation"), None, "think", "think", dict(zu=(700, 500))),
-                         (DR.a, (900, 1165, .42), "pointL", "think", dict(zu=(540, 500))), (DR[1], (535, 1165, .42), "up", "think", dict(zu=(540, 500))),
+                         (DR.a, (900, 1165, .42), "pointL", "think", dict(zu=(540, 500))), (DR[1], (535, 1165, .42), "up", "think", dict(zu=(540, 500))), (DR[2] - .28, (300, 1185, .64), "talk", "think", dict(zu=(700, 620), huepf=True)),
                          (AN.a, (900, 1165, .46), "wave", "joy", dict(zu=(600, 600))), (AN[1], (110, 1165, .36), "side", "happy", dict(zu=(560, 420))), (AN("Tatsächlich"), None, "shock", "wow", dict(zu=(600, 800), huepf=True)),
-                         (VE.a, (110, 1165, .36), "shock", "sad", dict(zu=(640, 780))), (VE[1], (150, 1165, .44), "side", "wow", dict(zu=(600, 600))), (VE("und"), (200, 1165, .44), "sad", "sad", dict(zu=(560, 500))),
+                         (VE.a, (110, 1165, .36), "shock", "sad", dict(zu=(640, 780))), (VE[1], (150, 1165, .44), "side", "wow", dict(zu=(600, 600))), (VE("und"), (200, 1165, .44), "sad", "sad", dict(zu=(560, 500))), (VE[2] - .28, "gross_links", "talk", "wow", dict(zu=(700, 850), huepf=True)),
                          (WO.a, (530, 1165, .34), "shrug", "sad", dict(zu=(285, 600))), (WO("mal"), None, "point", "happy", dict(zu=(800, 900))), (WO("4,45") + .7, None, "thumbs", "joy", dict(zu=(700, 800), huepf=True))],
                      hops=[], spins=[]),
         sfx=ton("mars-einheiten-3d", dazu=[(.02, "whoosh", .30)]))     # nach der Regie: python3 ablaeufe.py ton mars-einheiten-3d

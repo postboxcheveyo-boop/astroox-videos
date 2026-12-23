@@ -1,9 +1,9 @@
 """Mars Climate Orbiter (23.12.2026, Short mars-einheiten-3d): Sonde mit einseitigem Solarfluegel, Einzelteile, Taschenrechner, Geldpalette, Delta II mit Startturm, Firmenhaus, NASA-Zentrum, Messblatt, Pfundgewicht, Apfelstueck, Kueche, Zucker, Kontrollraum, Koch"""
 def _mcof(): return dict(go=mat('e8a52c', .28, metal=.85, coat=.4, bump=.9, bscale=9), sw=mat('2a2738', .35, metal=.5, coat=.6, bump=.9, bscale=8), W=_c('f6f4ee', .35, .6), D=_c('2b2f45', .4, .5, metal=.4), G=_c('b9bed2', .3, .6, metal=.55), Z=_c('1b3f9e', .16, 1), L=_c('7fa8ff', .3, .6), K=_c('101322', .4), O=_c('ff7a26', .35, .7))
-def _mco_rumpf(e, F):     # goldener Kasten, unten das Antriebsmodul mit vier Duesenbloecken
+def _mco_rumpf(e, F, tanks=1):     # goldener Kasten, unten das Antriebsmodul mit vier Duesenbloecken
     box((1.50, 1.30, 1.25), F['go'], e, (0, 0, .35), bev=.06); box((1.58, 1.38, .12), F['G'], e, (0, 0, -.32), bev=.03); box((1.36, 1.2, .86), F['sw'], e, (0, 0, -.80), bev=.06); box((1.58, 1.38, .10), F['G'], e, (0, 0, .99), bev=.03)
     box((.52, .10, .52), F['W'], e, (-.36, -.68, .50), bev=.05); cyl(.17, .14, F['K'], e, (-.36, -.77, .50), (rad(90), 0, 0), bev=.03); cyl(.13, .02, _c('49b4ff', .05, 1, emit=.4), e, (-.36, -.845, .50), (rad(90), 0, 0), bev=0); box((.46, .12, .34), F['D'], e, (.36, -.69, .14), bev=.04); [box((.30, .02, .035), F['L'], e, (.36, -.757, .22-.08*i), bev=0) for i in range(3)]; box((.26, .10, .20), F['W'], e, (.40, -.68, .66), bev=.03)
-    cone(.17, .33, .42, F['D'], e, (0, 0, -1.40)); torus(.33, .03, F['G'], e, (0, 0, -1.61)); [sph(.24, F['G'], e, (s*.40, -.62, -.82), seg=32) for s in (-1, 1)]
+    cone(.17, .33, .42, F['D'], e, (0, 0, -1.40)); torus(.33, .03, F['G'], e, (0, 0, -1.61)); [sph(.24, F['G'], e, (s*.40, -.62, -.82), seg=32) for s in (-1, 1)] if tanks else [box((.96, .06, .06), F['G'], e, (0, -.62, -.62-.13*i), bev=.01) for i in range(4)]
     for sx in (-1, 1):
         for sz in (.80, -1.05): box((.20, .20, .20), F['W'], e, (sx*.84, -.52, sz), bev=.03); cone(.085, .04, .16, F['D'], e, (sx*1.01, -.52, sz), (0, rad(-90*sx), 0), bev=.005)
 def _mco_antenne(e, F, z=1.0):
@@ -20,7 +20,7 @@ def _(J): e = empty(None, (-1.65, 0, -.1)); _mco(e)
 @M('mco_still', (7.0, 5.0, 0, 0), 10, anim='still', px=1250)
 def _(J): e = empty(None, (-1.65, 0, -.1)); e.rotation_euler = (0, 0, rad(-8)); _mco(e)
 @M('mco_rumpf', (3.0, 3.8, 0, -.2), 10, anim='still', px=600)
-def _(J): e = empty(None); e.rotation_euler = (0, 0, rad(14)); _mco_rumpf(e, _mcof())
+def _(J): e = empty(None); e.rotation_euler = (0, 0, rad(14)); _mco_rumpf(e, _mcof(), 0)
 @M('mco_antenne', (2.4, 2.2, 0, 0), 10, anim='still', px=420)
 def _(J): _mco_antenne(empty(None, (.1, 0, -.7)), _mcof(), 0)
 @M('mco_fluegel', (3.9, 2.0, 0, 0), 10, anim='still', px=700)
