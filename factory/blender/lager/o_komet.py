@@ -42,7 +42,7 @@ def _ophilae(par=None, bein=(-.55, 1.55, 3.65)):
         for j in range(3):
             for k in range(4): box((.185, .03, .165), S2, q, (-.205+.205*j, -.035, -.28+.187*k), bev=.008); 
     cyl(.66, .06, F['W'], e, (0, 0, .55), (0, 0, rad(0)), v=6, bev=.02); cyl(.60, .10, F['go'], e, (0, 0, -.33), v=6, bev=.02); box((.62, .40, .09), S2, e, (0, .05, .60), bev=.02)
-    cyl(.10, .42, F['D'], e, (-.30, -.42, .74), bev=.03); sph(.09, F['O'], e, (-.30, -.42, .98)); [tube([(s*.36, .1, .58), (s*.46, .1, .95), (s*.62, .1, 1.35)], .018, F['G'], e) for s in (-1, 1)]; [sph(.035, F['O'], e, (s*.62, .1, 1.36)) for s in (-1, 1)]; [(cyl(.105, .10, F['D'], e, (x, -.56, .22), (rad(90), 0, 0), bev=.02), sph(.075, F['B'], e, (x, -.62, .22), (1, .5, 1)), sph(.02, F['W'], e, (x-.025, -.66, .25))) for x in (-.14, .14)]
+    cyl(.10, .42, F['D'], e, (-.30, -.42, .74), bev=.03); sph(.09, F['O'], e, (-.30, -.42, .98)); [tube([(s*.36, .1, .58), (s*.46, .1, .95), (s*.62, .1, 1.35)], .018, F['G'], e) for s in (-1, 1)]; [sph(.035, F['O'], e, (s*.62, .1, 1.36)) for s in (-1, 1)]; [(cyl(.105, .10, F['D'], e, (x, -.62, .22), (rad(90), 0, 0), bev=.02), sph(.08, F['B'], e, (x, -.68, .22), (1, .5, 1)), sph(.022, F['W'], e, (x-.025, -.725, .25))) for x in (-.14, .14)]
     cyl(.15, .34, F['G'], e, (0, 0, -.52), bev=.03); sph(.17, F['D'], e, (0, 0, -.68), (1, 1, .6))
     for a in bein:
         p = lambda r_, z: (cs(a)*r_, sn(a)*r_, z); tube([p(.12, -.62), p(.62, -.62), p(1.10, -.98), p(1.28, -1.36)], .048, F['G'], e); tube([p(.15, -.46), p(.45, -.54), p(.72, -.66)], .028, F['D'], e); [cyl(.15, .07, F['go'], e, (cs(a)*1.28+q*.17*sn(a), sn(a)*1.28-q*.17*cs(a), -1.40), bev=.02) for q in (-1, 1)]; cone(.012, .05, .22, F['G'], e, p(1.28, -1.49))
@@ -103,7 +103,7 @@ def _(J):
 def _(J):     # stehendes Lineal 0-10 cm; 0 bei z = -1.75, 1 cm = .35
     D_ = _c('2b2f45', .5); box((1.05, .14, 3.85), _c('ffd24a', .35, .8), None, (0, 0, 0), bev=.05)
     for i in range(101): z = -1.75+.035*i; L = .42 if i % 10 == 0 else .30 if i % 5 == 0 else .17; box((L, .02, .016 if i % 10 else .026), D_, None, (-.52+L/2, -.075, z), bev=0)
-    [text(str(i), .24 if i != 4 else .175, D_, None, (.22, -.08, -1.75+.35*i-.085+(.05 if i == 0 else 0)), .01) for i in range(0, 11)]
+    [text(str(i), .24 if i != 4 else .155, D_, None, (.22-.06*(i == 4), -.08, -1.75+.35*i-.085+(.05 if i == 0 else -.0)), .01) for i in range(0, 11)]
 # ------------------------------------------------ Schaum
 def _oblasen(par, n, R_, box_, r0, r1, m_):
     for i in range(n): p = [R_.uniform(a, b) for a, b in box_]; sph(R_.uniform(r0, r1), m_, par, p, seg=20)
@@ -140,3 +140,21 @@ def _(J):     # rundes Verbotsschild mit huepfendem Maennchen auf einem Pfosten
     F = _farben(); D_ = _c('20222f', .5); R_ = _c('e8302c', .3, .9); cyl(.075, 2.4, F['G'], None, (0, .10, -1.2)); cyl(1.0, .10, _c('fbfaf6', .35, .6), None, (0, 0, .35), (rad(90), 0, 0), bev=.02, v=96); e = empty(None, (.02, -.09, .38)); sph(.15, D_, e, (0, 0, .46), (1, .4, 1))
     [setattr(tube(p, .062, D_, e), 'scale', (1, .5, 1)) for p in ([(0, 0, .28), (0, 0, .08), (0, 0, -.10)], [(0, 0, .22), (-.20, 0, .30), (-.32, 0, .50)], [(0, 0, .22), (.20, 0, .30), (.32, 0, .50)], [(0, 0, -.10), (-.18, 0, -.16), (-.12, 0, -.38)], [(0, 0, -.10), (.18, 0, -.14), (.26, 0, -.34)])]; [tube([(x, 0, -.50), (x, 0, -.66)], .028, D_, e) for x in (-.18, 0, .18)]
     torus(.96, .115, R_, None, (0, -.05, .35), (rad(90), 0, 0)); box((1.80, .09, .17), R_, None, (0, -.14, .35), (0, rad(45), 0), bev=.03)
+@M('turnschuhe', (3.5, 2.6, 0, .35), 7, anim='still', px=1000)
+def _(J):     # zwei Turnschuhe von der Seite mit Hosenbeinen; ein Schuh ist 2.8 Einheiten lang (= 28 cm), Sohle bei z = -.80
+    R_ = _c('e8302c', .45, .5, bump=.15, bscale=20); W_ = _c('fbfaf6', .4, .6); H_ = _c('34507a', .85, .05, bump=.35, bscale=26)
+    for y, x in ((.62, .16), (-.45, -.16)):
+        e = empty(None, (x, y, 0)); box((2.74, .92, .22), W_, e, (0, 0, -.68), bev=.10); o = sph(1, R_, e, (.45, 0, -.42), (.90, .43, .44)); sph(1, R_, e, (-.55, 0, -.22), (.78, .43, .62)); box((1.5, .80, .40), R_, e, (-.35, 0, -.42), bev=.12); sph(1, W_, e, (1.0, 0, -.50), (.38, .42, .27)); [tube([(-.02+.21*i, -.36, .22-.14*i), (.06+.21*i, 0, .30-.14*i), (-.02+.21*i, .36, .22-.14*i)], .045, W_, e) for i in range(4)]; outline([(-.75, -.30), (-.35, -.42), (.25, -.05), (.12, .06), (-.35, -.22)], .05, W_, e, (0, -.43, .02), .015); torus(.42, .10, W_, e, (-.62, 0, .34), scale=(1.05, .85, .8)); cyl(.40, 1.5, H_, e, (-.62, 0, 1.12), (0, rad(2), 0), bev=.05); torus(.41, .06, H_, e, (-.62, 0, .46))
+@M('wiesenfeld', (5.4, 4.2, 0, -1.6), 11, anim='still', px=1500)
+def _(J):     # gruene Wiese bis zum Horizont, fuellt das Bild wie moonfloor
+    import numpy as np; R_ = _oR(3); RR = 7.0; nx, nt = 420, 420; X = np.linspace(-.44, .44, nx); T_ = np.linspace(-.12, 1.05, nt); V_ = []; ho = lambda v: .10*noise.noise(v*2.2)+.02*noise.noise(v*9)
+    for t in T_:
+        for x in X: q = (1-x*x)**.5; d = Vector((x, -sn(t)*q, cs(t)*q)); r = RR+ho(d); V_.append((d.x*r, d.y*r, d.z*r))
+    I = np.arange(nx*nt).reshape(nt, nx); f = np.stack([I[:-1, :-1], I[1:, :-1], I[1:, 1:], I[:-1, 1:]], -1).reshape(-1, 4); me = bpy.data.meshes.new('b'); me.from_pydata(V_, [], f.tolist()); o = bpy.data.objects.new('b', me); C.objects.link(o); fin(o, _c('57b84a', .9, .05, bump=.7, bscale=30), None, (0, 0, -RR)); G_ = [_c(c, .7, .1) for c in ('3f9a3c', '6fcf55', '2f8536')]; B_ = [_c(c, .4, .5) for c in ('ffd23e', 'ffffff', 'ff7ab0')]; ye = _c('ffb020', .5)
+    P_ = lambda: (lambda x, t: (Vector((x, -sn(t)*(1-x*x)**.5, cs(t)*(1-x*x)**.5)), t))(R_.uniform(-.41, .41), R_.uniform(-.03, .75))
+    gv = [[], [], []]; gf = [[], [], []]
+    for i in range(5200):
+        d, t = P_(); p = d*(RR+ho(d)-.01)-Vector((0, 0, RR)); a = R_.uniform(-.7, .7); hh = R_.uniform(.05, .13)*(1+.5*t); w_ = .012*(1+.5*t); k = i % 3; n0 = len(gv[k]); gv[k] += [tuple(p+Vector((-w_, 0, 0))), tuple(p+Vector((w_, 0, 0))), tuple(p+d*hh+Vector((a*hh*.7, -.02, 0)))]; gf[k].append((n0, n0+1, n0+2))
+    for k in range(3): me = bpy.data.meshes.new('g'); me.from_pydata(gv[k], [], gf[k]); o = bpy.data.objects.new('g', me); C.objects.link(o); fin(o, G_[k], None, smooth=False)
+    for i in range(46):
+        d, t = P_(); p = d*(RR+ho(d)+.09)-Vector((0, 0, RR)); r_ = .030*(1+.6*t); [sph(r_, B_[i % 3], None, tuple(p+Vector((r_*1.25*cs(a), -.01, r_*1.25*sn(a)))), (1, .5, 1), seg=12) for a in [2*math.pi*j/5 for j in range(5)]]; sph(r_*.8, ye, None, tuple(p+Vector((0, -.02, 0))), seg=12)
