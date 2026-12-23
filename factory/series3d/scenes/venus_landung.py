@@ -1,5 +1,5 @@
 """venus-landung: Extremtest im 3D-Look (23.12.2026). Fall durch die Venus-Atmosphaere mit Hoehenmesser und Temperatur, zurueck auf 55 km.
-Zum Wiederverwenden: hoehe() Hoehenmesser am Rand · fallw() Wolken fliegen vorbei · wm() Wolkendecke · loecher() Saeure frisst Loecher in ein Teil · russ() Comic-Russ · luft() stroemende Luftteilchen · ballon() Wohnung im Ballon."""
+Zum Wiederverwenden: hoehe() Hoehenmesser am Rand · fallw() Wolken fliegen vorbei · wm() Wolkendecke · loecher() Saeure frisst Loecher in ein Teil · luft() stroemende Luftteilchen · ballon() Wohnung im Ballon."""
 import math, cv2, numpy as np, bausteine, ablaeufe
 import stage3d as S3
 from ablaeufe import worte, oxi_plan, ton
@@ -50,12 +50,6 @@ def luft(P, t, k, x=500, y=560, n=230):
     for i in range(int(20 + (n - 20) * k)):
         x0, y0, q = r.uniform(-20, 1000), r.uniform(0, 1500), r.uniform(.8, 1.2); v = (y0 - t * lerp(900, 330, k) * q) % 1500 + 90; d = x0 - x; e = math.exp(-((v - y) / 210) ** 2) * math.exp(-(d / 210) ** 2); X = x0 + (1 if d > 0 else -1) * 185 * e; X, Y, z = P.xy(X, v); R = 5.5 + 5 * k
         if 0 < Y < 1500: cv2.circle(P.img, (int(X * 8), int(Y * 8)), int(R * 8 * z), (150, 214, 255) if i % 3 else (110, 180, 246), -1, cv2.LINE_AA, 3); cv2.circle(P.img, (int((X - R * .3) * 8), int((Y - R * .3) * 8)), int(R * 2.4), (225, 245, 255), -1, cv2.LINE_AA, 3)
-def russ(P, name, x, y, s, k, eye, frame=0):
-    """Figur wird Comic-schwarz (k = 0..1), nur die Augen blinzeln; eye = Augenmitte relativ zum Fuss (dx, dy, Abstand, Groesse)"""
-    pr = prop(name); sp = pr["spr"][int(frame) % pr["n"]]; X, Y, z = P.xy(x, y); q = lerp(1, .13, k); S3.blit(P.img, sp, X, Y, s * z, 0, 1., None, sp.h * .985, tint=(q, q, q))
-    if k > .5:
-        bl = 1 - .92 * (sn(P.t * 7.5) > .86)
-        for d in (-1, 1): c = (int((X + (eye[0] + d * eye[2]) * s * z) * 8), int((Y + eye[1] * s * z) * 8)); R = eye[3] * s * z; cv2.ellipse(P.img, c, (int(R * 8), int(R * 1.15 * bl * 8)), 0, 0, 360, (250, 250, 250), -1, cv2.LINE_AA, 3); bl > .5 and cv2.circle(P.img, c, int(R * .45 * 8), (20, 14, 20), -1, cv2.LINE_AA, 3)
 def hoehe(P, km, a=1.):
     """Hoehenmesser am rechten Rand: 0 bis 90 km, Wolkenschicht hell, Zeiger mit Zahl"""
     F = P.fixed; x, y0, y1 = 1022, 1010, 330; Y = lambda k: y0 + (y1 - y0) * k / 90
@@ -96,9 +90,12 @@ def direct(V):
         if Q:
             dunst(Q); grund(Q); k = ss(sti - .05, sti + .12, t); fx, fy = 500, 1090; Q.halo(fx, 780, 560, (255, 200, 120), .35 + .6 * math.exp(-max(0, t - sti) * 4) * (t > sti))
             sp = prop("sonnenschirm")["spr"][0]; q = lerp(1, .14, k); teil_(Q, sp, fx + 270, fy - 215, .95, 10 + 14 * k, 1, .3, tint=(q, q, q)); q2 = lerp(1, .16, k); teil_(Q, prop("koffer")["spr"][0], fx - 215, fy - 75, .42, -4, 1, .35, tint=(q2, q2, q2))
+            po = sti + .34; bx = fx + 6 * sn(t * 2); by = fy - 412      # po = puff, weg ist er; nur die Sonnenbrille faellt herunter
             if t < sti: Q.p("mann_wave", fx, fy, 1.18, None, anchor="foot", sh=.35)
-            else: russ(Q, "mann_shock", fx + 5 * sn(t * 60) * math.exp(-(t - sti) * 4), fy, 1.18, k, (0, -372, 27, 21), t * 30)
-            if t > sti: [flamme(Q, fx + 270 + 60 * (i - 1), fy - 330 + 30 * abs(i - 1), .24 + .05 * (i == 1), i) for i in range(3)]; rauch(Q, fx, fy - 330, sti, 14, gr=1.1); rauch(Q, fx, fy - 420, sti + .5, 8, gr=.8, dauer=1.3, seed=4, breit=90); Q.burst(fx, fy - 260, sti, 40, "spark", 560, .8, 3, col=((60, 170, 255), (140, 230, 255)))
+            elif t < po + .06: u = cl((t - sti) / .34); Q.halo(fx, fy - 260, 420, (255, 130, 40), .9 * u); Q.p("mann_shock", fx + 7 * sn(t * 75), fy, 1.18 * (1 - .9 * ss(po - .05, po + .06, t)), None, anchor="foot", sh=.35)
+            if t < po: Q.p("sonnenbrille", bx, by, .36, None, frame=0, sh=.2)
+            else: e = t - po; q3 = .36; y_ = by + (fy - 30 - by) * (e / q3) ** 2 if e < q3 else fy - 30 - 40 * math.exp(-(e - q3) * 6) * abs(sn((e - q3) * 12)); Q.p("sonnenbrille", fx, y_, .42, None, frame=0, rot=lerp(0, -12, min(1, e / q3)), sh=.35)
+            if t > sti: [flamme(Q, fx + 270 + 60 * (i - 1), fy - 330 + 30 * abs(i - 1), .24 + .05 * (i == 1), i) for i in range(3)]; rauch(Q, fx, fy - 170, sti + .02, 26, (.62, .66, .74), gr=2.3, dauer=1.7, breit=190, hoch=300); rauch(Q, fx, fy - 60, po + .25, 8, (.5, .54, .62), gr=.7, dauer=1.3, seed=4, breit=110); Q.burst(fx, fy - 260, sti, 40, "spark", 560, .8, 3, col=((60, 170, 255), (140, 230, 255)))
             Q.word("AUF DER VENUS", 540, 330, 122, -.6, sek - .1, "cream", .02, shine=.35); Q.p("stoppuhr", 215, 470, .42, sek - .12, inn="drop", frame=int((t - sek + .12) * 14)); Q.word("SEKUNDEN!", 560, 330, 150, sek - .1, None, "rot", .025, "pop"); P.extrem("hitze", .25 + .35 * k)
         Q = P.teil(aus - .02, None, "zoom")
         if Q:
