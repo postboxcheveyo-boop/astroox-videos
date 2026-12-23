@@ -143,7 +143,7 @@ def direct(V):
         h = Z["mond"]; o1 = h[1]; m = ss(o1 - .35, o1 + .15, t); vor = h("vor"); x, y, R = lerp(430, 735, m), lerp(610, 470, m), lerp(225, 165, m); q = ss(h("schiebt") - .25, h("Sonne") + .15, t); dx = lerp(2.75, .62, q) * R; dy = -lerp(.75, .18, q) * R - 8 * abs(sn(t * 9)) * (0 < q < 1); c = bedeckt(math.hypot(dx, dy) / R)
         ablaeufe.wolken(P, 50, 330, 900, 6, .60, 1.1); P.p("boden_wiese", 540, 1190, 1.10, None, sh=0); P.p("kuh", 830, 1092, .44, None, anchor="foot", flip=True); P.p("haus", 610, 1078, .50, None, anchor="foot")
         P.sonne(x, y, R); P.eyes(x - R * .10, y, R, "happy" if t < vor else "wow", t, (.6, -.2)); nacht(P, .20 * c, 0); neumond(P, x + dx, y + dy, R * 1.075, 1, .62); P.eyes(x + dx, y + dy, R * 1.05, "happy" if t < h("Licht") else "wow", t, (-.8, .4 * m)); [P.trail([(x + dx + R * 1.2 + 60 + 50 * i, y + dy - 70 + 70 * i), (x + dx + R * 1.12 + 10, y + dy - 70 + 70 * i)], (255, 255, 255), 9, .7 * (0 < q < 1) * (t < o1)) for i in range(3)]
-        [P.p(nm, 150, 345, .30, h.a + .25, t1=o1 - .3, rot=ro, sh=sh_) for nm, ro, sh_ in (("uhr_erde", 0, .35), ("zeiger_klein", 302 + (t - h.a) * .8, 0), ("zeiger_gross", 24 + (t - h.a) * 10, 0))]; P.word("VORMITTAG", 610, 285, 112, h("Vormittag") - .1, vor - .25, "cream", .02, "pop"); P.word("LICHT AUS?", 620, 285, 112, vor - .05, o1 - .3, "gold", .02, "pop"); P.burst(x + dx - R, y + dy, h("Sonne") + .1, 24, "spark", 460, .8, 6)
+        [P.p(nm, 150, 345 + 6 * (nm != "uhr_erde"), .30, h.a + .25, t1=o1 - .3, rot=ro, sh=sh_) for nm, ro, sh_ in (("uhr_erde", 0, .35), ("zeiger_klein", 302 + (t - h.a) * .8, 0), ("zeiger_gross", 24 + (t - h.a) * 10, 0))]; P.word("VORMITTAG", 610, 285, 112, h("Vormittag") - .1, vor - .25, "cream", .02, "pop"); P.word("LICHT AUS?", 620, 285, 112, vor - .05, o1 - .3, "gold", .02, "pop"); P.burst(x + dx - R, y + dy, h("Sonne") + .1, 24, "spark", 460, .8, 6)
         if t > o1 - .2: P.blase("Ups!", 420, 330, 108, h("stehst"), None, 1)
         oxi(); oxibrille(P, ss(h("schiebt") - .3, h("schiebt"), t))
 
@@ -186,19 +186,19 @@ def direct(V):
         oxi()
 
     def zeit(P, t, oxi):
-        h = Z["zeit"]; Q = P.teil(h.a, h[1] - .08, None, "oben")
+        h = Z["zeit"]; nacht(P, .60 * (1 - ss(h[1] - .15, h[1] + .35, t)), 0); Q = P.teil(h.a, h[1] - .08, None, "oben")
         if Q:      # Halbschatten ueber Europa
-            e = ss(h.a, h[1], t); G = (540, 745, lerp(330, 430, eout(e)), lerp(2, 10, e), 53); nacht(Q, .60, 0); Q.halo(540, 745, 800, (110, 160, 255), .5); globus(Q, *G, lerp(40, 67, e), 1., 1.1, .8 * ss(h("Sonnenfinsternis"), h("Sonnenfinsternis") + .4, t)); x, y = gort(Q, 8.2, 46.8, G); s_ = h("Schweiz"); Q.halo(x, y, 150, (255, 210, 110), .9 * ss(h("Sonnenfinsternis") + .2, h("Sonnenfinsternis") + .5, t)); Q.p("flagge_ch", x + 30, y + 6, .74, h("Sonnenfinsternis") + .25, anchor="foot", inn="drop"); Q.p("haken", x + 270, y - 190, .52, h("sieht") - .05); Q.word("SCHWEIZ", 540, 262, 150, s_ - .1, None, "cream", .02, "pop"); Q.tag("Hier sieht man sie teilweise", 650, 1090, 42, "dunkel", h("Sonnenfinsternis")); Q.burst(x, y, s_ + .14, 26, "spark", 380, .8, 12)
+            e = ss(h.a, h[1], t); G = (540, 745, lerp(330, 430, eout(e)), lerp(2, 10, e), 53); Q.halo(540, 745, 800, (110, 160, 255), .5); globus(Q, *G, lerp(40, 67, e), 1., 1.1, .8 * ss(h("Sonnenfinsternis"), h("Sonnenfinsternis") + .4, t)); x, y = gort(Q, 8.2, 46.8, G); s_ = h("Schweiz"); Q.halo(x, y, 150, (255, 210, 110), .9 * ss(h("Sonnenfinsternis") + .2, h("Sonnenfinsternis") + .5, t)); Q.p("flagge_ch", x + 30, y + 6, .74, h("Sonnenfinsternis") + .25, anchor="foot", inn="drop"); Q.p("haken", x + 270, y - 190, .52, h("sieht") - .05); Q.word("SCHWEIZ", 540, 262, 150, s_ - .1, None, "cream", .02, "pop"); Q.tag("Hier sieht man sie teilweise", 650, 1090, 42, "dunkel", h("Sonnenfinsternis")); Q.burst(x, y, s_ + .14, 26, "spark", 380, .8, 12)
         Q = P.teil(h[1] - .08, None, "unten")
         if Q:      # Zuerich: Blick durch den Filter, echte Bahn
-            m = lerp(4.2, 67.5, ss(h[2] - .25, h("Hälfte") - .1, t)); dx, dy = zh(m); c = bedeckt(math.hypot(dx, dy)); x, y, R = 540, 610, 150; ablaeufe.wolken(Q, 40, 820, 960, 4, .5); Q.p("boden_wiese", 540, 1215, 1.12, None, sh=0); Q.p("grossmuenster", 262, 1140, .56, None, anchor="foot"); Q.p("haus", 455, 1130, .36, None, anchor="foot"); Q.p("fb_frau_cheer", 800, 1168, .46, None, anchor="foot"); Q.p("fb_mann_idle", 925, 1158, .46, None, anchor="foot"); nacht(Q, .16 * c / .55, 0)
+            m = lerp(4.2, 67.5, ss(h[2] - .25, h("Hälfte") - .1, t)) if t > h[2] - .25 else lerp(-14, 4.2, ss(h[1] + .1, h("10"), t)); dx, dy = zh(m) if m > 0 else (1.589 - .012 * m, 1.503 - .029 * m); c = bedeckt(math.hypot(dx, dy)); x, y, R = 540, 610, 150; ablaeufe.wolken(Q, 40, 820, 960, 4, .5); Q.p("boden_wiese", 540, 1215, 1.12, None, sh=0); Q.p("grossmuenster", 262, 1140, .56, None, anchor="foot"); Q.p("haus", 455, 1130, .36, None, anchor="foot"); Q.p("fb_frau_cheer", 800, 1168, .46, None, anchor="foot"); Q.p("fb_mann_idle", 925, 1158, .46, None, anchor="foot"); nacht(Q, .16 * c / .55, 0)
             X, Y, z = Q.xy(x, y); k = back((t - h[1] + .05) / .5, 1.3); r_ = 268 * z * k; Q.halo(x, y, 430, (255, 180, 80), .5)
             for rr, co in ((r_ + 26, (20, 90, 200)), (r_ + 20, (40, 145, 255)), (r_ + 5, (24, 70, 150)), (r_, (14, 8, 12))): cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(max(1, rr) * 16), co, -1, cv2.LINE_AA, 4)
             if k > .8:
                 Q.halo(x, y, R * 1.75, (255, 130, 30), .55); s = S3.planet_img("sun", R, t * 5, 5); S3.blit(P.img, s, X, Y, R * z / s.R, 0, 1, tint=(.42, .74, 1.0)); mx, my = X + dx * R * z, Y - dy * R * z; S_ = int(r_); N_ = P.img.copy(); cv2.circle(N_, (int(mx * 16), int(my * 16)), int(1.075 * R * z * 16), (14, 8, 12), -1, cv2.LINE_AA, 4); M_ = np.zeros((H, W), np.uint8); cv2.circle(M_, (int(X), int(Y)), S_ - 2, 255, -1, cv2.LINE_AA); y1_, y2_ = max(0, int(Y) - S_), min(H, int(Y) + S_)
                 if y2_ > y1_: rg = P.img[y1_:y2_]; m_ = M_[y1_:y2_, :, None] / 255.; rg[:] = (rg * (1 - m_) + N_[y1_:y2_] * m_).astype(np.uint8)
                 for i in range(40): b = i * pi / 20 + t * .5; px, py = dx * R + 1.075 * R * cs(b), -dy * R + 1.075 * R * sn(b); math.hypot(px, py) > R * 1.02 and math.hypot(px, py) < 258 and cv2.circle(P.img, (int((X + px * z) * 8), int((Y + py * z) * 8)), 22, (150, 120, 120), -1, cv2.LINE_AA, 3)
-            hh, mm = 10 + int(m // 60), int(m % 60); Q.count(f"{hh}:{mm:02d}", 540, 232, 170, h[1] - .02, None, "cream"); Q.tag("Zürich", 440, 960, 50, "blau", h("Zürich") - .05); Q.tag("Start", 865, 440, 50, "gruen", h("beginnt") - .05, h[2] - .1); t > h[2] - .1 and Q.tag(f"{int(round(100 * c))} % verdeckt", 805, 850, 54, "orange", h[2] - .1); Q.burst(x, y, h("Hälfte"), 40, "spark", 620, .9, 13); Q.p("ausrufezeichen", 875, 470, .50, h("mehr") - .05, rot=8 * sn(t * 6))
+            hh, mm = 10 + int(m // 60), int(m % 60); Q.count(f"{hh}:{mm:02d}", 540, 232, 170, h[1] - .02, None, "cream"); Q.tag("Zürich", 440, 960, 50, "blau", h("Zürich") - .05); Q.tag("Start", 865, 440, 50, "gruen", h("10") - .15, h[2] - .1); t > h[2] - .1 and Q.tag(f"{int(round(100 * c))} % verdeckt", 805, 850, 54, "orange", h[2] - .1); Q.burst(x, y, h("Hälfte"), 40, "spark", 620, .9, 13); Q.p("ausrufezeichen", 875, 470, .50, h("mehr") - .05, rot=8 * sn(t * 6))
         oxi(); oxibrille(P, ss(h[1] - .1, h[1] + .2, t))
 
     # Lichtflecken unter dem Laub: Bilder der Sonne, seitenverkehrt wie in jeder Lochkamera
@@ -208,7 +208,8 @@ def direct(V):
         if math.hypot(dx, dy) < 2.05: cv2.fillPoly(L, [np.int32([((x - dx * a + 1.075 * a * cs(v)) * 4, (y + dy * a * q + 1.075 * a * q * sn(v)) * 4) for v in b])], 0, cv2.LINE_AA, 2)
     def sichel(P, t, oxi):
         h = Z["sichel"]; u = ss(h("siehst") - .1, h("dann") + .35, t); dx, dy = zh(lerp(2, 67, u)); y0 = 640; X0, Y0, z = P.xy(0, y0); Y0 = int(max(0, min(H - 1, Y0)))
-        G_ = np.linspace(0, 1, H - Y0, dtype=np.float32)[:, None, None]; P.img[Y0:] = np.clip(np.array([96, 132, 150]) * (1 - G_) + np.array([70, 104, 128]) * G_, 0, 255).astype(np.uint8); [cv2.line(P.img, (0, int(Y0 + (H - Y0) * (i / 9) ** 1.8)), (W, int(Y0 + (H - Y0) * (i / 9) ** 1.8)), (74, 104, 122), 3, cv2.LINE_AA) for i in range(1, 10)]; [cv2.line(P.img, (int(540 + (i - 6) * 120 + X0), Y0), (int(540 + (i - 6) * 330 + X0), H), (74, 104, 122), 3, cv2.LINE_AA) for i in range(13)]
+        al_ = P.img.copy() if t < h.a + .4 else None; G_ = np.linspace(0, 1, H - Y0, dtype=np.float32)[:, None, None]; P.img[Y0:] = np.clip(np.array([96, 132, 150]) * (1 - G_) + np.array([70, 104, 128]) * G_, 0, 255).astype(np.uint8); [cv2.line(P.img, (0, int(Y0 + (H - Y0) * (i / 9) ** 1.8)), (W, int(Y0 + (H - Y0) * (i / 9) ** 1.8)), (74, 104, 122), 3, cv2.LINE_AA) for i in range(1, 10)]; [cv2.line(P.img, (int(540 + (i - 6) * 120 + X0), Y0), (int(540 + (i - 6) * 330 + X0), H), (74, 104, 122), 3, cv2.LINE_AA) for i in range(13)]
+        if al_ is not None: f_ = ss(h.a - .02, h.a + .32, t); P.img[:] = cv2.addWeighted(P.img, f_, al_, 1 - f_, 0)
         ablaeufe.wolken(P, 30, 500, 590, 4, .55, .7); P.p("baum", 150, 730, .62, None, anchor="foot"); P.p("baum", 960, 712, .54, None, anchor="foot")
         L = np.zeros((H // 2, W // 2), np.uint8)
         for i, (x, y, s_, p_) in enumerate(FL): a = (13 + 34 * (y - 690) / 640) * s_; fx, fy, z_ = P.xy(x + 7 * sn(t * 1.6 + p_), y + 3 * sn(t * 1.3 + p_)); fleck(L, fx / 2, fy / 2, a * z_ / 2, .62, dx, dy, int(215 + 40 * sn(t * 4 + p_)))
@@ -228,8 +229,8 @@ def direct(V):
         P.burst(x, y, h("dunkel"), 30, "spark", 420, .8, 15); sx, sy = gort(P, -4.5, 37.2, G); t > h("Südspanien") - .05 and P.trail([(sx - 200 + 200 * i / 8, sy - 95 + 95 * i / 8) for i in range(9)], (90, 90, 255), 9, .9); P.tag("Südspanien", max(205, sx - 230), sy - 110, 52, "rot", h("Südspanien") - .1); ax, ay = gort(P, 14, 24, G); P.tag("Nordafrika", ax, ay + 40, 54, "orange", h("Nordafrika") - .1); P.word("GANZ DUNKEL", 540, 270, 140, h("ganz") - .08, None, "eis", .02, "pop"); P.word("HIER WIRD ES", 540, 270, 120, h.a + .1, h("ganz") - .25, "cream", .02, "pop")
         oxi()
 
-    def aegypten(P, t, k, sx, sy, R, zit=0.):
-        nacht(P, k); sterne(P, k, 760); pn(P, "tempel", 540, 925, .82, k); pn(P, "kamel_brille", 835 + 5 * zit * sn(t * 47), 1165, .60, k * .8, True); lichter(P, "tempel", 540, 925, .82, k)
+    def aegypten(P, t, k, sx, sy, R, zit=0., kn=None):
+        kn = k if kn is None else kn; nacht(P, kn); sterne(P, kn, 760); pn(P, "tempel", 540, 925, .82, k); pn(P, "kamel_brille", 835 + 5 * zit * sn(t * 47), 1165, .60, k * .8, True); lichter(P, "tempel", 540, 925, .82, k)
         if k < .5: P.sonne(sx, sy, R)
         korona(P, sx, sy, R * 1.03, ss(.5, .85, k))
     def rekord(P, t, oxi):
@@ -246,13 +247,13 @@ def direct(V):
         oxi()
 
     def balken_(P, t, oxi):
-        h = Z["balken"]; P.halo(828, 700, 620, (255, 190, 90), .5 * ss(h("jede"), h("Finsternis"), t)); L = ((268, 302, .0), (315, 565, .22), (383, 828, .44)); hoch = 450; P.balken(h.a + .18, [q[0] for q in L], ["4:28 min", "5:15 min", "6:23 min"], ["Mexiko", "Libyen", "Ägypten"], y=1030, hoehe=hoch, x0=170, x1=960, breite=160)
+        h = Z["balken"]; ab_ = 1 - ss(h.a, h.a + .45, t); nacht(P, ab_); sterne(P, ab_, 760); lz = ss(h[1] - .1, h[1] + .4, t); P.strahlen(828, 760, 900, (255, 190, 100), 14, .45 * lz, 16); P.halo(828, 700, 620, (255, 190, 90), .5 * ss(h("jede"), h("Finsternis"), t)); L = ((268, 302, .0), (315, 565, .22), (383, 828, .44)); hoch = 450; P.balken(h.a + .18, [q[0] for q in L], ["4:28 min", "5:15 min", "6:23 min"], ["Mexiko", "Libyen", "Ägypten"], y=1030, hoehe=hoch, x0=170, x1=960, breite=160)
         for (w, x, d), j in zip(L, ("2024", "2060", "2027")): y = 1030 - hoch * w / 383 * back((t - h.a - .18 - d) / .8, 1.2) if t > h.a + .18 + d else 2000; P.tag(j, x, 985, 44, "dunkel", h.a + .5 + d); y < 1100 and korona(P, x + 18, y - 190, 40 * back((t - h.a - .5 - d) / .4, 1.8) if t > h.a + .5 + d else 0)
-        P.word("REKORD", 375, 262, 150, h("Länger") - .05, None, "gold", .025, "pop"); P.p("pokal", 832, 800, .46, h("Jahrhunderts") - .1, inn="drop"); P.tag("total, Höhepunkt über Land", 375, 375, 38, "gruen", h("Höhepunkt") - .05); P.burst(828, 430, h("Finsternis"), 44, "star", 520, 1.2, 17); P.burst(832, 780, h("Jahrhunderts") + .2, 34, "confetti", 420, 1.3, 18, g=480)
+        P.word("REKORD", 375, 262, 150, h("Länger") - .05, None, "gold", .025, "pop"); P.p("pokal", 832, 800 - 22 * abs(sn((t - h[1]) * 5)) * lz, .46, h("Jahrhunderts") - .1, inn="drop", rot=5 * sn(t * 5) * lz); P.burst(828, 440, h("Land"), 40, "confetti", 560, 1.4, 19, g=480); P.tag("total, Höhepunkt über Land", 375, 375, 38, "gruen", h("Höhepunkt") - .05); P.burst(828, 430, h("Finsternis"), 44, "star", 520, 1.2, 17); P.burst(832, 780, h("Jahrhunderts") + .2, 34, "confetti", 420, 1.3, 18, g=480)
         oxi()
 
     def venus(P, t, oxi):
-        h = Z["venus"]; sx, sy, R = 260, 560, 56; ku = h("kühler"); aegypten(P, t, 1., sx, sy, R, zit=ss(ku - .2, ku + .2, t)); t < h("neben") + .3 and P.wind(720, 1050, 8, 1300, .30 * ss(ku - .3, ku, t) * (1 - ss(h("neben"), h("neben") + .3, t))); f = ss(ku - .35, ku + .55, t); vx, vy = sx + R * 10.6 * cs(-.42), sy + R * 10.6 * sn(-.42); ve = h("Venus"); a = back((t - h("leuchtet") + .1) / .5, 1.6) if t > h("leuchtet") - .1 else 0
+        h = Z["venus"]; sx, sy, R = 260, 560, 56; ku = h("kühler"); aegypten(P, t, 1., sx, sy, R, zit=ss(ku - .2, ku + .2, t), kn=ss(h.a, h.a + .40, t)); t < h("neben") + .3 and P.wind(720, 1050, 8, 1300, .30 * ss(ku - .3, ku, t) * (1 - ss(h("neben"), h("neben") + .3, t))); f = ss(ku - .35, ku + .55, t); vx, vy = sx + R * 10.6 * cs(-.42), sy + R * 10.6 * sn(-.42); ve = h("Venus"); a = back((t - h("leuchtet") + .1) / .5, 1.6) if t > h("leuchtet") - .1 else 0
         k = P.teil(h.a, h("neben") - .1, None, "links")
         if k: k.p("thermometer", 820, 560, .92, h.a + .1, frame=int(29 + 21 * f)); k.word("KÜHLER", 470, 285, 160, ku - .1, None, "eis", .025, "pop"); k.pfeil(945, 420, 945, 700, 20, (255, 190, 90), .95, h("wird")); k.tag("einige Grad", 470, 415, 46, "blau", ku + .15)
         [P.halo(815 - 120 - 46 * u, 1030 - 26 * u, 20 + 60 * u, (190, 215, 255), .55 * (1 - u) * f) for i in range(3) for u in [((t * .7 + i / 3) % 1)]]      # Atemwolken des Kamels
@@ -262,7 +263,7 @@ def direct(V):
 
     def warten(P, t, oxi):
         h = Z["warten"]; g = h("Ganz"); e = h("2081"); u = ss(g - .05, e - .1, t); J = int(round(lerp(2027, 2081, u))); lauf = (t - g) * 1.9 if t > g else 0; k = ss(e - .22, e + .16, t); ta = (.5 + lauf) % 1 if t < e - .30 else .5; wi = pi * (1 - ta); x, y = 540 + 620 * cs(wi) * (1 if t < e - .3 else 0), 900 - 380 * sn(wi); x, y = (x, y) if t < e - .3 else (540, 520); R = 100
-        k < .95 and P.sonne(x, y, R); ablaeufe.wolken(P, 60 + 900 * (g < t < e - .2), 640, 800, 5, .5); nacht(P, k); sterne(P, k, 760); pn(P, "boden_wiese", 540, 1200, 1.14, k); pn(P, "grossmuenster", 235, 1120, .62, k, True); pn(P, "baum", 960, 1105, .54, k, True); pn(P, "parkbank", 640, 1085, .74, k)
+        ab_ = 1 - ss(h.a, h.a + .45, t); nacht(P, ab_); sterne(P, ab_, 760); k < .95 and P.sonne(x, y, R); ablaeufe.wolken(P, 60 + 900 * (g < t < e - .2), 640, 800, 5, .5); nacht(P, k); sterne(P, k, 760); pn(P, "boden_wiese", 540, 1200, 1.14, k); pn(P, "grossmuenster", 235, 1120, .62, k, True); pn(P, "baum", 960, 1105, .54, k, True); pn(P, "parkbank", 640, 1085, .74, k)
         A, B = g + (e - g) * .34, g + (e - g) * .74
         for nm, t0, t1, s_ in (("maedchen_wave", None, A, .52), ("frau_think", A, B, .58), ("fb_oma_cheer", B, e + .25, .55), ("oma_cheer", e + .25, None, .55)):
             if (t0 is None or t >= t0) and (t1 is None or t < t1): kk = 1 if t0 is None else .75 + .25 * back((t - t0) / .3, 2.4); pn(P, nm, 640, 1168, s_ * kk * 1.06, k * .8, True)
@@ -271,7 +272,7 @@ def direct(V):
         P.word("UND ZÜRICH?", 540, 280, 138, h("Zürich") - .15, g - .2, "cream", .02, "pop"); P.count(str(J), 540, 280, 240, g - .1, None, "gold" if t < e - .1 else "eis"); P.burst(540, 520, e, 44, "spark", 760, 1., 21); P.tag("3. September 2081", 540, 735, 50, "dunkel", e + .18); oxi()
 
     def ende(P, t, oxi):
-        h = Z["ende"]; o1 = h[1]; Q = P.teil(h.a, o1 - .12, None, "links"); br = h("Sonnenfinsternis"); nu = h("nur")
+        h = Z["ende"]; ab_ = 1 - ss(h.a, h.a + .45, t); nacht(P, ab_); sterne(P, ab_, 760); o1 = h[1]; Q = P.teil(h.a, o1 - .12, None, "links"); br = h("Sonnenfinsternis"); nu = h("nur")
         if Q:
             x, y, R = 800, 420, 120; Q.sonne(x, y, R); neumond(Q, x + .5 * R, y - .28 * R, R * 1.075); Q.p("boden_wiese", 540, 1225, 1.10, None, sh=0); Q.p("warnung", 235, 400, .60, h.a + .05, rot=5 * sn(t * 7));
             s_ = 1 if t < br - .2 else 1 - .56 * ss(br - .2, br + .1, t); q = ss(br - .2, br + .1, t); Q.p("sonnenbrille", lerp(540, 172, q), lerp(700, 640, q), .92 * s_, h("Schau") - .1); Q.p("kreuz", lerp(540, 172, q), lerp(700, 640, q), .72 * s_, nu - .05); Q.tag("Sonnenbrille reicht nicht", 540, 885, 44, "rot", nu + .05, br + .05)
@@ -288,9 +289,9 @@ def direct(V):
     H_ = Z["hook"]; z = lambda k: Z[k]
     return dict(
         mood="mysterious", counter=None, theme=dict(hook="tag", mond="tag", trick="space", zeit="tag", sichel="tag", total="deep", rekord="tag", balken="dusk", venus="tag", warten="tag", ende="tag"),
-        trans=dict(mond="left", trick="up", zeit="left", sichel="down", total="zoom", rekord="left", balken="right", venus="left", warten="right", ende="up"),
+        trans=dict(mond="left", trick="left", zeit="left", sichel="down", total="zoom", rekord="left", balken="right", venus="left", warten="right", ende="up"),
         scenes=dict(hook=hook, mond=mond, trick=trick, zeit=zeit, sichel=sichel, total=total, rekord=rekord, balken=balken_, venus=venus, warten=warten, ende=ende),
-        cam=[(0, (0, 0, 1.0)), (H_("Nacht") - .3, (0, -10, 1.05), .7), (H_("Auch") - .2, (0, 0, 1.0), .4), (z("mond").a, (0, 0, 1.0), .3), (z("sichel").a + .3, (0, 10, 1.05), 3.), (z("total").a - .1, (0, 0, 1.), .3), (z("rekord").a + .2, (0, -8, 1.05), 3.5), (z("balken").a - .1, (0, 0, 1.), .3), (z("venus")("neben"), (10, -10, 1.04), 2.), (z("warten").a - .1, (0, 0, 1.), .3)],
+        cam=[(0, (0, 0, 1.0)), (H_("Nacht") - .3, (0, -10, 1.05), .7), (H_("Auch") - .2, (0, 0, 1.0), .4), (z("mond").a, (0, 0, 1.0), .3), (z("zeit")[1] + .4, (0, -12, 1.045), 1.8), (z("zeit").z - .3, (0, 0, 1.0), .3), (z("sichel").a + .3, (0, 10, 1.05), 3.), (z("total").a - .1, (0, 0, 1.), .3), (z("rekord").a + .2, (0, -8, 1.05), 3.5), (z("balken").a - .1, (0, 0, 1.), .3), (z("balken")[1] - .2, (8, -14, 1.045), 1.5), (z("venus").a - .1, (0, 0, 1.), .3), (z("venus")("neben"), (10, -10, 1.04), 2.), (z("warten").a - .1, (0, 0, 1.), .3)],
         shake=[(H_("2") - .10, 14), (z("mond")("Sonne") + .1, 10), (z("trick")("ganz"), 12), (z("rekord")("lang"), 9), (z("ende")("Sonnenfinsternis") + .25, 11), (z("ende")("Kalender"), 9)], blur=[], warp=[(.05, .5)], flash=[],
         oxi=oxi_plan(V, [(0, "rechts", "wave", "happy", dict(zu=(700, 900))), (H_("Nacht") - .1, None, "shock", "wow", dict(zu=(560, 480))), (H_("Auch"), "links", "shrug", "think", dict(zu=(600, 600))), (H_[1] + .1, "links", "point", "happy", dict(zu=(540, 700))), (H_("2"), None, "hug", "joy", dict(zu=(540, 700), huepf=True)),
                          (z("mond").a + .1, "links", "wave", "happy", dict(zu=(430, 560))), (z("mond")("schiebt"), None, "sideL", "wow", dict(zu=(600, 560))),
