@@ -70,3 +70,7 @@ Nächstes Mal besser:
 - `fertig.py … --oxi` meldet «OXI FEHLER», sobald im Log eine Blender-Warnung «Error opening the library» steht. Steht darüber «OXIDONE», ist alles fertig.
 - Wortzeiten einer Zeile können am Schluss zusammenfallen (viele Wörter mit gleicher Zeit): aus `el/*.words.json` umrechnen, nach jedem `long3d.py teile` nochmals nötig.
 - `flug()` in scenes/lichtreise_k2.py: echter Kameraflug über Saturns Ringe, rund 1 s pro Bild.
+## Lichtreise k3 (23.12.2026)
+- In Zeilen mit Jahreszahlen («1977.», «2026») verrutschen die geschätzten Wortzeiten um bis zu 5 s, auch in den Untertiteln. `wortzeiten(V)` aus `scenes/lichtreise_k3.py` am Anfang von `direct` rechnet sie aus den `*.words.json` der Aufnahmen; Voraussetzung: Tempo 1.1.
+- `h("Dauert")` findet auch «dauerten» weiter vorne in der Szene: bei Wortanfängen, die mehrfach vorkommen, die Nummer angeben.
+- Bildprüfer: «noch 6-mal so weit» und «6-mal so weit wie» sind nicht dasselbe. Vielfache immer mit Bezug schreiben.
