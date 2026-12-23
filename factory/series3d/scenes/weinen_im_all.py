@@ -70,7 +70,7 @@ def direct(V):
         h = HK; t1, t2 = h[1] - .14, h("Was") - .10
         Q = P.teil(h.a, t1, None, "links")
         if Q:
-            Q.planet("earth", 560, 480, 470, lon=20 + t * 3, lat=20, sun=(-36, 30)); Q.p("issmodul", 540, 780, 1.03, None, sh=0); f = track([(0, (3.,)), (.45, (12.,), 1.2), (h("fallen") - .1, (20.,), 1.0)], t)[0]; z = track([(0, (1.04,)), (h("fallen"), (1.20,), 1.4)], t)[0]
+            Q.planet("earth", 560, 400, 520, lon=20 + t * 3, lat=20, sun=(-36, 30)); Q.p("issmodul", 540, 778, 1.20, None, sh=0); f = track([(0, (3.,)), (.45, (12.,), 1.2), (h("fallen") - .1, (20.,), 1.0)], t)[0]; z = track([(0, (1.04,)), (h("fallen"), (1.20,), 1.4)], t)[0]
             y = 790 + 9 * sn(t * 1.9); kopf(Q, "wein_maedchen", 575, y, z, wackel(t, f, .7), 3 * sn(t * 1.3)); oben(P); Q.word("WEINEN IM ALL", 540, 275, 128, -.7, None, "gold", .02, shine=.45)
             fa = h("fallen") - .05; ni = h("nicht") - .06; bx, by = 575 - 92 * z, y + 20 * z
             Q.tag("fällt nicht!", 815, 1075, 66, "rot", ni, rot=-5); Q.burst(bx, by, ni, 22, "spark", 330, .6, 3, col=((255, 200, 110), (255, 245, 225)))
@@ -100,13 +100,13 @@ def direct(V):
                 if 1 <= u < 1.4: Q.burst(196, 1130, ku - .15 + .95 * (1 + i * .62), 8, "spark", 90, .35, i, col=((255, 210, 140), (255, 240, 220)))
             Q.pfeil(62, 660, 62, 660 + 270 * eout((t - ku) / .6), 18, (60, 150, 255), 1.) if t > ku else None; P.img[:, X:] = bild[:, X:]; f = 1 + 11 * ss(al, kl, t) + 2 * ss(kl, t1, t)
             kopf(Q, "wein_maedchen", 812, 760 + 9 * sn(t * 2), .60, wackel(t, f, .6) if t > al else 0, 4 * sn(t * 1.4)); cv2.line(P.img, (X, 0), (X, 1920), (255, 255, 255), 12); Q.tag("Erde", 270, 400, 64, "gruen", h.a + .05); Q.tag("Weltall", 812, 400, 64, "lila", h.a + .15); Q.tag("klebt!", 880, 1080, 60, "blau", kl - .1, rot=-5); Q.halo(757, 772, 150 * re, (110, 200, 255), .5 * ss(bl, bl + .3, t))
-        Q = P.teil(t1, t2, "rechts", "zoom")
+        Q = P.teil(t1, t2, "rechts", "links")
         if Q:
             wa, kg, ws = h("wächst"), h("Kugel"), h("Wasser"); f = track([(0, (5.,)), (wa - .1, (13.,), .6), (kg - .05, (20.,), .7)], t)[0]; z = track([(0, (1.35,)), (wa, (1.75,), 1.8)], t)[0]; x, y = 540 + 92 * z * .75, 690; Q.halo(500, 690, 640, (60, 170, 220), .4); kopf(Q, "wein_maedchen", x, y, z, wackel(t, f, .9), 2 * sn(t * 1.5))
             for i in range(5):     # neue Traenen stroemen in die Kugel
                 u = ((t - t1) * 1.5 + i * .21) % 1; w = 2.2 + i * 1.05; r = 430 * (1 - u) + 60; Q.p("tropfen", x - 88 * z + r * cs(w), y + 14 * z + r * .8 * sn(w), .13 * min(1, u * 5), rot=math.degrees(w) + 90, sh=0, a=1 - ss(.85, 1, u))
             Q.tag("Kugel aus Wasser", 540, 300, 68, "blau", kg - .12)
-        Q = P.teil(t2, h[2] - .22, "zoom", "oben")
+        Q = P.teil(t2, h[2] - .22, "rechts", "oben")
         if Q:
             ka, au = h("Kaugummiballon"), h("Auge"); pl = au + .30; k = cl((t - ka + .25) / (au - ka + .35)); Q.halo(270, 760, 380, (255, 110, 180), .35); Q.halo(810, 760, 380, (80, 180, 255), .35); f = 38 * k if t < pl else 0
             kopf(Q, "gum_junge", 268, 770, .66, f, -3 + 3 * sn(t * 2)); kopf(Q, "wein_maedchen", 815, 770, .66, wackel(t, 5 + 15 * k, .7), 3 * sn(t * 1.6)); Q.word("=", 540, 760, 210, ka - .1, None, "cream", 0, "pop"); Q.burst(300, 900, pl, 34, "spark", 360, .7, 5, col=((170, 100, 255), (210, 170, 255))); Q.tag("Kaugummi", 268, 400, 62, "rot", ka - .05); Q.tag("Träne", 815, 400, 62, "blau", au - .1)
@@ -247,7 +247,7 @@ def direct(V):
                 if 0 < u < 1: held(Q, lerp(-150, 330 + 190 * i, u), y - 60 - 240 * sn(pi * u) + 40 * i, .34, 20 * (1 - u))
         Q = P.teil(t1, None, "rechts")
         if Q:
-            hi = h("hilft"); Q.planet("earth", 560, 480, 470, lon=40 + t * 3, lat=20, sun=(-36, 30)); Q.p("issmodul", 540, 780, 1.03, None, sh=0); held(Q, 780, 720 - 46 * abs(sn((t - hi) * 7)) * math.exp(-max(0, t - hi) * 1.2), .86, 5 * sn(t * 4)); Q.halo(780, 720, 380, (120, 200, 255), .3)
+            hi = h("hilft"); Q.planet("earth", 560, 400, 520, lon=40 + t * 3, lat=20, sun=(-36, 30)); Q.p("issmodul", 540, 778, 1.20, None, sh=0); held(Q, 780, 720 - 46 * abs(sn((t - hi) * 7)) * math.exp(-max(0, t - hi) * 1.2), .86, 5 * sn(t * 4)); Q.halo(780, 720, 380, (120, 200, 255), .3)
             oben(P, .62 * ss(t1 - .1, t1 + .25, t)); Q.word("HEULEN HILFT!", 540, 275, 138, h("Heulen") - .05, None, "gold", .02); Q.burst(780, 640, hi, 34, "confetti", 560, 1.1, 8); Q.burst(420, 700, hi + .12, 9, "heart", 330, 1.2, 9, size=.7); [Q.p("wasserkugel", 200 + 170 * i + 14 * sn(t * 1.6 + i), 420 + 130 * (i % 2) + 40 * sn(t * 1.1 + i * 2), .06 + .03 * (i % 3), sh=.1) for i in range(5)]
         oxi()
 
