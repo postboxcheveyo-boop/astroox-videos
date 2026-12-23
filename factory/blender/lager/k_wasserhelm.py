@@ -155,3 +155,24 @@ def _(J):     # Ausstieg von aussen: Modul mit offener Luke, warmes Licht
     [tube([(1.16*cs(a), -.02, 1.16*sn(a)), (1.18*cs(a), -.30, 1.18*sn(a)), (1.18*cs(a+.5), -.30, 1.18*sn(a+.5)), (1.16*cs(a+.5), -.02, 1.16*sn(a+.5))], .045, Y_) for a in (.55, 2.1, 3.7, 5.2)]
 @M('anklagebank', (3.0, 1.9, 0, 0), 5, anim='still', px=820)
 def _(J): H_ = _c('8a5230', .45, .4, bump=.25, bscale=6); D_ = _c('6a3c22', .5, .4); box((2.6, .5, 1.05), H_, None, (0, 0, -.30), bev=.05); [box((.68, .06, .72), D_, None, (-.84+.84*i, -.25, -.32), bev=.04) for i in range(3)]; [box((.54, .05, .58), H_, None, (-.84+.84*i, -.28, -.32), bev=.05) for i in range(3)]; box((2.8, .62, .14), D_, None, (0, 0, .27), bev=.05); box((2.8, .6, .12), D_, None, (0, 0, -.84), bev=.04); [cyl(.05, .5, _c('d8a531', .25, .6, metal=.7), None, (x, -.10, .55), bev=.01) for x in (-1.3, 1.3)]; [sph(.09, _c('d8a531', .25, .6, metal=.7), None, (x, -.10, .82)) for x in (-1.3, 1.3)]
+# ------------------------------------------------ Nachgebaut nach der Bildpruefung (23.12.2026)
+@M('astronaut_leine_nass', (4.1, 2.7, 0, 0), 0, anim='still_an', px=1000, frames=60, step=2)
+def _(J):     # wie astronaut_leine, aber mit Wasser im Helm (Augen zugekniffen) und beiden Haenden auf einer Seilhoehe; schreibt die Lage der Haende nach /tmp/leine_hand.json
+    an, T_ = _whfig(); b = T_['b']; EY = T_['EY']; e = b.parent; k_ = empty(None); b.parent = k_; w_, setze = _whwasser(T_['H']); L_ = {}
+    def f(u):
+        an(.1); w = 2*math.pi*u; b.location = (0, 0, 0); b.rotation_euler = (0, 0, rad(38)); T_['H'].rotation_euler = (rad(-8+3*sn(w)), rad(-26), rad(-8)); k_.rotation_euler = (0, rad(76+2*sn(w)), 0); k_.location = (-.10, 0, .02*sn(2*w)-.05)
+        p = sn(w); h1, h2 = (.50, -.66, .20-.17*p), (.58, -.46, .70+.17*p); T_['arms'](((-.33, 0, .22), (-.20, -.56, .06), h1), ((.33, 0, .22), (.62, -.24, .36), h2)); setze(163, .085, w*2)
+        for i, sd in enumerate((-1, 1)): g = .10*sn(w*2+i*math.pi); setp(T_['LG'][i], [(sd*.17, 0, -.5), (sd*.18, -.03-g, -.75), (sd*.18, .10+g, -.98)]); T_['FT'][i].location = (sd*.19, .05+g, -1.05); T_['FT'][i].rotation_euler = (rad(28), 0, 0)
+        for x in EY: x.scale = (1.15, 1, .16)
+        T_['MO'].scale = (1.1, .4, .75+.25*sn(3*w)); T_['smile'].hide_render = True; bpy.context.view_layer.update(); m = b.matrix_world; L_[round(u*60)] = [[round(c, 3) for c in (m @ Vector(h))] for h in (h1, h2)]; __import__('json').dump(L_, open('/tmp/leine_hand.json', 'w'))
+    return f
+@M('siebtrommel', (2.5, 3.0, 0, 0), 14, anim='still', px=1200)
+def _(J):     # Trommel des Wasserabscheiders: viele winzige Loecher (Radius .30: 6, .56: 12, .82: 18; Groesse 1: 400 px pro Einheit), kein Zeiger
+    M_ = mat('c3cadb', .22, metal=.7, coat=.5); D_ = mat('0b0e18', .7); G_ = mat('8087a0', .3, metal=.6, coat=.4); cyl(1.12, .9, G_, None, (0, .42, 0), (rad(90), 0, 0), bev=.06); [torus(1.12, .035, mat('3f6fd8', .3, coat=.8), None, (0, y, 0), (rad(90), 0, 0)) for y in (.0, .42)]; cyl(1.02, .16, M_, None, (0, -.08, 0), (rad(90), 0, 0), bev=.05)
+    for r, n in ((.30, 6), (.56, 12), (.82, 18)):
+        for i in range(n): a = 2*math.pi*i/n+.2*r; cyl(.052, .03, D_, None, (r*cs(a), -.155, r*sn(a)), (rad(90), 0, 0), bev=0); torus(.056, .013, mat('eef1f8', .2, metal=.8), None, (r*cs(a), -.162, r*sn(a)), (rad(90), 0, 0))
+    sph(.12, mat('3f6fd8', .3, coat=.8), None, (0, -.16, 0), (1, .5, 1))
+@M('petflasche_offen', (1.3, 3.5, 0, .0), 0, anim='still_an', px=940, frames=40, step=2)
+def _(J): an = REG['petflasche'][0](J); [bpy.data.objects.remove(o, do_unlink=True) for o in list(bpy.data.objects) if o.type == 'MESH' and abs(o.location.z-1.42) < .01 and abs(o.location.x) < .01]; return an
+@M('flaschendeckel', (.62, .42, 0, 0), 0, anim='still', px=170)
+def _(J): cyl(.22, .24, mat('3f6fd8', .35, coat=.8), None, (0, 0, 0), bev=.03); [box((.02, .02, .18), mat('2f55b8', .4), None, (.22*cs(a), .22*sn(a), 0), (0, 0, a), bev=.005) for a in [i*math.pi/8 for i in range(16)]]
