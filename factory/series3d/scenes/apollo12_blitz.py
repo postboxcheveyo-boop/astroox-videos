@@ -192,7 +192,7 @@ def direct(V):
 
     # ------------------------------------------------ John Aaron kennt das Muster; SCE auf AUX
     def aaron(P, t, oxi):
-        h = AA; ke, sal, te, ja, zu, l1, ste, sce, aux, o1 = h("kennt"), h("Salat"), h("Test"), h("Jahr"), h("zuvor"), h[1] - .15, h("Stellt"), h("SCE"), h("AUX"), h[2] - .22
+        h = AA; ke, sal, te, ja, zu, l1, ste, sce, aux, o1 = h("kennt"), h("Salat"), h("Test"), h("Jahr"), h("zuvor"), h[1] - .15, h("Stellt"), h("SCE"), h("AUX"), h[2] - .06
         Q = P.teil(h.a, l1, None, "links")
         if Q:
             Q.p("aaron_think" if t < zu + .1 else "aaron_point", 330, 1170, 1.10, None, anchor="foot", sh=.4); Q.tag("John Aaron", 330, 610, 56, "orange", h("John") - .05, sal - .45); g = eout((t - zu + .12) / .34); y = 440 + 6 * sn(t * 2)
@@ -202,7 +202,7 @@ def direct(V):
         Q = P.teil(l1, o1, "rechts", "links")
         if Q:
             Q.p("aaron_point", 260, 1170, 1.05, None, anchor="foot", sh=.4); x, y = 830 + 6 * sn(t * 2), 720 - 26 * (t - l1); rakete(Q, x, y, .34, 14, "wow", 1, 260); t > ste - .1 and funk(Q, 420, 820, 730, 760, 5, (255, 214, 130), ss(ste - .1, ste + .2, t)); Q.p("schuessel", 0, 0, .01, None) if 0 else None
-            Q.word("SCE", 235, 320, 170, sce - .1, None, "cream", .03); Q.word("auf", 498, 332, 84, aux - .42, None, "blau", 0, "pop"); Q.word("AUX!", 790, 320, 170, aux - .08, None, "gold", .03)
+            Q.word("SCE", 235, 320, 170, sce - .1, None, "cream", .03); Q.word("auf", 498, 332, 84, aux - .50, None, "blau", 0, "pop"); Q.word("AUX!", 790, 320, 170, aux - .26, None, "gold", .03)
         Q = P.teil(o1, None, "zoom")
         if Q:
             Q.p("schalterwand", 560, 840, 1.25, None, sh=0); kegel(P, 660, 560, 560, .62); [Q.word("?", x, y, em, o1 + .2 + .14 * i, None, ("gold", "cream", "rot", "gold")[i], 0, "pop", wave=12) for i, (x, y, em) in enumerate(((800, 420, 230), (930, 720, 180), (570, 330, 170), (780, 960, 150)))]
@@ -251,11 +251,11 @@ def direct(V):
             Q.halo(330, 700, 560, (255, 120, 90), .4); Q.p("flugdir_pst", 320, 1170, 1.30, None, anchor="foot", sh=.4)
             def bord(R):
                 X, Y, z = R.xy(770, 690); S3.blit(R.img, prop("wall")["spr"][0], X, Y, .9 * z, 0, 1., tint=(.75, .72, .74)); [R.p(m, 770 + d, 905, .60, None, anchor="foot", phase=.3 * i) for i, (m, d) in enumerate((("dick_cheer", -115), ("alan_cheer", 115), ("pete_cheer", 0)))]
-            Q.bildschirm(un + .15, 770, 720, 440, 420, bord); Q.tag("ahnungslos", 800, 985, 52, "blau", ve + .15, None); Q.word("PSSST!", 540, 310, 190, ve - .05, None, "rot", .012); Q.blase("Fallschirme?", 640, 450, 52, h("ihnen"), None, -1); Q.stempel("GEHEIM", 780, 840, gf + .05, sz=70)
+            Q.bildschirm(un + .15, 770, 720, 440, 420, bord); Q.tag("ahnungslos", 800, 985, 52, "blau", ve + .15, None); Q.word("PSSST!", 540, 310, 190, ve - .05, None, "rot", .012); Q.blase("Fallschirme?", 640, 450, 52, h("ihnen"), None, -1); Q.stempel("GEHEIM", 780, 880, gf + .05, sz=56)
         Q = P.teil(l2, None, "rechts")
         if Q:
             linie(Q, [(540, 400), (540, 1120)], 8, (150, 170, 230)); ohne(Q, 280, 820 + 14 * sn(t * 3), 1.2, t, 0) if t > so - .35 else None; Q.p("fallschirm", 280, 640, .45, None) if 0 else None; Q.planet("moon", 940, 560, 62, lon=10, lat=5) if t > of else None; t > of - .15 and ohne(Q, 800, 820 + 14 * sn(t * 3 + 1), 1.2, t, 2)
-            Q.tag("nach dem Mond", 822, 1040, 44, "lila", of - .1, None); Q.tag("sofort zurück", 258, 1040, 44, "orange", so - .1, None); Q.word("OHNE SCHIRM", 540, 310, 138, of - .05, None, "cream", .012, maxw=940); Q.tag(" = ", 540, 760, 120, "rot", vl - .12, None)
+            Q.tag("nach dem Mond", 822, 1040, 44, "lila", of - .1, None); Q.tag("sofort zurück", 258, 1040, 44, "orange", so - .1, None); Q.word("OHNE SCHIRM", 540, 310, 138, of - .05, None, "cream", .012, maxw=940); Q.tag("=", 540, 760, 96, "rot", vl - .12, None)
         ruhig(P, .8); oxi()
 
     # ------------------------------------------------ Zehn Tage spaeter: drei Schirme
