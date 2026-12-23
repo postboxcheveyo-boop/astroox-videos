@@ -33,6 +33,7 @@ Thumbnail: 1) Oxi schwebt mit erschrockenem Gesicht vom Kometen weg, «NIE MEHR 
 - Hüpfhöhe auf der Erde bei 1 m/s: v²/2g = 5,1 cm.
 - Grosser Teil 4,1 × 3,3 × 1,8 km (ESA), zwei Teile mit Hals, Entenform.
 - Philae 12.11.2014: Ankunft mit rund 1 m/s, Harpunen feuerten nicht, Abprall mit 38 cm/s, rund 1 km hoch, 1 h 50 min in der Luft, dann 7 Min. zweiter kleiner Hüpfer (ESA, JPL). Rückprall mit 1 m/s läge über der Fluchtgeschwindigkeit → «wohl für immer weg».
+- Beide Landeplätze (Agilkia und Abydos) liegen auf dem kleinen Teil des Kometen, dem «Kopf» (ESA «Philae found») → so gezeichnet.
 - Gefunden 2.9.2016 in einer dunklen Spalte, 22 Monate später (ESA).
 - Eis an der zweiten Aufsetzstelle: «fluffier than froth on a cappuccino», 12 Pascal, 75 % Hohlraum (ESA, DLR, Nature 2020).
 
@@ -45,6 +46,9 @@ Thumbnail: 1) Oxi schwebt mit erschrockenem Gesicht vom Kometen weg, «NIE MEHR 
 
 Prüfer (unabhängiger Sub-Agent mit Faktencheck): Runde 1 8,35; alle drei Änderungen, Kürzungen und die Bildhinweise (Waage, Tacho 3,6 km/h, Kamerasucher statt Suchlicht, lockere Leine) übernommen.
 
+Bildprüfung (unabhängig, zwei Runden): Harpunen am Lander gezeigt, Landeort auf den Kopf des Kometen verlegt, Leine mit Ruck, 5-cm-Hüpfer mit Halt auf der Linie, Eispickel versinkt ganz.
+
 ## Posting
 - YouTube-Titel: Was passiert, wenn du auf einem Kometen hüpfst? ☄️ #shorts
 - Caption: Ein Hüpfer, und du kommst nie wieder runter ☄️ Auf dem Kometen Tschuri wiegst du nur noch etwa 1 Gramm. Und eine echte Raumsonde ging hier 2014 fast verloren 😳 #komet #tschuri #rosetta #weltall #fakten #wissen #fy #fürdich
+- Quellen: https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Three_touchdowns_for_Rosetta_s_lander · https://www.nature.com/articles/515319a · https://www.esa.int/Newsroom/Press_Releases/Philae_s_second_touchdown_site_discovered_at_skull-top_ridge · https://www.esa.int/Science_Exploration/Space_Science/Philae_found

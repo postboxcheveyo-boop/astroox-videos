@@ -120,3 +120,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Titel-Schriften ohne Ton lesen: «STEIF!», «WIRD PRALL!» und ein Hebel vor dem Körper wirken anzüglich. Hebel seitlich, Wort neutral («UNBEWEGLICH!»).
 - «Harte Sprünge» auf hellem Schnee kamen vom Untertitel-Wechsel: `nachhall(P)` (alter Kasten blendet 0,16 s aus) und `ruhig(P)` (Boden unter dem Text abgedunkelt) aus scenes/leonov_woelfe.py lösen das.
 - Landschaft mit eigenem Himmel nie mit «zoom» wechseln (sichtbares Rechteck), sondern «left»/«right».
+## Fabrik-Short: komet-huepfen (Produktions-Agent 2, 23.12.2026)
+- Eine Balkenwaage vergleicht Massen und steht auf jedem Himmelskörper gleich. Für «Du wiegst dort nur …» immer eine Digitalwaage mit Zahl nehmen, das Vergleichsding auf einer zweiten Waage daheim.
+- `h("Wort")` in der Regie sucht nach dem Wortanfang: «wie» findet zuerst «wiegst» oder «wieder». Ein längeres, eindeutiges Wort nehmen.
+- Abdunkeln über das ganze Bild (`dunkel()`) am Szenen- und Abschnittsende auf 0 fahren, sonst meldet check3d harte Sprünge. Bildfüllende Böden in Abschnitten mit «links»/«rechts» wechseln, nicht «oben»/«unten».
+- Einzelteile (Harpune) nie frei schweben lassen: am Gerät zeigen, zu dem sie gehören. Bei echten Missionen den Landeort auch auf der Karte prüfen.
