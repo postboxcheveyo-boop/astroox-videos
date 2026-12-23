@@ -46,7 +46,7 @@ def glutregen(P, k=1., n=46, seed=4, v=300, y1=1180):
     r = np.random.default_rng(seed)
     for i in range(n):
         x0, sp, ph, g = r.uniform(0, 1080), r.uniform(.6, 1.4) * v, r.uniform(0, 1500), r.uniform(1.5, 4.5); y = y1 - (P.t * sp + ph) % 1150; a = k * ss(0, 160, y1 - y) * ss(60, 320, y); X, Y, z = P.xy(x0 + 24 * sn(P.t * 1.7 + i), y)
-        if a > .05: cv2.circle(P.img, (int(X * 8), int(Y * 8)), int(g * 8), (int(40 * a + 30), int(150 * a), int(255 * a)), -1, cv2.LINE_AA, 3); i % 3 == 0 and halo(P.img, X, Y, g * 7, (255, 130, 40), .35 * a)
+        if a > .05: cv2.circle(P.img, (int(X * 8), int(Y * 8)), int(g * 8 * min(1, a * 1.3)), (90, 190, 255), -1, cv2.LINE_AA, 3); i % 3 == 0 and halo(P.img, X, Y, g * 7, (255, 130, 40), .35 * a)
 def ruhig(P, k=.62, y=1120):
     H = P.img.shape[0]; g = 1 - (1 - np.array([k + .10, k + .02, k])[None]) * np.clip((np.arange(y, H) - y) / 260, 0, 1)[:, None]; g = (g * 255).astype(np.uint8)[:, None]; z = P.img[y:H]; z[:] = cv2.multiply(z, np.broadcast_to(g, z.shape), scale=1 / 255)
 def linie(P, W_, th, rgb): q = np.array([[P.xy(x, y)[0] * 8, P.xy(x, y)[1] * 8] for x, y in W_], np.int32); cv2.polylines(P.img, [q], False, rgb[::-1], max(1, int(th * P.cam[2])), cv2.LINE_AA, 3)
@@ -107,7 +107,7 @@ def direct(V):
     def hook(P, t, oxi):
         kf = ss(H("meisten") - .1, H("Sterne") + .5, t); raus = ein((t - H("Was") + .15) / .35)
         for i, (x, y, r, nm) in enumerate(((165, 640, 92, "stern_rot"), (930, 620, 100, "stern_rot"), (300, 1015, 0.01, "stern_rot"), (905, 890, 84, "stern_rot"))):
-            s_ = -1 if x < 540 else 1; px = x + s_ * (46 * kf + 420 * raus) + 5 * sn(t * 23 + i) * kf; P.sonne(px, y + 8 * sn(t * 1.6 + i), r * (1 - .14 * kf), nm); P.eyes(px, y + 8 * sn(t * 1.6 + i), r * .92, "happy" if t < H("heisser") else "sad", t + i, (-s_, .1))
+            s_ = -1 if x < 540 else 1; px = x + s_ * (46 * kf + 420 * raus) + 5 * sn(t * 23 + i) * kf; P.sonne(px, y + 8 * sn(t * 1.6 + i), r * (1 - .14 * kf), nm, lon=146 + 3 * i + t); P.eyes(px, y + 8 * sn(t * 1.6 + i), r * .92, "happy" if t < H("heisser") else "sad", t + i, (-s_, .1))
         glutregen(P, .8)
         R = 235 * (1 + .10 * back((t - H("heisser")) / .4, 2)) - 26 * ss(H("Was") - .2, H("Was") + .2, t); wi = 18 + 7 * sn(t * .5); yk = 760 - 66 * ss(H("Was") - .2, H("Was") + .2, t); kelt(P, 540, yk, R, wi); P.eyes(540, yk + 6, R * .92, "wow" if H("heisser") - .1 < t < H("Was") else "happy", t, (.0, .1)); P.tag("KELT-9b", 540, yk + R + 40, 60, "orange", .35, H("Was") - .3)
         P.word("HEISSER ALS DIE", 540, 292, 118, -9, H("Was") - .35, "gold", 0, maxw=960); P.word("MEISTEN STERNE", 540, 418, 118, -9, H("Was") - .35, "cream", 0, maxw=960)
@@ -128,7 +128,7 @@ def direct(V):
             for i, (x, y, nm, r) in enumerate(S_):
                 t0 = D("meisten") - .15 + .085 * i; k = back((t - t0) / .4, 2)
                 if t < t0: continue
-                rot_ = nm == "stern_rot"; hop = 24 * abs(sn((t - zw - i * .07) * 9)) * math.exp(-max(0, t - zw - i * .07) * 3) if rot_ and t > zw + i * .07 else 0; f = 1 if rot_ else 1 - .10 * ss(zw, zw + .4, t); rr = r * k * f * (1 - .12 * ss(kp, kp + .4, t) * rot_); Q.sonne(x, y - hop, rr, nm, a=1 if rot_ else 1 - .78 * ss(zw, zw + .4, t))
+                rot_ = nm == "stern_rot"; hop = 24 * abs(sn((t - zw - i * .07) * 9)) * math.exp(-max(0, t - zw - i * .07) * 3) if rot_ and t > zw + i * .07 else 0; f = 1 if rot_ else 1 - .10 * ss(zw, zw + .4, t); rr = r * k * f * (1 - .12 * ss(kp, kp + .4, t) * rot_); Q.sonne(x, y - hop, rr, nm, lon=140 + 2 * i + .5 * t if rot_ else None, a=1 if rot_ else 1 - .78 * ss(zw, zw + .4, t))
                 if rot_: Q.eyes(x, y - hop, rr * .95, "happy" if t < kp + .1 else "sad", t + i, (cl((540 - x) / 300, -1, 1), .1))
             if t > kp - .2: k = back((t - kp + .2) / .45, 1.8); Q.strahlen(540, 640, 300 * k, (255, 170, 80), 12, .5); kelt(Q, 540, 660, 118 * k, 14); Q.eyes(540, 664, 108 * k, "happy", t)
             Q.word("7 VON 10", 540, 300, 150, D("kleine") - .1, kp - .3, "rot", .03, "pop"); Q.word("SIE SIND KÜHLER", 540, 300, 118, kp + .05, None, "cream", .025, "pop", maxw=940); Q.tag("Rote Zwerge: höchstens 3600 °C", 540, 408, 46, "rot", D("kühler") - .15); Q.tag("4300 °C", 540, 800, 50, "gold", kp + .25)
@@ -290,7 +290,7 @@ def direct(V):
         if Q:
             ta, tv = X_("bläht"), X_("verschluckt"); u = ss(ta - .1, tv + .55, t); R = lerp(130, 820, u ** 1.35); xs = lerp(300, 200, u); f = ss(ta, ta + .8, t); px = 835; kp = 1 - ein((t - tv - .12) / .35); Q.halo(xs, 660, R * 1.8, (int(lerp(170, 255, f)), int(lerp(200, 90, f)), int(lerp(255, 50, f))), .6)
             kp > 0 and (kelt(Q, px + 5 * sn(t * 37) * f, 660, 84 * kp, -60), Q.eyes(px + 5 * sn(t * 37) * f, 662, 78 * kp, "wow" if t > ta else "happy", t, (-1, 0)))
-            f < 1 and Q.sonne(xs, 660, R, "stern_blau"); f > .01 and Q.sonne(xs, 660, R, "stern_rot", a=f); Q.eyes(lerp(xs, 330, u), 660, min(R, 330) * .9, "happy" if t < tv else "wow" if t < tv + .55 else "happy", t, (.8, 0)); Q.tag("in ferner Zukunft", 540, 285, 50, "dunkel", X_("Irgendwann") - .05); Q.word("GLUCK!", 690, 440, 170, tv + .42, None, "cream", .03, "pop", maxw=600); ruhig(Q, .66)
+            f < 1 and Q.sonne(xs, 660, R, "stern_blau"); f > .01 and Q.sonne(xs, 660, R, "stern_rot", lon=150, a=f); Q.eyes(lerp(xs, 330, u), 660, min(R, 330) * .9, "happy" if t < tv else "wow" if t < tv + .55 else "happy", t, (.8, 0)); Q.tag("in ferner Zukunft", 540, 285, 50, "dunkel", X_("Irgendwann") - .05); Q.word("GLUCK!", 690, 440, 170, tv + .42, None, "cream", .03, "pop", maxw=600); ruhig(Q, .66)
         Q = P.teil(t2, t3, "rechts", "links")
         if Q:
             glutregen(Q, .7); I_ = (("pfanne", 170, 470, .32, 0, X_("Was") + .28), ("birne_alt", 415, 465, .31, 14, X_("übersteht")), ("keramik", 660, 470, .29, 0, X_("diese")), ("wasser", 895, 470, .24, 0, X_("Hitze")))
