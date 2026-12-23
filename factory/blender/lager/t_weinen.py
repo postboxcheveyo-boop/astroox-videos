@@ -44,7 +44,7 @@ def _(J):     # Astronaut im Helm, gleiche Folge wie wein_maedchen
 def _(J):     # Augen frei: Bild 0 zu, ab 12 offen und strahlend
     an, T_, _ = _wkopf('ev1', False); _whaube(T_['H']); W_ = _wwasser(); D = [sph(r, W_, T_['H'], p, (1, .7, 1.1)) for r, p in ((.040, (-.30, -.42, .0)), (.032, (.33, -.40, .05)), (.028, (-.05, -.52, .22)))]
     def f(u):
-        an(.1); q = max(0, min(1, (u*40-4)/8)); _wmimik(T_, u, (.9*(1-q),)*2, .15, .05+1.05*q, .2); [setattr(e.location, 'z', .33+.055*q) for e in T_['BR']]; setp(T_['smile'], [(-.12, -.455, -.10), (0, -.472, -.15), (.12, -.455, -.10)]); T_['smile'].hide_render = q > .3; T_['H'].rotation_euler = (rad(-4-3*q), rad(4*sn(2*math.pi*u*2)), 0)
+        an(.1); q = max(0, min(1, (u*40-4)/8)); _wmimik(T_, u, (.9*(1-q),)*2, .15, .02, .2); [setattr(e.location, 'z', .33+.055*q) for e in T_['BR']]; setp(T_['smile'], [(-.12-.03*q, -.452, -.10+.02*q), (0, -.474, -.15-.03*q), (.12+.03*q, -.452, -.10+.02*q)]); T_['smile'].hide_render = False; T_['smile'].data.bevel_depth = .016+.007*q; T_['H'].rotation_euler = (rad(-4-3*q), rad(4*sn(2*math.pi*u*2)), 0)
     return f
 @M('astro_klopft', (2.6, 3.0, .0, .30), 4, anim='still_an', px=900, frames=20, step=1)
 def _(J):     # will sich das Auge reiben, der Handschuh prallt aussen an der Scheibe ab (Bild 0/10 = Aufprall)
