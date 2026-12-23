@@ -50,6 +50,10 @@ def augen(P, x, y, s, t0, col=(255, 214, 70), i=0):      # leuchtendes Augenpaar
     for q in (-1, 1): X, Y, z = P.xy(x + q * 21 * s, y); P.halo(x + q * 21 * s, y, 52 * s * k, col, .55); cv2.ellipse(P.img, (int(X * 16), int(Y * 16)), (int(12 * s * k * 16), int(15 * s * k * bl * 16)), 14 * q, 0, 360, col[::-1], -1, cv2.LINE_AA, 4); bl == 1 and cv2.ellipse(P.img, (int(X * 16), int(Y * 16)), (int(3.4 * s * k * 16), int(11 * s * k * 16)), 0, 0, 360, (20, 14, 30), -1, cv2.LINE_AA, 4)
 def ruhig(P, k=.70):      # Bild unter dem Untertitel sanft abdunkeln (Schnee und Erde blenden sonst)
     H = P.img.shape[0]; a = 1130; g = 1 - (1 - np.array([k + .16, k + .05, k])[None]) * np.clip((np.arange(a, H) - a) / 260, 0, 1)[:, None]; g = (g * 255).astype(np.uint8)[:, None]; z = P.img[a:H]; z[:] = cv2.multiply(z, np.broadcast_to(g, z.shape), scale=1 / 255)
+def nachhall(P):      # alter Untertitel blendet kurz aus, statt mit einem Schlag zu verschwinden (heller Hintergrund)
+    for c in P.st.cap:
+        e = (P.t - c["t1"]) / .16
+        if 0 <= e < 1: sp = P.st.cap_img(c, len(c["w"]) - 1); S3.blit(P.img, sp, 540, 1165 + sp.h / 2, 1., 0, 1 - e)
 def puff(P, x, y, t0, n=9, r=150, col=(225, 240, 255), d=1.1, a=.6):      # Dampf, Schnee, Atem
     e = (P.t - t0) / d
     if 0 < e < 1: [P.halo(x + r * eout(e) * cs(i * 2.4) * (.6 + .4 * sn(i)), y + r * .55 * eout(e) * sn(i * 2.4) - 30 * e, r * (.35 + .5 * e), col, a * (1 - e)) for i in range(n)]
@@ -66,7 +70,7 @@ def direct(V):
         roehre(P, 560, 925, .56 * (1 + .03 * st_), "leo_prall_zappelt", 540 + 10 * sn(t * 1.3), y, 1.0 * (1 + .03 * st_), rot=ro)
         for q in (pa + .04, zu + .14, ra + .2): P.burst(560, 900, q, 20, "star", 600, .7, int(q * 10), size=.6)
         P.tag("1. Mensch im freien All", 590, 1085, 60, "gold", -.5, pa - .12); P.stempel("PASST NICHT!", 600, 1090, pa - .02, None, "rot", 92, -4)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Ort: Raumschiff faehrt Schleuse aus, Leonow an der Leine, Kommandant am Fenster
     def ort_(P, t, oxi):
@@ -88,7 +92,7 @@ def direct(V):
             s = 1.04; cy = 960 - 295 * s; X, Y, z = Q.xy(540, cy); cv2.circle(Q.img, (int(X), int(Y)), int(322 * s * z), (54, 30, 26), -1); Q.halo(540, cy - 40, 420, (255, 190, 110), .55)
             [Q.halo(540 - 230 + 92 * i, cy - 215 + 20 * sn(i * 2), 26, ((255, 90, 80), (120, 255, 150), (255, 210, 90))[i % 3], .7 + .3 * sn(t * 5 + i * 2)) for i in range(6)]
             k = eout((t - dr - .05) / .5); Q.p("beljajew_wave", 540, cy + lerp(520, 190, k), 1.60, None, sh=.4); Q.p("fensterwand_rund", 540, 960, s, None, sh=0); Q.tag("Pawel Beljajew", 520, 1070, 60, "blau", kom - .25, None)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Anzug blaeht sich auf
     def anzug(P, t, oxi):
@@ -104,7 +108,7 @@ def direct(V):
             b = 2 * pi * i / 12; q = (t * 1.3 + i * .3) % 1; a = k * sn(pi * q); a > .05 and P.pfeil(cx + (300 + 40 * q) * cs(b), cy + (290 + 40 * q) * sn(b), cx + (400 + 70 * q) * cs(b), cy + (380 + 60 * q) * sn(b), 17, (80, 120, 255), a)
         zi = math.exp(-max(0, t - sf) * 6) * (t > sf); s = 1.12 * (1 + .05 * sn((t - bl) * 20) * math.exp(-max(0, t - bl) * 3) * (t > bl)); P.p("leo_prall", cx + 9 * zi * sn(t * 60), cy + (8 + 22 * (1 - k)) * sn(t * 2.3), s, None, frame=46 * k, rot=15 * sn(t * 2.1) * (1 - k), sh=.4)
         P.word("LUFTDRUCK", 540, 262, 160, h.a + .05, se - .1, "eis", .012); t > ke - .05 and P.strike(540, 266, 900, -5, ke - .05, se - .1); P.tag("draussen: null", 540, 395, 58, "rot", lu - .05, se - .1); P.word("ER WIRD DICKER!", 540, 262, 150, bl - .05, sf - .22, "gold", .05, "pop"); P.word("UNBEWEGLICH!", 540, 262, 160, sf - .10, None, "rot", .02, "pop"); P.burst(cx, cy, sf, 30, "star", 640, .8, 8, size=.6)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Luke: Luftmatratze, Fehlversuch, Ventil, Fuesse voran
     def luke(P, t, oxi):
@@ -127,9 +131,9 @@ def direct(V):
             Q.p("leo_prall", 545, 1010, .60, al - .02, None, frame=46 - 30 * v, rot=5 * sn(t * 3), sh=.4); Q.word("SAUERSTOFF RAUS", 540, 235, 120, sa - .08, ri - .18, "eis", .015); Q.word("RISKANT!", 540, 235, 180, ri - .06, None, "rot", .02, "pop")
         Q = P.teil(dn - .02, None, "unten")
         if Q:
-            Q.planet("earth", 900, 1420, 640, lon=80 + t * 3, lat=40, sun=(-36, 30), glow=(110, 170, 255)); q = track([(0, (0,)), (fu - .1, (.42,), .55), (vr + .05, (.80,), .5), (dr - .12, (1,), .22, "in"), (dr + .55, (.60,), .5, "back")], t)[0]; y = lerp(420, 1210, q); s = .60; roehre(Q, 540, 850, s, "leonow_cheer" if t > vr else "leonow_float", 540, y, .92, rot=7 * sn(t * 2.2) * (1 - q))
+            Q.planet("earth", 900, 1420, 640, lon=80 + t * 3, lat=40, sun=(-36, 30), glow=(110, 170, 255)); q = track([(0, (0,)), (fu - .1, (.42,), .55), (vr + .05, (.80,), .5), (dr - .12, (1,), .22, "in"), (dr + .55, (.60,), .5, "back")], t)[0]; y = lerp(420, 1210, q); s = .60; fr = ss(dr + .7, dr + 1.1, t); sx = 540 + 34 * sn((t - dr) * 4.2) * fr; y += 46 * sn((t - dr) * 8.4) * fr; Q.burst(540, 830, h[2] + .1, 46, "confetti", 820, 1.3, 9); roehre(Q, sx, 850, s, "leonow_cheer" if t > vr else "leonow_float", sx, y, .92, rot=7 * sn(t * 2.2) * (1 - q))
             Q.tag("schlanker, Füsse voran", 450, 1055, 52, "blau", fu - .1, dr - .15); fu - .1 < t < dr - .2 and [Q.pfeil(x, 470, x, 640 + 30 * sn(t * 9), 20, (90, 230, 255), .95, fu - .05) for x in (290, 790)]; Q.word("DRIN!", 540, 330, 240, dr - .05, None, "gruen", .03, "pop"); Q.burst(540, 830, dr, 50, "confetti", 760, 1.2, 6)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Landung: Pult streikt, von Hand bremsen, Karte, Wald
     def landung(P, t, oxi):
@@ -160,7 +164,7 @@ def direct(V):
             if t < fa + .9: tp(Q, "fallschirm", x + 10 * sn(t * 2), y - 330 + 150 * ss(fa, fa + .8, t), 1.10, rot=7 * sn(t * 2.2) + 40 * ss(fa, fa + .8, t), a=1 - ss(fa + .4, fa + .85, t), frame=0)
             Q.p("kapsel_zu", x, y, .40, None, rot=8 * sn(t * 2.2) * (1 - q), sh=.35); puff(Q, x, 1070, fa, 14, 330, (255, 255, 255), 1.0, .4); Q.burst(x, 1050, fa, 40, "ice", 620, 1., 5)
             [tp(Q, n, a, b, s, foot=True) for n, a, b, s in (("tanne_gross", 130, 1175, .82), ("tanne_schmal", 960, 1185, .86), ("tanne_schmal", 300, 1090, .55), ("tanne_gross", 800, 1095, .55))]; flocken(Q, 34)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Nacht im Wald: Kaelte, Augen, Wolf, Baer, Tuer weg
     def nachtwald(Q, t, k=0.):      # k = 0 Nacht .. 1 Tag
@@ -186,7 +190,7 @@ def direct(V):
             if t > bum:
                 e = t - bum; u = cl(e / .62); x, y = lerp(px, 250, u), lerp(py, 1075, u) - 420 * sn(pi * u) * (1 - .3 * u); Q.halo(px, py, 520, (255, 180, 90), 1.4 * math.exp(-e * 6)); Q.burst(px, py, bum, 70, "spark", 900, 1., 6); tp(Q, "kapsel_tuer", x, y, lerp(.62, .52, u), TK, frame=(e * 44) if u < 1 else 27, rot=lerp(0, -28, u)); puff(Q, 250, 1100, bum + .60, 12, 260, (210, 225, 255), .9, .35); Q.word("WUMMS!", 540, 262, 210, bum - .04, None, "rot", .02, "pop")
             flocken(Q, 34, 1, v=1.2)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Hilfe: Hubschrauber, Kleider in den Baeumen, Fallschirm-Decken
     def hilfe(P, t, oxi):
@@ -210,7 +214,7 @@ def direct(V):
                 n = ("leonow_sad", "beljajew_sad")[i] if t < um else ("leo_wickel", "bel_wickel")[i]; k = 1 + .14 * math.exp(-max(0, t - um) * 6) * sn((t - um) * 24) if t > um else 1; Q.p(n, x + zi(i), 1125, .92 * k, None, anchor="foot", sh=.4, phase=i * .4); u = (t * .8 + i * .5) % 1; Q.halo(x + 50 + 90 * u, 800 - 60 * u, 24 + 60 * u, (235, 240, 255), .5 * (1 - u))
             if t < um + .1: Q.p("schirm_tuch", 540 + 26 * sn(t * 3), y, 1.12, None, rot=7 * sn(t * 3), sh=.4, a=1 - ss(um - .04, um + .1, t))
             puff(Q, 540, 880, um, 10, 380, (255, 200, 150), .6, .3); Q.word("BRRRRR!", 540, 262, 190, um + .02, None, "eis", .03); flocken(Q, 40)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     # ------------------------------------------------ Ende: zwei Naechte im Zeitraffer, Ski, Skitour, Skilift
     def ende(P, t, oxi):
@@ -240,7 +244,7 @@ def direct(V):
             [(Q.p(n, x + 26 * sn(t * 1.6 + i * 2) - 1500 * ein(o), y, .92, None, anchor="foot", sh=.4, phase=i * .55), [Q.halo(x - 130 - 170 * q - 1500 * ein(o), y - 20 - 60 * q, 20 + 46 * q, (255, 255, 255), .7 * (1 - q)) for j in range(6) for q in [(t * 1.7 + j / 6 + i * .3) % 1]]) for i, (n, x, y) in enumerate((("bel_ski", 300, 1120), ("leo_ski", 660, 1165)))]
             Q.word("SKITOUR!", 540, 262, 210, to - .10, ox - .2, "gold", .025, "pop"); flocken(Q, 22)
             if o > .02: Q.p("gedankenwolke", 725, 480, .66, ox + .15, None, sh=.35); Q.p("sessellift", 725, 470 + 6 * sn(t * 2), .66, ox + .30, None, sh=.35); Q.p("ski_paar", 345, 1172, .62, ox - .18, None, rot=-4 + 3 * sn(t * 3), sh=.4)
-        ruhig(P); oxi()
+        ruhig(P); nachhall(P); oxi()
 
     H, O, A, L, G, W_, I, N = (Z[k] for k in ("hook", "ort", "anzug", "luke", "landung", "wald", "hilfe", "ende")); BU = W_("abgesprengt") + .10; FA = G("Wald") - .02
     return dict(
