@@ -165,8 +165,8 @@ def direct(V):
         if Q:
             nachtwald(Q, t); an = ss(wo - .15, wo + .1, t); ab_ = ss(wo - .30, wo, t)
             for i, (x, y, s) in enumerate(((110, 900, 1.9), (960, 920, 2.0), (400, 850, 1.4), (690, 870, 1.6), (1010, 760, 1.2), (215, 770, 1.2), (545, 800, 1.1))): augen(Q, x, y, s, un + .05 + .11 * i, i=i)
-            t > wo - .2 and tp(Q, "wolf_heult", 850, 985 + 420 * (1 - eout((t - wo + .2) / .3)), .80, (1.04, .90, .82), foot=True, flip=False)
-            t > ba - .2 and tp(Q, "baer_wild", 520, 1010 + 300 * (1 - back((t - ba + .2) / .35, 1.3)), .92, (.72, .60, .62), foot=True)
+            t > wo - .2 and tp(Q, "wolf_heult", 895, 985 + 420 * (1 - eout((t - wo + .2) / .3)), .80, (1.04, .90, .82), foot=True, flip=False)
+            t > ba - .2 and tp(Q, "baer_wild", 600, 1010 + 300 * (1 - back((t - ba + .2) / .35, 1.3)), .92, (.72, .60, .62), foot=True)
             tp(Q, "kapsel_auf", 235, 1020, .38, (.72, .58, .56)); [tp(Q, n, a, b, s, NACHT, foot=True) for n, a, b, s in (("tanne_schmal", 70, 1190, .80), ("tanne_gross", 1020, 1190, .80))]
             v = -29 * ss(h.a + .05, dr + .02, t); ze = 1 - ss(un - .05, un + .2, t)
             if ze > .02: Q.p("thermometer", 250, 600, 1.0 * ze, h.a + .02, None, frame=0, sh=.4); Q.count(f"–{abs(int(v))} °C", 620, 262, 200, h.a + .1, un - .05, "eis")
@@ -213,13 +213,13 @@ def direct(V):
         if Q:
             u = cl((t - h.a) / 2.6) * 2; n = ss(.12, .62, .5 - .5 * cs(2 * pi * u)) if u < 2 else 0; ti = mix(TAG, NACHT, n); himmel2(Q, [lerp(a, b, n) for a, b in zip((96, 160, 226), (10, 14, 44))], [lerp(a, b, n) for a, b in zip((236, 240, 246), (44, 58, 118))]); stern(Q, 60, n * .95) if n > .1 else None
             for q in range(3):      # Sonne und Mond ziehen vorbei
-                b = (u - q) * pi; x, y = (540 - 620 * cs(b + pi / 2), 900 - 420 * sn(b + pi / 2)) if q < 2 else (lerp(-260, 170, cl((u - 1.5) * 2)), 560); y < 900 and (Q.halo(x, y, 260, (255, 220, 130), .8), Q.p("sonne_comic", x, y, .30, None, sh=0)) if abs(u - q) < .5 else None
+                b = (u - q) * pi; x, y = (540 - 620 * cs(b + pi / 2), 900 - 420 * sn(b + pi / 2)) if q < 2 else (lerp(1340, 940, cl((u - 1.5) * 2)), 480); y < 900 and (Q.halo(x, y, 260, (255, 220, 130), .8), Q.p("sonne_comic", x, y, .30, None, sh=0)) if abs(u - q) < .5 else None
             for q in range(2):
                 v = u - q - .5
                 if abs(v) < .5: x, y = 540 + 620 * sn(v * pi), 900 - 400 * cs(v * pi); Q.planet("moon", x, y, 84, lon=8, sun=(-24, 20), glow=(170, 190, 255))
             forst(Q, ti); tp(Q, "kapsel_auf", 540, 1010, .36, ti)
             Q.tag("Nacht 1", 540, 262, 84, "lila", h.a + .15, h.a + 1.22); Q.tag("Nacht 2", 540, 262, 84, "blau", h.a + 1.45, h.a + 2.55)
-            Q.word("UND WIE?", 540, 262, 180, uw - .05, au - .12, "cream", .03, "pop")
+            Q.word("UND WIE?", 540, 262, 180, uw - .05, au - .34, "cream", .03, "pop")
             if t > au - .25:
                 k = (t - au + .25) / (so - .06 - au + .25); x = lerp(-320, 760, eout(k, 1.6)); y = 1165 - 90 * abs(sn(k * 5)) * (k < .35); Q.p("bel_ski", x - 400, y - 60, .98, None, anchor="foot", sh=.4, rot=3 * sn(t * 6 + 1), phase=.6); Q.p("leo_ski", x, y, 1.08, None, anchor="foot", sh=.4, rot=3 * sn(t * 6)); [Q.halo(x - 160 - 200 * v, 1130 - 90 * v * (1 + .4 * sn(i)), 26 + 60 * v, (255, 255, 255), .8 * (1 - v)) for i in range(9) for v in [(t * 1.8 + i / 9) % 1]]
                 Q.word("AUF SKI!", 540, 262, 230, au - .05, None, "gold", .025, "pop"); Q.burst(540, 420, sk, 44, "confetti", 760, 1.1, 5)
@@ -244,8 +244,8 @@ def direct(V):
         cam=[(0, (0, 0, 1.06)), (H("passt") - .2, (0, 20, 1.0), .5), (O.a, (0, 0, 1.0), .01), (A.a, (0, 0, 1.0), .01), (A("bläht"), (10, -20, 1.07), 1.2), (L.a, (0, 0, 1.0), .01), (G.a, (0, 0, 1.0), .01), (W_.a, (0, 0, 1.0), .01), (W_("Und"), (0, 30, 1.08), 1.4), (W_[2] - .3, (0, 0, 1.0), .3), (I.a, (0, 0, 1.0), .01), (N.a, (0, 0, 1.0), .01)],
         shake=[(H("passt") + .04, 20), (H("zurück") + .14, 14), (H("Raumschiff") + .2, 12), (A("steif"), 14), (L("vor") + .27, 14), (L("Haustür") + .68, 10), (L("misslingt") + .02, 18), (L("Riskant"), 10), (L("drin"), 13), (G("streikt") + .06, 22), (G("daneben"), 10), (FA, 22), (BU, 28), (BU + .60, 12), (I("landen") + .10, 14), (I("Fallschirm") + .12, 9), (N("Ski") - .05, 13)],
         rumble=[(G("bremsen"), G[1] + .1, 7)], blur=[(q - .4, q + .1) for q in (O[1], L("Der", 2), L[1], L("Dann"), G("bremsen") + .24, G[1] + .22, G("mitten"), I[1], N[1])], warp=[(.05, .5), (O.a, 1.6)], flash=[(G("streikt") + .06, .22), (W_("Die") - .06, .18), (BU, .30)],
-        oxi=oxi_plan(V, [(H.a, "klein_links", "shock", "wow", dict(zu=(540, 560))), (H("Raumschiff") + .1, None, "think", "wow", dict(zu=(540, 600))),
-                         (O.a, "klein_rechts", "sideL", "happy", dict(zu=(300, 700))), (O("schwebt"), "klein_links", "point", "wow", dict(zu=(800, 600))), (O[1], "klein_rechts", "wave", "joy", dict(zu=(540, 700))),
+        oxi=oxi_plan(V, [(H.a, "klein_links", "shock", "wow", dict(zu=(540, 560))), (H("Raumschiff") + .1, None, "think", "wow", dict(zu=(540, 600))), (H[1] - .28, (205, 1190, .72), "talk", "wow", dict(zu=(560, 560), huepf=True)),
+                         (O.a, "klein_rechts", "sideL", "happy", dict(zu=(300, 700))), (O("Alexej") - .1, "klein_links", "point", "wow", dict(zu=(800, 600))), (O[1], "klein_rechts", "wave", "joy", dict(zu=(540, 700))),
                          (A.a, "klein_links", "side", "think", dict(zu=(560, 700))), (A("bläht") - .1, None, "shock", "wow", dict(zu=(560, 700), huepf=True)), (A("steif"), None, "point", "wow", dict(zu=(560, 700))),
                          (L.a, "klein_rechts", "sideL", "happy", dict(zu=(500, 700))), (L("Haustür"), None, "shrug", "meh", dict(zu=(500, 700))), (L("Der", 2), "klein_links", "up", "joy", dict(zu=(540, 600))), (L("misslingt"), None, "shock", "sad", dict(zu=(540, 700), huepf=True)), (L[1], "klein_links", "hold", "think", dict(zu=(540, 600))), (L("Riskant") - .05, None, "shock", "wow", dict(zu=(700, 560))), (L("Dann"), "klein_rechts", "sideL", "think", dict(zu=(540, 600))), (L("drin") - .05, None, "up", "joy", dict(zu=(540, 600), huepf=True)),
                          (G.a, "klein_links", "shrug", "meh", dict(zu=(540, 600))), (G("streikt"), None, "shock", "wow", dict(zu=(700, 560), huepf=True)), (G("bremsen"), "klein_links", "hug", "wow", dict(zu=(600, 700))), (G[1] + .1, "klein_rechts", "sideL", "think", dict(zu=(400, 700))), (G("daneben"), None, "shock", "wow", dict(zu=(780, 600))), (G("mitten") + .1, "klein_rechts", "shock", "wow", dict(zu=(540, 800))),
