@@ -1,0 +1,18 @@
+VIDEOS["apollo13-filter"] = [
+    ('hook', 'Drei Astronauten drohen zu ersticken. Und Houstons Tipp: eine Socke!', 'Drei Astronauten drohen zu ersticken. Und Houstons Tipp: eine Socke!'),
+    ('hook', 'Eine Socke?!', 'Eine Socke?!', 'oxi'),
+    ('ort', 'April neunzehnhundertsiebzig. Auf dem Weg zum Mond explodiert bei Apollo dreizehn ein Sauerstofftank.', 'April 1970. Auf dem Weg zum Mond explodiert bei Apollo 13 ein Sauerstofftank.'),
+    ('ort', 'Die drei fliehen in die Mondfähre. Gebaut für zwei Leute und zwei Tage.', 'Die drei fliehen in die Mondfähre. Gebaut für zwei Leute und zwei Tage.'),
+    ('luft', 'Sauerstoff reicht. Gefährlich ist, was sie ausatmen: Kohlendioxid.', 'Sauerstoff reicht. Gefährlich ist, was sie ausatmen: Kohlendioxid.'),
+    ('luft', 'Filter fischen es aus der Luft. Doch die Filter der Fähre sind bald voll.', 'Filter fischen es aus der Luft. Doch die Filter der Fähre sind bald voll.'),
+    ('eckig', 'Im Raumschiff nebenan liegen frische. Aber eckige, für runde Öffnungen! Wie beim Steckspiel.', 'Im Raumschiff nebenan liegen frische. Aber eckige, für runde Öffnungen! Wie beim Steckspiel.'),
+    ('eckig', 'Das passt doch nie!', 'Das passt doch nie!', 'oxi'),
+    ('houston', 'Houston tüftelt mit dem, was an Bord ist. Und funkt die Bastelanleitung hoch.', 'Houston tüftelt mit dem, was an Bord ist. Und funkt die Bastelanleitung hoch.'),
+    ('bauen', 'Ein Plastiksack. Karton von einer Checkliste. Ein Schlauch vom Raumanzug. Und graues Klebeband.', 'Ein Plastiksack. Karton von einer Checkliste. Ein Schlauch vom Raumanzug. Und graues Klebeband.'),
+    ('loch', 'Aber unten im Filter ist ein Loch. Da strömt die Luft ungefiltert vorbei.', 'Aber unten im Filter ist ein Loch. Da strömt die Luft ungefiltert vorbei.'),
+    ('loch', 'Houstons Tipp: ein Stück Socke reinstopfen!', 'Houstons Tipp: ein Stück Socke reinstopfen!'),
+    ('test', 'Dann schalten sie um. Das Kohlendioxid fällt fast auf null.', 'Dann schalten sie um. Das Kohlendioxid fällt fast auf null.'),
+    ('test', 'Alle drei kommen lebend nach Hause.', 'Alle drei kommen lebend nach Hause.'),
+    ('ende', 'Und welche Socke steckte im ersten Filter? Keine! Sie nahmen ein Stück Handtuch.', 'Und welche Socke steckte im ersten Filter? Keine! Sie nahmen ein Stück Handtuch.'),
+    ('ende', 'Zum Glück! Socken stinken!', 'Zum Glück! Socken stinken!', 'oxi'),
+]
