@@ -78,8 +78,14 @@ def main():
     else:
         kb = int(TARGET_MB * 8000 / dur) - 165                       # 160 kbit/s sound + container
         x = ["ffmpeg", "-v", "error", "-y", "-i", mp4, "-map", "0:v", "-c:v", "libx265", "-preset", "medium", "-b:v", f"{kb}k", "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]   # H.265: bei gleicher Groesse sichtbar sauberer (Test 23.12.2026); YouTube nimmt es
-        subprocess.run(x + ["-x265-params", f"pass=1:stats={out}/2pass:log-level=error", "-an", "-f", "null", "-"], check=True)
-        subprocess.run(x + ["-x265-params", f"pass=2:stats={out}/2pass:log-level=error", "-map", "0:a", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final], check=True)
+        n_ = lambda f: int(sh("ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f).strip().split(",")[0]); soll = n_(mp4)
+        if "--weiter" not in sys.argv:     # --weiter: vorhandene Upload-Datei fertig machen statt neu kodieren
+            subprocess.run(x + ["-x265-params", f"pass=1:stats={out}/2pass:log-level=error", "-an", "-f", "null", "-"], check=True)
+            subprocess.run(x + ["-x265-params", f"pass=2:stats={out}/2pass:log-level=error", "-map", "0:a", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final])
+        ist = n_(final)
+        if ist < soll:     # x265 bricht manchmal bei den letzten Bildern ab («Incomplete CU-tree»): Schlussbild etwas frueher weich ausblenden
+            assert ist >= soll - 45, f"nur {ist} von {soll} Bildern kodiert"; v = ist / 30; os.replace(final, final + ".roh.mp4"); print(f"Ende um {soll - ist} Bilder gekuerzt")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final + ".roh.mp4", "-i", mp4, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-tag:v", "hvc1", "-af", f"afade=t=out:st={v - 1.6:.2f}:d=1.6", "-t", f"{v:.3f}", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final], check=True)
         print(f"neu komprimiert: {kb} kbit/s, {os.path.getsize(final) / 1e6:.1f} MB")
     assert os.path.getsize(final) <= 95e6, "Datei zu gross für YouTube-Upload und GitHub"
     prev = f"{out}/{name}-vorschau.mp4"
