@@ -1,0 +1,1028 @@
+[
+  {
+    "text": "Diese",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "text": "Sonde",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.72
+  },
+  {
+    "text": "flog",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.12
+  },
+  {
+    "text": "sechshundertneunundsechzig",
+    "type": "word",
+    "start": 1.16,
+    "end": 2.4
+  },
+  {
+    "text": "Millionen",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.96
+  },
+  {
+    "text": "Kilometer",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.76
+  },
+  {
+    "text": "und",
+    "type": "word",
+    "start": 4,
+    "end": 4.24
+  },
+  {
+    "text": "scheiterte",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.8
+  },
+  {
+    "text": "an",
+    "type": "word",
+    "start": 4.88,
+    "end": 4.96
+  },
+  {
+    "text": "einer",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.2
+  },
+  {
+    "text": "Umrechnung.",
+    "type": "word",
+    "start": 5.28,
+    "end": 6.12
+  },
+  {
+    "text": "Preis",
+    "type": "word",
+    "start": 6.32,
+    "end": 6.64
+  },
+  {
+    "text": "des",
+    "type": "word",
+    "start": 6.72,
+    "end": 6.8
+  },
+  {
+    "text": "Fehlers:",
+    "type": "word",
+    "start": 6.88,
+    "end": 7.56
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 7.76,
+    "end": 8
+  },
+  {
+    "text": "hundertfünfundzwanzig",
+    "type": "word",
+    "start": 8.08,
+    "end": 9.12
+  },
+  {
+    "text": "Millionen",
+    "type": "word",
+    "start": 9.28,
+    "end": 9.68
+  },
+  {
+    "text": "Dollar.",
+    "type": "word",
+    "start": 9.84,
+    "end": 10.16
+  },
+  {
+    "text": "Dezember",
+    "type": "word",
+    "start": 11.04,
+    "end": 11.52
+  },
+  {
+    "text": "neunzehnhundertachtundneunzig:",
+    "type": "word",
+    "start": 11.6,
+    "end": 13.28
+  },
+  {
+    "text": "Der",
+    "type": "word",
+    "start": 13.68,
+    "end": 13.84
+  },
+  {
+    "text": "Mars",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.24
+  },
+  {
+    "text": "Climate",
+    "type": "word",
+    "start": 14.32,
+    "end": 14.72
+  },
+  {
+    "text": "Orbiter",
+    "type": "word",
+    "start": 14.8,
+    "end": 15.2
+  },
+  {
+    "text": "startet.",
+    "type": "word",
+    "start": 15.36,
+    "end": 16.04
+  },
+  {
+    "text": "Neuneinhalb",
+    "type": "word",
+    "start": 16.32,
+    "end": 16.88
+  },
+  {
+    "text": "Monate",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.28
+  },
+  {
+    "text": "Flug",
+    "type": "word",
+    "start": 17.44,
+    "end": 17.68
+  },
+  {
+    "text": "zum",
+    "type": "word",
+    "start": 17.76,
+    "end": 17.92
+  },
+  {
+    "text": "Mars.",
+    "type": "word",
+    "start": 18,
+    "end": 18.48
+  },
+  {
+    "text": "Weil",
+    "type": "word",
+    "start": 18.96,
+    "end": 19.12
+  },
+  {
+    "text": "sein",
+    "type": "word",
+    "start": 19.2,
+    "end": 19.36
+  },
+  {
+    "text": "Solarpanel",
+    "type": "word",
+    "start": 19.44,
+    "end": 20.16
+  },
+  {
+    "text": "nur",
+    "type": "word",
+    "start": 20.2,
+    "end": 20.32
+  },
+  {
+    "text": "auf",
+    "type": "word",
+    "start": 20.44,
+    "end": 20.56
+  },
+  {
+    "text": "einer",
+    "type": "word",
+    "start": 20.6,
+    "end": 20.8
+  },
+  {
+    "text": "Seite",
+    "type": "word",
+    "start": 20.88,
+    "end": 21.2
+  },
+  {
+    "text": "sitzt,",
+    "type": "word",
+    "start": 21.28,
+    "end": 21.76
+  },
+  {
+    "text": "muss",
+    "type": "word",
+    "start": 21.8,
+    "end": 21.92
+  },
+  {
+    "text": "er",
+    "type": "word",
+    "start": 22,
+    "end": 22.08
+  },
+  {
+    "text": "fast",
+    "type": "word",
+    "start": 22.2,
+    "end": 22.32
+  },
+  {
+    "text": "jeden",
+    "type": "word",
+    "start": 22.4,
+    "end": 22.64
+  },
+  {
+    "text": "Tag",
+    "type": "word",
+    "start": 22.72,
+    "end": 22.96
+  },
+  {
+    "text": "kleine",
+    "type": "word",
+    "start": 23.12,
+    "end": 23.44
+  },
+  {
+    "text": "Düsen",
+    "type": "word",
+    "start": 23.52,
+    "end": 23.84
+  },
+  {
+    "text": "zünden.",
+    "type": "word",
+    "start": 23.92,
+    "end": 24.4
+  },
+  {
+    "text": "Wie",
+    "type": "word",
+    "start": 24.8,
+    "end": 24.96
+  },
+  {
+    "text": "stark",
+    "type": "word",
+    "start": 25.04,
+    "end": 25.36
+  },
+  {
+    "text": "die",
+    "type": "word",
+    "start": 25.4,
+    "end": 25.44
+  },
+  {
+    "text": "Stöße",
+    "type": "word",
+    "start": 25.52,
+    "end": 25.84
+  },
+  {
+    "text": "sind,",
+    "type": "word",
+    "start": 25.92,
+    "end": 26.32
+  },
+  {
+    "text": "berechnet",
+    "type": "word",
+    "start": 26.44,
+    "end": 26.8
+  },
+  {
+    "text": "ein",
+    "type": "word",
+    "start": 26.84,
+    "end": 26.88
+  },
+  {
+    "text": "Programm",
+    "type": "word",
+    "start": 26.96,
+    "end": 27.36
+  },
+  {
+    "text": "der",
+    "type": "word",
+    "start": 27.44,
+    "end": 27.52
+  },
+  {
+    "text": "Firma",
+    "type": "word",
+    "start": 27.6,
+    "end": 27.84
+  },
+  {
+    "text": "Lockheed",
+    "type": "word",
+    "start": 27.92,
+    "end": 28.32
+  },
+  {
+    "text": "Martin.",
+    "type": "word",
+    "start": 28.4,
+    "end": 29.12
+  },
+  {
+    "text": "Die",
+    "type": "word",
+    "start": 29.36,
+    "end": 29.44
+  },
+  {
+    "text": "Flugbahn",
+    "type": "word",
+    "start": 29.52,
+    "end": 30.08
+  },
+  {
+    "text": "steuern",
+    "type": "word",
+    "start": 30.16,
+    "end": 30.56
+  },
+  {
+    "text": "Ingenieure",
+    "type": "word",
+    "start": 30.64,
+    "end": 31.2
+  },
+  {
+    "text": "der",
+    "type": "word",
+    "start": 31.28,
+    "end": 31.36
+  },
+  {
+    "text": "NASA.",
+    "type": "word",
+    "start": 31.44,
+    "end": 31.92
+  },
+  {
+    "text": "Nur:",
+    "type": "word",
+    "start": 32.32,
+    "end": 32.8
+  },
+  {
+    "text": "Das",
+    "type": "word",
+    "start": 32.96,
+    "end": 33.12
+  },
+  {
+    "text": "Programm",
+    "type": "word",
+    "start": 33.2,
+    "end": 33.68
+  },
+  {
+    "text": "liefert",
+    "type": "word",
+    "start": 33.72,
+    "end": 34
+  },
+  {
+    "text": "die",
+    "type": "word",
+    "start": 34.08,
+    "end": 34.16
+  },
+  {
+    "text": "Werte",
+    "type": "word",
+    "start": 34.24,
+    "end": 34.48
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 34.56,
+    "end": 34.64
+  },
+  {
+    "text": "amerikanischen",
+    "type": "word",
+    "start": 34.72,
+    "end": 35.52
+  },
+  {
+    "text": "Pfund-Einheiten.",
+    "type": "word",
+    "start": 35.6,
+    "end": 36.64
+  },
+  {
+    "text": "Die",
+    "type": "word",
+    "start": 36.8,
+    "end": 36.96
+  },
+  {
+    "text": "NASA",
+    "type": "word",
+    "start": 37.04,
+    "end": 37.44
+  },
+  {
+    "text": "liest",
+    "type": "word",
+    "start": 37.52,
+    "end": 37.76
+  },
+  {
+    "text": "sie",
+    "type": "word",
+    "start": 37.84,
+    "end": 37.92
+  },
+  {
+    "text": "metrisch,",
+    "type": "word",
+    "start": 38.04,
+    "end": 38.72
+  },
+  {
+    "text": "in",
+    "type": "word",
+    "start": 38.8,
+    "end": 38.88
+  },
+  {
+    "text": "Newton.",
+    "type": "word",
+    "start": 38.96,
+    "end": 39.44
+  },
+  {
+    "text": "Als",
+    "type": "word",
+    "start": 39.84,
+    "end": 40
+  },
+  {
+    "text": "stünde",
+    "type": "word",
+    "start": 40.08,
+    "end": 40.32
+  },
+  {
+    "text": "im",
+    "type": "word",
+    "start": 40.4,
+    "end": 40.48
+  },
+  {
+    "text": "Rezept",
+    "type": "word",
+    "start": 40.56,
+    "end": 40.96
+  },
+  {
+    "text": "nur",
+    "type": "word",
+    "start": 41.04,
+    "end": 41.28
+  },
+  {
+    "text": "«zweihundert",
+    "type": "word",
+    "start": 41.52,
+    "end": 42.16
+  },
+  {
+    "text": "Zucker».",
+    "type": "word",
+    "start": 42.24,
+    "end": 42.64
+  },
+  {
+    "text": "Gramm",
+    "type": "word",
+    "start": 43.12,
+    "end": 43.44
+  },
+  {
+    "text": "oder",
+    "type": "word",
+    "start": 43.52,
+    "end": 43.68
+  },
+  {
+    "text": "Pfund?",
+    "type": "word",
+    "start": 43.76,
+    "end": 44.24
+  },
+  {
+    "text": "Keiner",
+    "type": "word",
+    "start": 44.64,
+    "end": 44.96
+  },
+  {
+    "text": "hakt",
+    "type": "word",
+    "start": 45,
+    "end": 45.28
+  },
+  {
+    "text": "nach.",
+    "type": "word",
+    "start": 45.32,
+    "end": 45.88
+  },
+  {
+    "text": "Jeder",
+    "type": "word",
+    "start": 46.16,
+    "end": 46.4
+  },
+  {
+    "text": "Düsenstoß",
+    "type": "word",
+    "start": 46.48,
+    "end": 47.2
+  },
+  {
+    "text": "war",
+    "type": "word",
+    "start": 47.28,
+    "end": 47.36
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 47.4,
+    "end": 47.6
+  },
+  {
+    "text": "viereinhalbmal",
+    "type": "word",
+    "start": 47.68,
+    "end": 48.48
+  },
+  {
+    "text": "stärker,",
+    "type": "word",
+    "start": 48.56,
+    "end": 49.08
+  },
+  {
+    "text": "als",
+    "type": "word",
+    "start": 49.12,
+    "end": 49.28
+  },
+  {
+    "text": "die",
+    "type": "word",
+    "start": 49.32,
+    "end": 49.36
+  },
+  {
+    "text": "Navigation",
+    "type": "word",
+    "start": 49.44,
+    "end": 50.08
+  },
+  {
+    "text": "glaubte.",
+    "type": "word",
+    "start": 50.16,
+    "end": 50.88
+  },
+  {
+    "text": "Monatelang",
+    "type": "word",
+    "start": 51.12,
+    "end": 51.92
+  },
+  {
+    "text": "driftet",
+    "type": "word",
+    "start": 52,
+    "end": 52.4
+  },
+  {
+    "text": "die",
+    "type": "word",
+    "start": 52.44,
+    "end": 52.48
+  },
+  {
+    "text": "Sonde",
+    "type": "word",
+    "start": 52.56,
+    "end": 52.88
+  },
+  {
+    "text": "ganz",
+    "type": "word",
+    "start": 53.04,
+    "end": 53.36
+  },
+  {
+    "text": "langsam",
+    "type": "word",
+    "start": 53.44,
+    "end": 53.84
+  },
+  {
+    "text": "vom",
+    "type": "word",
+    "start": 53.92,
+    "end": 54.08
+  },
+  {
+    "text": "Kurs",
+    "type": "word",
+    "start": 54.16,
+    "end": 54.48
+  },
+  {
+    "text": "ab.",
+    "type": "word",
+    "start": 54.6,
+    "end": 54.92
+  },
+  {
+    "text": "Es",
+    "type": "word",
+    "start": 55.12,
+    "end": 55.28
+  },
+  {
+    "text": "gibt",
+    "type": "word",
+    "start": 55.333,
+    "end": 55.44
+  },
+  {
+    "text": "Hinweise,",
+    "type": "word",
+    "start": 55.52,
+    "end": 56.4
+  },
+  {
+    "text": "doch",
+    "type": "word",
+    "start": 56.48,
+    "end": 56.64
+  },
+  {
+    "text": "niemand",
+    "type": "word",
+    "start": 56.72,
+    "end": 57.12
+  },
+  {
+    "text": "findet",
+    "type": "word",
+    "start": 57.2,
+    "end": 57.44
+  },
+  {
+    "text": "die",
+    "type": "word",
+    "start": 57.52,
+    "end": 57.6
+  },
+  {
+    "text": "Ursache.",
+    "type": "word",
+    "start": 57.68,
+    "end": 58.64
+  },
+  {
+    "text": "Dreiundzwanzigster",
+    "type": "word",
+    "start": 59.12,
+    "end": 59.92
+  },
+  {
+    "text": "September",
+    "type": "word",
+    "start": 60,
+    "end": 60.56
+  },
+  {
+    "text": "neunzehnhundertneunundneunzig.",
+    "type": "word",
+    "start": 60.64,
+    "end": 62.36
+  },
+  {
+    "text": "Geplant",
+    "type": "word",
+    "start": 62.64,
+    "end": 63.12
+  },
+  {
+    "text": "sind",
+    "type": "word",
+    "start": 63.2,
+    "end": 63.36
+  },
+  {
+    "text": "hundertfünfzig",
+    "type": "word",
+    "start": 63.44,
+    "end": 64.16
+  },
+  {
+    "text": "Kilometer",
+    "type": "word",
+    "start": 64.24,
+    "end": 64.8
+  },
+  {
+    "text": "über",
+    "type": "word",
+    "start": 64.88,
+    "end": 64.96
+  },
+  {
+    "text": "dem",
+    "type": "word",
+    "start": 65.04,
+    "end": 65.12
+  },
+  {
+    "text": "Mars.",
+    "type": "word",
+    "start": 65.2,
+    "end": 65.84
+  },
+  {
+    "text": "Tatsächlich",
+    "type": "word",
+    "start": 66,
+    "end": 66.72
+  },
+  {
+    "text": "sind",
+    "type": "word",
+    "start": 66.8,
+    "end": 66.96
+  },
+  {
+    "text": "es",
+    "type": "word",
+    "start": 67.04,
+    "end": 67.12
+  },
+  {
+    "text": "nur",
+    "type": "word",
+    "start": 67.2,
+    "end": 67.28
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 67.36,
+    "end": 67.52
+  },
+  {
+    "text": "sechzig.",
+    "type": "word",
+    "start": 67.6,
+    "end": 68.36
+  },
+  {
+    "text": "Unter",
+    "type": "word",
+    "start": 68.56,
+    "end": 68.8
+  },
+  {
+    "text": "rund",
+    "type": "word",
+    "start": 68.84,
+    "end": 69.04
+  },
+  {
+    "text": "fünfundachtzig",
+    "type": "word",
+    "start": 69.12,
+    "end": 69.76
+  },
+  {
+    "text": "Kilometern",
+    "type": "word",
+    "start": 69.84,
+    "end": 70.48
+  },
+  {
+    "text": "überlebt",
+    "type": "word",
+    "start": 70.64,
+    "end": 71.12
+  },
+  {
+    "text": "die",
+    "type": "word",
+    "start": 71.16,
+    "end": 71.2
+  },
+  {
+    "text": "Sonde",
+    "type": "word",
+    "start": 71.28,
+    "end": 71.52
+  },
+  {
+    "text": "nicht.",
+    "type": "word",
+    "start": 71.6,
+    "end": 72.12
+  },
+  {
+    "text": "Sie",
+    "type": "word",
+    "start": 72.32,
+    "end": 72.4
+  },
+  {
+    "text": "verschwindet",
+    "type": "word",
+    "start": 72.48,
+    "end": 73.04
+  },
+  {
+    "text": "hinter",
+    "type": "word",
+    "start": 73.12,
+    "end": 73.28
+  },
+  {
+    "text": "dem",
+    "type": "word",
+    "start": 73.36,
+    "end": 73.44
+  },
+  {
+    "text": "Mars",
+    "type": "word",
+    "start": 73.52,
+    "end": 73.92
+  },
+  {
+    "text": "und",
+    "type": "word",
+    "start": 74.08,
+    "end": 74.24
+  },
+  {
+    "text": "meldet",
+    "type": "word",
+    "start": 74.36,
+    "end": 74.56
+  },
+  {
+    "text": "sich",
+    "type": "word",
+    "start": 74.64,
+    "end": 74.8
+  },
+  {
+    "text": "nie",
+    "type": "word",
+    "start": 74.96,
+    "end": 75.12
+  },
+  {
+    "text": "wieder.",
+    "type": "word",
+    "start": 75.2,
+    "end": 75.8
+  },
+  {
+    "text": "Eine",
+    "type": "word",
+    "start": 76.08,
+    "end": 76.4
+  },
+  {
+    "text": "einzige",
+    "type": "word",
+    "start": 76.44,
+    "end": 76.88
+  },
+  {
+    "text": "Umrechnung",
+    "type": "word",
+    "start": 77.04,
+    "end": 77.6
+  },
+  {
+    "text": "hätte",
+    "type": "word",
+    "start": 77.68,
+    "end": 77.84
+  },
+  {
+    "text": "sie",
+    "type": "word",
+    "start": 77.92,
+    "end": 78
+  },
+  {
+    "text": "gerettet:",
+    "type": "word",
+    "start": 78.08,
+    "end": 78.96
+  },
+  {
+    "text": "mal",
+    "type": "word",
+    "start": 79.04,
+    "end": 79.28
+  },
+  {
+    "text": "vier",
+    "type": "word",
+    "start": 79.44,
+    "end": 79.6
+  },
+  {
+    "text": "Komma",
+    "type": "word",
+    "start": 79.76,
+    "end": 80.08
+  },
+  {
+    "text": "vier",
+    "type": "word",
+    "start": 80.16,
+    "end": 80.24
+  },
+  {
+    "text": "fünf.",
+    "type": "word",
+    "start": 80.4,
+    "end": 81.2
+  },
+  {
+    "text": "Metrisch",
+    "type": "word",
+    "start": 81.28,
+    "end": 81.84
+  },
+  {
+    "text": "oder",
+    "type": "word",
+    "start": 82,
+    "end": 82.08
+  },
+  {
+    "text": "amerikanisch:",
+    "type": "word",
+    "start": 82.16,
+    "end": 83.28
+  },
+  {
+    "text": "Was",
+    "type": "word",
+    "start": 83.36,
+    "end": 83.52
+  },
+  {
+    "text": "ist",
+    "type": "word",
+    "start": 83.6,
+    "end": 83.68
+  },
+  {
+    "text": "logischer?",
+    "type": "word",
+    "start": 83.76,
+    "end": 84.56
+  }
+]
