@@ -70,6 +70,12 @@ def _oxifeuer():
 def _oxisauna():
     e = bpy.data.objects.new('sh', None); C.objects.link(e); e.parent = head; e.location = (0, .04, .78); e.rotation_euler = (math.radians(-10), 0, 0); F_, B_ = mat('sha', 'e9dcc0', .95, coat=.02), mat('shb', 'd0503a', .9, coat=.02); T = [sphere(1, F_, e, (0, .02, .0), (.78, .80, .07), seg=64), sphere(1, F_, e, (0, .02, .10), (.56, .56, .60), seg=64), torus(.565, .055, B_, e, (0, .02, .12), scale=(1, 1, 1)), torus(.10, .03, F_, e, (0, .02, .72), scale=(1, 1, 1))]; return Gruppe(e, T)
 PROPS['schlafmuetze'] = _oxischlaf(); PROPS['feuerwehrhelm'] = _oxifeuer(); PROPS['saunahut'] = _oxisauna()
+# «detektivhut»: karierte Detektivmuetze mit zwei Schirmen   ["detektivhut", t0, t1]
+def _oxidetektiv():
+    e = bpy.data.objects.new('dh', None); C.objects.link(e); e.parent = head; e.location = (0, .04, .80); e.rotation_euler = (math.radians(-10), 0, 0); K_, B_, D_ = mat('dha', 'b98a52', .85, coat=.03), mat('dhb', '7a5230', .85, coat=.03), mat('dhc', '5a3a22', .8, coat=.03); T = [sphere(1, K_, e, (0, .02, .04), (.62, .64, .50), seg=64), torus(.605, .055, B_, e, (0, .02, .06), scale=(1, 1.03, 1))]
+    T += [sphere(1, B_, e, (0, s*.60, .02), (.46, .36, .055), seg=48) for s in (-1, 1)]; T += [ns['tube']([(.60*math.sin(a), .02, .06), (.44*math.sin(a), .02+.0*a, .06+.36*1), (0, .02, .555)], .022, D_, e) for a in (-math.pi/2, math.pi/2)]; T.append(ns['tube']([(0, -.62, .08), (0, -.46, .40), (0, .02, .555), (0, .50, .40), (0, .66, .08)], .022, D_, e))
+    T += [sphere(1, B_, e, (s*.52, .02, .30), (.12, .22, .26), seg=40) for s in (-1, 1)]; T += [sphere(.075, D_, e, (0, .02, .565), seg=24)]; return Gruppe(e, T)
+PROPS['detektivhut'] = _oxidetektiv()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
