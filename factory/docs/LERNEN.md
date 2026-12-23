@@ -102,3 +102,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Ein Vergleich darf nicht wie ein Ereignis aussehen: Schneeflocken im Titan-Regen lasen sich als «dort schneit es». Besser eine Flocke und ein Tropfen nebeneinander mit «=».
 - Kleiner Mond gegen Erde immer im echten Verhältnis zeichnen (Europa 26, Erde 106 Punkte): Erst das macht «mehr Wasser» überraschend.
 - Bildfüllende Umgebung (Unterwasser) nicht an einen Abschnitt `Q` binden, sondern am Stift `P` zeichnen und beim Wechsel ausblenden, sonst gibt es einen harten Sprung.
+
+## Fabrik-Short: apollo13-filter (Produktions-Agent 2, 23.12.2026)
+- Bekannte Geschichten am Funkprotokoll prüfen: Fast jeder Artikel sagt «Socke», im Protokoll nahm die Crew beim ersten Filter ein Stück Handtuch. Der Unterschied zur Legende wurde Haken und Pointe.
+- Einmalige Abläufe im Lager (Aufbau, Kippen) nie bis zum letzten Bild abspielen: Bei 60 oder 40 Bildern wird jedes zweite berechnet, das letzte mischt sich mit Bild 0 (Geisterbild). Höchstens Bild 58 bzw. 38 und nur gerade Bilder nehmen.
+- Eine Wand, die in einem `P.teil` hereinfährt, nicht mit einer Abdunklung über das ganze Bild dunkler machen (harter Sprung), sondern das Teil selbst mit `S3.blit(tint=...)`.
+- Vorschau schon während Blender läuft: fehlende Teile aus den TESTF-Probebildern ersetzen. So war die Regie fertig, bevor die Teile fertig waren.

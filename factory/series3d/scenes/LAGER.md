@@ -76,3 +76,8 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 ## Lager «Eismonde» (23.12.2026, Beispiel scenes/eismonde_3d.py)
 - `pflaster`, `korken`, `badehose`, `schlauchboot`, `sprungbecken` (Schnitt, 5 m), `eisfeld` (Boden mit Spalten), `eisdecke` (von unten), `clipper`, `juice`, `eisbohrer`, `haustuer`, `schnitt_ganymed`.
 - Helfer in der Szene: `fontaene()` (Eisstrahl in jede Richtung), `enc()` (Enceladus mit Leck am Südpol), `meer()` + `blasen()` (unter Wasser), `methantropfen()`, `oval()` (Polarlicht-Ringe, kippbar), `zeiger()`.
+
+## Lager «Apollo 13 / Bastelfilter» (23.12.2026, Beispiel scenes/apollo13_filter.py)
+- `a13_stapel` und `a13_stapel_defekt` (Raumschiff mit angedockter Mondfähre, Nase links; defekt = aufgerissene Seite, Schaden 200 px rechts der Mitte), Besatzung `jack_*` (shock, cheer, float, talk), `fred_*` (sad, cheer, float), `jim_sad`, `jim_shock`, `jim_cheer`.
+- Filter: `filter_saugt` (rund, frame 0 = frisch bis 38 = voll), `filter_loch` (eckig, kippt, frame 38 = Boden mit Loch), `filter_schnitt` (aufgeschnitten, Luftstrom mit `schnitt()`), `bastelbau` (Notfilter entsteht: 0-14 Sack, 24 Karton, 40 Schlauch, 58 Klebeband; nur gerade Bilder nehmen), `co2` (mürrisches Teilchen, `mol()`/`schwarm()`), `co2_anzeige` + `co2_zeiger` mit `messer(P, x, y, s, 0..1)`.
+- Alltag: `socke_gross`, `socke_pfropf`, `fuesse_rot/_blau/_gelb` (Beine mit Ringelsocken von oben), `handtuch` (Ecke fehlt), `handtuch_pfropf`, `anzugschlauch`, `checkkarte`, `basteltisch`, `blatt_1..3` (Bastelanleitung), `steckspiel` + `holzwuerfel`, `meerboden` (Meer bis zum Horizont: `P.p("meerboden", 540, 1345, 1.10, sh=0)`), Helfer `himmel()`, `kabine()`.

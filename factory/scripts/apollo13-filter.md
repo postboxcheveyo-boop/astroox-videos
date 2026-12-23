@@ -40,3 +40,10 @@ Thumbnail: riesige Socke in der Funkblase über der Mondfähre, «NEHMT SOCKEN!�
 - https://ntrs.nasa.gov/api/citations/19710010487/downloads/19710010487.pdf
 
 Prüfer Runde 1: 7,98 (zu lang, Socke als Tatsache, Vergleich nur im Bild): alles übernommen. Runde 2: 8,55, zwei Kürzungen übernommen.
+
+Bildprüfer (unabhängiger Sub-Agent): Wasserung widersprüchlich, Socke verdeckte ein Gesicht, Vergleich zu kurz, Anschnitte, Haken missverständlich: alles behoben. check3d: ALLES OK (71,3 s, -14,1 LUFS).
+
+## Posting
+- YouTube-Titel: Houstons verrückter Tipp an Apollo 13: eine Socke 🧦 #shorts
+- Caption: Drei Astronauten in Not, und Houston empfiehlt eine Socke 🧦😳 1970 musste ein eckiger Filter in ein rundes Loch passen, gebastelt aus Plastiksack, Karton und Klebeband. Hättest du deine Socke geopfert? #apollo13 #astronaut #weltall #wahregeschichte #fakten #wissen #fy #fürdich
+- Quellen: https://www.nasa.gov/history/afj/ap13fj/15day4-mailbox.html · https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-13-4.html · https://www.nasa.gov/history/alsj/a13/a13_LIOH_Adapter.html · https://ntrs.nasa.gov/api/citations/19710010487/downloads/19710010487.pdf

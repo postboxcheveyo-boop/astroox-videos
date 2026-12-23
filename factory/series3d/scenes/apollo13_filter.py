@@ -211,12 +211,12 @@ def direct(V):
             u = track([(0, (190,)), (so, (190,), .2), (sk + .05, (540,), .3), (fi - .15, (890,), .35), (ke - .15, (540,), .3)], t)[0]; g = 1 - ss(ke - .15, ke + .02, t)
             Q.p("filter_loch", 540, 935, .58, h.a + .18, None, frame=38, inn="drop", sh=.4)
             if g > .02: Q.p("lupe", u + 40, 412 + 8 * sn(t * 5), .62 * g, we - .1, None, sh=.35); Q.word("WELCHE?", 540, 640, 130, we - .1, ke - .25, "gold", .02)
-            if t > ke - .1: Q.word("KEINE!", 540, 650, 200, ke - .08, None, "rot", .02, "pop"); Q.tag("alle 6 noch da!", 540, 500, 58, "gruen", ke + .12, None, rot=-3); Q.burst(540, 650, ke, 34, "confetti", 640, 1., 4)
-        Q = P.teil(sie + .30, ox - .22, "rechts", "links")
+            if t > ke - .1: Q.word("KEINE!", 540, 672, 200, ke - .08, None, "rot", .02, "pop"); Q.tag("alle 6 noch da!", 540, 478, 58, "gruen", ke + .12, None, rot=-3); Q.burst(540, 650, ke, 34, "confetti", 640, 1., 4)
+        Q = P.teil(sie + .30, ox + .02, "rechts", "links")
         if Q:
             zu = ss(ha + .02, ha + .30, t); cx, cy, s = 700, 690, .76; X, Y = schnitt(Q, cx, cy, s, zu, 1.); k = ss(stu + .02, ha + .05, t); Q.p("handtuch", 195, 600 + 6 * sn(t * 2), .58, sie + .32, None, sh=.4); Q.word("HANDTUCH", 540, 250, 160, ha - .28, None, "eis", .02)
             if k > .01: px, py = lerp(270, cx, k), lerp(720, Y(-1.0), k) + 170 * sn(pi * k); Q.halo(px, py, 170, (150, 220, 255), .6); Q.p("handtuch_pfropf", px, py, lerp(.40, .46, k) * (1 + .25 * math.exp(-max(0, t - ha - .05) * 7) * (k > .99)), None, rot=200 * (1 - k), sh=.35, frame=5); Q.burst(cx, Y(-1.0), ha + .05, 30, "star", 460, .9, 7, size=.6)
-        Q = P.teil(ox - .22, None, "rechts")
+        Q = P.teil(ox + .02, None, "rechts")
         if Q:
             x, y = 740, 650; g = ss(ox2 - .35, ox2 + .1, t); Q.halo(x, y, 520, (lerp(255, 150, g), lerp(190, 230, g), lerp(120, 60, g)), .5)
             for i in range(5):       # Stinkwolken
