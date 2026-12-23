@@ -125,3 +125,11 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - `h("Wort")` in der Regie sucht nach dem Wortanfang: «wie» findet zuerst «wiegst» oder «wieder». Ein längeres, eindeutiges Wort nehmen.
 - Abdunkeln über das ganze Bild (`dunkel()`) am Szenen- und Abschnittsende auf 0 fahren, sonst meldet check3d harte Sprünge. Bildfüllende Böden in Abschnitten mit «links»/«rechts» wechseln, nicht «oben»/«unten».
 - Einzelteile (Harpune) nie frei schweben lassen: am Gerät zeigen, zu dem sie gehören. Bei echten Missionen den Landeort auch auf der Karte prüfen.
+
+## Fabrik-Short: heissester-planet (Produktions-Agent 3, 23.12.2026)
+- «Test mit Gegenständen» statt Zahlenreihe: Pfanne, Glühdraht, Keramik, Wasser und zuletzt der Planet selbst. Die Frage aus dem Hook («Was übersteht das?») bleibt so bis zum letzten Satz offen.
+- Ein Teil verschwindet nicht einfach, es muss sichtbar kaputtgehen: Schmelzende Dinge als 39 Bilder mit Farbe und Form rendern (`_qschmelz`, `_qglut` in lager/q_heissester.py) und genau auf dem Wort abspielen. Kleine Dinge (Glühdraht) dafür gross zeigen.
+- Der Bildprüfer fand: Ein einzelner Stiel mit rosa Spitze wirkte anzüglich (jetzt halbe Pfanne), Anzeige und Wort müssen zum gleichen Zeitpunkt stimmen («kocht» = 2862 °C), Sterne neben «kühler» dürfen nicht wie die Sonne aussehen.
+- Faktencheck: Nachtseite von KELT-9b ist 2300 bis 2900 °C, nicht «rund 2000», und der Planet verdampft trotz Schweif nicht ganz. Darum im Text «über» und «wohl».
+- `git add` mit einem fehlenden Pfad bricht ganz ab, ohne etwas hinzuzufügen: Pfade einzeln hinzufügen und danach `git status` ansehen.
+- `stage3d.py --oxi --only` braucht Bildnummern (Sekunde mal 30), keine Sekunden.
