@@ -5,7 +5,7 @@
 Expects in factory/lang/<name>/: youtube.md, untertitel.srt, thumb_A.png, thumb_B.png, skript.md
 1. checks youtube.md (see parse() for the layout), thumbnails, length, loudness, subtitles -> stops on problems
 2. writes youtube.json (exactly what the posting agent passes to YouTube)
-3. video > 90 MB -> two-pass H.264 at 88 MB (YouTube upload over Windsor: at most 100 MB; GitHub: at most 100 MB per file)
+3. video > 90 MB -> two-pass H.265 at 88 MB (YouTube upload over Windsor: at most 100 MB; GitHub: at most 100 MB per file)
 4. 720p preview for the phone
 5. pushes both files to the branch «lang-<name>» (not to main: every clone of main stays small)
 6. prints the links. videoUrl contains the commit, so what the user approves is exactly what gets uploaded.
@@ -77,13 +77,13 @@ def main():
     if os.path.getsize(mp4) <= MAX_MB * 1e6: subprocess.run(["cp", mp4, final], check=True)
     else:
         kb = int(TARGET_MB * 8000 / dur) - 165                       # 160 kbit/s sound + container
-        x = ["ffmpeg", "-v", "error", "-y", "-i", mp4, "-map", "0:v", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{kb}k", "-pix_fmt", "yuv420p", "-passlogfile", f"{out}/2pass"]
-        subprocess.run(x + ["-pass", "1", "-an", "-f", "null", "-"], check=True)
-        subprocess.run(x + ["-pass", "2", "-map", "0:a", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final], check=True)
+        x = ["ffmpeg", "-v", "error", "-y", "-i", mp4, "-map", "0:v", "-c:v", "libx265", "-preset", "medium", "-b:v", f"{kb}k", "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]   # H.265: bei gleicher Groesse sichtbar sauberer (Test 23.12.2026); YouTube nimmt es
+        subprocess.run(x + ["-x265-params", f"pass=1:stats={out}/2pass:log-level=error", "-an", "-f", "null", "-"], check=True)
+        subprocess.run(x + ["-x265-params", f"pass=2:stats={out}/2pass:log-level=error", "-map", "0:a", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final], check=True)
         print(f"neu komprimiert: {kb} kbit/s, {os.path.getsize(final) / 1e6:.1f} MB")
     assert os.path.getsize(final) <= 95e6, "Datei zu gross für YouTube-Upload und GitHub"
     prev = f"{out}/{name}-vorschau.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "superfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", prev], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "superfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", prev], check=True)
     print(f"Vorschau {os.path.getsize(prev) / 1e6:.1f} MB")
     if dry or test: print("TEST: nichts hochgeladen"); return
     c = push(f"lang-{name}", {f"{name}.mp4": final, f"{name}-vorschau.mp4": prev}, f"Langes Video {name}")
