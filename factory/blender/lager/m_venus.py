@@ -83,7 +83,7 @@ def _(J):     # Getraenkedose; Bild 0 heil, Bild 29 vom Luftdruck zerquetscht
 def _(J):     # Zeigefinger liegend, Spitze links, Nagel nach oben (Mitte des Nagels bei x = -1.35)
     H_ = mat('f3bd98', .55, coat=.12, sss=.15, bump=.10, bscale=30); N_ = mat('ffd9cf', .16, coat=1, sss=.05); R_ = _c('fff6ee', .25, .9)
     lathe([(0, -2.05), (.30, -1.99), (.52, -1.80), (.64, -1.45), (.68, -1.0), (.67, -.3), (.73, .15), (.70, .6), (.72, 1.6), (.80, 2.6), (.84, 3.6)], H_, None, sy=.86).rotation_euler = (0, rad(90), 0)
-    n = sph(1, N_, None, (-1.34, 0, .47), (.60, .50, .19), (0, rad(-4), 0), seg=72); sph(1, H_, None, (-.80, 0, .40), (.26, .38, .185), seg=48); sph(1, R_, None, (-1.80, 0, .44), (.20, .38, .14), seg=48)
+    n = sph(1, N_, None, (-1.34, 0, .47), (.60, .50, .19), (0, rad(-4), 0), seg=72); sph(1, R_, None, (-1.80, 0, .44), (.20, .38, .14), seg=48)
     [tube([(x, -.40, .50), (x+.03, 0, .665), (x, .40, .50)], .020, mat('dc9c78', .7, coat=0)) for x in (.02, .16, .30)]
 @M('schwerer_mann', (2.5, 3.2, 0, .27), 5, anim='person', px=620)
 def _(J):     # gemuetlicher, schwerer Mann mit Bauch und Schnauz, steht
