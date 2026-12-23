@@ -215,8 +215,7 @@ def _direct(V):
                      (X_.a + .15, (760, 1130, .34), "down", "meh", dict(zu=(1000, 640))), (X_("fast"), None, "think", "think", dict(zu=(1100, 640))), (wie, None, "shrug", "meh", dict(zu=(850, 430))), (L1, "links", "point", "wow", dict(zu=(660, 720))), (L2 + .1, "flug_links", "fly", "joy", dict(zu=(900, 700))), (dreis + .2, None, "point", "wow", dict(zu=(1050, 800))), (M1, "links", "shock", "wow", dict(zu=(640, 1000))), (prx, "flug_links", "up", "joy", dict(zu=(640, 745), huepf=True)), (naech, None, "point", "love", dict(zu=(640, 745))), (N1_, "klein_links", "side", "happy", dict(zu=(330, 700))), (kue, None, "think", "think", dict(zu=(700, 700))), (O1, "links", "hips", "happy", dict(zu=(700, 700))), (du_ - .1, None, "thumbs", "joy", dict(zu=(900, 800))), (j75 + .2, None, "shock", "wow", dict(zu=(800, 850))), (unt, None, "shrug", "happy", dict(zu=(600, 800))), (T - .7, "links", "side", "wow", dict(zu=(900, 700)))], start="da", hops=[], spins=[])
     O["pos"] = [(p[0], p[1], 1.7) if len(p) > 2 and p[1][2] == .055 else p for p in O["pos"]]
     def uhr(t):
-        if t < .12: return "1 Tag"
-        if t < jahr + .05: return f"{int(1 + 364 * ss(.10, jahr + .05, t))} Tage"
+        if t < jahr + .05: return f"{int(30 + 335 * ss(-.2, jahr + .05, t))} Tage"      # Teil 3 endet bei 30 Tagen, nie rueckwaerts
         if t < I1: return "1 Jahr"
         if t < X_.a: return zahl(lerp(1., 1.6, ss(I1, durch, t)), 1) + (" Jahre" if t > I1 + .35 else " Jahre")
         return zahl(jahre(t), 2 if t > mon else 1) + " Jahre"
