@@ -187,3 +187,11 @@ def _(J): F = _farben(); tube([(0, 0, 1.75), (0, 0, .9), (.55, .1, .6), (.55, .1
 @M('ski_paar', (3.4, 1.5, 0, 0), 14, anim='still', px=900)
 def _(J):
     for y, h in ((-.22, 'ff5a3a'), (.22, 'ff5a3a')): m_ = _c(h, .25, 1); e = empty(None, (0, y, 0)); e.rotation_euler = (0, 0, rad(-9)); box((2.6, .22, .06), m_, e, bev=.02); o = tube([(1.30, 0, .0), (1.48, 0, .06), (1.60, 0, .24)], .055, m_, e); o.scale = (1, 2, 1); sph(.056, m_, e, (1.60, 0, .24), (1, 2, 1)); box((.42, .24, .08), _c('2b2f45'), e, (0, 0, .05), bev=.02); [box((.12, .225, .065), _c('fff1d8', .3, .8), e, (x, 0, .001), bev=.01) for x in (-.9, .9)]
+@M('karte_taiga', (4.2, 3.6, 0, 0), 38, anim='still', px=1100)
+def _(J):      # gefaltete Karte: links Felder, Fluss, rechts der grosse Wald (kein Weg eingezeichnet)
+    import random; r = random.Random(8); [box((1.0, 2.9, .06), _c('f3e3b8' if i % 2 else 'ead7a4', .8, .1), None, (-1.5+1.0*i, 0, .03*(i % 2)), (0, rad(4*(-1)**i), 0), bev=.02) for i in range(4)]; tube([(-1.95, -.9, .09), (-1.0, -.35, .10), (-.35, -.75, .10), (.35, -.1, .10), (.15, .8, .10), (.6, 1.42, .09)], .07, _c('4aa8e8', .3, .8))
+    [sph(.17, _c('a9cf6a', .8, .1), None, (x, y, .05), (1.5, 1, .25)) for x, y in ((-1.6, .5), (-1.0, .9), (-1.55, -.2), (-.9, -1.1), (-.5, .2))]
+    for i in range(46):
+        x, y = r.uniform(.35, 1.85), r.uniform(-1.3, 1.3)
+        if (x-1.22)**2+(y-.55)**2 < .09 or x < .55 and y > -.4: continue
+        s_ = r.uniform(.8, 1.2); [cone(.13*s_*q, .0, .20*s_, _c(h, .8, .1), None, (x, y, .14+z*s_), bev=.01) for q, z, h in ((1, 0, '2f7a55'), (.75, .12, '37875f'), (.45, .24, 'f4f8ff'))]
