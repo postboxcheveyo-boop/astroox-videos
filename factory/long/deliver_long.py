@@ -77,7 +77,7 @@ def main():
     if os.path.getsize(mp4) <= MAX_MB * 1e6: subprocess.run(["cp", mp4, final], check=True)
     else:
         kb = int(TARGET_MB * 8000 / dur) - 165                       # 160 kbit/s sound + container
-        x = ["ffmpeg", "-v", "error", "-y", "-i", mp4, "-map", "0:v", "-c:v", "libx265", "-preset", "medium", "-b:v", f"{kb}k", "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]   # H.265: bei gleicher Groesse sichtbar sauberer (Test 23.12.2026); YouTube nimmt es
+        x = ["ffmpeg", "-v", "error", "-y", "-i", mp4, "-map", "0:v", "-c:v", "libx265", "-preset", "medium", "-b:v", f"{kb}k", "-pix_fmt", "yuv420p", "-tag:v", "hvc1", "-fps_mode", "passthrough"]   # ohne passthrough verdoppelt ffmpeg im 2. Durchgang ein Bild, x265 bleibt dann am Schluss haengen. H.265: bei gleicher Groesse sichtbar sauberer (Test 23.12.2026); YouTube nimmt es
         n_ = lambda f: int(sh("ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f).strip().split(",")[0]); soll = n_(mp4)
         if "--weiter" not in sys.argv:     # --weiter: vorhandene Upload-Datei fertig machen statt neu kodieren
             subprocess.run(x + ["-x265-params", f"pass=1:stats={out}/2pass:log-level=error", "-an", "-f", "null", "-"], check=True)
