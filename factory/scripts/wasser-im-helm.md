@@ -45,3 +45,7 @@ Thumbnail: nur der grosse Helm, Wasser bis über die Augen, «WASSER IM HELM»
 - https://www.pbs.org/wgbh/nova/article/whats-it-like-to-have-your-spacesuit-fill-with-water
 
 Prüfer (unabhängiger Sub-Agent mit Faktencheck): Runde 1 7,9; alle drei Änderungen übernommen (Reihenfolge, Trinkbeutel, kürzer), vom Prüfer danach auf rund 8,5 geschätzt.
+
+## Posting
+- YouTube-Titel: Der Astronaut, der im All fast ertrank 💧 #shorts
+- Caption: Wasser im Helm. Mitten im Weltall. 💧 2013 wäre Luca Parmitano draussen an der Raumstation fast ertrunken 😳 Hättest du gewusst, was in den Raumanzügen seither steckt? #astronaut #raumstation #weltall #wahregeschichte #fakten #wissen #fy #fürdich

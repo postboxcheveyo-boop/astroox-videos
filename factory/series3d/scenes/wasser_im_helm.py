@@ -42,6 +42,11 @@ def kegel(P, x, y, L, grad, breit, a, col=(255, 236, 180)):
     A = [(X, Y)] + [(X + L * cs(g + b * k), Y + L * sn(g + b * k)) for k in np.linspace(-1, 1, 9)]; cv2.fillPoly(m, [np.array([[px * q * 8, py * q * 8] for px, py in A], np.int32)], 1., cv2.LINE_AA, 3)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = np.hypot(xx - X * q, yy - Y * q) / (L * q); m = cv2.GaussianBlur(m, (0, 0), 5) * np.clip(1 - d, 0, 1) ** 1.3 * a; m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
     P.img[:] = np.clip(P.img + m * np.array(col[::-1], np.float32), 0, 255).astype(np.uint8)
+def flasche_wasser(P, name, x, y, s, f):
+    """kraeftiges Blau hinter einer durchsichtigen Flasche, genau bis zum Wasserspiegel des Bildes f"""
+    X, Y, z = P.xy(x, y); S_ = prop(name)["spr"]; L = lambda i, v: (lambda im: (S3.blit(im, S_[i], X, Y, s * z), im)[1])(np.full(P.img.shape, v, P.img.dtype)); b, w = L(int(f), 0), L(int(f), 255); al = 1 - (w[..., 1].astype(np.float32) - b[..., 1]) / 255
+    d = np.abs(b.astype(np.int16) - L(0, 0)).sum(2) > 24; m = d.sum(1) > .5 * np.maximum(1, (al > .05).sum(1)); k = np.flatnonzero(m & (al.max(1) > .05))
+    if len(k): m = cv2.GaussianBlur((al > .04).astype(np.float32), (0, 0), 1.5) ; m[:k[0]] = 0; m = cv2.erode(m, np.ones((9, 9)))[..., None] * .80; P.img[:] = (P.img * (1 - m) + np.array((255, 128, 26), np.float32) * m).astype(np.uint8)
 def tropf(P, x, y0, y1, n=3, per=.62, s=.34):
     for i in range(n):
         u = (P.t / per + i) % n / n; q = u * n * per
@@ -98,7 +103,7 @@ def direct(V):
         if tb < t < do + .1: [P.p("tropfen", 540 + 118 + 26 * i + 60 * ((t * .8 + i * .33) % 1), 470 - 130 * ((t * .8 + i * .33) % 1), .22, sh=0, a=1 - (t * .8 + i * .33) % 1) for i in range(3)]
         R = P.teil(do - .05, None, "rechts")
         if R:
-            l = track([(0, (.12,)), (do + .2, (.46,), 1.2), (h("immer"), (.66,), 1.)], t)[0]; R.halo(720, 700, 470, (80, 170, 255), .45); helm(R, 725, 735, .78, l); y0 = 980
+            l = track([(0, (.14,)), (do + .1, (.52,), .8), (h("immer") - .25, (.74,), 1.)], t)[0]; R.halo(720, 700, 470, (80, 170, 255), .45); helm(R, 725, 735, .78, l); y0 = 980
             R.p("shaft", 1030, 740, .001, None); [pfeil(R, 1015, y0 - 150 * i - 40 * ((t * 1.4) % 1), 1015, y0 - 95 - 150 * i - 40 * ((t * 1.4) % 1), do + .25 + .3 * i) for i in range(3)]
         P.spur(1, "Der Trinkbeutel?", h.a + .25, h.z + 1, falsch=f, sx=300, unten=1000); oxi()
 
@@ -118,9 +123,9 @@ def direct(V):
         h = Z["kleben"]; tr, ni, es, kl, ge, un, wi, gn = h("tropft"), h("nicht"), h("Es"), h("klebt"), h("Gelee"), h("Und"), h("wegwischen"), h("nicht", 2)
         Q = P.teil(h.a, es - .1, None, "oben")
         if Q:
-            Q.trail([(552 + 26 * cs(i), 250 + i * 88) for i in range(11)], (255, 240, 225), 7, .8); Q.tag("Erde", 275, 300, 58, "gruen", h.a + .02, None); Q.tag("Weltall", 805, 300, 58, "lila", h("All") - .12, None)
+            Q.trail([(552 + 26 * cs(i), 250 + i * 88) for i in range(9)], (255, 240, 225), 7, .8); Q.tag("Erde", 275, 300, 58, "gruen", h.a + .02, None); Q.tag("Weltall", 805, 300, 58, "lila", h("All") - .12, None)
             Q.p("wasserhahn", 250, 560, .66, None); tropf(Q, 338, 668, 1080); Q.p("putzeimer", 338, 1110, .001, None); linie(Q, [(150, 1092), (500, 1092)], 12, (90, 190, 255)); linie(Q, [(190, 1089), (460, 1089)], 4, (210, 240, 255))
-            k = .10 + .90 * eout((t - tr + .5) / 1.5) if t > tr - .5 else .10; Q.p("wasserhahn", 790, 560, .66, None); Q.halo(878, 745, 330 * k, (90, 190, 255), .6); Q.p("wasserkugel", 878, 668 + 165 * k + 5 * sn(t * 5), .62 * k, None, rot=6 * sn(t * 4), sh=.25); Q.word("KLEBT!", 815, 1050, 110, ni - .1, None, "eis", .03, "pop")
+            k = .10 + .90 * eout((t - tr + .5) / 1.5) if t > tr - .5 else .10; Q.p("wasserhahn", 790, 560, .66, None); Q.halo(878, 745, 330 * k, (90, 190, 255), .6); Q.p("wasserkugel", 878, 655 + 140 * k + 3 * sn(t * 5), .62 * k, None, rot=6 * sn(t * 4), sh=.25); Q.word("KLEBT!", 815, 1050, 110, ni - .1, None, "eis", .03, "pop")
         Q = P.teil(es - .1, un - .06, "unten", "links")
         if Q:
             Q.halo(600, 680, 600, (90, 180, 255), .4); helm(Q, 590, 760, 1.16, track([(0, (.55,)), (es, (1.,), 1.2)], t)[0], name="helm_seite"); pfeil(Q, 1010, 440, 765, 640, kl - .1); Q.p("gelee", 270, 960, .72, h("wie") - .08, inn="drop"); Q.halo(270, 950, 260, (255, 110, 150), .5 * ss(ge - .2, ge, t)); Q.tag("wie Gelee", 300, 300, 58, "rot", ge - .25, None, rot=-4)
@@ -149,7 +154,7 @@ def direct(V):
         Q = P.teil(w2 - .08, None, "zoom")
         if Q:
             l = track([(0, (.90,)), (w2 + .1, (1.,), na + .15 - w2)], t)[0]; z = 1.14 + .10 * ss(w2, na + .5, t); hx, hy = 540, 770; Q.halo(hx, hy, 640, (60, 130, 230), .35); helm(Q, hx, hy, z, l); P.extrem("dunkel", .42 + .05 * sn(t * 5)); [Q.halo(hx + s * 295 * z, hy - 195 * z, 210, (255, 236, 170), .75) for s in (-1, 1)]
-            u = ((t - w2) * 1.6) % 1; Q.trail([(hx + (120 + 420 * u) * cs(a), hy - 40 + (120 + 420 * u) * sn(a)) for a in np.linspace(0, 6.3, 40)], (90, 80, 255), 10, .7 * (1 - u)); Q.word("NASE", 540, 262, 170, na - .12, None, "rot", .03, "pop"); pfeil(Q, 850, 960, hx + 26, hy - 12, na - .1, (90, 90, 255))
+            u = ((t - w2) * 1.6) % 1; Q.trail([(hx + (120 + 420 * u) * cs(a), hy - 40 + (120 + 420 * u) * sn(a)) for a in np.linspace(0, 6.3, 40)], (90, 80, 255), 10, .7 * (1 - u)); Q.word("NASE", 540, 262, 170, na - .12, None, "rot", .03, "pop"); pfeil(Q, 850, 960, hx + 24, hy - 48, na - .1, (90, 90, 255))
         oxi()
 
     # ------------------------------------------------ Leine: blind zurueck, letzter Ausweg Ventil
@@ -188,7 +193,7 @@ def direct(V):
             Q.p("frau_cheer", 850, 1130, .80, hi + .05, anchor="foot", inn="drop"); Q.tag("Luke zu", 250, 300, 50, "gruen", hi + .12, None, rot=-4); Q.word("HELM AB!", 580, 262, 1, 99, None)
         Q = P.teil(w2 - .08, None, "unten")
         if Q:
-            f = 39 * track([(0, (.02,)), (li - .1, (.55,), wa - li + .2), (pe - .15, (1.,), vo - pe + .15)], t)[0]; bx, by = 700, 715; Q.halo(bx, by, 560, (90, 180, 255), .5); Q.burst(bx, by, vo, 30, "star", 480, .9, 7, size=.8); Q.p("petflasche_offen", bx, by, .94, None, frame=f, sh=.4); Q.p("raumhelm", 250, 480 + 12 * sn(t * 1.8), .78, None, rot=62 + 4 * sn(t * 2), sh=.35)
+            f = 39 * track([(0, (.02,)), (li - .1, (.55,), wa - li + .2), (pe - .15, (1.,), vo - pe + .15)], t)[0]; bx, by = 700, 715; Q.halo(bx, by, 560, (90, 180, 255), .5); Q.burst(bx, by, vo, 30, "star", 480, .9, 7, size=.8); flasche_wasser(Q, "petflasche_offen", bx, by, .94, f); Q.p("petflasche_offen", bx, by, .94, None, frame=f, sh=.4); Q.p("raumhelm", 250, 480 + 12 * sn(t * 1.8), .78, None, rot=62 + 4 * sn(t * 2), sh=.35)
             for i in range(8):
                 u = (t * .75 + i / 8) % 1; X = lerp(335, bx, u); Y = 470 - 240 * sn(pi * min(1, u * .86)) + 20; t < vo + .1 and Q.p("wasserkugel", X, Y - 20, .13 * (1 - .35 * u) * min(1, u * 9), None, phase=i * .2, sh=.15, a=1 - ss(.9, 1, u))
             Q.word("1,5 LITER", 300, 812, 112, li - .1, None, "gold", .03, "pop", maxw=470); Q.label("bis zu", 235, 712, 58, (255, 236, 210), h("bis") - .1, None); dk = vo + .18; t > dk - .3 and Q.p("flaschendeckel", bx, by - 361 - 260 * (1 - eout((t - dk + .3) / .3)), .92, None, sh=.2)

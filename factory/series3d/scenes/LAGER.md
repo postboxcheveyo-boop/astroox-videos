@@ -68,3 +68,7 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 ## Lager «Perihel / Jahreszeiten» (23.12.2026, Beispiel scenes/perihel_3d.py)
 - `schneefeld` und `strand` (füllen das Bild als Boden: `P.boden(name, 1296, 1.12)`), `sonnenschirm`, `palme`, `kaenguru` (hüpft, Sonnenbrille), `glace`, `wecker` (Bild 10 = 3:32, Bild 45 = 3:33), `bett` (jemand schläft), `nachttisch`, `geschenk_box` + `geschenk_deckel`, `achse_stab` (Erdachse).
 - Helfer in der Szene: `erde(..., kipp=)`, `achse()`, `flocken()` (Schneefall), `lampe_boden()` + `kegel()` (Taschenlampe mit echt gerechnetem Lichtfleck), `balk()` (plastische Balken), `licht()` (Lichtbündel), Oxi-Requisiten `schal` und `schwimmring`.
+
+## Lager «Wasser im Helm / Raumstation» (23.12.2026, Beispiel scenes/wasser_im_helm.py)
+- `helm_wasser` (von vorn) und `helm_seite` (mit Ventil): Bild = Wasserstand, am einfachsten über `helm(P, x, y, s, 0..1)`. Dazu `wasserkugel`, `siebtrommel` + `kruemel`, `kuehlanzug`, `anzug_schnorchel`, `astronaut_nass`, `astronaut_leine_nass`, `schleuse_innen` (Luke schliesst), `schleuse_aussen`, `petflasche_offen` (füllt sich) + `flaschendeckel`, Oxi-Requisite `taucherbrille`.
+- Helfer in der Szene: `flasche_wasser()` (kräftiges Blau hinter durchsichtigen Flaschen), `seil()`, `rohr()` (fliessendes Wasser), `funk()` (Wellen, klar oder gestört), `kegel()` (Helmlampe), `boden()` (Spiegelung), `tropf()`.

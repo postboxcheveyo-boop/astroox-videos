@@ -91,3 +91,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - `P.planet(..., spin=)` dreht die Kugel um die eigene Achse, es kippt sie nicht. Für eine schiefe Erdachse `erde(P, ..., kipp=23.4)` aus scenes/perihel_3d.py nehmen: Kugel kippt im Bild, das Licht bleibt richtig (Nordpol im Januar dunkel).
 - Zeigt ein Video die Erdachse mehrmals, muss sie in jedem Bild in dieselbe Richtung zeigen. Eine Bahn «kein Kreis» immer von oben zeigen und einen echten Kreis daneben legen; schräg gesehen ist auch der Kreis ein Oval.
 - Nach Westen drehende Erde: Der Wert `lon` muss mit der Zeit kleiner werden, sonst dreht sie falsch herum.
+
+## Fabrik-Short: wasser-im-helm (Produktions-Agenten 7, 3 und 1, 23.12.2026)
+- Durchsichtige Gefässe wirken gerade dann leer, wenn sie voll sind: hinter die Flasche eine kräftige Wasserfarbe legen (`flasche_wasser` in der Szene). Wasser, das «immer mehr» wird, muss im Bild sichtbar über das Gesicht steigen, Pfeile allein reichen nicht.
+- `P.silhouette` endet mit einem harten Sprung, wenn man danach auf `P.p` wechselt: Strahlen und Schein in 0,45 s ausblenden.
+- Oxis gerenderte Bilder liegen nur in der Umgebung des Laufs. Nach einem Abbruch kostet die Übernahme rund 38 Min. neues Rendern, auch wenn der Status sagt, die Animation sei fertig.
