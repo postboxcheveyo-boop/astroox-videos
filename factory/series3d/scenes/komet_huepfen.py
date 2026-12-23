@@ -68,6 +68,11 @@ def dunkel(P, k, loch=None):
     H, W = P.img.shape[:2]; m = np.full((H // 4, W // 4), 1 - k, np.float32)
     if loch: X, Y, z = P.xy(loch[0], loch[1]); w, h = loch[2] * z / 2, loch[3] * z / 2; cv2.rectangle(m, (int((X - w) / 4), int((Y - h) / 4)), (int((X + w) / 4), int((Y + h) / 4)), 1., -1); m = cv2.GaussianBlur(m, (0, 0), 5)
     m = cv2.resize(m, (W, H))[..., None]; P.img[:] = (P.img * (m * np.array((1., .97, .94), np.float32) + (1 - m) * .0)).astype(np.uint8)
+def abb(P, y0, y1):
+    """nach unten ins Dunkle auslaufen lassen (y0 bis y1), darunter bleibt es dunkel"""
+    H = P.img.shape[0]; y1 = max(y0 + 2, min(H, y1)); g = 1 - .92 * ss_(np.linspace(0, 1, y1 - y0))[:, None, None]; P.img[y0:y1] = (P.img[y0:y1] * g).astype(np.uint8)
+    if y1 < H: P.img[y1:] = P.img[y1 - 3:y1].mean((0, 1)).astype(np.uint8)
+def ss_(x): return x * x * (3 - 2 * x)
 def uhr(P, x, y, sc, s, **k): P.p("stoppuhr", x, y, sc, None, frame=int(round(s)) % 60, **k)
 
 def direct(V):
@@ -125,25 +130,25 @@ def direct(V):
         Q = P.teil(t1, None, "rechts")
         if Q:      # Echtzeit: nach 10 s ist der Ball erst knapp 1 cm gesunken
             feld(Q, 1400, flip=True); s = 7 + (t - t1) * 1.5; yb = 560 + min(12, .5 * 1.665e-2 * s * s * 7); Q.p("fussball", 690, yb, .78, None, frame=0, float_=0); [Q.trail([(690 + dx, 330 + 14 * j) for j in range(5)], (255, 200, 130), 6, .35) for dx in (-80, 0, 80)]
-            Q.pfeil(690, 830, 690, 900 + 14 * sn(t * 5), 12, (110, 220, 255), .8); uhr(Q, 900, 420, .40, s); Q.tag("nach 10 s: knapp 1 cm", 660, 1010, 46, "blau", t1 + .25)
+            Q.pfeil(690, 830, 690, 900 + 14 * sn(t * 5), 12, (110, 220, 255), .8); uhr(Q, 900, 420, .40, s); Q.tag("nach 10 s: knapp 1 cm", 770, 1000, 44, "blau", t1 + .25)
         oxi()
 
     def stufe3(P, t, oxi):     # Absprung, Schritttempo, Bahn ohne Rueckkehr, 5 cm auf der Erde
-        h = S3_; t1, t2, t3 = h("Schon") - .05, h("hält") - .08, h[1] - .10; Q = P.teil(h.a, t1, None, "links")
+        h = S3_; t1, t2, t3 = h("Schon") - .05, h("Komet") - .06, h[1] - .10; Q = P.teil(h.a, t1, None, "links")
         if Q: ab = h("hüpf") + .12; e = max(0, t - ab); feld(Q, 1347 + 260 * ein(e / .6, 2)); staub(Q, 560, 1090, ab, 14, 260, 120, .9); brocken(Q, 560, 1080, ab, 12, 380); huepf(Q, 560, 1110 - 620 * ein(e / .75, 1.3) - 60 * eout(e / .2), .92, t - ab + .36, 10 * e); Q.word("HÜPF!", 540, 320, 220, h("hüpf") - .08, None, "gold")
         Q = P.teil(t1, t2, "rechts", "unten")
         if Q:
             Q.halo(720, 640, 460, (90, 190, 255), .5); q = eout((t - t1 - .1) / .6, 3); Q.p("tacho", 740, 640, .50, None); Q.p("tacho_nadel", 740, 640, .50, None, rot=-135 + 270 * .18 * q + 2 * sn(t * 20)); Q.p("spaziergaenger", 330, 1120, 1.02, None, anchor="foot", fps=36); Q.p("wippe_brett", 330, 1140, 1.0, None, sh=0) if False else None; Q.tag("3,6 km/h", 740, 880, 74, "orange", t1 + .1); Q.word("SCHRITTTEMPO", 540, 300, 130, h("Schritttempo") - .1, None, "cream", .02)
         Q = P.teil(t2, t3, "oben", "rechts")
         if Q:      # Bahn verlaesst den Kometen
-            u = eout((t - t2 - .05) / 1.9, 2); tschuri(Q, 420, 990, .50, -4, frame=0, licht=.55); W_ = bez((375, 830), (440, 560), (900, 500), 60); i = int(59 * u); weg(Q, W_, u, (255, 190, 70), 10)
+            u = eout((t - t2 - .05) / 1.6, 2); tschuri(Q, 420, 990, .50, -4, frame=0, licht=.55); W_ = bez((375, 830), (440, 560), (900, 500), 60); i = int(59 * u); weg(Q, W_, u, (255, 190, 70), 10)
             for a_ in range(3): r = ((t * .9 + a_ / 3) % 1); y_ = lerp(W_[i][1], 860, .25 + .75 * r); x_ = lerp(W_[i][0], 420, .25 + .75 * r); Q.halo(x_, y_, 26, (120, 170, 255), .8 * (1 - u) * sn(pi * r))
             huepf(Q, W_[i][0], W_[i][1] + 130 * .42, .40 - .10 * u, .62 + (t - t2), 60 * u); Q.tag("3,6 km/h", W_[i][0] - 215 + 40 * u, W_[i][1] - 60 * u + 10, 46, "orange", t2 + .1); Q.word("ZU SCHNELL!", 540, 290, 150, h("nicht") - .1, None, "rot")
         Q = P.teil(t3, None, "links")
         if Q:      # Erde: 5 cm neben dem Lineal, im richtigen Verhaeltnis zum Schuh (28 cm)
-            hz = h("5") - .10; e = t - hz; g = lambda e_: max(0, 4 * (e_ / .42) * (1 - e_ / .42)) if 0 < e_ < .42 else 0; hp = max(g(e), g(e - .75) * 1., g(t - h("Erde")) * 1.); K = 25.0      # 25 px = 1 cm
-            himmel(Q, "tag", ss(t3 - .3, t3 + .15, t)); P_ = Q.p("wiesenfeld", 540, 1380, 1.08, None, sh=0); Q.halo(540, 800, 600, (255, 250, 220), .25); by = 1005; gr = K * 28 / (2.8 * 1000 / 3.5); Q.p("turnschuhe", 455, by - 5 * K * hp - (.80 + .35) * 285.7 * gr + 10, gr, None, sh=.30 * (1 - hp * .4)); Q.p("lineal", 920, by - 437 * K / 87.5, K / 87.5, None, sh=.4)
-            y5 = by - 5 * K; linie(Q, [(110, y5), (980, y5)], 5, (255, 90, 60), .85 * cl((t - hz) / .2)); Q.word("5 cm", 540, 330, 230, hz, None, "gold", inn="pop"); Q.tag("mit gleichem Schwung", 540, 455, 48, "gruen", h("damit") - .05); Q.burst(455, y5, hz + .2, 18, "spark", 460, .6, 3)
+            hz = h("5") - .10; e = t - hz; g = lambda e_: max(0, 4 * (e_ / .42) * (1 - e_ / .42)) if 0 < e_ < .42 else 0; hp = max(g(e), g(e - .75) * 1., g(t - h("Erde")) * 1.); K = 19.5      # 19,5 px = 1 cm
+            himmel(Q, "tag", ss(t3 - .3, t3 + .15, t)); Q.p("wiesenfeld", 540, 1380, 1.08, None, sh=0); Q.halo(540, 800, 600, (255, 250, 220), .25); by = 1005; gr = K * 28 / (2.8 * 1000 / 3.5); Q.p("turnschuhe", 455, by - 5 * K * hp - (.80 + .35) * 285.7 * gr + 10, gr, None, sh=.30 * (1 - hp * .4)); Q.p("lineal", 920, by - 437 * K / 87.5, K / 87.5, None, sh=.4)
+            y5 = by - 5 * K; linie(Q, [(110, y5), (980, y5)], 5, (255, 90, 60), .85 * cl((t - hz) / .2)); Q.word("5 cm", 540, 300, 210, hz, None, "gold", inn="pop"); Q.tag("mit gleichem Schwung", 540, 430, 48, "gruen", h("damit") - .05); Q.burst(455, y5, hz + .2, 18, "spark", 460, .6, 3)
         oxi()
 
     def philae(P, t, oxi):     # Philae sinkt; zwei Harpunen; sie zuenden nicht
@@ -191,7 +196,7 @@ def direct(V):
             mo = min(mo, 8) if j == 2016 else mo; Q.word(f"{('JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ')[mo]} {j}", 540, 320, 170, h.a + .05, None, "gold", 0, "pop", shine=-9); Q.word("?", x + 4, y + 50, 180, h.a + .2, None, "cream", inn="pop") if u < .9 else None
         Q = P.teil(t1, None, "zoom")
         if Q:
-            z = 1.02 + .14 * eout((t - t1) / 1.6, 2); Q.p("philae_spalte", 520, 700, z, None, sh=0, frame=0); X, Y, z_ = Q.xy(520, 700); u = int(Y + 800 * z * z_ - 6); 0 < u < P.img.shape[0] and P.img.__setitem__(slice(u, None), (P.img[max(0, u - 6):u].mean((0, 1)) * .8).astype(np.uint8)); f = ss(h("dunklen"), h("Spalte") + .05, t); dunkel(Q, .74 - .10 * f, (545, 770, lerp(760, 600, f), lerp(700, 560, f))); sucher(Q, 545, 770, lerp(820, 640, f), lerp(760, 600, f), f); Q.word("GEFUNDEN!", 540, 330, 165, h("Spalte") - .1, None, "gruen", .03); Q.tag("Philae", 780, 1050, 54, "blau", h("Spalte") + .15)
+            z = 1.02 + .14 * eout((t - t1) / 1.6, 2); Q.p("philae_spalte", 520, 700, z, None, sh=0, frame=0); X, Y, z_ = Q.xy(520, 700); u = int(Y + 800 * z * z_ - 6); abb(P, 1180, u); f = ss(h("dunklen"), h("Spalte") + .05, t); dunkel(Q, .74 - .10 * f, (545, 770, lerp(760, 600, f), lerp(700, 560, f))); sucher(Q, 545, 770, lerp(820, 640, f), lerp(760, 600, f), f); Q.word("GEFUNDEN!", 540, 330, 165, h("Spalte") - .1, None, "gruen", .03); Q.tag("Philae", 780, 1050, 54, "blau", h("Spalte") + .15)
         oxi()
 
     def schaum(P, t, oxi):     # Bohren: hart, oder locker wie Schaum
@@ -203,7 +208,7 @@ def direct(V):
             Q.p("eisbohrer", 290, 560 - hop, .62, h("Mal") - .05, None, inn="drop", frame=int(t * 40) % 30); Q.p("brocken_ganz", 290, 890, .56, t1 + .02); [Q.burst(290, 760, th - .12 + .24 * j, 20, "spark", 330, .5, 3 + j) for j in range(3)]; Q.tag("HART", 290, 1110, 74, "grau", th - .05)
             yb = 560 + 330 * ein((t - ts + .10) / .55, 2); Q.p("brocken_schaum", 790, 890, .56, t1 + .12); bild = P.img.copy(); Q.p("eisbohrer", 790, yb, .62, h("mal", 2) - .05, None, inn="drop", frame=int(t * 40) % 30)
             kx, ky = int(Q.xy(790, 846)[0]), int(Q.xy(790, 846)[1]); P.img[max(0, ky):, max(0, kx - 170):kx + 170] = bild[max(0, ky):, max(0, kx - 170):kx + 170] if ky < 1900 else P.img[max(0, ky):, max(0, kx - 170):kx + 170]      # Bohrspitze steckt im Schaum
-            Q.burst(790, 780, ts + .35, 24, "spark", 300, .7, 8, ((255, 255, 255), (250, 240, 225))); Q.tag("LOCKER", 790, 1110, 74, "weiss", ts - .02); Q.word("EIS", 540, 310, 210, h("Eis") - .1, None, "eis")
+            Q.burst(790, 780, ts + .35, 24, "spark", 300, .7, 8, ((255, 255, 255), (250, 240, 225))); Q.tag("LOCKER", 790, 1110, 74, "weiss", ts - .02); Q.word("EIS", 540, 290, 150, h("Eis") - .1, None, "eis")
         Q = P.teil(t2, None, "unten")
         if Q:
             c = h("Cappuccino"); k = ss(t3, t3 + .4, t); himmel(Q, "dusk", .0); Q.halo(540, 760, 620, (255, 190, 120), .5); f = int(cl((t - c + .1) / 1.15) * 38) // 2 * 2; x, s = lerp(540, 775, k), lerp(1.0, .66, k); y = lerp(720, 640, k); Q.p("cappuccino", x, y, s, None, frame=f, sh=.45)
@@ -240,7 +245,7 @@ def direct(V):
                      (DA.a, (140, 1165, .40), "wave", "joy", dict(zu=(540, 700))), (DA("Gut") - .1, None, "up", "wow", dict(zu=(540, 760))), (DA("geformt"), None, "think", "think", dict(zu=(400, 640))), (DA("Badeente") + .1, None, "shock", "wow", dict(zu=(700, 640), huepf=True)), (DA[1] - .28, (545, 1190, .58), "talk", "wow", dict(zu=(400, 500), huepf=True)),
                      (S1.a, (905, 1165, .42), "pointL", "think", dict(zu=(540, 820))), (S1("Gramm"), None, "shock", "wow", dict(zu=(540, 800), huepf=True)), (S1("daheim") - .1, (540, 1175, .34), "side", "happy", dict(zu=(795, 780))), (S1("Büroklammer"), None, "thumbs", "joy", dict(zu=(795, 780))),
                      (S2.a, (540, 1170, .36), "think", "think", dict(zu=(540, 600))), (S2("Erde"), None, "sideL", "happy", dict(zu=(285, 800))), (S2("Hier"), None, "side", "wow", dict(zu=(795, 750))), (S2("Minuten"), None, "shock", "wow", dict(zu=(795, 950), huepf=True)), (S2[1] - .26, (300, 1185, .80), "hips", "meh", dict(zu=(690, 560))),
-                     (S3_.a, L_, "up", "joy", dict(zu=(560, 600))), (S3_("Schon"), (600, 1175, .27), "up", "wow", dict(zu=(740, 640))), (S3_("hält"), (900, 1165, .42), "shock", "wow", dict(zu=(600, 450), huepf=True)), (S3_("fest"), None, "wave", "sad", dict(zu=(800, 350))), (S3_[1], (120, 1165, .34), "side", "think", dict(zu=(500, 900))), (S3_("5"), None, "shrug", "meh", dict(zu=(500, 900))),
+                     (S3_.a, L_, "up", "joy", dict(zu=(560, 600))), (S3_("Schon"), (600, 1175, .27), "up", "wow", dict(zu=(740, 640))), (S3_("Komet") - .05, (900, 1165, .42), "shock", "wow", dict(zu=(600, 450), huepf=True)), (S3_("fest"), None, "wave", "sad", dict(zu=(800, 350))), (S3_[1], (120, 1165, .34), "side", "think", dict(zu=(500, 900))), (S3_("5"), None, "shrug", "meh", dict(zu=(500, 900))),
                      (PH.a, (140, 1165, .42), "point", "happy", dict(zu=(500, 650))), (PH("verloren"), None, "shock", "sad", dict(zu=(500, 750))), (PH("Zwei"), (540, 1175, .34), "up", "happy", dict(zu=(540, 560))), (PH("Harpunen"), None, "thumbs", "joy", dict(zu=(750, 700))), (PH("zünden"), None, "shock", "wow", dict(zu=(330, 700), huepf=True)), (PH("nicht"), None, "sad", "sad", dict(zu=(540, 700))),
                      (AB.a, (890, 1165, .42), "pointL", "wow", dict(zu=(520, 700))), (AB("prallt"), None, "shock", "wow", dict(zu=(520, 700), huepf=True)), (AB("Kilometer"), None, "up", "wow", dict(zu=(520, 400))), (AB("Stunden"), None, "think", "think", dict(zu=(520, 500))), (AB[1], (955, 1165, .36), "think", "think", dict(zu=(450, 700))), (AB("wohl"), None, "wave", "sad", dict(zu=(700, 400))), (AB("weg"), None, "sad", "sad", dict(zu=(900, 300))),
                      (SP.a, (150, 1165, .40), "hold", "think", dict(zu=(540, 720))), (SP("Jahren"), None, "shrug", "meh", dict(zu=(540, 600))), (SP("dunklen"), None, "point", "wow", dict(zu=(545, 770))), (SP("Spalte"), None, "up", "joy", dict(zu=(545, 770), huepf=True)),
