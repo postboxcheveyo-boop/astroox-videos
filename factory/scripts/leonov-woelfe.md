@@ -43,3 +43,10 @@ Thumbnail: prall aufgeblasener Kosmonaut steckt in der Luke, «PASST NICHT!» (S
 - https://mail.russianspaceweb.com/voskhod2-landing.html
 
 Prüfer Runde 1: 7,80 (zu lang, Vergleich nur im Bild, zweiter Kosmonaut zu spät). Runde 2: 8,05, danach Hook auf 12 Wörter gekürzt (8,35).
+
+Bildprüfer (zwei unabhängige Sub-Agenten, Vorschau und fertiges Video): Öffnung war breiter als der pralle Anzug, erster Versuch sah gleich aus wie die Lösung («Füsse voran»), drei statt zwei Nächte zählbar, missverständliche Schilder, freier Landeplatz unter dem Hubschrauber: alles behoben. check3d: ALLES OK (75,2 s, -14,3 LUFS).
+
+## Posting
+- YouTube-Titel: Er schwebte als Erster im freien All. Und passte nicht mehr rein 😳 #shorts
+- Caption: 1965 schwebt Alexej Leonow als erster Mensch frei im All, und sein Anzug bläht sich auf wie eine Luftmatratze 😳 Der Heimweg wird noch verrückter: Wald, Wölfe und zwei Nächte im Schnee 🐺🎿 #weltraum #kosmonaut #leonow #wahregeschichte #fakten #wissen #fy #fürdich
+- Quellen: https://www.smithsonianmag.com/air-space-magazine/turns-out-alexei-leonovs-first-spacewalk-wasnt-quite-dramatic-we-thought-180974522/ · https://www.smithsonianmag.com/air-space-magazine/the-nightmare-of-voskhod-2-8655378/ · https://en.wikipedia.org/wiki/Voskhod_2 · https://mail.russianspaceweb.com/voskhod2-landing.html

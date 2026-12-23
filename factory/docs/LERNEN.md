@@ -113,3 +113,10 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Fall durch Schichten: Höhenmesser am Rand (`hoehe()`) und Temperatur oben, beide aus derselben Höhe gerechnet (`grad(km)`). Getrennt gesteuerte Anzeigen widersprachen sich, das fand der Bildprüfer.
 - Figur «verkohlt» nie als schwarzes Gesicht mit weissen Augen zeigen, das erinnert an rassistische Karikaturen. Besser: Puff, und nur die Sonnenbrille fällt zu Boden.
 - Bildfüllende helle Flächen (Wolkenmeer) beim Wegfahren ausblenden und unten abdunkeln (`tiefe()`), sonst meldet check3d bei jedem Szenen- und Untertitelwechsel harte Sprünge.
+
+## Fabrik-Short: leonov-woelfe (Produktions-Agent 3, 23.12.2026)
+- Memoiren sind keine Primärquelle: Leonows spätere Fassung (Kopf voran, Finger aus den Handschuhen) ist durch seinen eigenen Bericht von 1965 und den Film widerlegt. Bei berühmten Rettungen immer nach «declassified report» und Korrekturartikeln suchen.
+- «Passt nicht» muss man messen können: Die Öffnung schmaler zeichnen als der Bauch, und der Fehlversuch braucht eine andere Haltung als die Lösung.
+- Titel-Schriften ohne Ton lesen: «STEIF!», «WIRD PRALL!» und ein Hebel vor dem Körper wirken anzüglich. Hebel seitlich, Wort neutral («UNBEWEGLICH!»).
+- «Harte Sprünge» auf hellem Schnee kamen vom Untertitel-Wechsel: `nachhall(P)` (alter Kasten blendet 0,16 s aus) und `ruhig(P)` (Boden unter dem Text abgedunkelt) aus scenes/leonov_woelfe.py lösen das.
+- Landschaft mit eigenem Himmel nie mit «zoom» wechseln (sichtbares Rechteck), sondern «left»/«right».

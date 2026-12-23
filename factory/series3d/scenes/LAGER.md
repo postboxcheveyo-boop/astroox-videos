@@ -93,3 +93,9 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 - `astronaut_huepft` (Bild 0-14 Absprung, 16-46 rudert schwebend, Helfer `huepf(P, x, fuesse_y, s, sekunden)`), `astronaut_klammert` (kopfüber am Felsen), `spaziergaenger` (geht nach rechts), `turnschuhe` (28 cm = 2,8 Einheiten) mit `lineal` (0-10 cm, 5 cm = Bildmitte).
 - `waage_digital` (leere Anzeige 100 px unter der Mitte), `bueroklammer`, `cappuccino` (Eispickel versinkt, Bild 0-38, nur gerade), `brocken_ganz`, `brocken_schaum`, `schaumberg`, `leinenschiff` (Raumschiff mit Winde), `huepfverbot` (Schild).
 - Helfer in der Szene: `fenster()` (Bildfenster mit eigener Farbwelt), `leine()` (hängt durch oder straff), `weg()` (Bahn, auch gestrichelt), `sucher()` + `dunkel()` (Kamerasucher), `abb()` (unten ins Dunkle auslaufen).
+
+**Woschod 2 und Winterwald (leonov-woelfe, 23.12.2026)**
+- Figuren: `leonow_*` (rot) und `beljajew_*` (blau) im weissen Anzug mit CCCP-Helm, `leo_prall` (Bild 0 schlank bis 46 aufgeblasen), `leo_prall_zappelt`, `leo_wickel` / `bel_wickel` (in Fallschirmstoff), `leo_ski` / `bel_ski` (Langlauf nach rechts).
+- Raumfahrt: `woschod2` (Bild 0–38 Schleuse fährt aus), `woschod2_ohne`, `schleuse_h` + `schleuse_v` (Röhre, Figur dazwischen: Helfer `roehre()`), `kapsel_zu`, `kapsel_auf`, `kapsel_tuer`, `pult_auto`, `pult_streik`, `steuerhebel`, `anzug_ventil`, `druckmesser` (Zeiger `co2_zeiger`).
+- Winter und Alltag: `tanne_gross`, `tanne_schmal`, `hubschrauber` (Nase links), `wolf_heult`, `baer_wild`, `jacke_warm`, `hose_warm`, `fellstiefel`, `ski_paar`, `sessellift`, `schirm_tuch`, `karte_taiga` (Karte ohne Weg), `hauseingang` (offene Tür), `luftmatratze` (Bild 0 schlapp bis 38 prall).
+- Helfer in der Szene: `forst(P, tint)` (Wald in Tag, Abend, Nacht), `tp()` (Requisite einfärben), `augen()`, `leine()`, `himmel2()`, `nachhall()`, `ruhig()`.
