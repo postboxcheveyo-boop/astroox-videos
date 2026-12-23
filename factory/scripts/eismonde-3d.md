@@ -18,3 +18,7 @@ Umbau von `eismonde.mp4`. Prüfer: Runde 1 7.6, Runde 2 8.6. Neu: Anfang («undi
 - https://science.nasa.gov/saturn/moons/enceladus/
 - https://science.nasa.gov/missions/hubble-space-telescope/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon
 - https://www.astronomy.com/science/how-big-would-methane-raindrops-be-on-titan/
+
+## Posting
+- YouTube-Titel: 7 Fakten über die Eismonde 🌊 #shorts
+- Caption: Unter diesem Eis liegt wohl mehr Wasser als in allen Meeren der Erde 🌊 7 Fakten über die Eismonde. #eismonde #europa #titan #weltall #fakten #wissen #fy #fürdich

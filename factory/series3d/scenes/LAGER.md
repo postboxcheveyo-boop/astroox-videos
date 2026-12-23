@@ -72,3 +72,7 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 ## Lager «Wasser im Helm / Raumstation» (23.12.2026, Beispiel scenes/wasser_im_helm.py)
 - `helm_wasser` (von vorn) und `helm_seite` (mit Ventil): Bild = Wasserstand, am einfachsten über `helm(P, x, y, s, 0..1)`. Dazu `wasserkugel`, `siebtrommel` + `kruemel`, `kuehlanzug`, `anzug_schnorchel`, `astronaut_nass`, `astronaut_leine_nass`, `schleuse_innen` (Luke schliesst), `schleuse_aussen`, `petflasche_offen` (füllt sich) + `flaschendeckel`, Oxi-Requisite `taucherbrille`.
 - Helfer in der Szene: `flasche_wasser()` (kräftiges Blau hinter durchsichtigen Flaschen), `seil()`, `rohr()` (fliessendes Wasser), `funk()` (Wellen, klar oder gestört), `kegel()` (Helmlampe), `boden()` (Spiegelung), `tropf()`.
+
+## Lager «Eismonde» (23.12.2026, Beispiel scenes/eismonde_3d.py)
+- `pflaster`, `korken`, `badehose`, `schlauchboot`, `sprungbecken` (Schnitt, 5 m), `eisfeld` (Boden mit Spalten), `eisdecke` (von unten), `clipper`, `juice`, `eisbohrer`, `haustuer`, `schnitt_ganymed`.
+- Helfer in der Szene: `fontaene()` (Eisstrahl in jede Richtung), `enc()` (Enceladus mit Leck am Südpol), `meer()` + `blasen()` (unter Wasser), `methantropfen()`, `oval()` (Polarlicht-Ringe, kippbar), `zeiger()`.

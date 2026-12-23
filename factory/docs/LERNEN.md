@@ -96,3 +96,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Durchsichtige Gefässe wirken gerade dann leer, wenn sie voll sind: hinter die Flasche eine kräftige Wasserfarbe legen (`flasche_wasser` in der Szene). Wasser, das «immer mehr» wird, muss im Bild sichtbar über das Gesicht steigen, Pfeile allein reichen nicht.
 - `P.silhouette` endet mit einem harten Sprung, wenn man danach auf `P.p` wechselt: Strahlen und Schein in 0,45 s ausblenden.
 - Oxis gerenderte Bilder liegen nur in der Umgebung des Laufs. Nach einem Abbruch kostet die Übernahme rund 38 Min. neues Rendern, auch wenn der Status sagt, die Animation sei fertig.
+
+## Umbau: eismonde-3d (Produktions-Agenten 3 und 2, 23.12.2026)
+- Zwei Bildprüfungen lohnen sich: eine auf Vorschaubögen, während Oxi rendert (kostet keine Zeit), eine auf dem fertigen Video. Die Korrekturen der ersten brauchten so keinen zusätzlichen Render.
+- Ein Vergleich darf nicht wie ein Ereignis aussehen: Schneeflocken im Titan-Regen lasen sich als «dort schneit es». Besser eine Flocke und ein Tropfen nebeneinander mit «=».
+- Kleiner Mond gegen Erde immer im echten Verhältnis zeichnen (Europa 26, Erde 106 Punkte): Erst das macht «mehr Wasser» überraschend.
+- Bildfüllende Umgebung (Unterwasser) nicht an einen Abschnitt `Q` binden, sondern am Stift `P` zeichnen und beim Wechsel ausblenden, sonst gibt es einen harten Sprung.
