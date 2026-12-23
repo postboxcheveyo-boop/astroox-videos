@@ -206,3 +206,7 @@ def _(J):     # Halteknopf wie im Bus: Bild 0 los, 10 gedrueckt
     Y = _c('ffd23e', .3, .8); R_ = _c('ff3524', .15, 1, emit=.15); D = _c('2b2f45', .4, .5); outline(rrect(1.9, 2.1, .36), .40, Y, None, (0, .1, 0), .08); cyl(.70, .14, D, None, (0, -.12, .22), (rad(90), 0, 0)); b = cyl(.58, .30, R_, None, (0, -.24, .22), (rad(90), 0, 0), bev=.12); e = empty(None, (0, -.40, .22)); text('STOP', .33, _c('ffffff', .3), e, (0, 0, 0), .01, bevel=.005); text('AUSSTEIGEN', .20, D, None, (0, -.11, -.76), .01, bevel=.004)
     def f(u): k = sn(math.pi*min(1, u*1.02)); b.location.y = -.24+.13*k; e.location.y = -.40+.13*k
     return f
+@M('haltestange', (4.6, 1.9, 0, -.05), 6, anim='still', px=1100)
+def _(J):     # rot-weisse Haltestange auf zwei Pfosten, quer ueber das Loch (Stange auf z = .55)
+    R_, W_, D = _c('e8453f', .25, .9), _c('fffdf6', .25, .9), _c('3b3f55', .4, .5, metal=.3); n = 12; [cyl(.105, 3.9/n+.002, (R_, W_)[i % 2], None, (-1.95+3.9*(i+.5)/n, 0, .55), (0, rad(90), 0), bev=.004) for i in range(n)]
+    for s in (-1, 1): cyl(.10, 1.35, D, None, (s*1.72, 0, -.08), bev=.02); box((.62, .5, .14), D, None, (s*1.72, 0, -.76), bev=.04); sph(.15, _c('ffd23e', .2, .9), None, (s*1.99, 0, .55))
