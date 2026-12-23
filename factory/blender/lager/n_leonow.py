@@ -79,7 +79,7 @@ def _(J):     # Zeiger: co2_zeiger, gleiche Mitte; 0 = -105 Grad, 0.5 at = +105 
     text('DRUCK', .22, _c('2b2f45', .5), None, (0, -.17, -.62), .02)
 @M('anzug_ventil', (2.8, 2.8, 0, 0), 0, anim='still_an', px=800, frames=40, step=2)
 def _(J):     # Brust des Anzugs mit rotem Drehventil
-    W_ = _c('f4f1ea', .7, .15, bump=.5, bscale=14); o = sph(1.25, W_, None, (0, .75, 0), (1, .75, 1), seg=80); [torus(1.15, .03, _c('cfd3df', .7), None, (0, .70, z), scale=(q, .75*q, 1)) for z, q in ((.62, .90), (-.62, .90))]; cyl(.52, .20, _c('aab0c4', .3, .7, metal=.5), None, (0, -.22, 0), (rad(90), 0, 0), bev=.05); e = empty(None, (0, -.42, 0)); R_ = _c('e8302c', .25, 1); torus(.36, .085, R_, e, (0, 0, 0), (rad(90), 0, 0)); [box((.66, .09, .10), R_, e, (0, 0, 0), (0, a, 0), bev=.03) for a in (0, rad(60), rad(120))]; cyl(.12, .16, _c('ffc62e', .25, .9, metal=.4), e, (0, -.05, 0), (rad(90), 0, 0)); cyl(.12, .34, _c('5b6178', .4, .5, metal=.4), None, (.62, -.16, .30), (0, rad(60), 0)); cyl(.085, .02, _c('10131f'), None, (.78, -.16, .39), (0, rad(60), 0))
+    W_ = _c('f4f1ea', .7, .15, bump=.5, bscale=14); o = sph(1.25, W_, None, (0, .75, 0), (1, .75, 1), seg=80); torus(1.15, .03, _c('cfd3df', .7), None, (0, .70, .62), scale=(.90, .675, 1)); torus(1.15, .085, _c('e8302c', .35, .7), None, (0, .70, -.68), scale=(.875, .66, 1)); box((.42, .10, .26), _c('c9cedb', .35, .5), None, (-.62, -.02, .42), (rad(-14), 0, rad(-28)), bev=.04); [sph(.045, mat(c, .3, emit=.6), None, (-.72+.10*i, -.10+.055*(1-i), .42), (1, .7, 1)) for i, c in enumerate(('e8453f', 'ffc531', '3fae6a'))]; cyl(.52, .20, _c('aab0c4', .3, .7, metal=.5), None, (0, -.22, 0), (rad(90), 0, 0), bev=.05); e = empty(None, (0, -.42, 0)); R_ = _c('e8302c', .25, 1); torus(.36, .085, R_, e, (0, 0, 0), (rad(90), 0, 0)); [box((.66, .09, .10), R_, e, (0, 0, 0), (0, a, 0), bev=.03) for a in (0, rad(60), rad(120))]; cyl(.12, .16, _c('ffc62e', .25, .9, metal=.4), e, (0, -.05, 0), (rad(90), 0, 0)); cyl(.12, .34, _c('5b6178', .4, .5, metal=.4), None, (.62, -.16, .30), (0, rad(60), 0)); cyl(.085, .02, _c('10131f'), None, (.78, -.16, .39), (0, rad(60), 0))
     def an(u): e.rotation_euler.y = -2*math.pi*u/3*2
     return an
 # ------------------------------------------------ Pult
@@ -115,7 +115,7 @@ def _(J): cyl(.55, .14, _c('6b574a', .8, .1, bump=.8, bscale=10), None, (0, -.02
 def _ohnetolle(H): [bpy.data.objects.remove(o, do_unlink=True) for o in list(H.children) if o.type == 'MESH' and abs(max(v.co.x for v in o.data.vertices)-.2) < 1e-3]     # Haartolle weg (unter Muetzen)
 def _lkap(par, col='7a5638'):     # Fellmuetze mit Ohrenklappen
     m_ = _c(col, .95, 0, bump=1., bscale=22); l_ = _c('4a3a30', .7, .1); capmesh(.60, lambda v: v.z < .24, l_, par, (0, .03, .12)); _noisy(torus(.52, .13, m_, par, (0, .02, .36), scale=(1.04, .98, 1.15)), .03, 7, 2); [_noisy(sph(.17, m_, par, (s*.55, .02, -.02), (.55, .95, 1.75)), .03, 7, 3+s) for s in (-1, 1)]; return m_
-def _lwickel(h_, haar, kap, seed):
+def _lwickel(h_, haar, kap, seed, schal):
     R = dict(skin='hell', hair=haar, style='kurz', top='e8762c', leg='3b3f55', shoe='6d7388', out='robe', h=h_); f = human(R, 'sad'); b = ROOT.children[0]; H = [o for o in b.children if o.type == 'EMPTY'][0]; [setattr(o, 'hide_render', True) for o in b.children if (o.type == 'CURVE' or (o.type == 'MESH' and max(v.co.x for v in o.data.vertices) < .12))]
     _ohnetolle(H); n = 14; A_, B_ = _c('ff7a26', .7, .15, bump=.2, bscale=12), _c('fff1d8', .7, .15, bump=.2, bscale=12)
     for i in range(n):
@@ -126,14 +126,14 @@ def _lwickel(h_, haar, kap, seed):
         for j in range(14):
             for k in range(6): fa.append((j*7+k, j*7+k+1, (j+1)*7+k+1, (j+1)*7+k))
         me = bpy.data.meshes.new('w'); me.from_pydata(v, [], fa); o = bpy.data.objects.new('w', me); C.objects.link(o); fin(o, A_ if i % 2 else B_, b); q_ = o.modifiers.new('s', 'SOLIDIFY'); q_.thickness = .05
-    _noisy(torus(.36, .13, A_, b, (0, -.02, .44), scale=(1.1, 1.0, .9)), .035, 4, seed)
+    _noisy(torus(.36, .13, _c(schal, .85, .05, bump=.4, bscale=20), b, (0, -.02, .44), scale=(1.1, 1.0, .9)), .035, 4, seed)
     if kap: capmesh(.62, lambda v: v.y < -.08 and v.z < .30, B_ if kap == 1 else A_, H, (0, .03, .10), thick=.08)
     def an(u): f(u); H.rotation_euler.z += rad(2*sn(20*math.pi*u)); b.rotation_euler = (0, rad(1.5*sn(2*math.pi*u)), rad(8*sn(2*math.pi*u)))
     return an
 @M('leo_wickel', (2.4, 3.4, 0, .32), 5, anim='person', frames=60)
-def _(J): return _lwickel(1.0, 'b98a4e', 1, 1.)
+def _(J): return _lwickel(1.0, 'b98a4e', 1, 1., 'e8302c')
 @M('bel_wickel', (2.4, 3.4, 0, .32), 5, anim='person', frames=60)
-def _(J): return _lwickel(1.05, '2b1d14', 2, 3.)
+def _(J): return _lwickel(1.05, '2b1d14', 1, 3., '3564c4')
 def _lski(rolle, jacke, haar, h_, skif, bew='walk'):
     R = dict(skin='hell', hair=haar, style='kurz', top=jacke, leg='3a4258', shoe='5a3f2c', out='pulli', h=h_); f = human(R, 'walk'); b = ROOT.children[0]; K = list(b.children); H = [o for o in K if o.type == 'EMPTY'][0]; _ohnetolle(H); _lkap(H); sr = lambda o: max(v.co.x for v in o.data.vertices) if o.type == 'MESH' else 0
     AR = [o for o in K if o.type == 'CURVE' and abs(o.data.bevel_depth-.095) < 1e-3]; HA = [o for o in K if o.type == 'MESH' and abs(sr(o)-.115) < 1e-3]; FT = [o for o in K if o.type == 'MESH' and abs(sr(o)-.15) < 1e-3 and o.location.z < -.9]; jm = _c(jacke, .8, .08, bump=.25, bscale=16); [torus(.375, .10, jm, b, (0, 0, z), scale=(1.06, .92, .85)) for z in (-.42, -.24, -.06, .12)]; torus(.24, .10, _c('7a5638', .95, 0, bump=1., bscale=22), b, (0, 0, .36), scale=(1, .95, .8)); box((.03, .03, .55), _c('e8d9b8', .4), b, (0, -.44, -.14), bev=.01)
@@ -148,9 +148,9 @@ def _lski(rolle, jacke, haar, h_, skif, bew='walk'):
             S_[i].location = (s*.20, FT[i].location.y+.02, -1.17); q = -s*sn(w); p = [(s*.33, 0, .20), (s*.52, -.10-.20*q, -.02), (s*.50, -.34-.30*q, .10+.12*q)]; setp(AR[i], p); HA[i].location = p[2]; z = (s*.62, .42-.55*q, -1.12+.26*max(0, cs(w)*s)); setp(PO[i], [(p[2][0], p[2][1]-.03, p[2][2]+.16), z]); TE[i].location = (z[0], z[1]-.02, z[2]+.12)
     return an
 @M('leo_ski', (3.3, 3.7, 0, .30), 6, anim='person', px=760, frames=40)
-def _(J): return _lski('leo', '3f6fae', 'b98a4e', 1.0, 'ff5a3a')
+def _(J): return _lski('leo', 'd8402f', 'b98a4e', 1.0, 'ffc531')
 @M('bel_ski', (3.3, 3.7, 0, .30), 6, anim='person', px=760, frames=40)
-def _(J): return _lski('bel', '6a7a3e', '2b1d14', 1.05, 'ffc531')
+def _(J): return _lski('bel', '3564c4', '2b1d14', 1.05, 'ff7a26')
 # ------------------------------------------------ Wald, Kleider, Hubschrauber
 def _ltanne(seed, n, br, hoch):
     G_ = [_c(h, .85, .05, bump=.7, bscale=16) for h in ('2f7a55', '2a6d4e', '37875f')]; W_ = _c('f6faff', .85, .08, bump=.25); cyl(.14, .7, _c('6a4a34', .9, 0, bump=.7), None, (0, 0, -.2))
@@ -195,3 +195,23 @@ def _(J):      # gefaltete Karte: links Felder, Fluss, rechts der grosse Wald (k
         x, y = r.uniform(.35, 1.85), r.uniform(-1.3, 1.3)
         if (x-1.22)**2+(y-.55)**2 < .09 or x < .55 and y > -.4: continue
         s_ = r.uniform(.8, 1.2); [cone(.13*s_*q, .0, .20*s_, _c(h, .8, .1), None, (x, y, .14+z*s_), bev=.01) for q, z, h in ((1, 0, '2f7a55'), (.75, .12, '37875f'), (.45, .24, 'f4f8ff'))]
+@M('baer_wild', (2.3, 2.5, 0, .12), 6, anim='still_an')
+def _(J):      # wie baer, ohne Halsband
+    f = REG['baer'][0](J)
+    for e in list(ROOT.children):
+        for o in list(e.children):
+            if o.type == 'MESH' and abs(max(v.co.x for v in o.data.vertices)-.36) < 2e-3 and abs(max(v.co.z for v in o.data.vertices)-.05) < 2e-3: bpy.data.objects.remove(o, do_unlink=True)
+    return f
+@M('schirm_tuch', (3.0, 1.9, 0, .55), 4, amp=12, px=900)
+def _(J):      # nur der Stoff des Fallschirms, ohne Leinen
+    for i in range(14):
+        a0 = 2*math.pi*i/14; v = []
+        for j in range(13):
+            ph = j/12*math.pi*.52
+            for k in range(7): a = a0+2*math.pi/14*k/6; b_ = 1+(.05*sn(math.pi*k/6)+.03*sn(3*a+1))*(j/12); v.append((1.34*sn(ph)*cs(a)*b_, 1.34*sn(ph)*sn(a)*b_, .85*cs(ph)+.15+.05*sn(4*a)*(j/12)**3))
+        me = bpy.data.meshes.new('p'); me.from_pydata(v, [], [(j*7+k, j*7+k+1, (j+1)*7+k+1, (j+1)*7+k) for j in range(12) for k in range(6)]); o = bpy.data.objects.new('p', me); C.objects.link(o); fin(o, _c('ff7a26' if i % 2 else 'fff1d8', .65, .15, bump=.2, bscale=12), None); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .04
+@M('steuerhebel', (1.3, 1.7, 0, .15), 14, anim='still_an', px=420, frames=40, step=2)
+def _(J):
+    F = _farben(); cyl(.42, .18, F['D'], None, (0, 0, -.50)); torus(.40, .04, F['G'], None, (0, 0, -.40)); e = empty(None, (0, 0, -.42)); cyl(.06, .85, F['G'], e, (0, 0, .42)); sph(.17, _c('e8302c', .2, 1), e, (0, 0, .92)); torus(.13, .07, F['K'], e, (0, 0, .03))
+    def an(u): e.rotation_euler = (rad(8*sn(4*math.pi*u)), rad(24*sn(2*math.pi*u)), 0)
+    return an
