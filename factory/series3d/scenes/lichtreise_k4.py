@@ -106,7 +106,7 @@ def direct(V):
             Q.dim(-215, 1395, 770, lj - .55, None, .8); Q.word("1 LICHTJAHR", 720, 940, 215, lj - .32, None, "eis", .02, "pop", maxw=1200); Q.burst(640, 900, lj, 36, "spark", 700, .9, 4)
         Q = P.teil(C1, D1, "rechts", "links")
         if Q:      # die Sonne schrumpft und wird zum sechsten Stern der Kassiopeia
-            k = ss(C1 + .15, punkt + .05, t); R = 330 * (1 - k) ** 1.7; x, y = lerp(480, SX, k ** 1.4), lerp(690, SY, k ** 1.4); schleier(P, (4, 4, 18), .45 * k); an = ss(punkt - .15, punkt + .5, t)
+            k = ss(C1 + .15, punkt + .05, t); R = 330 * (1 - k) ** 1.7; x, y = lerp(480, SX, k ** 1.4), lerp(690, SY, k ** 1.4); schleier(P, (4, 4, 18), .45 * k * (1 - ss(D1 - .34, D1 - .02, t))); an = ss(punkt - .15, punkt + .5, t)
             if an > 0:
                 ln = [kas(i) for i in range(5)]; g = ss(hell_ + .5, hell_ + 1.2, t); leuchten(Q, [[(lerp(a[0], b[0], .06), lerp(a[1], b[1], .06)), (lerp(a[0], b[0], .94), lerp(a[1], b[1], .94))] for a, b in zip(ln, ln[1:])], (120, 160, 255), 5, .7 * g)
                 for i in range(5): stern(Q, *kas(i), 4.6 + (3.4 - KAS[i][3]) * 2.2, (200, 220, 255) if i != 1 else (255, 206, 160), an)
@@ -119,9 +119,9 @@ def direct(V):
         Q = P.teil(D1, D2, "rechts", "zoom")
         if Q:      # Ortsschild
             e = t - D1; [brocken(Q, i, x - 26 * e * s * 4, y, s, i * .3, .5, i * 40, .75) for i, (x, y, s) in enumerate(((1380, 430, .24), (190, 440, .17), (1330, 1010, .34), (1010, 380, .12), (300, 960, .15)))]
-            Q.halo(720, 700, 640, (90, 150, 255), .5); Q.p("ortsschild_sonnensystem", 720, 735 + 8 * sn(t * 1.7), 1.0 + .03 * e, None, rot=1.5 * sn(t * 1.3), sh=.4); Q.p("haus", 830, 935 + 8 * sn(t * 1.7), .42, hause - .15, None, anchor="foot", inn="drop"); Q.burst(830, 830, hause + .2, 16, "heart", 260, 1.0, 5, g=-60, size=.6)
+            Q.halo(720, 700, 640, (90, 150, 255), .5); Q.p("ortsschild_sonnensystem", 720, 735 + 8 * sn(t * 1.7), 1.0 + .03 * e, None, rot=1.5 * sn(t * 1.3), sh=.4); Q.p("haus", 830, 935 + 8 * sn(t * 1.7), .42, hause - .15, None, anchor="foot"); Q.burst(830, 830, hause + .2, 16, "heart", 260, 1.0, 5, g=-60, size=.6)
         if t > D2 - .32:      # Oortsche Wolke: von innen nach aussen
-            z = eout((t - D2 + .3) / 1.9, 2.6); R = 3600 * (1 - z) + 385; cx, cy = lerp(300, 640, z), 745; schleier(P, (3, 3, 16), .35); a = ss(D2 - .3, D2 + .1, t); w = 1.2 + .12 * t; oort(P, cx, cy, R, a, w, seite=-1); P.halo(cx, cy, 1.2 * R, (70, 120, 255), .20 * a); stern(P, cx, cy, 11, (255, 226, 150), a); bx, by = cx + R * .633 * cs(-.5), cy + R * .633 * sn(-.5); oort(P, cx, cy, R, a, w, seite=1)
+            z = eout((t - D2 + .3) / 1.9, 2.6); R = 3600 * (1 - z) + 385; cx, cy = lerp(300, 640, z), 745; schleier(P, (3, 3, 16), .35 * ss(D2 - .3, D2 + .2, t)); a = ss(D2 - .3, D2 + .1, t); w = 1.2 + .12 * t; oort(P, cx, cy, R, a, w, seite=-1); P.halo(cx, cy, 1.2 * R, (70, 120, 255), .20 * a); stern(P, cx, cy, 11, (255, 226, 150), a); bx, by = cx + R * .633 * cs(-.5), cy + R * .633 * sn(-.5); oort(P, cx, cy, R, a, w, seite=1)
             g = ss(mitten - .1, mitten + .3, t); spur(P, [(lerp(cx, bx, i / 9), lerp(cy, by, i / 9)) for i in range(10)], (255, 200, 110), 9, g); stern(P, bx, by, 12 * (1 + .3 * sn(t * 9)), (255, 170, 80), g); P.tag("Du", bx + 78, by - 52, 44, "orange", mitten); P.label("Sonne", cx - 14, cy + 62, 36, (255, 232, 190), mitten + .3); P.word("OORTSCHE WOLKE", 640, 405, 150, wo - .1, W_.z - .3, "eis", .02, "pop", maxw=1350)
         oxi()
     # ================================================= eis
@@ -159,12 +159,15 @@ def direct(V):
         if Q:      # hinaus: Ortsende
             u = t - I1; brockenflug(Q, .30 * u + .2 + .25 * ein(u / 3, 2), 1 - .8 * ss(anderth, durch, t), 760, 690); x = lerp(1900, 840, eout((t - anderth + .55) / .8)); Q.p("ortsschild_sonnensystem", x, 815 + 8 * sn(t * 1.7), .84, None, rot=1.5 * sn(t * 1.3)); Q.strike(x - 4, 672, 760, -14, durch - .08); Q.burst(x, 672, durch, 34, "ice", 560, 1.0, 4); Q.word("1,5 JAHRE", 700, 385, 140, anderth - .1, None, "gold", .02, "pop", maxw=900)
         if t > und2 - .25: schleier(P, (1, 1, 6), .93 * ss(und2 - .25, und2 + 1.1, t) * (1 - .12 * ss(J1, J1 + .5, t)))      # das Nichts
+        if und2 + .4 < t < J1 + .2:      # ein paar letzte Staubkoerner treiben vorbei, sonst nichts
+            r = np.random.default_rng(31); f = ss(und2 + .4, und2 + 1.4, t) * (1 - ss(J1 - .2, J1 + .2, t))
+            for i in range(34): b, z = r.uniform(0, 6.28), (r.uniform(0, 1) + (t - und2) * .07) % 1; P.halo(560 + 1150 * z * cs(b), 740 + 640 * z * sn(b), 5 + 13 * z, (190, 205, 255), .75 * f * z)
         if t > J1 - .1:      # Oxi friert ein
             k = back((t - J1) / .5, 1.3); tf = E("tiefgefroren"); P.halo(1000, 720, 640, (60, 120, 230), .30 * cl(k)); sp = prop("eiszapfen_rand")["spr"][0]; X, Y, z = P.xy(540, 285); blit(P.img, sp, X, Y - 420 * (1 - eout((t - J1) / .5)) + 60, 2000 / sp.w * z, 0, 1.)
             kalt(); P.p("thermometer_kalt", 1270, 760 + 6 * sn(t * 40) * math.exp(-max(0, t - J1 - .3) * 1.2), 1.12, J1 + .15, None, rot=6 * sn(t * 1.5)); P.tag("unter –260 °C", 1210, 1095, 56, "blau", E("Hier", 2)); q = tf - .12
             if t > q: P.p("badeente", 860, 800, .56, q + .02, None, inn="drop", frame=0, sh=0); P.p("eiswuerfel", 860, 800, 1.0, q, None, a=.55, inn="drop", frame=0); P.burst(860, 800, q + .32, 30, "ice", 520, 1.1, 6)
             else: P.p("schneeflocke", 860, 780, .8, E("Brrr") - .05, q - .05, rot=t * 40)
-        reif(P, voll * (1 - ss(und2 - .2, und2 + .6, t)) if t < J1 else .35 + .65 * ss(J1, J1 + 1.2, t)); oxi(); haube(P, ss(eisig, eisig + 2.2, t))
+        reif(P, voll * (1 - ss(und2 - .2, und2 + .6, t)) if t < J1 else (.35 + .65 * ss(J1, J1 + 1.2, t)) * (1 - ss(E.z - .35, E.z - .01, t))); oxi(); haube(P, ss(eisig, eisig + 2.2, t))
     # ================================================= proxima
     raum, wie, wa, son, sand, laeg, sand2, dreis, kmw = X_("Raum"), X_("Wie"), X_("Wäre"), X_("Sonne"), X_("Sandkorn"), X_("läge"), X_("Sandkorn", 2), X_("30"), X_("Kilometer"); L1 = wa - .12; L2 = laeg + .22; M1 = X_[1] - .22; vier, mon, prx, naech, N1_ = X_("4"), X_("Monaten"), X_("Proxima"), X_("nächste", 2), X_[2] - .16; kl, zw, kue, schw = X_("kleiner"), X_("Zwerg"), X_("kühler"), X_("schwächer"); O1 = X_[3] - .16; voy, du_, j75, unt = X_("Voyager"), X_("du", 2), X_("75"), X_("unterwegs")
     jahre = lambda t: lerp(1.6, 3.55, ss(X_.a + .1, L1, t)) if t < L1 else lerp(3.55, 3.98, (t - L1) / (vier - .4 - L1)) if t < vier - .4 else lerp(3.98, 4.24, ss(vier - .4, mon + .3, t))
@@ -172,12 +175,12 @@ def direct(V):
     def proxima(P, t, oxi):
         Q = P.teil(X_.a, L1, None, "zoom")
         if Q:      # Strecke im echten Massstab: 4,24 Lichtjahre, die Wolke reicht 1,58 weit
-            schleier(P, (5, 3, 16), .72 * (1 - ss(M1 - .2, M1 + .3, t))); xs, xp, y = -240, 1370, 640; f = (xp - xs) / 4.24; oort(Q, xs, y, 1.58 * f, .9, 2 + .1 * t); stern(Q, xs, y, 12, (255, 226, 150)); Q.sonne(xp, y, 20, "stern_rot"); q = jahre(t); xk = xs + q * f; leuchten(Q, [[(xs, y), (xp, y)]], (90, 80, 140), 4, .8); spur(Q, [(lerp(xs, xk, i / 12), y) for i in range(13)], (255, 214, 120), 15); stern(Q, xk, y, 12, (255, 190, 100))
+            schleier(P, (5, 3, 16), lerp(.80, .72, ss(X_.a, X_.a + .6, t)) * (1 - ss(L1 - .32, L1 - .01, t))); xs, xp, y = -240, 1370, 640; f = (xp - xs) / 4.24; oort(Q, xs, y, 1.58 * f, .9, 2 + .1 * t); stern(Q, xs, y, 12, (255, 226, 150)); Q.sonne(xp, y, 20, "stern_rot"); q = jahre(t); xk = xs + q * f; leuchten(Q, [[(xs, y), (xp, y)]], (90, 80, 140), 4, .8); spur(Q, [(lerp(xs, xk, i / 12), y) for i in range(13)], (255, 214, 120), 15); stern(Q, xk, y, 12, (255, 190, 100))
             for j in range(1, 5): on = q > j; Q.halo(xs + j * f, y, 32, (255, 190, 90) if on else (130, 130, 210), .95); Q.label(f"{j} Jahr" + ("e" if j > 1 else ""), xs + j * f, y + 58, 36, (255, 226, 170) if on else (170, 170, 215), X_.a + .1 + .1 * j)
             Q.label("Proxima", xp, y - 72, 36, (255, 170, 140), X_.a + .5); Q.tag("Strecke im echten Massstab", 200, 1080, 38, "dunkel", X_("durch")); Q.word("WIE LEER?", 850, 430, 175, wie - .08, None, "cream", .03, "pop", maxw=900)
         Q = P.teil(L1, L2, "zoom", "links")
         if Q:      # die Sonne wird zum Sandkorn
-            schleier(P, (8, 5, 24), .55); k = ss(sand - .12, sand + .10, t); R = 285; k < 1 and Q.sonne(660, 720, R, a=1 - k); q = prop("sandkorn"); X, Y, z = Q.xy(660, 720); Q.halo(660, 720, 560 * k, (255, 180, 80), .5 * k); k > 0 and blit(P.img, q["spr"][int(t * 30) % q["n"]], X, Y, (R * 2.25 / q["spr"][0].w) * z * (1 + .12 * math.exp(-max(0, t - sand) * 7)), 0, k); Q.burst(660, 720, sand - .05, 34, "spark", 620, .8, 4); Q.dim(660 - R, 660 + R, 395, sand + .08, None, .7); Q.tag("1 Millimeter", 1190, 440, 54, "gold", sand + .16); Q.word("SONNE", 1210, 720, 130, son - .1, sand - .1, "gold", .02, "pop", maxw=420); Q.word("SANDKORN", 1210, 720, 130, sand, None, "cream", .02, "pop", maxw=500)
+            schleier(P, (8, 5, 24), .55 * ss(L1 - .3, L1 + .05, t)); k = ss(sand - .12, sand + .10, t); R = 285; k < 1 and Q.sonne(660, 720, R, a=1 - k); q = prop("sandkorn"); X, Y, z = Q.xy(660, 720); Q.halo(660, 720, 560 * k, (255, 180, 80), .5 * k); k > 0 and blit(P.img, q["spr"][int(t * 30) % q["n"]], X, Y, (R * 2.25 / q["spr"][0].w) * z * (1 + .12 * math.exp(-max(0, t - sand) * 7)), 0, k); Q.burst(660, 720, sand - .05, 34, "spark", 620, .8, 4); Q.dim(660 - R, 660 + R, 395, sand + .08, None, .7); Q.tag("1 Millimeter", 1190, 440, 54, "gold", sand + .16); Q.word("SONNE", 1210, 720, 130, son - .1, sand - .1, "gold", .02, "pop", maxw=420); Q.word("SANDKORN", 1210, 720, 130, sand, None, "cream", .02, "pop", maxw=500)
         Q = P.teil(L2, M1, "rechts", "unten")
         if Q:      # 28,8 Kilometer uebers Land, Bern nach Solothurn
             k = ss(laeg + .85, dreis + .25, t); off = D_ * k; himmel(P, ss(L2 - .25, L2 + .1, t) * (1 - ss(M1 - .3, M1, t))); Q.wolken(-90, 380, 620, 6, .8, .9, 4); sp = prop("tagland")["spr"][0]; s = 1960 / sp.w; w = sp.w * s - 4; j0 = int(math.floor((off - 960) / w))
@@ -191,7 +194,7 @@ def direct(V):
         if t > M1 - .3 and t < N1_ + .3:      # der rote Zwerg geht auf
             Q = P.teil(M1, N1_, "unten", "links")
             if Q:
-                k = ss(mon + .10, prx + .25, t); auf = eout((t - M1) / 1.6, 2); R = lerp(980, 265, k); x, y = lerp(540, 640, k), lerp(lerp(2150, 1640, auf), 745, k); schleier(P, (40, 4, 10), .5 * (1 - k)); Q.halo(x, y, R * 1.8, (255, 70, 40), .5); Q.sonne(x, y, R, "stern_rot")
+                k = ss(mon + .10, prx + .25, t); auf = eout((t - M1) / 1.6, 2); R = lerp(980, 265, k); x, y = lerp(540, 640, k), lerp(lerp(2150, 1640, auf), 745, k); schleier(P, (40, 4, 10), .5 * (1 - k) * ss(M1 - .3, M1 + .25, t)); Q.halo(x, y, R * 1.8, (255, 70, 40), .5); Q.sonne(x, y, R, "stern_rot")
                 for i, (w0, tt, g) in enumerate(((-.6, vier - .3, 1.), (-2.4, prx, 1.), (.5, naech, .9), (-1.45, naech + 1.1, 1.1))):      # Ausbrueche am Rand
                     u = (t - tt) / 1.5
                     if 0 < u < 1: h_ = .34 * g * sn(pi * u) ** .7; [leuchten(Q, [[(x + R * cs(w0 + .17 * c * q_) * (1 + h_ * c2), y + R * sn(w0 + .17 * c * q_) * (1 + h_ * c2)) for c, c2 in [(-cs(pi * j / 16), sn(pi * j / 16)) for j in range(17)]]], c_, th, .9 * sn(pi * u)) for q_, c_, th in ((1., (255, 110, 50), 12), (.62, (255, 190, 110), 7))]

@@ -74,3 +74,8 @@ Nächstes Mal besser:
 - In Zeilen mit Jahreszahlen («1977.», «2026») verrutschen die geschätzten Wortzeiten um bis zu 5 s, auch in den Untertiteln. `wortzeiten(V)` aus `scenes/lichtreise_k3.py` am Anfang von `direct` rechnet sie aus den `*.words.json` der Aufnahmen; Voraussetzung: Tempo 1.1.
 - `h("Dauert")` findet auch «dauerten» weiter vorne in der Szene: bei Wortanfängen, die mehrfach vorkommen, die Nummer angeben.
 - Bildprüfer: «noch 6-mal so weit» und «6-mal so weit wie» sind nicht dasselbe. Vielfache immer mit Bezug schreiben.
+
+## Lichtreise k4 (23.12.2026)
+- Abdunklungen und Himmel über das ganze Bild gehören nicht zu `P.teil`: Sie springen hart an und aus, weil der Abschnitt schon 0,3 s früher beginnt. Immer mit `ss(...)` an beiden Enden ein- und ausblenden. Auf Einzelbildern sieht man das nicht: nach dem Render um jeden Wechsel herum 8 Bilder mit 15 fps ansehen (`fps=15,tile=4x2`).
+- «OXI FEHLER» mit «CUEW initialization failed» ist ein Fehlalarm (keine Grafikkarte); zählt «OXIDONE», sind alle Bilder da. Oxis Animation für 80 s dauerte 65 Min., das Video quer 30 Min.
+- `Z["x"]("30'000")` mit Apostroph suchen; `("30")` trifft schon «300».
