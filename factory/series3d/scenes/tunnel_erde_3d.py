@@ -21,7 +21,7 @@ def _boden(art):
     return _c[art]
 def lege_h(P, B, dx, dy):
     dx, dy = int(dx) * (abs(dx) > 26), int(dy); h = B.shape[0]; a, b, c, d = max(0, dx), min(W, W + dx), max(0, dy), min(H, h + dy)
-    if b > a and d > c: P.img[c:d, a:b] = B[c - dy:d - dy, a - dx:b - dx]; dy > 0 and P.img.__setitem__((slice(0, dy), slice(a, b)), B[:1, a - dx:b - dx])
+    if b > a and d > c: P.img[c:d, a:b] = B[c - dy:d - dy, a - dx:b - dx]; 0 < dy < 60 and P.img.__setitem__((slice(0, dy), slice(a, b)), B[:1, a - dx:b - dx])
 def welt(P, art, y0=740, deko=True, a=1., wolk=True, schild=True):
     """Landschaft mit aufgeschnittenem Loch; y0 = Vorderkante der Wiese, Loch x 354..726"""
     if 'himmel' not in _c: g = np.linspace(0, 1, 1000)[:, None, None]; _c['himmel'] = np.repeat((np.array([206, 122, 52]) * (1 - g) + np.array([248, 216, 168]) * g).astype(np.uint8), W, 1)
@@ -30,7 +30,7 @@ def welt(P, art, y0=740, deko=True, a=1., wolk=True, schild=True):
     X, Y, z = P.xy(540, y0 - 313); S3.blit(P.img, prop("huegel_" + art)["spr"][0], X, Y, .96 * z, 0, a)
     sp = _boden(art); X, Y, z = P.xy(540, y0 + 536); S3.blit(P.img, sp, X, Y, .90 * z, 0, a)
     u = int(Y + 718 * z)
-    if 40 < u < H + 30 and abs(X - 540) < 60: P.img[max(0, u - 34):] = P.img[u - 35:u - 34]
+    if 1520 < u < H + 30 and abs(X - 540) < 60: P.img[max(0, u - 34):] = P.img[u - 35:u - 34]
     if not deko: return
     if art == "es": P.p("windmuehle", 175, y0 - 78, .66, anchor="foot", sh=.25)
     else: P.p("baumfarn", 955, y0 - 86, .58, anchor="foot", sh=.25); P.p("schaf", 860, y0 - 52, .37, anchor="foot", sh=.3); P.p("kiwi", 196, y0 - 26, .30, anchor="foot", flip=True, sh=.3)
@@ -85,6 +85,7 @@ def pkt(x, y, R, s, rot=0.): w = math.radians(rot); return (x - R * s * sn(w), y
 def fallort(u): return -cs(pi * u)      # -1 Start, 1 Ziel, u = Anteil der 38 Minuten
 def punkt(P, x, y, s=.17, rot=0., name="sp_faellt", glow=1.): glow and P.halo(x, y, 720 * s, (120, 210, 255), .8 * glow); P.p(name, x, y, s, None, rot=rot, sh=0)
 def enden(P, y): bausteine.tag(P, "Spanien", 165, y, 42, "orange"); bausteine.tag(P, "Neuseeland", 905, y, 42, "gruen")
+def halo_(P, X, Y, r, a): S3.halo(P.img, X, Y, r, (255, 200, 90), a)
 def gummi(P, a, b, th=22, rgb=(255, 92, 140)):
     d = max(1, math.hypot(b[0] - a[0], b[1] - a[1])); t = th * max(.42, min(1, 150 / d)); n = (-(b[1] - a[1]) / d, (b[0] - a[0]) / d); W_ = [(lerp(a[0], b[0], k) + n[0] * 5 * sn(k * 9 + P.t * 26), lerp(a[1], b[1], k) + n[1] * 5 * sn(k * 9 + P.t * 26)) for k in np.linspace(0, 1, 24)]; linie(P, W_, t + 9, (74, 16, 44)); linie(P, W_, t, rgb); linie(P, [(p - 3, q - 3) for p, q in W_], t * .28, (255, 214, 228))
 def tachometer(P, x, y, s, v, t0=None, t1=None):
@@ -132,7 +133,7 @@ def zzz(P, x, y, t0):
 
 def direct(V, st=None):
     Z = worte(V); T = V.dur; HK, TU, ZI, FA, BR, RA, PE, RE, DR, EN = (Z[k] for k in ("hook", "tunnel", "ziel", "fall", "brems", "rand", "pendel", "real", "dreh", "ende")); Y0 = 740
-    AUS = [(0, 3.02), (HK.z - 0, TU.a), (TU.a, TU("und") + .1), (HK.a, HK.z), (BR("Nach") - .3, BR.z), (RA.a, RA.z), (PE.a, PE("Und") - .1), (EN("Tag") + .2, T + 1)]
+    AUS = [(HK.z - 0, TU.a), (TU.a, TU("und") + .1), (HK.a, HK.z), (BR("Nach") - .3, BR.z), (RA.a, RA.z), (PE.a, PE("Und") - .1), (EN("Tag") + .2, T + 1)]
     _st = S3.Stage.stars
     def sterne(s, img, t, cx, cy):
         if s.name != V_NAME or not any(a <= t <= b for a, b in AUS): _st(s, img, t, cx, cy)
@@ -175,6 +176,8 @@ def direct(V, st=None):
             z_ = ss(mi - .15, ker + .25, t); R = lerp(350, 1150, z_ ** 1.6); y = lerp(800, 730, z_); k = ss(qu - .05, h("Erde") - .05, t); halb(Q, 540, y, R, 0, (-1.04, -1.04 + 2.08 * k), glut=.5 + .35 * z_, breit=.10)
             if 0 < k < 1: p = pkt(540, y, R, -1.04 + 2.08 * k); Q.halo(*p, 170, (255, 220, 120), 1.); funken(Q, *p, -90, 14, 3); Q.p("bohrkopf", p[0], p[1] - 52, .16, None, frame=0, rot=0, sh=0)
             Q.burst(540, y + R, h("Erde"), 34, "spark", 340, .8, 5)
+            if h("Erde") < t < mi + .1:      # Lichtkugel saust durch den fertigen Tunnel
+                q_ = (t - h("Erde")) / .62; o_ = [pkt(540, y, R, -cs(pi * max(0, q_ - .30 + .03 * i))) for i in range(11)]; a_ = 1 - ss(mi - .2, mi + .1, t); Q.trail(o_, (150, 240, 255), 40, a_); Q.halo(*o_[-1], 120, (255, 246, 190), .95 * a_)
             if t > km - .3 and z_ < .5:
                 a = 1 - ss(0, .4, z_); g = eout((t - km + .25) / .5); [linie(Q, [(975, y - q * 14), (975, y + q * (-R * g))], 12, (255, 214, 90), a) for q in (1, -1)]; [linie(Q, [(975 - 30, y + q * (R * g - 34)), (975, y + q * R * g), (975 + 30, y + q * (R * g - 34))], 12, (255, 214, 90), a) for q in (1, -1)]
                 n = int(12700 * eout((t - km + .30) / .60, 2.4)); P.fixed.count(f"{n // 1000}'{n % 1000:03d} km" if n >= 1000 else f"{n} km", 540, 310, 158, km - .30, mi - .05, "gold")
@@ -260,11 +263,14 @@ def direct(V, st=None):
     def rand(P, t, oxi):
         h = RA; tr, am, st_, ha, fe = h("Trick"), h("Am"), h("still"), h("Halt"), h("fest"); Q = P; welt(Q, "nz", Y0 + 60, wolk=True); yR = Y0 + 60; k = ss(ha - .12, ha + .12, t); Q.p("haltestange", 540, yR - 110, .74, h.a + .05, inn="drop", sh=.35)
         y = yR + 26 + 9 * sn(t * 2.2) * (1 - ss(st_, st_ + .2, t)) - 40 * ss(h.a, am, t)
+        kl = 1 - ss(h.a + .5, st_ - .05, t)
+        if kl > .22: [Q.pfeil(540 + q * 200, y + 90, 540 + q * 200, y + 90 - 250 * kl, 26, (120, 255, 190), .95) for q in (-1, 1)]
+        for i in range(9): u = (t * .55 + i / 9) % 1; Q.halo(420 + 240 * ((i * .618) % 1) + 24 * sn(t * 2 + i), yR + 330 - 420 * u, 13, (255, 236, 170), .9 * sn(pi * u))
         if k < .5: spr(Q, "sp_steigt", 540, y, .56)
         else: spr(Q, "sp_haengt", 540, yR - 62 - 14 * math.exp(-(t - ha) * 6) * sn((t - ha) * 20), .54, rot=3 * sn(t * 2.4)); Q.burst(540, yR - 215, ha, 30, "spark", 360, .7, 3)
-        F_ = P.fixed; F_.word("DER TRICK", 540, 300, 160, tr - .1, am - .05, "cream", .025, "pop"); a = ss(st_ - .15, st_ + .1, t) * (1 - ss(ha - .15, ha + .05, t))
-        if a > 0: F_.word("0 km/h", 540, 300, 190, st_ - .12, ha - .15, "gruen", 0, "pop"); [linie(Q, [(540 + q * 190, y - 110), (540 + q * 190, y + 110)], 14, (190, 255, 210), a) for q in (-1, 1)]
-        F_.word("HALT DICH FEST!", 540, 310, 130, ha - .05, None, "gold", .02, "pop"); oxi()
+        F_ = P.fixed; F_.word("DER TRICK", 540, 310, 145, tr - .1, am - .05, "cream", .025, "pop"); a = ss(st_ - .15, st_ + .1, t) * (1 - ss(ha - .15, ha + .05, t))
+        if a > 0: F_.word("0 km/h", 540, 325, 165, st_ - .12, ha - .15, "gruen", 0, "pop"); [linie(Q, [(540 + q * 190, y - 110), (540 + q * 190, y + 110)], 14, (190, 255, 210), a) for q in (-1, 1)]
+        F_.word("HALT DICH FEST!", 540, 330, 104, ha - .05, None, "gold", .02, "pop"); oxi()
 
     # ------------------------------------------------ Pendel
     def pendel(P, t, oxi):
@@ -277,9 +283,9 @@ def direct(V, st=None):
             R = 385; y = 780; u = (t - un + .1) / .62; s = fallort(u); halb(Q, 540, y, R, -90); Q.trail([pkt(540, y, R, fallort(u - .3 + .03 * i), -90) for i in range(11)], (255, 220, 120), 34); punkt(Q, *pkt(540, y, R, s, -90), .24, rot=70 * (1 if sn(pi * u) > 0 else -1)); enden(Q, y - 215); n = 2 + int(max(0, u)); P.fixed.count(f"{n}. Runde", 540, 300, 158, un - .1, None, "gold")
         Q = P.teil(h("her") + .28, ox - .02, "rechts", "links")
         if Q:
-            alt = t > im - .3; s = .96; Q.halo(540, 760, 620, (255, 170, 90), .40); Q.p("standuhr", 540, 830, s, None, sh=.35); a = 17 * sn((t - pe) * 2 * pi / 1.15); px, py = 540, 830 - .78 * 232 * s + 10; L = 150; w = math.radians(a); f = lambda u, v: (px + v * sn(w) + u * cs(w), py + v * cs(w) - u * sn(w)); X, Y, z = Q.xy(px, py)
+            alt = t > im - .3; s = .88; Q.halo(540, 760, 620, (255, 170, 90), .40); Q.p("standuhr", 540, 862, s, None, sh=.35); a = 17 * sn((t - pe) * 2 * pi / 1.15); px, py = 540, 862 - .78 * 232 * s + 10; L = 150; w = math.radians(a); f = lambda u, v: (px + v * sn(w) + u * cs(w), py + v * cs(w) - u * sn(w)); X, Y, z = Q.xy(px, py)
             for th, c in ((22, (110, 60, 10)), (14, (255, 200, 70))): linie(Q, [f(0, 0), f(0, L)], th, c); linie(Q, [f(-112, L), f(112, L)], th + 8, c)
-            cv2.circle(P.img, (int(X), int(Y)), 19, (70, 190, 255), -1, cv2.LINE_AA); s_ = .47; b = f(0, L + 282 * s_); spr(Q, "sp_haengt_bart" if alt else "sp_haengt", b[0], b[1], s_ * (1100 / 900 if alt else 1), rot=-a, sh=.3); alt and Q.burst(b[0], b[1], im - .3, 18, "star", 420, .7, 5, size=.6); F_ = P.fixed; F_.word("WIE EIN PENDEL", 540, 262, 112, pe - .5, im - .55, "cream", .015, "pop"); F_.word("FÜR IMMER", 540, 262, 150, im - .32, None, "gold", .025, "pop")
+            cv2.circle(P.img, (int(X), int(Y)), 19, (70, 190, 255), -1, cv2.LINE_AA); s_ = .44; b = f(0, L + 282 * s_); spr(Q, "sp_haengt_bart" if alt else "sp_haengt", b[0], b[1], s_ * (1100 / 900 if alt else 1), rot=-a, sh=.3); alt and Q.burst(b[0], b[1], im - .3, 18, "star", 420, .7, 5, size=.6); F_ = P.fixed; F_.word("WIE EIN PENDEL", 540, 262, 112, pe - .5, im - .55, "cream", .015, "pop"); F_.word("FÜR IMMER", 540, 262, 150, im - .32, None, "gold", .025, "pop")
         Q = P.teil(ox - .02, None, "rechts")
         if Q:
             r_ = sn((t - ox) * 3.6); rohr(Q, weg(20) + 3.2 * r_, mischf("fels", "mantel", .35 + .3 * r_), 540, 720, .4 * r_); dr = h("aussteigen"); hits = [ox + .75, ox + 1.05, dr + .15, dr + .45, dr + .75]; e = min([t - q for q in hits if t >= q] + [9]); Q.p("stopknopf", 790, 720, 1.0 - .06 * math.exp(-e * 9), ox + .02, inn="drop", frame=int(cl(e / .3) * 19) if e < .3 else 0); [Q.burst(790, 700, q, 12, "spark", 330, .5, i, col=((80, 80, 255), (120, 200, 255))) for i, q in enumerate(hits)]
@@ -293,17 +299,17 @@ def direct(V, st=None):
             x = 5 * sn(t * 47) * (t < ni); Q.halo(540, 700, 620, (255, 160, 90), .35); Q.p("boden_wueste", 540, 1130, 1.55, sh=0); Q.p("bohrturm", 540 + x, 1085, .78, h.a + .02, anchor="foot", inn="drop"); Q.p("ingenieur_sad" if t > ni - .1 else "ingenieur_point", 850, 1085, .74, h.a + .2, anchor="foot", flip=True); [Q.halo(540 + 80 * sn(i * 2.3) * u, 1050 - 90 * u, 90 * (.5 + u), (220, 170, 120), .4 * (1 - u)) for i in range(7) for u in [(t * 1.3 + i / 7) % 1]]; P.fixed.stempel("GEHT NICHT!", 540, 560, h("so") - .02)
         Q = P.teil(h("Das"), b2 - .05, "rechts", "oben")
         if Q:
-            R = 330; y = 830; halb(Q, 470, y, R, 0, (-1.0, -.975), glut=.4, breit=.02); k = back((t - ti + .05) / .45, 1.3) if t > ti - .05 else 0; lx, ly, lr = 720, 560, 235 * k      # Lupe: 60 km Ausschnitt, 12 km Loch im gleichen Massstab
+            R = 330; y = 830; halb(Q, 470, y, R, 0, (-1.0, -.975), glut=.4 + .15 * sn(t * 5), breit=.02); k = back((t - ti + .05) / .45, 1.3) if t > ti - .05 else 0; lx, ly, lr = 720, 560, 235 * k      # Lupe: 60 km Ausschnitt, 12 km Loch im gleichen Massstab
             if lr > 20:
                 X, Y, z = Q.xy(lx, ly); r = int(lr * z); alt = P.img.copy(); hz = Y - r * .42; km = r * 2 / 40.; cv2.circle(P.img, (int(X), int(Y)), r, (226, 176, 110), -1, cv2.LINE_AA); g = np.linspace(0, 1, 40)
                 for j, (d0, d1, c) in enumerate(((0, 1.2, (70, 170, 90)), (1.2, 12, (62, 96, 160)), (12, 40, (44, 62, 128)))): cv2.rectangle(P.img, (int(X - r), int(hz + d0 * km)), (int(X + r), int(hz + d1 * km)), c, -1)
-                tiefe = 12 * eout((t - lo) / (z12 - lo + .1), 1.6) if t > lo else 0; cv2.rectangle(P.img, (int(X - 13), int(hz)), (int(X + 13), int(hz + tiefe * km)), (30, 16, 24), -1); m = np.zeros(P.img.shape[:2], np.uint8); cv2.circle(m, (int(X), int(Y)), r, 255, -1, cv2.LINE_AA); mm = m[..., None].astype(np.float32) / 255; P.img[:] = (P.img * mm + alt * (1 - mm)).astype(np.uint8)
-                Q.p("bohrturm", lx, ly - lr * .42 + 4, .115 * k, None, anchor="foot", sh=0); cv2.circle(P.img, (int(X), int(Y)), r, (60, 34, 40), 26, cv2.LINE_AA); cv2.circle(P.img, (int(X), int(Y)), r, (250, 240, 236), 14, cv2.LINE_AA); linie(Q, [(470, y - R), (lx - lr * .86, ly + lr * .62)], 7, (255, 255, 255), .8)
+                tiefe = 12 * cl((t - ti - .25) / (z12 - ti - .15)) if t > ti + .25 else 0; bz = hz + tiefe * km; cv2.rectangle(P.img, (int(X - 13), int(hz)), (int(X + 13), int(hz + tiefe * km)), (30, 16, 24), -1); m = np.zeros(P.img.shape[:2], np.uint8); cv2.circle(m, (int(X), int(Y)), r, 255, -1, cv2.LINE_AA); mm = m[..., None].astype(np.float32) / 255; P.img[:] = (P.img * mm + alt * (1 - mm)).astype(np.uint8)
+                t < z12 + .1 and tiefe > 0 and (halo_(P, X, bz, 60, .9), funken(Q, lx, ly - lr * .42 + tiefe * km / z, -90, 16, 4, .5)); Q.p("bohrturm", lx + 3 * sn(t * 50) * (0 < tiefe < 12), ly - lr * .42 + 4, .115 * k, None, anchor="foot", sh=0); cv2.circle(P.img, (int(X), int(Y)), r, (60, 34, 40), 26, cv2.LINE_AA); cv2.circle(P.img, (int(X), int(Y)), r, (250, 240, 236), 14, cv2.LINE_AA); linie(Q, [(470, y - R), (lx - lr * .86, ly + lr * .62)], 7, (255, 255, 255), .8)
                 if t > z12 - .2: linie(Q, [(lx + 46, ly - lr * .42), (lx + 46, ly - lr * .42 + 12 * km / z)], 8, (255, 214, 90)); Q.word("12 km", lx - 112, ly - lr * .42 + 6 * km / z + 10, 62, z12 - .1, None, "gold", 0, "pop")
-            P.fixed.word("TIEFSTES LOCH", 540, 262, 124, ti - .05, None, "gold", .02, "pop"); bausteine.tag(Q, "von 12'700 km", 470, y + R * .52, 62, "dunkel", z12 + .3)
+            P.fixed.word("TIEFSTES LOCH", 540, 285, 104, ti - .05, None, "gold", .02, "pop"); bausteine.tag(Q, "von 12'700 km", 590, y + R * .50, 58, "dunkel", z12 + .3)
         Q = P.teil(b2 - .05, None, "unten")
         if Q:
-            R = 1500; yc = 1080; halb(Q, 540, yc, R, 0, (-1.0, -.20), glut=.35, breit=.17); k = ss(gr - .8, he + .45, t); y = lerp(150, 628, eout((t - b2 + .1) / .75, 2)); k < .45 and linie(Q, [(540, -900), (540, y - 190)], 74, (104, 114, 140)); k < .45 and linie(Q, [(524, -900), (524, y - 190)], 14, (190, 200, 222)); Q.halo(540, 790, 330, (255, 220, 120), .5 + .1 * sn(t * 5)); Q.p("bohrkopf", 540, y, .60, None, frame=int(38 * k) // 2 * 2, sh=.3); P.extrem("hitze", .45)
+            R = 1500; yc = 1080; halb(Q, 540, yc, R, 0, (-1.0, -.20), glut=.35, breit=.17); k = ss(gr - .8, he + .45, t); y = lerp(150, 628, eout((t - b2 + .1) / .75, 2)); k < .45 and linie(Q, [(540, -900), (540, y - 190)], 74, (104, 114, 140)); k < .45 and linie(Q, [(524, -900), (524, y - 190)], 14, (190, 200, 222)); Q.halo(540, 790, 330, (255, 220, 120), .5 + .1 * sn(t * 5)); Q.p("bohrkopf", 540, y, .60, None, frame=int(27 * k) // 2 * 2, sh=.3); P.extrem("hitze", .45)
             if k > .4: [Q.halo(540 + 170 * sn(i * 2.4) * u, 780 - 150 * u, 60 * (.6 + u), (255, 236, 190), .5 * (1 - u)) for i in range(8) for u in [(t * 1.2 + i / 8) % 1]]
             n = int(5000 * eout((t - gr + .55) / .6, 2)); P.fixed.count(f"{n} °C", 540, 300, 190, gr - .5, None, "cream"); bausteine.tag(Q, "ERDKERN", 540, 1030, 76, "dunkel", b2 + .25); P.fixed.label("über", 540, 180, 54, (255, 255, 255), gr - .45)
         oxi()
@@ -346,7 +352,7 @@ def direct(V, st=None):
     return dict(
         mood="playful", counter=None, theme=dict(hook="hell", tunnel="dusk", ziel="cold", fall="dusk", brems="deep", rand="hell", pendel="gold", real="dusk", dreh="space", ende="cold"), trans=dict(tunnel="right", ziel="left", fall="up", brems="left", rand="left", pendel="right", real="left", dreh="up", ende="left"),
         scenes=dict(hook=hook, tunnel=tunnel, ziel=ziel, fall=fall, brems=brems, rand=rand, pendel=pendel, real=real, dreh=dreh, ende=ende),
-        cam=[(0, (0, 0, 1.0))], shake=[(.95, 10), (HK("vergisst") + .2, 14), (TU("Erde"), 12), (RE("so"), 16), (RA("Halt"), 12), (DR("ständig"), 14), (DR("gegen"), 14), (DR("Wand"), 22), (DR("schrammen") + .1, 20)], rumble=[(FA.a + .4, FA[1] - .2, 5)], blur=[(HK("Loch"), HK("Loch") + .5)], warp=[], flash=[(FA("Erdmittelpunkt"), .5)],
+        cam=[(0, (0, 0, 1.0)), (RA.a + .1, (0, 20, 1.17), 2.6), (PE.a - .03, (0, 0, 1.0), .03), (RE("Das") + .05, (70, -75, 1.16), 1.9), (RE[1] - .42, (0, 0, 1.0), .34)], shake=[(.95, 10), (HK("vergisst") + .2, 14), (TU("Erde"), 12), (RE("so"), 16), (RA("Halt"), 12), (DR("ständig"), 14), (DR("gegen"), 14), (DR("Wand"), 22), (DR("schrammen") + .1, 20)], rumble=[(FA.a + .4, FA[1] - .2, 5)], blur=[(HK("Loch"), HK("Loch") + .5)], warp=[], flash=[(FA("Erdmittelpunkt") + .02, .16)],
         oxi=oxi_plan(V, [(0, (960, Y0 - 4, .30), "cheer" if False else "up", "joy", dict(zu=(400, 500))), (HK("38") - .1, "rechts", "point", "wow", dict(zu=(540, 760))), (HK("Neuseeland"), (300, Y0 - 2, .30), "shock", "wow", dict(zu=(540, 600), huepf=True)), (HK("eines"), None, "think", "think", dict(zu=(800, 480))),
                          (TU.a, (240, Y0 - 2, .30), "point", "happy", dict(zu=(560, 760))), (TU("und"), "klein_links", "side", "wow", dict(zu=(540, 700))), (TU("mitten"), None, "shock", "wow", dict(zu=(540, 760))),
                          (ZI.a, "klein_rechts", "wave", "happy", dict(zu=(540, 700))), (ZI("am"), (930, 1120, .44), "shock", "wow", dict(zu=(300, 800))), (ZI[1], "klein_links", "point", "think", dict(zu=(540, 700))),

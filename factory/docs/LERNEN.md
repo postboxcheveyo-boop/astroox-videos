@@ -145,3 +145,10 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Eine Einheit braucht ein Ding: 1 Newton = 1 Apfel, 1 Pfund = 4,45 Äpfel. Strahl, Apfelreihe und Waage zeigen dann dasselbe Verhältnis, ohne Erklärung. Beide Einheiten müssen gleichzeitig im Bild stehen, sonst versteht man den Fehler ohne Ton nicht.
 - Der Bildprüfer fand: Die Sonde zerbrach und war in der nächsten Einstellung wieder ganz. Was kaputtgeht, bleibt in allen folgenden Bildern kaputt, oder es glüht vorher nur. Geplante Bahnen am Planeten vorbei zeichnen, nie über die Scheibe.
 - Einen Oxi-Render nie mit `kill` abbrechen, ohne danach die zuletzt geschriebenen PNG zu prüfen: Zwei halb geschriebene Bilder liessen den nächsten Lauf nach 80 Min. abbrechen (mit cv2.imread suchen, löschen, `--oxi` nochmals).
+
+## Umbau: tunnel-erde-3d (Produktions-Agent 3, 23.12.2026)
+- Eine Figur an einem Pendel, Seil oder Faden nie am Kopf enden lassen (wirkte wie ein Erhängter): Querstange, die sie mit beiden Händen hält, macht daraus eine fröhliche Schaukel. Das fand der Bildprüfer.
+- Bildfüllende Hintergründe (Tunnel, Himmel, Kabine) in einem `P.teil` müssen mitfahren: `schieb(P)` und `lege(P, bild, dx, dy)` aus scenes/tunnel_erde_3d.py, sonst springen sie 0,3 s zu früh ins Bild.
+- Bei Rennen («30-mal schneller») die Strecke nur einmal laufen und am Ziel warten lassen; mehrere Runden lesen sich im Standbild als falsches Verhältnis.
+- `cam`-Zoom vergrössert auch `P.fixed`: Titel in diesen Szenen rund 15 % kleiner setzen, vor dem Render eine Vorschau am Zoom-Ende ansehen.
+- Glühende Kugel mit Flecken liest sich immer als Sonne. Für den Erdkern den Schnitt durch die Erde (`halb()`) gross zeigen.
