@@ -31,7 +31,7 @@ Umbau von `perihel` in den 3D-Look (22.12.2026) · Sendetag So 3.1.2027, 18:00. 
 - Aphel 2027: 5.7.2027, 94'510'857 Meilen = 152'100'481 km (timeanddate). Unterschied 4,996 Mio. km / 384'400 km = 13,0 Mondabstände.
 - Schiefe Achse 23,4°, sie macht die Jahreszeiten (Scientific American, NASA Space Place).
 - Mittagshöhe der Sonne in Zürich am 3.1.: 19,9° (nachgerechnet mit astronomy-engine). 1 / sin(19,9°) = 2,94: ein Lichtbündel verteilt sich auf rund 3-mal so viel Boden wie bei senkrechtem Licht.
-- Tempo der Erde: 30,29 km/s im Perihel, 29,29 km/s im Aphel, Unterschied 1,0 km/s = 3600 km/h (Wikipedia/NASA; National Geographic nennt rund 2000 mph = 3200 km/h) ; genau: 3600.
+- Tempo der Erde: 30,29 km/s im Perihel (rund 109'000 km/h), 29,29 km/s im Aphel (rund 105'400 km/h), Unterschied 1,0 km/s = 3600 km/h (NASA Earth Fact Sheet; National Geographic nennt gerundet 2000 mph = 3200 km/h). Beide Tempi stehen im Bild.
 - Winter 2026/27 (21.12. bis 20.3.) 88,98 Tage, Sommer 2026 93,65 Tage auf der Nordhalbkugel: 4,7 Tage Unterschied (nachgerechnet aus den Zeiten von Sonnenwenden und Tagundnachtgleichen).
 
 ## Quellen
