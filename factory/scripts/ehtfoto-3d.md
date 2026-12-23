@@ -1,6 +1,6 @@
 # Das erste Foto eines Schwarzen Lochs (3D)
 
-Umbau von `ehtfoto` in den 3D-Look (22.12.2026) · Sendetag 31.12.2026, 18:00. Alter Schluss («Am Sonntag kommt mein erstes langes Video») weg, neu: Donut auf dem Mond, Wetter, Südpol, vier Teams, Grösse des Schattens. Prüfer: Runde 1 7.70, Runde 2 8.20.
+Umbau von `ehtfoto` in den 3D-Look (22.12.2026) · Sendetag 31.12.2026, 18:00. Alter Schluss («Am Sonntag kommt mein erstes langes Video») weg, neu: Donut auf dem Mond, Wetter, Südpol, vier Teams, Grösse des Schattens. Prüfer: Runde 1 7.70, Runde 2 8.20. Fertig: 79,6 s, Bildprüfung 8,5.
 
 | Szene | Wer | Text | Bild |
 |---|---|---|---|
@@ -42,4 +42,4 @@ Umbau von `ehtfoto` in den 3D-Look (22.12.2026) · Sendetag 31.12.2026, 18:00. A
 
 ## Posting
 - **YouTube-Titel:** Das erste Foto eines Schwarzen Lochs 📸 #shorts
-- **Caption:** siehe job.post
+- **Caption:** Das erste Foto eines Schwarzen Lochs 📸🕳️ 55 Millionen Lichtjahre entfernt, von hier so winzig wie ein Donut auf dem Mond 🍩 Acht Teleskope mussten zusammenarbeiten. (Der Ring im Video ist nach dem echten EHT-Bild nachgezeichnet.) #schwarzesloch #eht #m87 #weltall #fakten #wissen #fy #fürdich

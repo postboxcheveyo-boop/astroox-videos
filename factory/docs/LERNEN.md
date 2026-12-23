@@ -77,3 +77,7 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Bildprüfer: Beschriftungen gehören an das bewegte Ding (Schild wandert mit dem Lichtteilchen), nicht als Liste an den Rand. Uhren im Bild müssen die gesprochene Zahl zeigen (`frame=` bei `stoppuhr`). Eine Waage muss gerade stehen, bevor «GLEICH SCHWER» erscheint.
 - Meldet check3d «ruhige Stellen»: Alltagsdinge, die mitfallen (Ente, Donut, Ball), sind lustiger und wirksamer als Kamerazittern.
 - `fertig.py --oxi` meldet am Schluss «OXI FEHLER», wenn nur die Warnung «CUEW initialization failed: Error …» im Log steht: harmlos, zählt «OXIDONE».
+## Umbau: ehtfoto-3d (22./23.12.2026, Agent 2, fertig gebaut von Agent 4)
+- Ein am Nutzungslimit abgebrochener Lauf liess sich ohne Verlust übernehmen, weil Aufnahmen, `mischen.py` und Regie mit `V.wt` im Repo lagen: Tempo 1.1 auf 1.15 (82,5 auf 79,6 s) verschob alle Bilder von selbst mit.
+- `fertig.py --oxi` meldet «OXI FEHLER» auch bei der harmlosen Blender-Warnung «CUEW initialization failed: Error opening the library». Steht «OXIDONE» da, ist alles gut.
+- Bild gegen Text prüfen: Konfetti spritzte aus dem Schwarzen Loch, gleich nach «kommt nie wieder heraus». Effekte (`burst`) bei einem Loch nie in die Mitte setzen; Lichtblitze (`halo`) vor dem Ring zeichnen, sonst wird der Schatten braun.
