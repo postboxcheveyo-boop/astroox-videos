@@ -1,0 +1,6 @@
+file '/home/claude/fx/series/lichtreise-k1/lichtreise-k1-3d.mp4'
+file '/home/claude/fx/series/lichtreise-k2/lichtreise-k2-3d.mp4'
+file '/home/claude/fx/series/lichtreise-k3/lichtreise-k3-3d.mp4'
+file '/home/claude/fx/series/lichtreise-k4/lichtreise-k4-3d.mp4'
+file '/home/claude/fx/series/lichtreise-k5/lichtreise-k5-3d.mp4'
+file '/home/claude/fx/series/lichtreise-k6/lichtreise-k6-3d.mp4'

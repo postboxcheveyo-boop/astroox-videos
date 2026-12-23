@@ -5,6 +5,14 @@ Nichts ist schneller als Licht. Wie weit kommst du also, wenn du mit 300'000 Kil
 
 Kapitel:
 0:00 Einstieg
+0:39 1 Sekunde
+1:19 8 Minuten
+2:09 4 Stunden
+3:02 1 Tag
+3:57 1 Jahr
+4:50 4 Jahre
+5:44 Millionen Jahre
+6:39 Die Antwort
 
 Quellen:
 Voyager 1 erreicht einen Lichttag Abstand (NASA): https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/
