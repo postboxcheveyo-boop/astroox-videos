@@ -92,7 +92,9 @@ def direct(V):
     # ------------------------------------------------ Spur 1: Trinkbeutel; der Pegel steigt weiter
     def spur1(P, t, oxi):
         h = Z["spur1"]; tb, do, me = h("Trinkbeutel"), h("Doch"), h("mehr"); q = ss(do - .25, do + .2, t); f = h.z - .95
-        P.halo(lerp(540, 270, q), 690, 460, (255, 190, 120), .4); P.silhouette("trinkbeutel", 540, 705, 1.02, t_auf=tb - .12) if t < do - .27 else P.p("trinkbeutel", lerp(540, 262, q), 705 + 10 * sn(t * 2) * q, lerp(1.02, .74, q), None, rot=-6 * q + 3 * sn(t * 2.2) * q)
+        P.halo(lerp(540, 270, q), 690, 460, (255, 190, 120), .4); aus = 1 - ss(do - .27, do + .18, t); r = max(prop("trinkbeutel")["spr"][0].w, prop("trinkbeutel")["spr"][0].h) * 1.02
+        if t >= do - .27 and aus > .01: P.strahlen(540, 705, r, (150, 160, 255), 14, .5 * aus, 14); P.halo(540, 705, r * .85, (150, 160, 255), .8 * aus)      # Strahlen weich ausblenden
+        P.silhouette("trinkbeutel", 540, 705, 1.02, t_auf=tb - .12) if t < do - .27 else P.p("trinkbeutel", lerp(540, 262, q), 705 + 10 * sn(t * 2) * q, lerp(1.02, .74, q), None, rot=-6 * q + 3 * sn(t * 2.2) * q)
         if tb < t < do + .1: [P.p("tropfen", 540 + 118 + 26 * i + 60 * ((t * .8 + i * .33) % 1), 470 - 130 * ((t * .8 + i * .33) % 1), .22, sh=0, a=1 - (t * .8 + i * .33) % 1) for i in range(3)]
         R = P.teil(do - .05, None, "rechts")
         if R:
@@ -136,7 +138,7 @@ def direct(V):
         Q = P.teil(h.a, da - .06, None, "links")
         if Q:
             l = track([(0, (.24,)), (h("kriecht"), (.46,), oh - h("kriecht")), (oh + .12, (.92,), au - oh + .02)], t)[0]; z = 1.13 + .06 * ss(oh, au + .4, t); hx, hy = 570, 755; Q.halo(hx, hy, 660, (80, 170, 255), .45); helm(Q, hx, hy, z, l)
-            Q.tag("Ohren", 175, 470, 60, "blau", oh - .12, None, rot=-4); pfeil(Q, 190, 530, hx - 172 * z, hy - 62, oh - .05); Q.tag("Augen", 930, 420, 60, "blau", au - .12, None, rot=4); pfeil(Q, 900, 485, hx + 84 * z, hy - 100, au - .05); Q.burst(hx, hy - 70, au, 24, "spark", 470, .7, 5, col=((255, 200, 110), (255, 245, 225)))
+            Q.tag("Ohren", 175, 470, 60, "blau", oh - .12, None, rot=-4); pfeil(Q, 190, 530, hx - 172 * z, hy - 62, oh - .05); Q.tag("Augen", 900, 420, 60, "blau", au - .12, None, rot=4); pfeil(Q, 880, 485, hx + 84 * z, hy - 100, au - .05); Q.burst(hx, hy - 70, au, 24, "spark", 470, .7, 5, col=((255, 200, 110), (255, 245, 225)))
         Q = P.teil(da - .06, w2 - .08, "rechts", "zoom")
         if Q:
             k = ss(so - .5, ut + .25, t); n = ss(ut - .3, ut + .35, t); sx, sy = 770, lerp(500, 1010, k); Q.halo(sx, sy, 620, (255, 170, 80), .9 * (1 - n)); Q.sonne(sx, sy, 118 * (1 - .25 * k), a=1.) if sy < 985 else None
@@ -164,7 +166,7 @@ def direct(V):
         Q = P.teil(w2 - .1, None, "rechts")
         if Q:
             z = track([(0, (1.08,)), (ve - .1, (1.22,), .5)], t)[0]; hx, hy = 520, 775; vx, vy = hx + 106 * z, hy - 34 * z; auf = ss(lo - .12, lo + .05, t); Q.halo(hx, hy, 620, (255, 110, 90), .28 + .1 * sn(t * 6)); helm(Q, hx + 5 * sn(t * 80) * auf, hy, z, .92, name="helm_seite", ventil=True); Q.halo(vx + 10, vy, 170, (255, 60, 40), (.65 + .35 * sn(t * 11)) * ss(ve - .1, ve + .1, t))
-            Q.word("PLAN B", 540, 262, 180, h("letzter") - .1, lo - .2, "cream", .03); pfeil(Q, 980, 480, vx + 62, vy - 34, ve - .05, (80, 90, 255)); Q.tag("Ventil", 940, 425, 60, "rot", ve - .1, None, rot=4)
+            Q.word("PLAN B", 540, 262, 180, h("letzter") - .1, lo - .2, "cream", .03); pfeil(Q, 955, 480, vx + 62, vy - 34, ve - .05, (80, 90, 255)); Q.tag("Ventil", 910, 425, 60, "rot", ve - .1, None, rot=4)
             Q.tag("nur im Notfall!", 800, 1090, 52, "gold", oe - .1, None, rot=-3)
             if auf > 0:
                 r = np.random.default_rng(5)
