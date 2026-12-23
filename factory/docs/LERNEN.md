@@ -108,3 +108,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Einmalige Abläufe im Lager (Aufbau, Kippen) nie bis zum letzten Bild abspielen: Bei 60 oder 40 Bildern wird jedes zweite berechnet, das letzte mischt sich mit Bild 0 (Geisterbild). Höchstens Bild 58 bzw. 38 und nur gerade Bilder nehmen.
 - Eine Wand, die in einem `P.teil` hereinfährt, nicht mit einer Abdunklung über das ganze Bild dunkler machen (harter Sprung), sondern das Teil selbst mit `S3.blit(tint=...)`.
 - Vorschau schon während Blender läuft: fehlende Teile aus den TESTF-Probebildern ersetzen. So war die Regie fertig, bevor die Teile fertig waren.
+
+## Fabrik-Short: venus-landung (Produktions-Agent 1, 23.12.2026)
+- Fall durch Schichten: Höhenmesser am Rand (`hoehe()`) und Temperatur oben, beide aus derselben Höhe gerechnet (`grad(km)`). Getrennt gesteuerte Anzeigen widersprachen sich, das fand der Bildprüfer.
+- Figur «verkohlt» nie als schwarzes Gesicht mit weissen Augen zeigen, das erinnert an rassistische Karikaturen. Besser: Puff, und nur die Sonnenbrille fällt zu Boden.
+- Bildfüllende helle Flächen (Wolkenmeer) beim Wegfahren ausblenden und unten abdunkeln (`tiefe()`), sonst meldet check3d bei jedem Szenen- und Untertitelwechsel harte Sprünge.

@@ -2,11 +2,11 @@
 
 Hauptfrage: An welchem einzigen Ort der Venus überlebst du? Antwort im letzten Drittel: gar nicht landen, sondern auf 55 km Höhe bleiben.
 Titel-Ideen: «Was passiert, wenn du auf der Venus landest?» · «127 Minuten auf der Venus» · «Der einzige Ort auf der Venus, an dem du überlebst» (verrät die Wende)
-Thumbnail: Sonde steht glühend im orangen Dunst, Uhr «127 MIN»
+Thumbnail: erschrockener Mann auf dem glühenden Venusboden, «460 °C AUTSCH!»
 
 | Szene | Wer | Text (angezeigt) | Bild |
 |---|---|---|---|
-| hook | Helmut | Auf der Venus stirbst du in Sekunden. Ausser an einem einzigen Ort. | Oxi schwebt vor der Venus, Schutzanzug-lose Figur wird zu Asche-Umriss (lustig, kein Schock), Fragezeichen-Pin auf der Venus |
+| hook | Helmut | Auf der Venus stirbst du in Sekunden. Ausser an einem einzigen Ort. | Tourist mit Sonnenbrille auf dem Venusboden, Hitzeblitz, Puff: nur die Brille bleibt; danach der ganze Planet mit einem Pin und Fragezeichen |
 | sprung | Helmut | Wir springen! In 70 Kilometern Höhe rast der Wind mit 360 Kilometern pro Stunde. | Oxi und Sonde fallen vom All in die Dunstschicht, Höhenmesser läuft ab jetzt am Rand mit, Windstreifen waagrecht |
 | saeure | Helmut | Dann die Wolken: Tröpfchen aus Schwefelsäure! | gelbe Wolken, Tröpfchen fressen Löcher in den Regenschirm |
 | saeure | Oxi | Säure?! Wo ist mein Schirm?! | Oxi gross mit durchlöchertem Schirm |
@@ -29,7 +29,8 @@ Thumbnail: Sonde steht glühend im orangen Dunst, Uhr «127 MIN»
 - Fallschirm in rund 47–50 km Höhe abgeworfen, danach nur Bremsscheibe und dichte Luft, Aufprall 7–8 m/s (NASA NSSDC; Wikipedia).
 - Farbfotos vom Boden (NASA NSSDC, Venera 13 Lander).
 - Wind an der Wolkenobergrenze (um 70 km) bis 360 km/h, Wolken aus Schwefelsäure, Boden «hot enough to melt lead», rund 465 °C (NASA Venus Facts). Blei schmilzt bei 327 °C.
-- Temperaturen nach Höhe (Wikipedia «Atmosphere of Venus»): 55 km 27 °C und 0,53 atm; 20 km 306 °C; 0 km 462 °C und 92 atm.
+- Temperaturen nach Höhe: 50–60 km 20–30 °C möglich (The Conversation), 52,5–54 km 20–37 °C, Winde 100 m/s auf 60–70 km (en-academic, «Atmosphere of Venus»); 20 km rund 300 °C (gerechnet: 462 °C minus rund 8 °C pro km). 27 °C und 300 °C sind gerundete Werte der Venus-Standardatmosphäre; die genaue Tabelle war beim Bau nicht abrufbar.
+- «In Sekunden» ohne Schutz: Schätzung (Armagh Planetarium: unter 10 s, gefunden vom Prüfer).
 - 92 bar = 94 kg pro cm²; ein Fingernagel hat rund 1 cm².
 - 55 km: kein Druckanzug nötig (Druck wie auf rund 5000 m), Atemluft ist dort ein Traggas (The Conversation, HAVOC-Studie der NASA; IEEE Spectrum).
 
@@ -40,3 +41,8 @@ Thumbnail: Sonde steht glühend im orangen Dunst, Uhr «127 MIN»
 - https://guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft
 
 Prüfer (unabhängiger Sub-Agent mit Faktencheck): Runde 1 7.9 (Hook, Fallschirm, Druck-Vergleich), Runde 2 8.65.
+
+## Posting
+- YouTube-Titel: Was passiert, wenn du auf der Venus landest? 🔥 #shorts
+- Caption: 460 Grad, Säurewolken und 90-mal so viel Druck wie bei uns 🔥 Auf der Venus überlebst du nur Sekunden. Ausser an einem einzigen Ort 😳 #venus #weltall #planeten #waswärewenn #fakten #wissen #fy #fürdich
+- Quellen: https://science.nasa.gov/venus/facts · https://en.wikipedia.org/wiki/Venera_13 · https://theconversation.com/nasa-wants-to-send-humans-to-venus-heres-why-thats-a-brilliant-idea-104961
