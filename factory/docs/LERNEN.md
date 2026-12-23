@@ -86,3 +86,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Rekorde bei Finsternissen: immer «totale» dazusagen, ringförmige dauern länger (26.1.2028 rund 10 min). «Spanien» war zu pauschal, ganz dunkel wird es nur im Süden. Beides fand erst der Bildprüfer, darum ihm immer auch den Text geben.
 - Eine Abdunklung über das ganze Bild (`nacht`) endet mit der Szene schlagartig und gibt «harte Sprünge»: am Anfang der nächsten Szene dieselbe Abdunklung in 0,45 s ausblenden. Bildfüllende Wände kommen mit «left» statt «up» herein, Böden blenden ein.
 - `fertig.py --oxi` meldet «OXI FEHLER», wenn im Protokoll nur die GPU-Warnung «CUEW … Error opening» steht. Entscheidend ist die Zeile «OXIDONE».
+
+## Umbau: perihel-3d (Produktions-Agenten 6 und 1, 23.12.2026)
+- `P.planet(..., spin=)` dreht die Kugel um die eigene Achse, es kippt sie nicht. Für eine schiefe Erdachse `erde(P, ..., kipp=23.4)` aus scenes/perihel_3d.py nehmen: Kugel kippt im Bild, das Licht bleibt richtig (Nordpol im Januar dunkel).
+- Zeigt ein Video die Erdachse mehrmals, muss sie in jedem Bild in dieselbe Richtung zeigen. Eine Bahn «kein Kreis» immer von oben zeigen und einen echten Kreis daneben legen; schräg gesehen ist auch der Kreis ein Oval.
+- Nach Westen drehende Erde: Der Wert `lon` muss mit der Zeit kleiner werden, sonst dreht sie falsch herum.

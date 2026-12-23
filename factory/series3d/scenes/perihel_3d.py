@@ -97,12 +97,12 @@ def direct(V):
             Q.tag("Schweizer Zeit", 540, 800, 40, "dunkel", k33 + .25, None); Q.word("AM NÄCHSTEN", 540, 285, 124, O("Abstand") - .1, None, "gold", .02, "pop")
         Q = P.teil(O[1] - .1, O[2] - .1, "rechts", "zoom")
         if Q:
-            z = O("147"); k = ss(O[1] - .1, z + .9, t); sonne(Q, 175, 700, 200, "love", (1, 0)); erde(Q, 900, 700, 92, 60 - t * 14, 15, sun=(-66, 6), mood="happy", look=(-1, 0)); Q.dim(392, 795, 700, O[1] + .1, None, 1.15)
+            z = O("147"); k = ss(O[1] - .1, z + .9, t); sonne(Q, 208, 700, 184, "love", (1, 0)); erde(Q, 900, 700, 92, 60 - t * 14, 15, sun=(-66, 6), mood="happy", look=(-1, 0)); Q.dim(410, 795, 700, O[1] + .1, None, 1.15)
             for i in range(4): u = (t * .7 + i / 4) % 1; Q.halo(lerp(395, 790, u), 700 + 60 * sn(i * 2.2), 46, (255, 220, 140), .8 * sn(pi * u))
             Q.count(f"{int(147 * k + .02)} Mio. km", 540, 370, 168, O[1] + .05, None, "gold"); Q.tag("3. Januar 2027", 540, 960, 56, "blau", z + .5, None); Q.tag("nicht massstäblich", 540, 1060, 34, "dunkel", O[1] + .3, None)
         Q = P.teil(O[2] - .1, None, "zoom")
         if Q:
-            kr = O("Kreis"); NEI[:] = 1., 300; e = EX * back((t - O("kein") + .05) / .55, 1.5) * (t > O("kein") - .05); bahn(Q, t, e, (t - O[2]) * .10 - .13); strich(Q, [(540 + 300 * cs(q), 700 + 300 * sn(q)) for q in np.linspace(0, 2 * pi, 91)], (120, 110, 255), 5, .9 * ss(O("Erdbahn"), O("Erdbahn") + .2, t), 1, 2)
+            kr = O("Kreis"); NEI[:] = 1., 300; e = EX * back((t - O("kein") + .05) / .55, 1.5) * (t > O("kein") - .05); strich(Q, [(540 + 300 * cs(q), 700 + 300 * sn(q)) for q in np.linspace(0, 2 * pi, 91)], (120, 110, 255), 5, .9 * ss(O("Erdbahn"), O("Erdbahn") + .2, t), 1, 2); bahn(Q, t, e, (t - O[2]) * .10 - .13)
             Q.burst(540, 700, kr, 14, "spark", 200, .7, 3); t > kr - .1 and (Q.trail([(518, 700), (562, 700)], (120, 110, 255), 9, .9), Q.trail([(540, 678), (540, 722)], (120, 110, 255), 9, .9)); Q.tag("Mitte", 640, 650, 44, "rot", kr - .1); Q.tag("Kreis", 800, 450, 50, "rot", O("kein") + .15); Q.tag("Erdbahn", 700, 840, 46, "blau", O("Erdbahn")); NEI[:] = .62, 345; Q.word("KEIN KREIS!", 540, 300, 150, O("kein") - .05, None, "rot", .025, "pop"); Q.tag("übertrieben gezeichnet", 540, 1060, 38, "dunkel", O("kein") + .3, None)
         oxi()
     def bahn(P, t, e, M, tags=False, X=None):
@@ -117,11 +117,16 @@ def direct(V):
         Q = P.teil(J_.a, J_[1] - .1, None, "oben")
         if Q:
             u = ss(J_.a - .1, m152 + .35, t); e = EX; X = 540 - 345 * e; x, y = bahn(Q, t, e, -.02 + .52 * u, X=X); r = 147.1 / (1 - .0167) * (1 - .0167 * cs(kep(.5 * u, .0167))); Q.trail([(lerp(X + 60, x - 40, i / 8), lerp(700, y, i / 8)) for i in range(9)], (120, 200, 255), 7, .8)
+            for i in range(9):          # Licht stroemt von der Sonne in alle Richtungen
+                v = (t * .75 + i / 9) % 1; w_ = i * 2.4; Q.halo(X + (95 + 420 * v) * cs(w_), 700 + (95 + 420 * v) * sn(w_) * .62, 54, (255, 215, 130), .75 * sn(pi * v))
             Q.count(f"{int(r + .02)} Mio. km", 540, 330, 168, J_.a - .2, None, "gold"); xa, ya = bahn_p(0, e, X, 700); xb, yb = bahn_p(pi, e, X, 700); Q.tag("Januar", xa + 10, ya - 112, 48, "blau", J_.a, None); Q.tag("Juli", xb - 10, yb + 128, 56, "orange", ju - .05, None); Q.tag("übertrieben gezeichnet", 540, 1060, 34, "dunkel", J_.a - .2, None)
         t5 = J_("5"); Q = P.teil(J_[1] - .1, J_[2] - .1, "unten", None)
         g = ss(J_[2] - .35, J_[2] + .15, t)          # das Reststueck waechst zum grossen Balken
         if Q:
             a = 1 - g; k1, k2 = eout((t - J_[1] + .1) / .5), eout((t - J_[1] - .1) / .6); x1 = BX + 147.1 * KM; x2 = BX + 152.1 * KM; Q.tag("Januar: 147", 250, 380 - 900 * g, 50, "blau", J_[1] - .1); balk(Q, BX, lerp(BX, x1, k1), 480 - 900 * g, 84, WI); Q.tag("Juli: 152", 230, 620 - 900 * g, 50, "orange", J_[1] + .1); balk(Q, BX, lerp(BX, x1, k2), 720 - 900 * g, 84, SO)
+            for i, (yy, co) in enumerate(((480, (150, 200, 255)), (720, (255, 210, 120)))):          # Licht laeuft ueber die Balken
+                for v in ((t * .9 + i * .3) % 1, (t * .9 + .5 + i * .3) % 1): BX + v * (x1 - BX) < lerp(BX, x1, (k1, k2)[i]) and Q.halo(BX + v * (x1 - BX), yy - 900 * g, 150, co, .8 * sn(pi * v) * a)
+            Q.burst((x1 + x2) / 2, 720, t5, 24, "spark", 460, 1.2, 9)
         if J_[1] - .1 < t < J_[3] - .1:
             Q = P.teil(J_[1] - .1, J_[3] - .25, "unten", "links")
             if Q:
@@ -170,11 +175,11 @@ def direct(V):
         s0, gr, schw, tb = L("schräg"), L("grösser"), L("schwächer"), L[1] - .1
         Q = P.teil(L.a, tb, None, "oben")
         if Q:
-            h = lerp(90, 20, ss(s0 - .35, gr, t)) + 1.2 * sn(t * 2); an = ss(L("Taschenlampe") - .25, L("Taschenlampe") - .05, t); X0 = .55 * ss(s0 - .35, gr, t); lampe_boden(Q, h, X0, an); c = rad(h); lx, lz = -2.05 * cs(c), 2.05 * sn(c); f = 1180 / 6.2; gx, gy = boden_xy(X0, 0); px, py = gx + lx * f * 1.12, gy - lz * f * 1.12; r_ = .50 / sn(c); a, b = boden_xy(X0 - r_, 0), boden_xy(X0 + r_, 0)
+            h = lerp(90, 20, ss(s0 - .35, gr, t)) + 1.2 * sn(t * 2); an = ss(L("Taschenlampe") - .25, L("Taschenlampe") - .05, t); X0 = .95 * ss(s0 - .35, gr, t); lampe_boden(Q, h, X0, an); c = rad(h); lx, lz = -1.95 * cs(c), 2.05 * sn(c); f = 1180 / 6.2; gx, gy = boden_xy(X0, 0); px, py = gx + lx * f * 1.12, gy - lz * f * 1.12; r_ = .50 / sn(c); a, b = boden_xy(X0 - r_, 0), boden_xy(X0 + r_, 0)
             an > .02 and kegel(Q, (px, py), 44, a, b, (120, 190, 235), .34 * an); Q.p("taschenlampe", px - 118 * cs(c), py - 118 * sn(c), .76, None, rot=h, frame=0, sh=0); Q.halo(px, py, 120, (255, 225, 150), .9 * an)
             s0 - .1 < t and strich(Q, [boden_xy(X0 + .5 * cs(q), .5 * sn(q)) for q in np.linspace(0, 2 * pi, 61)], (255, 235, 160), 7, .95 * ss(s0 - .1, s0 + .2, t), 1, 2)
             Q.tag("vorher", boden_xy(X0, 0)[0], boden_xy(X0, 0)[1] - 78, 40, "blau", gr - .1); hl = sn(c) * an; Q.tag("Helligkeit am Boden", 610, 1022, 44, "dunkel", L("Taschenlampe") - .1); balk(Q, 300, 880, 1105, 62, (52, 58, 104)); balk(Q, 300, 300 + 580 * hl, 1105, 62, tuple(int(lerp(p, q, hl)) for p, q in ((120, 255), (110, 206), (90, 70)))); Q.tag(f"{round(100 * hl)} %", 955, 1105, 54, "orange", L("Taschenlampe") - .05)
-            Q.tag("klein + hell", 790, 470, 56, "orange", L("Taschenlampe") + .1, s0 - .05); Q.word("GRÖSSER", 540, 285, 150, gr - .1, schw - .3, "gold", .025, "pop"); Q.word("SCHWÄCHER", 540, 285, 140, schw - .1, None, "eis", .02, "pop"); s0 - .1 < t and Q.tag(f"Winkel {h:.0f}°", 840, 560, 54, "dunkel", s0 - .1)
+            Q.tag("klein + hell", 790, 470, 56, "orange", L("Taschenlampe") + .1, s0 - .05); Q.word("GRÖSSER", 540, 285, 150, gr - .1, schw - .3, "gold", .025, "pop"); Q.word("SCHWÄCHER", 540, 285, 140, schw - .1, None, "eis", .02, "pop"); s0 - .1 < t and Q.tag(f"Winkel {h:.0f}°", 840, 560, 54, "dunkel", s0 + .2)
         Q = P.teil(tb, None, "unten")
         if Q:          # Lichtbuendel mit fester Breite: 1 / sin(Hoehe) Felder
             zr, d3, ob, so = L("Zürich"), L("3-mal"), L("ganz"), L("Sonne"); up = ss(so - .1, ob + .45, t); h = lerp(HOCH, 90, up); c = rad(h); w = 150; fu = w / sn(c); yb = 945; xl = 250 - 25 * up; an = ss(L("verteilt") - .3, L("verteilt") + .15, t)
@@ -248,9 +253,9 @@ def direct(V):
 
     S_ = (540, 700)
     return dict(
-        mood="playful", counter=None, theme=dict(hook="cold", orbit="deep", july="dusk", axis="space", lampe="deep", sued="tag", tempo="rose", ende="cold"), trans=dict(orbit="zoom", july="none", axis="up", lampe="left", sued="right", tempo="zoom", ende="left"),
+        mood="playful", counter=None, theme=dict(hook="cold", orbit="deep", july="dusk", axis="space", lampe="deep", sued="tag", tempo="rose", ende="cold"), trans=dict(orbit="left", july="left", axis="up", lampe="left", sued="right", tempo="zoom", ende="left"),
         scenes=dict(hook=hook, orbit=orbit, july=july, axis=axis, lampe=lampe, sued=sued, tempo=tempo, ende=ende),
-        cam=[(0, (0, 0, 1.0))], shake=[(O("33"), 12), (H("nah"), 10), (R("schenkt") + .3, 10), (J_("13-mal") + .6, 8)], blur=[], warp=[(.05, .5), (E("Schneller"), .9)], flash=[(O("33"), .25)],
+        cam=[(0, (0, 0, 1.0)), (J_.a + .3, (0, 0, 1.0)), (J_[1] - .3, (0, -14, 1.07)), (J_[1] + .1, (0, 0, 1.0)), (J_[2] - .3, (0, -10, 1.05)), (J_[2] + .1, (0, 0, 1.0))], shake=[(O("33"), 12), (H("nah"), 10), (R("schenkt") + .3, 10), (J_("13-mal") + .6, 8)], blur=[], warp=[(.05, .5), (E("Schneller"), .9)], flash=[(O("33"), .25)],
         oxi=oxi_plan(V, [(H.a, "klein_links", "up", "love", dict(zu=(540, 700))), (H("nah"), None, "hug", "love"), (H[1] - .1, (440, 1165, .50), "shock", "wow", dict(zu=(545, 600))), (H[2] - .28, "gross_links", "hug", "sad", dict(zu=(700, 700))),
                          (O.a, (610, 1190, .44), "think", "meh", dict(zu=(450, 800))), (O("3") - .1, None, "shock", "wow", dict(zu=(540, 545), huepf=True)), (O[1] - .1, "rechts", "sideL", "happy", dict(zu=(400, 500))), (O[2] - .1, "links", "think", "think", dict(zu=S_)), (O("kein"), None, "shrug", "meh"),
                          (J_.a, "links", "side", "happy", dict(zu=(760, 700))), (J_("152"), None, "up", "wow", dict(zu=(860, 600))), (J_[1] - .1, "links", "point", "think", dict(zu=(940, 700))), (J_("5"), None, "shock", "wow", dict(zu=(940, 720))), (J_[2] - .1, "klein_links", "up", "joy", dict(zu=(540, 450))), (J_("Mond"), None, "thumbs", "joy"),

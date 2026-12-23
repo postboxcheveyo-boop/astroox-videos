@@ -20,8 +20,8 @@ Umbau von `perihel` in den 3D-Look (22.12.2026) · Sendetag So 3.1.2027, 18:00. 
 | lampe | Helmut | So verteilt sich das Mittagslicht in Zürich auf fast 3-mal so viel Boden wie bei Sonne von ganz oben. | gleich breites Lichtbündel: senkrecht 1 Feld, bei 20° 3 Felder |
 | sued | Helmut | In Australien ist es umgekehrt: Dort ist gerade Hochsommer. | Globus dreht zu Australien, Strand, Känguru, Weihnachtsschmuck/Sonnenschirm |
 | sued | Oxi | Tschüss, Winter! Ich zieh um! | Oxi mit Koffer/Schwimmring |
-| tempo | Helmut | Moment! Die Nähe schenkt dir sogar etwas. | Koffer fällt um, Oxi horcht |
-| tempo | Helmut | Nah an der Sonne ist die Erde schneller: rund 3600 Kilometer pro Stunde mehr als im Juli. | Zwei Erden im Rennen, Januar gegen Juli, Tacho +3600 |
+| tempo | Helmut | Moment! Die Nähe schenkt dir sogar etwas. | Koffer fällt um, Oxi horcht, Geschenk der Sonne |
+| tempo | Helmut | Nah an der Sonne ist die Erde schneller: rund 3600 Kilometer pro Stunde mehr als im Juli. | Zwei Erden im Rennen: Januar 109'000 km/h, Juli 105'400 km/h, +3600 |
 | tempo | Helmut | Darum ist unser Winter fast 5 Tage kürzer als der Sommer. | Zwei Kalenderbalken 89,0 und 93,7 Tage, fünf Blätter fliegen weg |
 | ende | Oxi | Nur 5? Schneller, Erde! | Oxi schiebt die Erde an |
 | ende | Helmut | Ganz nah an der Sonne. Und trotzdem ist Winter. | wie am Anfang: grosse Sonne, Schneemann |
@@ -39,3 +39,8 @@ Umbau von `perihel` in den 3D-Look (22.12.2026) · Sendetag So 3.1.2027, 18:00. 
 - https://timeanddate.com/astronomy/perihelion-aphelion-solstice.html
 - https://www.nationalgeographic.com/science/article/what-is-perihelion-earth-orbit
 - https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/
+- https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+
+## Posting
+- YouTube-Titel: Heute Nacht war die Sonne so nah wie nie im Jahr ☀️ #shorts
+- Caption: Heute Nacht war die Sonne so nah wie das ganze Jahr nicht ☀️ Und trotzdem ist Winter ❄️ Hättest du gewusst, warum? #perihel #sonne #winter #jahreszeiten #weltall #fakten #wissen #fy #fürdich

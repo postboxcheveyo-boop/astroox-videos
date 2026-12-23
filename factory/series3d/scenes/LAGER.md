@@ -64,3 +64,7 @@ Nicht ganz lesen: `python3 suche.py <wort>` findet die passende Zeile. Neue Teil
 ## Lager «Lichtreise k4» (22.12.2026, Beispiel scenes/lichtreise_k4.py)
 - `oortbrocken_a/_b/_c` (schmutziges Eis mit blauen Rissen, volle Drehung), `ortsschild_sonnensystem` (blaues Ortsschild auf Eis; mit `P.strike` wird es zum Ortsende), `sandkorn` (stark vergrössert), `tagland` (Hügelland mit Strasse, Höfen und Alpen, füllt die Breite, gespiegelt aneinanderlegen für eine Kamerafahrt), `kapsel_schneehaube` (Schnee und Eiszapfen für Oxis Lichtkapsel, Helfer `haube(P, k)`).
 - Helfer in der Szene: `oort()` (Oortsche Wolke als 9000 Punkte im Raum, hinten/vorne getrennt), `brockenflug(P, weg)` (Flug durch ein Feld), `stern()` (Lichtkreuz), `kas()` (Kassiopeia mit echten Sternorten), `reif(P, k)` (vereister Rand im Querformat, ohne Schneefall), `himmel()`, `lupe()`.
+
+## Lager «Perihel / Jahreszeiten» (23.12.2026, Beispiel scenes/perihel_3d.py)
+- `schneefeld` und `strand` (füllen das Bild als Boden: `P.boden(name, 1296, 1.12)`), `sonnenschirm`, `palme`, `kaenguru` (hüpft, Sonnenbrille), `glace`, `wecker` (Bild 10 = 3:32, Bild 45 = 3:33), `bett` (jemand schläft), `nachttisch`, `geschenk_box` + `geschenk_deckel`, `achse_stab` (Erdachse).
+- Helfer in der Szene: `erde(..., kipp=)`, `achse()`, `flocken()` (Schneefall), `lampe_boden()` + `kegel()` (Taschenlampe mit echt gerechnetem Lichtfleck), `balk()` (plastische Balken), `licht()` (Lichtbündel), Oxi-Requisiten `schal` und `schwimmring`.
