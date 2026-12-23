@@ -59,6 +59,17 @@ def _oxiheadset():
     e = bpy.data.objects.new('hs', None); C.objects.link(e); e.parent = head; e.location = (0, 0, .43); D_, O_ = mat('hsd', '2b2f45', .35, coat=.6), mat('hso', 'c9cedb', .3, coat=.8); T = [ns['tube']([(-.66, .04, .02), (-.52, .04, .50), (0, .04, .70), (.52, .04, .50), (.66, .04, .02)], .05, D_, e)]; T += [sphere(1, D_, e, (s*.66, .02, 0), (.12, .20, .22), seg=40) for s in (-1, 1)]; T += [sphere(1, O_, e, (s*.74, .02, 0), (.07, .12, .13), seg=32) for s in (-1, 1)]
     T += [ns['tube']([(.68, -.10, -.08), (.56, -.52, -.28), (.26, -.70, -.34)], .026, D_, e), sphere(.06, D_, e, (.24, -.71, -.34), seg=24)]; return Gruppe(e, T)
 PROPS['regenhut'] = _oxihut(); PROPS['headset'] = _oxiheadset()
+# «schlafmuetze»: blaue Zipfelmuetze; «feuerwehrhelm»: roter Helm mit Kamm; «saunahut»: Filzhut   ["schlafmuetze", t0, t1]
+def _oxischlaf():
+    e = bpy.data.objects.new('sm', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .80); e.rotation_euler = (math.radians(-10), 0, 0); B_, W_, G_ = mat('sma', '4a63e0', .8, coat=.05), mat('smb', 'fff6e6', .85, coat=.05), mat('smc', 'ffd23f', .5, coat=.3); T = [torus(.585, .115, W_, e, (0, .02, .02), scale=(1, 1, .9)), sphere(1, B_, e, (0, .02, .06), (.57, .57, .40), seg=64)]
+    P_ = [(0, .02, .36), (.16, .02, .54), (.42, 0, .62), (.68, -.04, .50), (.84, -.08, .22), (.90, -.10, -.04)]; o = ns['tube'](P_, .22, B_, e); [setattr(b, 'radius', r) for b, r in zip(o.data.splines[0].bezier_points, (1.5, 1.15, .86, .62, .42, .28))]; T.append(o); T.append(sphere(.145, W_, e, (.905, -.10, -.14), seg=32))
+    T += [sphere(.045, G_, e, (x, y, z), (1, 1, 1), seg=20) for x, y, z in ((-.30, -.43, .20), (.04, -.52, .22), (.34, -.40, .20), (-.12, -.36, .38), (.20, -.33, .38))]; return Gruppe(e, T)
+def _oxifeuer():
+    e = bpy.data.objects.new('fh', None); C.objects.link(e); e.parent = head; e.location = (0, .05, .74); e.rotation_euler = (math.radians(-9), 0, 0); R_, G_, D_ = mat('fha', 'e3202c', .18, coat=1), mat('fhb', 'ffc62e', .22, coat=.9), mat('fhc', '2b2f45', .4, coat=.5); T = [sphere(1, R_, e, (0, .04, .02), (.80, .88, .075), seg=64), sphere(1, R_, e, (0, .02, .06), (.62, .66, .50), seg=64), torus(.625, .04, D_, e, (0, .02, .09), scale=(1, 1.06, 1))]
+    T.append(ns['tube']([(0, -.60, .22), (0, -.40, .50), (0, .02, .62), (0, .44, .48), (0, .66, .18)], .062, G_, e)); T.append(ns['outline']([(-.17, .20), (0, .26), (.17, .20), (.17, -.02), (0, -.17), (-.17, -.02)], .07, G_, e, (0, -.665, .24), .02)); return Gruppe(e, T)
+def _oxisauna():
+    e = bpy.data.objects.new('sh', None); C.objects.link(e); e.parent = head; e.location = (0, .04, .78); e.rotation_euler = (math.radians(-10), 0, 0); F_, B_ = mat('sha', 'e9dcc0', .95, coat=.02), mat('shb', 'd0503a', .9, coat=.02); T = [sphere(1, F_, e, (0, .02, .0), (.78, .80, .07), seg=64), sphere(1, F_, e, (0, .02, .10), (.56, .56, .60), seg=64), torus(.565, .055, B_, e, (0, .02, .12), scale=(1, 1, 1)), torus(.10, .03, F_, e, (0, .02, .72), scale=(1, 1, 1))]; return Gruppe(e, T)
+PROPS['schlafmuetze'] = _oxischlaf(); PROPS['feuerwehrhelm'] = _oxifeuer(); PROPS['saunahut'] = _oxisauna()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
