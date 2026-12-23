@@ -2,7 +2,7 @@
 ROLLEN['aaron'] = dict(skin='hell', hair='b0672c', style='kurz', top='f6f6f8', leg='4a5570', shoe='241c1c', out='hemd', tie='e8453f', kopfhoerer=1, h=1.06)
 ROLLEN['flugdir'] = dict(skin='hell', hair='23202b', style='scheitel', top='e9edf6', leg='2f3448', shoe='241c1c', out='hemd', tie='2a8f7a', kopfhoerer=1, h=1.12)
 CREW.update(pete=dict(hair='e0b45c', style='kurz', skin='hell', h=1.02), alan=dict(hair='5a3a22', style='scheitel', skin='hell', h=1.10), dick=dict(hair='1f1a20', style='kurz', skin='hell', h=1.07))
-for w_, a_ in [('pete', a) for a in ('shock', 'cheer', 'idle')] + [('alan', a) for a in ('shock', 'cheer', 'point')] + [('dick', a) for a in ('shock', 'cheer')]:
+for w_, a_ in [('pete', a) for a in ('shock', 'cheer', 'idle', 'wave')] + [('alan', a) for a in ('shock', 'cheer', 'point', 'wave')] + [('dick', a) for a in ('shock', 'cheer', 'wave')]:
     M(f'{w_}_{a_}', (2.6, 3.55, 0, .37), 5, anim='person')(lambda J, w_=w_, a_=a_: _crew(w_, a_))
 def _parme(f, pose):     # eigene Armhaltung ueber eine fertige Bewegung legen: pose(s, u) -> 3 Punkte
     b = ROOT.children[0]; tb = [o for o in b.children if o.type == 'CURVE' and len(o.data.splines[0].bezier_points) == 3 and abs(o.data.bevel_depth-.095) < 1e-4]; hn = [o for o in b.children if o.type == 'MESH' and abs(max(v.co.x for v in o.data.vertices)-.115) < 1e-3]
