@@ -9,3 +9,11 @@ Umbau von `eismonde.mp4`. Prüfer: Runde 1 7.6, Runde 2 8.6. Neu: Anfang («undi
 - Europa: Ozean «almost certain», «over twice the volume of Earth's oceans combined», 90 % des Monddurchmessers (NASA Europa Clipper FAQ). Doppeltes Volumen = Kugel nur 1,26-mal so breit.
 - Enceladus: 500 km gross, Fontänen am Südpol mit rund 400 m/s, «the jets produce Saturn's E ring» (NASA Enceladus).
 - Juice (Start April 2023, Ankunft Juli 2031) und Europa Clipper (Start Oktober 2024, Ankunft 2030) untersuchen, ob die Monde lebensfreundlich sein könnten; sie suchen nicht direkt nach Leben (NASA, ESA).
+- Europas Eis «wohl 15 bis 25 km dick»: übliche NASA-Angabe (Europa Clipper / Europa Facts), Messungen schwanken.
+- 1 m³ Luft am Boden: Erde rund 1,2 kg, Titan rund 5,4 kg. Durchmesser Europa 3122 km, Mond 3475 km, Erde 12742 km (im Bild im echten Verhältnis).
+
+## Quellen
+- https://science.nasa.gov/mission/europa-clipper/mission-faq/
+- https://science.nasa.gov/saturn/moons/enceladus/
+- https://science.nasa.gov/missions/hubble-space-telescope/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon
+- https://www.astronomy.com/science/how-big-would-methane-raindrops-be-on-titan/
