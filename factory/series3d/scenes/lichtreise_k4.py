@@ -1,7 +1,7 @@
 """lichtreise-k4 «1 Jahr» + «4 Jahre»: Die Erde dreht eine Runde, 9,5 Billionen km, die Sonne wird zum sechsten Stern der Kassiopeia (echte Sternorte),
 Ortsschild SONNENSYSTEM, Oortsche Wolke von innen nach aussen, Flug durch Eisbrocken, Komet, Blick ins Okular, Voyager 30'000 Jahre, das Nichts,
 Oxi friert ein, Strecke im echten Massstab, zwei Sandkoerner Bern-Solothurn, Proxima geht auf, Groessenvergleich, Voyager gegen Licht."""
-import math, numpy as np, cv2, bausteine, ablaeufe as AB, stage3d as S3
+import os, re, json, math, numpy as np, cv2, bausteine, ablaeufe as AB, stage3d as S3
 from ablaeufe import worte, oxi_plan, ton
 from stage3d import ss, back, eout, ein, lerp, track, cl, prop, blit, Spr
 sn, cs, pi = math.sin, math.cos, math.pi
@@ -84,7 +84,7 @@ KAS = [("Caph", 2.29, 59.15, 2.28), ("Schedar", 10.13, 56.54, 2.24), ("Cih", 14.
 def kas(i, mx=640, my=690, f=58):
     _, ra, de, _ = KAS[i]; a, d, a0, d0 = (math.radians(v) for v in (ra, de, 20., 60.5)); c = sn(d0) * sn(d) + cs(d0) * cs(d) * cs(a - a0); x = -cs(d) * sn(a - a0) / c; y = (cs(d0) * sn(d) - sn(d0) * cs(d) * cs(a - a0)) / c; g = math.degrees(1) * f; return mx - x * g, my + y * g      # Bild um 180 Grad gedreht, nicht gespiegelt
 
-def direct(V):
+def _direct(V):
     Z = worte(V); T = V.dur; W_, E, X_ = Z["wolke"], Z["eis"], Z["proxima"]
     # ================================================= wolke
     jahr, neun, bil, lj = W_("Jahr"), W_("9,5"), W_("Billionen"), W_("Lichtjahr"); B1 = 2.95; C1 = W_[1] - .16; punkt, hell_, nurS = W_("Punkt"), W_("hellste"), W_("nur", 2); D1 = W_[2] - .14; hause = W_("Hause"); D2 = W_("Du", 3) - .20; mitten, wo = W_("mitten"), W_("Oortschen")
@@ -226,3 +226,29 @@ def direct(V):
         shake=[(jahr, 14), (lj, 8), (hell_, 5), (hause + .15, 6), (durch, 14), (J1 + .1, 6), (E("tiefgefroren") + .2, 14), (sand - .05, 8), (dreis + .3, 7), (vier, 14)], rumble=[(.1, jahr, 3), (E("Brrr"), E.z - .3, 3.2), (M1 + .1, prx, 4)],
         blur=[(.3, jahr), (laeg + .95, dreis + .15), (D2 - .25, D2 + .5)], warp=[(.05, .5), (B1, .4), (I1, max(1.2, und2 - I1)), (T - .3, .5)], flash=[(jahr, .30), (sand - .05, .22), (vier, .22)],
         oxi=O, sfx=ton("lichtreise-k4", dazu=[(.1, "whoosh", .4), (jahr - .02, "impact", .45), (D2 - .2, "whoosh", .4), (durch, "impact", .42), (laeg + .85, "whoosh", .5), (vier - .02, "impact", .45), (M1, "rumble", .25, 2.2)]))
+
+def wortzeiten(V):
+    """echte Wortzeiten aus den Aufnahmen (Tempo 1.1) statt der geschaetzten; aendert Untertitel und Z(...) gemeinsam"""
+    E = os.path.join(S3.REPO, "factory/long/lichtreise/el"); ch = json.load(open(f"{E}/chunks.json")); bu = lambda s: len(re.sub(r"[^a-zäöüß]", "", s.lower())); sp = {}
+    import importlib.util as iu; q = iu.spec_from_file_location("lr_script", f"{E}/../script.py"); m = iu.module_from_spec(q); q.loader.exec_module(m)
+    for nm, idxs, te in [(f"helmut_{i + 1}", x, 1.1) for i, x in enumerate(ch["helmut"])] + [("oxi", ch["oxi"], 1.)]:
+        f = f"{E}/{nm}.words.json"
+        if not os.path.exists(f): continue
+        w = json.load(open(f)); w = w if isinstance(w, list) else w["words"]; w = [x for x in w if x.get("type", "word") == "word" and x["text"].strip() and not x["text"].startswith("[")]; p = 0; ende = -9.
+        for i in idxs:
+            need, got, a = bu(m.LINES[i][1]), 0, p
+            while p < len(w) and got < need: got += bu(w[p]["text"]); p += 1
+            W_ = [x for x in w[a:p] if bu(x["text"])]
+            if W_: lo = max((ende + W_[0]["start"]) / 2 if a else 0., W_[0]["start"] - .08); sp[i] = [((x["start"] - lo) / te, (x["end"] - lo) / te) for x in W_]; ende = W_[-1]["end"]
+    for c in V.scenes:
+        for L in c["lines"]:
+            s = sp.get(L["idx"]); k = [i for i, x in enumerate(L["words"]) if re.search(r"\w", x[0])]
+            if s and len(s) == len(k):
+                for i, (a, b) in zip(k, s): L["words"][i] = [L["words"][i][0], a, b]
+                for i in range(1, len(L["words"])):
+                    if i not in k: L["words"][i] = [L["words"][i][0], L["words"][i - 1][2], L["words"][i - 1][2] + .05]
+            else: print("Wortzeiten geschaetzt:", L["idx"], len(s or []), len(k))
+
+def direct(V):
+    """Oxis Animation wurde mit den geschaetzten Wortzeiten gerendert und bleibt so (hoechstens 1 s Unterschied); Bilder, Untertitel und Ton folgen den echten Wortzeiten."""
+    O = _direct(V)["oxi"]; wortzeiten(V); D = _direct(V); D["oxi"] = O; return D
