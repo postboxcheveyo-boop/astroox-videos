@@ -62,3 +62,4 @@ Nächstes Mal besser:
 ## Lichtreise k6 (23.12.2026)
 - In langen Zeilen lagen die Whisper-Wortzeiten bis 2 s daneben («18 Milliarden» bei 26,8 statt 24,3 s). In k6 sind die Wortzeiten aus den ElevenLabs-Dateien `el/helmut_N.words.json` übernommen (auf die Länge der geschnittenen Zeile gestreckt); Bild und Untertitel sitzen damit. Lohnt sich als fester Schritt in `long3d.py teile`.
 - `fertig.py --oxi` meldet «OXI FEHLER», obwohl alles da ist, wenn im Log die CUEW-Warnung «Error opening the library» steht. Massgebend ist «OXIDONE».
+- Lichtreise k5 (23.12.2026): Die geschätzten Wortzeiten der langen Videos lagen bis 2 s daneben («Menschenleben» war nur 0,02 s lang). `wortzeiten(V)` (in lichtreise_k3.py und _k5.py) als ERSTE Zeile von `direct` nehmen, bevor Oxi gerendert wird. «OXI FEHLER» mit «CUEW initialization failed» im Log ist ein Fehlalarm. Grosse Titel neben der Reise-Uhr erst ab x 130, Planetennamen mit kleinem b.
