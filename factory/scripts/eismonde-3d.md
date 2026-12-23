@@ -11,6 +11,7 @@ Umbau von `eismonde.mp4`. Prüfer: Runde 1 7.6, Runde 2 8.6. Neu: Anfang («undi
 - Juice (Start April 2023, Ankunft Juli 2031) und Europa Clipper (Start Oktober 2024, Ankunft 2030) untersuchen, ob die Monde lebensfreundlich sein könnten; sie suchen nicht direkt nach Leben (NASA, ESA).
 - Europas Eis «wohl 15 bis 25 km dick»: übliche NASA-Angabe (Europa Clipper / Europa Facts), Messungen schwanken.
 - 1 m³ Luft am Boden: Erde rund 1,2 kg, Titan rund 5,4 kg. Durchmesser Europa 3122 km, Mond 3475 km, Erde 12742 km (im Bild im echten Verhältnis).
+- Titans Lufthülle reicht rund 600 km hoch, rund 10-mal höher als die der Erde (NASA Titan Facts).
 
 ## Quellen
 - https://science.nasa.gov/mission/europa-clipper/mission-faq/
