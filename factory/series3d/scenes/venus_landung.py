@@ -82,9 +82,10 @@ def direct(V):
     Z = worte(V); T = V.dur; H, SP, SA, MI, SC, HI, BO, DR, RO, WE, BA, EN = (Z[k] for k in ("hook", "sprung", "saeure", "mild", "schirm", "hitze", "boden", "druck", "robo", "wende", "ballon", "ende"))
     alt = st.stars; st.stars = lambda img, t, cx, cy: alt(img, t, cx, cy) if H("Ausser") - .3 < t < SP("In") + .1 else None
     KM = [(0, (90,)), (SP("In") - .1, (70,), .9), (SA.a, (66,), 5.5), (MI("27") - .95, (55,), 1.5), (SC.a + .2, (48,), 2.4), (SC("Weiter") - .1, (30,), 2.2), (HI("20") - .4, (20,), 1.3), (BO.a, (0,), BO("Boden") - BO.a), (WE("Zurück") + .1, (55,), WE("27") + .2 - WE("Zurück"))]      # (Beginn, km, Dauer)
-    TS1 = [(SP("70") - .2, -40), (MI("27") + .55, 27), (SC("ab") + .1, 90), (SC("Luft") - .1, 220), (HI("300") + .5, 300), (BO("460") + .35, 460)]; TS2 = [(0, 460), (WE("27") + .3, 27)]
+    TS1 = [SP("70") - .2, MI("27") + .55, SC("Fallschirm"), SC("Luft") - .1, HI.a + 1.2, BO("Boden")]; TS2 = [0, WE("27") + .3]      # Stufen-Punkte der Anzeige (Zeiten)
+    grad = lambda km: int(round(np.interp(km, (0, 10, 20, 30, 40, 45, 50, 55, 60, 65, 70), (460, 385, 300, 222, 143, 110, 75, 27, -10, -30, -40))))      # Temperatur haengt immer an der Hoehe (Venus-Standardatmosphaere, gerundet)
     def mess(P, t):
-        P.fixed.anzeige(TS1, "°C") if t < WE.a else P.fixed.anzeige(TS2, "°C", farben=((255, 70, 46), (60, 200, 170))); hoehe(P, track(KM, t)[0], ss(SP("In") - .1, SP("70"), t))
+        km = track(KM, t)[0]; P.fixed.anzeige([(a, grad(km)) for a in (TS1 if t < WE.a else TS2)], "°C", **({} if t < WE.a else dict(farben=((255, 70, 46), (60, 200, 170))))); hoehe(P, km, ss(SP("In") - .1, SP("70"), t))
     def grund(P, dy=0, **k): P.boden("venusboden", 1370 + dy, 1.08, **k)
     def dunst(P, y=905): P.halo(540, y, 900, (255, 150, 60), .34)
 
@@ -144,8 +145,8 @@ def direct(V):
         h = MI; pl, z27, gr, stn, fa, we = h("plötzlich"), h("27"), h("Grad"), h("Strand"), h("fallen"), h("weiter"); f = 1700 * ein((t - fa + .02) / .62, 2)
         P.halo(840, 360, 620, (255, 236, 180), .55); P.sonne(850, 350 - f * .3, 80, a=.9) if f < 1500 else None; fallw(P, 60 + 0 * f, 4, .5, (.92, .97, 1.), .9, 7, 250, 900) if t < fa else fallw(P, 2600, 9, .75, (.86, .95, 1.), 1.5, 8)
         see(P, 905 - f, t); y = 1000 - f + 6 * sn(t * 1.7)
-        P.p("sonnenschirm", 700, y - 215, 1.0, stn - .55, inn="drop", rot=-5); P.p("liegestuhl", 545, y - 95, .66, pl - .25, inn="drop"); P.p("kokosdrink", 815, y - 40, .42, stn - .15, inn="drop"); P.p("badeente", 300, y + 60, .40, stn + .1, inn="drop", rot=5 * sn(t * 3))
-        P.count("27 °C", 425, 400 - f, 210, z27 - .1, None); P.burst(480, 440, z27, 34, "star", 420, .8, 5, size=.6); P.word("WIE AM STRAND", 425, 560 - f, 96, stn - .55, None, "cream", .02, maxw=690)
+        P.p("sonnenschirm", 645, y - 215, 1.0, stn - .55, inn="drop", rot=-5); P.p("liegestuhl", 545, y - 95, .66, pl - .25, inn="drop"); P.p("kokosdrink", 815, y - 40, .42, stn - .15, inn="drop"); P.p("badeente", 300, y + 60, .40, stn + .1, inn="drop", rot=5 * sn(t * 3))
+        P.count("27 °C", 425, 400 - f, 210, z27 - .1, None); P.burst(480, 440, z27, 34, "star", 420, .8, 5, size=.6); P.word("WIE AM STRAND", 400, 560 - f, 96, stn - .55, None, "cream", .02, maxw=620)
         if t > fa: P.wind(300, 1200, 0); [P.trail([(x, 1700 - ((t - fa) * 3600 + 260 * i) % 1900 + 34 * j) for j in range(5, -1, -1)], (225, 245, 255), 8, .55) for i, x in enumerate((90, 250, 420, 640, 800, 930))]
         mess(P, t); oxi()
 
@@ -165,11 +166,11 @@ def direct(V):
         if Q:
             vx, vy = 480, 740 + 10 * sn(t * 2); Q.halo(vx, vy, 620, (255, 120, 40), .7); fallw(Q, 300, 5, .28, (.30, .52, .96), 1.2, 13); Q.p("venera13", vx, vy + 40, .72, None, rot=3 * sn(t * 1.6), sh=.35)
             for i in range(9): u = (t * .9 + i / 9) % 1; s = -1 if i % 2 else 1; Q.trail([(vx + s * (150 + 22 * (i % 4)) + 14 * sn((u * 9 + j * .5) + i), vy + 330 - 720 * u - 26 * j) for j in range(6, -1, -1)], (255, 170, 80), 10, .55 * sn(pi * u))
-            Q.count(f"{int(lerp(220, 300, ss(d3 - .5, d3 + .45, t)))} °C", 480, 335, 190, d3 - .5, None, "gold" if t < d3 + .45 else "rot"); Q.burst(480, 340, d3 + .45, 26, "spark", 480, .6, 6, col=((40, 140, 255), (120, 220, 255)))
+            Q.count("300 °C", 480, 335, 190, d3 - .1, None, "rot"); Q.burst(480, 340, d3, 26, "spark", 480, .6, 6, col=((40, 140, 255), (120, 220, 255)))
         Q = P.teil(he - .12, o1, "rechts", "links")
         if Q:
-            Q.halo(280, 760, 420, (255, 90, 40), .7); Q.halo(690, 780, 400, (255, 190, 110), .4); b = 1 + .02 * sn(t * 20) * (t > bk); Q.p("kuechenofen", 660, 790, .60 * b, he, inn="drop", rot=1.6 * sn(t * 24) * ss(bk, bk + .2, t)); Q.p("thermometer", 280, 760, 1.12, None, sh=.4); [flamme(Q, 200 + 80 * i, 1105, .34 + .06 * (i == 1), i) for i in range(3)]
-            Q.tag("300 °C", 270, 400, 76, "rot", he - .1, None, rot=-3); Q.tag("250 °C", 680, 400, 66, "blau", bk - .1, None, rot=3); Q.word(">", 480, 400, 150, bk + .1, None, "gold", 0, "pop"); Q.tag("Backofen", 660, 1085, 46, "weiss", bk - .05, None)
+            Q.halo(280, 760, 420, (255, 90, 40), .7); Q.halo(690, 780, 400, (255, 190, 110), .4); b = 1 + .02 * sn(t * 20) * (t > bk); Q.p("kuechenofen", 630, 790, .60 * b, he, inn="drop", rot=1.6 * sn(t * 24) * ss(bk, bk + .2, t)); Q.p("thermometer", 280, 760, 1.12, None, sh=.4, frame=0); A, B = Q.xy(280, 930), Q.xy(280, 930 - 340 * ss(he, bk, t)); cv2.line(P.img, (int(A[0] * 8), int(A[1] * 8)), (int(B[0] * 8), int(B[1] * 8)), (62, 52, 232), 24, cv2.LINE_AA, 3); [flamme(Q, 200 + 80 * i, 1105, .34 + .06 * (i == 1), i) for i in range(3)]
+            Q.tag("300 °C", 270, 400, 76, "rot", he - .1, None, rot=-3); Q.tag("250 °C", 650, 400, 66, "blau", bk - .1, None, rot=3); Q.word(">", 480, 400, 150, bk + .1, None, "gold", 0, "pop"); Q.tag("Backofen", 640, 1085, 46, "weiss", bk - .05, None)
         Q = P.teil(o1, None, "unten")
         if Q:
             Q.halo(420, 700, 620, (255, 170, 80), .8); s = 1.42 + .03 * sn(t * 6); Q.p("pizza", 430, 770, s, None, rot=4 * sn(t * 2.2), sh=.5, frame=0)
@@ -185,7 +186,7 @@ def direct(V):
             dunst(Q); grund(Q); y = lerp(300, 1120, cl((t - h.a) / (bo - h.a)) ** 1.15) if t < bo else 1120 + 12 * math.exp(-(t - bo) * 7) * sn((t - bo) * 26); Q.halo(480, 830, 520, (255, 170, 90), .4)
             Q.p("venera13_licht", 480, y, .80, None, anchor="foot", frame=0, sh=.45)
             for s in (-1, 1): rauch(Q, 480 + s * 190, 1130, bo, 13, (.32, .55, .82), .95, 1.7, 5 + s, 330, 150)
-            Q.count(f"{int(lerp(300, 460, ss(v4 - .5, v4 + .35, t)))} °C", 480, 335, 200, v4 - .3, None, "rot")
+            Q.count("460 °C", 480, 335, 200, v4 - .1, None, "rot")
         Q = P.teil(hi - .1, None, "rechts")
         if Q:
             dunst(Q); grund(Q); f = 38 * ss(sm - .05, h.z - .25, t); Q.halo(540, 850, 480, (255, 130, 60), .5); Q.p("bleisoldat", 540 + 4 * sn(t * 50) * (0 < t - sm < .6), 1140, 1.0, None, anchor="foot", frame=f, sh=.45); rauch(Q, 540, 1000, sm + .1, 10, (.8, .84, .9), .7, 1.4, 9, 190, 330)
@@ -205,7 +206,7 @@ def direct(V):
             himmel(P, "v_tief", .55); ld = sw - .02; e = t - ld - .30; dip = (26 * (1 - math.exp(-e * 9) * cs(e * 20))) if e > 0 else 0; fx, fy = 720, 1040 + dip; Q.halo(320, 940, 420, (255, 210, 150), .45); Q.p("finger", fx, fy, .98, None, rot=-3 * min(1, dip / 26), sh=.4); nx, ny = fx - 392, fy - 62
             Q.p("schwerer_mann", nx, ny + (0 if e > 0 else 0), .92, ld, anchor="foot", inn="drop", sh=.35); e > 0 and [Q.burst(nx + s * 90, ny, ld + .3, 14, "star", 230, .6, 3 + s, size=.5) for s in (-1, 1)]
             if fi - .15 < t < ld + .15: pf(Q, nx, ny - 150 + 14 * sn(t * 9), 90, .36, fi - .15)
-            Q.word("PRO FINGERNAGEL", 480, 335, 108, fi - .1, None, "cream", .015, maxw=830); Q.tag("94 kg", 650, 470, 92, "rot", ma - .12, None, rot=5)
+            Q.word("PRO FINGERNAGEL", 480, 335, 108, fi - .1, None, "cream", .015, maxw=830); Q.tag("94 kg", 670, 505, 92, "rot", ma - .12, None, rot=5)
         mess(P, t); oxi()
 
     # ------------------------------------------------ Rekord-Roboter: 127 statt 32 Minuten, Farbfoto, Lichter aus
@@ -218,12 +219,12 @@ def direct(V):
         q = _c["foto"].astype(np.float32); d = np.array((60, 52, 48), np.float32); q = d * (1 - dev) + q * dev; sp = S3.Spr(np.dstack([q, np.full((n, n), 255.)]).astype(np.uint8)); r = math.radians(rot); X, Y, z = P.xy(x + 79 * s * sn(r), y - 79 * s * cs(r)); S3.blit(P.img, sp, X, Y, 344 * 2.18 / n * s * z, rot)
     def robo(P, t, oxi):
         h = RO; re, ro, m1, mi, ge, z32, l2, fu, fo, da, sl = h("Rekord"), h("Roboter"), h("127"), h("Minuten"), h("Gebaut"), h("32"), h[1], h("funkte"), h("Farbfotos"), h("Dann"), h("Schluss")
-        g = ss(l2 - .25, l2 + .2, t); aus = t > da + .12; vx, vy, vs = lerp(480, 280, g), 1120, lerp(.66, .62, g); vx = lerp(vx, 480, ss(da - .35, da, t)); dunst(P); grund(P); P.halo(vx, 830, 470, (255, 200, 120), .45 * (not aus)); P.p("venera13_licht", vx, vy, vs, None, anchor="foot", frame=1 if aus else 0, sh=.45)
+        g = ss(l2 - .25, l2 + .2, t); aus = t > da + .12; vx, vy, vs = lerp(480, 280, g), lerp(1045, 1120, g), lerp(.62, .62, g); vx = lerp(vx, 480, ss(da - .35, da, t)); dunst(P); grund(P); P.halo(vx, 830, 470, (255, 200, 120), .45 * (not aus)); P.p("venera13_licht", vx, vy, vs, None, anchor="foot", frame=1 if aus else 0, sh=.45)
         if not aus: [P.halo(vx + s * 84 * vs, vy - 435 * vs, 110, (90, 200, 255), .55 + .2 * sn(t * 5)) for s in (-1, 1)]
         if t < l2:
-            P.p("krone", vx - 14, vy - 915 * vs + 5, .32, re - .1, l2 - .35, inn="drop", rot=5 * sn(t * 3)); m = int(127 * ss(ro + .1, mi + .1, t)); P.count(f"{m}", 330, 335, 200, ro, l2 - .3); P.word("MIN", 665, 350, 120, ro + .1, l2 - .3, "cream", .02, "pop"); P.p("stoppuhr", 780, 640, .50, ro - .1, l2 - .3, frame=int((t - ro) * 26) if t < mi else 0, inn="drop")
+            P.p("krone", vx - 14, vy - 915 * vs + 5, .32, re - .1, l2 - .35, inn="drop", rot=5 * sn(t * 3)); m = int(127 * ss(ro + .1, mi + .1, t)); P.count(f"{m}", 330, 318, 180, ro, l2 - .3); P.word("MIN", 650, 332, 108, ro + .1, l2 - .3, "cream", .02, "pop"); P.p("stoppuhr", 780, 640, .50, ro - .1, l2 - .3, frame=int((t - ro) * 26) if t < mi else 0, inn="drop")
         Q = P.teil(ro - .1, l2 - .1, "unten", "unten")
-        if Q: balken_zeit(Q, t, 130, 860, 1090, ss(ge - .1, z32, t), ss(ro + .1, mi + .1, t), z32 - .25); Q.word("4x", 610, 990, 120, z32 + .35, None, "gold", .02, "pop")
+        if Q: balken_zeit(Q, t, 130, 860, 1090, ss(ge - .1, z32, t), ss(ro + .1, mi + .1, t), z32 - .25); Q.word("4x", 752, 1000, 120, z32 + .35, None, "gold", .02, "pop")
         if t > fu - .15 and not aus:
             for i in range(4): u = ((t - fu) * .9 + i / 4) % 1; R = 60 + 420 * u; P.trail([(vx + R * cs(a), vy - 960 * vs + R * sn(a)) for a in np.linspace(-1.25, .35, 22)], (110, 220, 255), 12, .9 * (1 - u) * ss(fu - .15, fu, t))
         if t > fo - .35: e = eout((t - fo + .35) / .45); x = lerp(vx, 650, e); y = lerp(500, 690, e); f = ss(da - .1, da + .25, t); y -= 950 * ein(f, 2); y > -500 and bodenfoto(P, x, y, .52 * e + .02, 6 + 60 * (1 - e) + 2 * sn(t * 2), ss(fo - .1, fo + .75, t))
@@ -239,7 +240,7 @@ def direct(V):
             if t > zu: fallw(Q, -2700 * v if False else -2400, 9, .75 * max(v, .0), (.80, .92, 1.), 1.5, 8); [Q.trail([(x, ((t - zu) * 3400 + 290 * i) % 1900 - 260 + 34 * j) for j in range(6)], (225, 245, 255), 8, .55 * v) for i, x in enumerate((80, 230, 400, 600, 780, 930))]
             c = ss(z27 + .1, z27 + .7, t); c > 0 and see(Q, lerp(1500, 1010, eout(c)), t)
             if t < zu + .3: Q.p("landkarte" if False else "lupe", 480 + 150 * sn(t * 3.4), 760 - f * .6 + 60 * cs(t * 4.2), .85, ei - .2, rot=12 * sn(t * 3)); Q.word("DER EINE ORT?", 480, 335 - f, 124, ei - .1, None, "gold", .02, maxw=830)
-            Q.p("pin", 480, 800 + 10 * sn(t * 2), 1.05, z27 + .25, inn="drop"); Q.halo(480, 760, 420, (255, 226, 130), .7 * ss(z27 + .2, z27 + .5, t)); Q.count("27 °C", 480, 380, 220, z27 - .1, None); Q.tag("HIER!", 655, 740, 74, "orange", h("Grad") - .05, None, rot=5); Q.burst(480, 420, z27 + .1, 60, "confetti", 560, 1.1, 5)
+            Q.p("pin", 480, 800 + 10 * sn(t * 2), 1.05, z27 + .2, inn="pop"); Q.halo(480, 760, 420, (255, 226, 130), .7 * ss(z27 + .2, z27 + .5, t)); Q.count("27 °C", 480, 380, 220, z27 - .1, None); Q.tag("55 km: HIER!", 545, 1075, 72, "orange", h("Grad") - .05, None, rot=5); Q.burst(480, 420, z27 + .1, 34, "confetti", 560, 1.1, 5)
         Q = P.teil(l2, None, "rechts")
         if Q:
             see(Q, 1010, t); g = ss(lu - .35, lu, t); ax, ay, s = lerp(480, 190, g), lerp(745, 620, g), lerp(1.02, .56, g); Q.halo(ax, ay, 560 * s, (200, 230, 120), .4); Q.p("druckanzug", ax, ay, s, h[1] - .05, inn="drop"); Q.p("verbot", ax, ay, s * 1.02, dr + .15, inn="pop"); Q.word("KEIN DRUCKANZUG", 480, 335, 108, ke - .05, lu - .25, "cream", .015, maxw=830)
@@ -258,8 +259,8 @@ def direct(V):
             if innen or (20 < x < 930 and 270 < y < 1230): P.p("stickstoff" if innen else "co2", x, y, .30 if innen else .24, None, rot=60 * t * (q[3] - .5) + 360 * q[4], sh=.15, a=a)
     def ballon_(P, t, oxi):
         h = BA; ba, at, sw, vo, du, wo = h("Ballon"), h("Atemluft"), h("schwebt"), h("selbst"), h("Du"), h("wohnen"); e = back((t - h.a) / .7, 1.1); bx, by, bs = 480, lerp(1500, 770, e) + 14 * sn(t * 1.6) - 40 * ss(sw - .1, vo, t), .72; R = 1.985 * 282 * bs
-        fallw(P, 120, 5, .6, (.86, .95, 1.), 1.1, 17, 200, 1300); see(P, 1130, t, ((.80, .93, 1.), (.92, .98, 1.))); mole(P, t, bx, by, R, False, 12, ss(at, at + .4, t)); ballon(P, bx, by, bs, t, oxi); mole(P, t, bx, by, R, True, 9, ss(at - .2, at + .2, t) * (1 - ss(du - .1, du + .3, t)))
-        P.tag("Atemluft: leicht", 480, by - 235, 50, "blau", at - .1, du - .1); P.tag("Venusluft: schwer", 300, 1165, 46, "rot", at + .45, du - .1, rot=-3)
+        fallw(P, 120, 5, .6, (.86, .95, 1.), 1.1, 17, 200, 1300); see(P, 1130, t, ((.80, .93, 1.), (.92, .98, 1.))); mole(P, t, bx, by, R, False, 8, ss(at, at + .4, t)); ballon(P, bx, by, bs, t, oxi); mole(P, t, bx, by, R, True, 9, ss(at - .2, at + .2, t) * (1 - ss(du - .1, du + .3, t)))
+        P.tag("Atemluft: leicht", 480, by - 235, 50, "blau", at - .1, du - .1); P.tag("Venusluft: schwer", 255, 1105, 46, "rot", at + .45, du - .1, rot=-3)
         [t > sw - .05 + .1 * i and t < du + .1 and pf(P, x, 930 - 26 * abs(sn(t * 5)), -90, .26, sw - .05 + .1 * i, du) for i, x in enumerate((75, 880))]
         P.word("SCHWEBT!", 480, 325, 140, sw - .1, du - .15, "gold", .02, maxw=820); P.word("ZUHAUSE", 480, 325, 160, wo - .15, None, "cream", .02, "pop", maxw=820); P.burst(bx, by, wo, 18, "heart", 420, 1.1, 6, size=.6); mess(P, t)
 
@@ -288,11 +289,11 @@ def direct(V):
         rumble=[(SP("rast"), SP.z - .1, 4), (MI("fallen"), MI.z, 6), (WE("Zurück"), WE("27") + .4, 5)], blur=[(H("Ausser") - .3, H("Ausser") + .1), (MI("fallen"), MI.z), (WE("Zurück"), WE("27") + .2)],
         warp=[(.05, .5)], flash=[(H("stirbst"), .22), (WE("27") + .1, .05)],
         oxi=oxi_plan(V, [(H.a, L_, "wave", "happy", dict(zu=(500, 700))), (H("stirbst") - .02, None, "shock", "wow", dict(zu=(500, 700), huepf=True)), (H("Ausser"), None, "think", "think", dict(zu=(540, 700))), (H("Ort"), None, "point", "wow", dict(zu=(540, 700))),
-                         (SP.a, (270, 1010, .52), "up", "joy", dict(zu=(600, 700))), (SP("In") - .15, (250, 1165, .46), "fly", "wow", dict(zu=(540, 640), tilt=-14)), (SP("360") - .3, (840, 1165, .40), "shock", "wow", dict(zu=(430, 900), huepf=True)),
-                         (SA.a, (400, 1165, .52), "hold", "think", dict(zu=(500, 600))), (SA("Schwefelsäure"), None, "shock", "wow", dict(zu=(770, 700), huepf=True)),
+                         (SP.a, (270, 1010, .52), "up", "joy", dict(zu=(600, 700))), (SP("In") - .15, (250, 1165, .46), "fly", "wow", dict(zu=(540, 640), tilt=-14)), (SP("360") - .3, (890, 1165, .38), "shock", "wow", dict(zu=(430, 900), huepf=True)),
+                         (SA.a, (400, 1165, .52), "hold", "think", dict(zu=(500, 600))), (SA("Schwefelsäure"), None, "shock", "wow", dict(zu=(770, 700), huepf=True)), (SA[1] - .28, (320, 1185, .82), "shock", "wow", dict(zu=(345, 420), huepf=True)),
                          (MI.a, (200, 1165, .44), "sideL", "wow", dict(zu=(560, 800))), (MI("Strand") - .1, None, "up", "joy", dict(zu=(560, 800), huepf=True)), (MI("fallen") - .1, None, "shock", "wow", dict(zu=(400, 1100))),
                          (SC.a, (170, 1165, .42), "fly", "think", dict(zu=(480, 560))), (SC("ab") - .1, None, "wave", "sad", dict(zu=(600, 300))), (SC("bremst"), None, "point", "wow", dict(zu=(480, 760))),
-                         (HI.a, (170, 1165, .42), "shock", "wow", dict(zu=(480, 640))), (HI("Heisser") - .1, (445, 1165, .30), "side", "think", dict(zu=(690, 760))), (HI("Backofen") + .1, None, "shrug", "meh", dict(zu=(690, 760))),
+                         (HI.a, (170, 1165, .42), "shock", "wow", dict(zu=(480, 640))), (HI("Heisser") - .1, (445, 1165, .30), "side", "think", dict(zu=(690, 760))), (HI("Backofen") + .1, None, "shrug", "meh", dict(zu=(690, 760))), (HI[1] - .22, (330, 1185, .82), "shock", "wow", dict(zu=(600, 760), huepf=True)),
                          (BO.a, (160, 1165, .42), "shock", "wow", dict(zu=(480, 760))), (BO("460"), None, "hug", "sad", dict(zu=(480, 700))), (BO("Hier") - .1, (125, 1165, .36), "think", "think", dict(zu=(480, 850))), (BO("schmilzt") + .2, None, "shock", "wow", dict(zu=(480, 950), huepf=True)),
                          (DR.a, (115, 1165, .36), "side", "think", dict(zu=(480, 820))), (DR("drückt"), None, "shock", "wow", dict(zu=(480, 850), huepf=True)), (DR("Als") - .1, (770, 925, .40), "sideL", "think", dict(zu=(330, 880))), (DR("schwerer") + .28, None, "shock", "wow", dict(zu=(330, 700), huepf=True)),
                          (RO.a, (890, 1035, .33), "pointL", "joy", dict(zu=(480, 700))), (RO("127"), None, "up", "joy", dict(zu=(480, 600), huepf=True)), (RO[1] - .2, (860, 1165, .36), "sideL", "happy", dict(zu=(420, 640))), (RO("Farbfotos"), None, "thumbs", "love", dict(zu=(640, 660))), (RO("Dann"), None, "sad", "sad", dict(zu=(480, 800))),
