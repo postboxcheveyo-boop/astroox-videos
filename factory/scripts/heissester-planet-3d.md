@@ -2,7 +2,7 @@
 
 Hauptfrage: Was übersteht diese Hitze? Antwort ganz am Schluss: nicht einmal der Planet selbst.
 Titel-Ideen: «Dieser Planet ist heisser als die meisten Sterne» · «Auf diesem Planeten verdampft deine Bratpfanne» · «Was passiert mit einer Bratpfanne bei 4300 Grad?»
-Thumbnail-Ideen: schmelzende Bratpfanne vor dem glühenden Planeten, «4300 °C» · Oxi mit leerem Pfannenstiel
+Thumbnail-Ideen: schmelzende Bratpfanne vor dem glühenden Planeten, «4300 °C» · Oxi mit halb geschmolzener Pfanne
 
 | Szene | Wer | Text (angezeigt) | Bild |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Thumbnail-Ideen: schmelzende Bratpfanne vor dem glühenden Planeten, «4300 °C�
 | da | Helmut | Auf der Tagseite: 4300 Grad! Lava hat gerade mal 1200. | Anzeige rast auf 4300 °C, daneben Vulkan mit 1200 °C |
 | da | Helmut | Die meisten Sterne sind kleine rote Zwerge. Und die sind kühler als er. | 10 Sterne, 7 davon rote Zwerge mit Temperatur, Planet stellt sich daneben |
 | eisen | Helmut | Machen wir den Test! Eine Bratpfanne aus Eisen. Sie schmilzt, sie kocht, sie wird zu Dampf. | Pfanne glüht, tropft, brodelt, wird Dampf |
-| eisen | Oxi | Meine schöne Pfanne! | Oxi gross mit leerem Pfannenstiel |
+| eisen | Oxi | Meine schöne Pfanne! | Oxi gross mit halb geschmolzener Pfanne |
 | eisen | Helmut | Kein Witz: Forscher fanden dort Eisendampf in der Luft. | Forscherin am Teleskop, Lichtspektrum mit Eisenlinien |
 | wolfram | Helmut | Also Wolfram aus der Glühbirne. Kein Metall hält mehr aus. Doch bei 3400 Grad schmilzt auch das. | Alte Glühbirne, Schmelzpunkt-Leiter der Metalle, bei 3400 tropft der Draht |
 | keramik | Helmut | Dann Rekord-Keramik aus dem Labor. Schluss bei rund 4000. Kein bekannter Stoff bleibt hier fest! | Schwarzer Keramikblock mit Pokal zerfliesst, Stempel GESCHMOLZEN (bei normalem Druck) |
@@ -43,6 +43,8 @@ Thumbnail-Ideen: schmelzende Bratpfanne vor dem glühenden Planeten, «4300 °C�
 - https://www.jpl.nasa.gov/news/for-hottest-planet-a-major-meltdown-study-shows/
 
 Prüfer (unabhängiger Sub-Agent): Runde 1 8,0 (Fakten zu schwach: Nachtseite, Schluss), Runde 2 8,4.
+
+Bildprüfung (unabhängig, zwei Runden): halbe Pfanne statt Stiel, Glühdraht gross, Anzeige passt zum Wort, beide Sterne gleichzeitig sichtbar, Eiffelturm schon bei «So viel». check3d: ALLES OK.
 
 ## Posting
 - YouTube-Titel: Dieser Planet ist heisser als die meisten Sterne 🔥 #shorts
