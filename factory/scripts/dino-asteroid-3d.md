@@ -1,7 +1,7 @@
 # 7 Fakten über den Dino-Asteroiden (Umbau in 3D)
 
 Short · Datei `dino-asteroid-3d.mp4` · Thumbnail `dino-asteroid-3d.png` · Sendetag 17.1.2027, 18:00
-Umbau von `dino-asteroid.mp4`. Prüfer: Runde 1 7.85, die drei verlangten Änderungen eingebaut (geschätzt 8.5; Bildprüfung: 2 Runden). Neu: Anfang (Frühling), Fischkiemen, Berlin–München, Kalkstein und Wasserlöcher, 1,5-km-Welle, Staub, Spatz; Oxi mit eigener Stimme. Text: `series/lines.d/dino-asteroid-3d.py`.
+Umbau von `dino-asteroid.mp4`. Prüfer: Runde 1 7.85, Runde 2 8.25; Bildprüfung: 2 Runden. Neu: Anfang (Frühling), Fischkiemen, Berlin–München, Kalkstein und Wasserlöcher, 1,5-km-Welle, Staub, Spatz; Oxi mit eigener Stimme. Text: `series/lines.d/dino-asteroid-3d.py`.
 
 ## Fakten
 - Einschlag im Frühling der Nordhalbkugel: Löffelstöre und Störe von Tanis (North Dakota) starben weniger als 60 Minuten nach dem Einschlag, Glaskügelchen stecken noch in den Kiemen, die Knochen haben Jahresringe «very much like trees do» (During et al., Nature 2022; Uppsala Universitet). «wohl», weil es eine einzelne Fundstelle ist.
