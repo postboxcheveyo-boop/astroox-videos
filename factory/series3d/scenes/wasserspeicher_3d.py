@@ -202,7 +202,7 @@ def direct(V):
                 if n < .99:
                     for i in range(46): u = (t * 2.6 + i / 46 * 7) % 1; X, Y, z = Q.xy(80 + (i * 389) % 920, lerp(672, 676 + 490 * (1 - n), u)); blit(Q.img, prop("wolke")["spr"][0], X, Y, .062 * z, 0, min(1, u * 5), tint=(1, .74, .46))
                 n > .9 and bausteine.tag(Q, "Unsere Wasserwolke", 540, 1120, 50, "lila", h("weniger") + .1)
-                P.fixed.count(f"{int(4000 * n)} MAL MEHR" if n > .02 else "", 540, 300, 134, vt - .05, None, "eis")
+                P.fixed.count(f"WOLKE: {int(4000 * n)} MAL MEHR" if n > .02 else "", 540, 300, 134, vt - .05, None, "eis")
         oxi()
 
     # ------------------------------------------------ Ozeane -> Tropfen -> 2800 Schwimmbecken
@@ -219,7 +219,7 @@ def direct(V):
             P.fixed.word("ALLE OZEANE", 540, 300, 140, oz, ei + .05, "eis", .015, "pop"); P.fixed.word("1 TROPFEN", 540, 300, 160, h("einzigen"), b2 - .25, "gold", .02, "pop")
         Q = P.teil(b2, ox, "unten", "rechts")
         if Q:
-            f = ss(b2 + .15, zz - .50, t); g = ss(zz - .42, zz + .95, t); n = max(1, int(round(2800 ** g))); z = .90 * n ** -.477 * (1 + .32 * ss(zz + 1.05, ox + .2, t)); Q.halo(540, 780, 640, (90, 190, 255), .4); w = 1 - ss(zz - .50, zz - .20, t)
+            f = ss(b2 + .15, zz - .50, t); g = ss(zz - .42, zz + .95, t); n = max(1, int(round(2800 ** g))); z = .90 * (2800 ** g) ** -.477 * (1 + .32 * ss(zz + 1.05, ox + .2, t)); Q.halo(540, 780, 640, (90, 190, 255), .4); w = 1 - ss(zz - .50, zz - .20, t)
             if g <= 0: Q.p("olympiabecken", 540, 860, .90, None, frame=int(19 * f))
             else: becken(Q, 540, lerp(860, 810, g), z, 1., n)
             if w > 0:
@@ -261,11 +261,11 @@ def direct(V):
             v = np.linspace(0, 1, S3.H)[:, None, None]; Q.halo(540, 1120, 760, (255, 150, 110), .40); s = 150 + 170 * back((t - wu + .1) / .45, 1.5) * (t > wu - .1) + 250 * ss(vi - .15, vi + .75, t) if t > wu - .1 else 0; w = ss(vi - .15, vi + .75, t); x = lerp(660, 585, w); y = 1150
             if s > 0: kasten(Q, x, y, s, 1., 1 - .35 * ss(le, ev, t))
             [Q.p("wolke", 80 + i * 180 + 12 * sn(t + i), 1150 + 14 * (i % 2), .46, None, sh=0, a=.9, phase=i * .3) for i in range(6) if i % 2]
-            Q.p("everest", lerp(420, 330, w), 1172, lerp(.47, .16, w), None, anchor="foot", sh=.2); [Q.p("wolke", 60 + i * 190 + 10 * sn(t * .8 + i), 1176 + 10 * (i % 2), .50, None, sh=0, phase=i * .4) for i in range(6)]
+            Q.p("everest", lerp(420, 330, w), 1172 + 330 * (1 - back((t - b1 - .05) / .75, 1.6)), lerp(.47, .22, w), None, anchor="foot", sh=.2); P.wind(560, 1000, 7, 1500, .38 * (1 - w)); [Q.p("wolke", 60 + i * 190 + 10 * sn(t * .8 + i), 1176 + 10 * (i % 2), .50, None, sh=0, phase=i * .4) for i in range(6)]
             if t > le - .25:      # Trinkhalm vom Wuerfel zu Oxi, Dampf fliesst
                 e = eout((t - le + .25) / .35); a, m, b = (lerp(600, 520, w), 890), (400, 500), (196, 872); pt = [bez(a, m, b, u * e) for u in np.linspace(0, 1, 26)]; linie(Q, pt, 40, (255, 248, 236)); [linie(Q, pt[j:j + 2], 40, (255, 96, 48)) for j in range(0, 25, 4)]
                 for i in range(7): u = (t * 1.3 + i / 7) % 1; X, Y, z = Q.xy(*bez(a, m, b, u)); u < e and blit(Q.img, puffs()[i % 5], X, Y, .17 * z, 0, .85)
-            bausteine.tag(Q, "Mount Everest: 8849 m", 470, 1130, 46, "weiss", ev - .15); P.fixed.word("VIEL HÖHER!", 540, 300, 156, vi - .05, None, "gold", .02, "pop");
+            bausteine.tag(Q, "Mount Everest: 8849 m", 690, 1085, 46, "weiss", ev - .15); P.fixed.word("VIEL HÖHER!", 540, 300, 156, vi - .05, None, "gold", .02, "pop");
         Q = P.teil(ox, None, "rechts")
         if Q: du = h("Durst"); Q.halo(780, 800, 480, (255, 160, 90), .4); glas(Q, 800, 860, .84, 0, (66, 9), rot=10 * sn(t * 6) * (1 - ss(du, du + .4, t))); P.fixed.word("DURST!", 700, 330, 180, du - .08, None, "gold", .025, "pop"); Q.p("tropfen", 800, 560 + 6 * sn(t * 4), .34, du + .05, inn="drop") if False else None
         oxi()
@@ -278,7 +278,7 @@ def direct(V):
             A, M, B = (190, 580), (900, 480), (850, 960); da = h("Jahre") - .05; u = cl((t - li + .25) / (da - li + .25)); tu = li - .25 + .617 * (da - li + .25); pf = [weg(A, M, B, q) for q in np.linspace(0, 1, 34)]; [cv2.circle(Q.img, tuple(int(v * 8) for v in Q.xy(*p)[:2]), 5 * 8, (200, 150, 130), -1, cv2.LINE_AA, 3) for p in pf]
             wolke(Q, 190, 580, 145, "happy", look=(.8, .4)); us = .617; ks = back((t - tu) / .35) if u > us else 0      # Sonne und Erde entstehen nach 7,4 von 12 Milliarden Jahren
             if ks > 0: sx, sy = 560, 860; Q.sonne(sx, sy, 78 * ks); erde(Q, 850, 960, 96 * min(1, ks), lon=30 * t); Q.burst(sx, sy, tu, 30, "spark", 340, .9, 5, size=1.4)
-            ks > 0 and bausteine.tag(Q, "Sonne und Erde entstehen", 590, 1110, 44, "orange", tu + .02, da + .55)
+            ks > 0 and bausteine.tag(Q, "nach 7,4 Mrd. Jahren: Sonne + Erde", 590, 1110, 42, "orange", tu + .02, da + .55)
             p = weg(A, M, B, u); Q.trail([weg(A, M, B, max(0, u - .02 * i)) for i in range(10, -1, -1)], (110, 214, 255), 30); u < .995 and photon(Q, *p, 38, "happy"); u >= .995 and Q.burst(850, 880, da, 26, "spark", 320, .8, 7)
             n = 12 * u; P.fixed.count(f"{int(round(n))} MILLIARDEN", 540, 262, 128, li - .2, None, "gold"); P.fixed.word("JAHRE UNTERWEGS", 540, 374, 90, h("Jahre") - .1, None, "cream", .012, "pop")
         Q = P.teil(b2, b3, "rechts", "oben")
@@ -288,13 +288,13 @@ def direct(V):
         Q = P.teil(b3, ox, "unten", "links")
         if Q:
             x0, x1, y = 130, 960, 860; X = lambda g: lerp(x0, x1, g / 13.8); k = eout((t - b3) / .5); g = lerp(13.8, 1.6, ss(b3 + .25, h("1,6") + .1, t)); linie(Q, [(x0, y), (lerp(x0, x1, k), y)], 26, (70, 64, 130)); linie(Q, [(x0, y), (X(min(g, 13.8 * k)), y)], 26, (110, 190, 255)); Q.halo(x0, y, 150, (255, 180, 90), .8); Q.p("bolt", x0, y - 2, .22, b3 + .1) if False else None
-            Q.burst(x0, y, b3 + .1, 30, "spark", 200, .9, 3); bausteine.tag(Q, "Urknall", x0 + 60, y + 92, 46, "orange", b3 + .1); bausteine.tag(Q, "Heute", x1 - 50, y + 92, 46, "gruen", b3 + .25); erde(Q, x1 - 6, y - 96, 58, lon=30 * t); Q.sonne(X(9.2), y - 86, 44); a = ss(b3 + .3, b3 + .6, t); Q.label("Sonne entsteht", X(9.2), y - 176, 40, (255, 226, 170), h("erst"))
+            Q.burst(x0, y, b3 + .1, 30, "spark", 200, .9, 3); bausteine.tag(Q, "Urknall", x0 + 60, y + 92, 46, "orange", b3 - .15); bausteine.tag(Q, "Heute", x1 - 50, y + 92, 46, "gruen", b3 - .05); erde(Q, x1 - 6, y - 96, 58, lon=30 * t); Q.sonne(X(9.2), y - 86, 44); a = ss(b3 + .3, b3 + .6, t); Q.label("Sonne entsteht", X(9.2), y - 176, 40, (255, 226, 170), h("erst"))
             wolke(Q, X(g) + 60 * ss(3, 1.6, g), y - 205, 112, "wow" if g > 2 else "happy"); Q.pfeil(X(g), y - 110, X(g), y - 26, 14, (90, 214, 255)); P.fixed.count(f"{g:.1f}".replace(".", ","), 540, 300, 190, b3 + .1, None, "gold"); P.fixed.word("MILLIARDEN JAHRE ALT", 540, 430, 88, b3 + .2, None, "cream", .01, "pop")
         Q = P.teil(ox, None, "rechts")
         if Q:
             ab = h("abgelaufen"); Q.halo(780, 780, 560, (150, 210, 120), .40); Q.p("wasserkarton", 790, 700, .98, None, rot=3 * sn(t * 3))
             for i in range(9): u = (t * .45 + i / 9) % 1; X, Y, z = Q.xy(700 + 70 * (i % 3) + 26 * sn(t * 3 + i), 420 - 170 * u); blit(Q.img, puffs()[i % 5], X, Y, (.12 + .22 * u) * z, i * 40, .5 * min(1, u * 5) * (1 - u), tint=(.35, 1., .55))
-            bausteine.tag(Q, "haltbar bis:", 790, 1030, 46, "weiss", ox + .3); bausteine.tag(Q, "vor 12 Mrd. Jahren", 750, 1108, 46, "dunkel", ox + .55); P.fixed.stempel("ABGELAUFEN!", 760, 640, ab - .05, sz=84, rot=-14)
+            bausteine.tag(Q, "haltbar bis:", 790, 1030, 46, "weiss", ox + .3); bausteine.tag(Q, "vor 12 Mrd. Jahren", 740, 1112, 54, "dunkel", ox + .55); P.fixed.stempel("ABGELAUFEN!", 745, 640, ab - .05, sz=76, rot=-14)
         oxi()
 
     # ------------------------------------------------ Pointe: das Wasser in deinem Glas ist aelter als die Sonne
