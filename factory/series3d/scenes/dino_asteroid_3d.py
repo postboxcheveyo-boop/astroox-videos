@@ -107,7 +107,8 @@ def direct(V):
                 x0, v, s_ = r.uniform(0, 1150), r.uniform(.6, 1.3), r.uniform(5, 10); X, Y, z = Q.xy((x0 - t * 90 * v) % 1150 - 30, (r.uniform(300, 1150) + t * 70 * v) % 900 + 280); cv2.ellipse(Q.img, (int(X * 8), int(Y * 8)), (int(s_ * 1.5 * 8), int(s_ * (.4 + .5 * abs(sn(t * 3 + i))) * 8)), t * 80 * v + i * 40, 0, 360, [(214, 182, 255), (255, 255, 255), (190, 150, 255)][i % 3], -1, cv2.LINE_AA, 3)
         Q = P.teil(b, None, "rechts")
         if Q:
-            zimmer(Q, .9); k = ss(h("letzte") - .1, h("letzte") + .35, t); Q.halo(560, 760, 460, (255, 190, 110), .8); dinoschatten(Q, 590, 1075 + 420 * (1 - eout((t - h("letzte") + .1) / .5)) if t > h("letzte") - .1 else 1700, 1.02 + .05 * sn(t * 3), 1.)
+            zimmer(Q, .9); k = ss(h("letzte") - .1, h("letzte") + .35, t); Q.halo(560, 760, 460, (255, 190, 110), .8); lu = eout((t - h("Fakten") - .05) / .35) if t > h("Fakten") + .05 else 0; ho = eout((t - h("letzte") + .1) / .5) if t > h("letzte") - .1 else 0; dinoschatten(Q, 590 + 26 * sn(t * 5) * (1 - ho), lerp(lerp(1700, 1400 + 22 * sn(t * 9), lu), 1075, ho), 1.02 + .05 * sn(t * 3), 1.)      # erst lugt nur der Kopf hervor
+            for i in range(14): v = .7 + .05 * i; X, Y, z = Q.xy((i * 97 + 300 - t * 210 * v) % 760 + 160, 430 + (i * 71 + t * 90 * v) % 640); cv2.ellipse(Q.img, (int(X * 8), int(Y * 8)), (13 * 8, int((4 + 5 * abs(sn(t * 3 + i))) * 8)), t * 90 + i * 40, 0, 360, [(214, 182, 255), (255, 255, 255), (190, 150, 255)][i % 3], -1, cv2.LINE_AA, 3)
             wand(Q); Q.word("7 FAKTEN", 540, 262, 170, h("7") - .05, h("letzte") - .05, "gold", .025, "pop"); Q.tag("Nr. 7 sitzt hier", 540, 262, 74, "orange", h("letzte") + .1); Q.word("?", 385, 690, 300, h("sitzt"), None, "gold", 0, "pop", wave=14); Q.word("?", 800, 620, 170, fe - .05, None, "cream", 0, "pop", wave=14)
         ruhig(P); oxi(); nachhall(P)
 

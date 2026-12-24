@@ -171,3 +171,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Zähler und Bild aus derselben Zahl rechnen (Zahl der sichtbaren Schwimmbecken = Zähler, Lichtweg = Milliarden Jahre). Meilensteine auf der Strecke mit ihrer eigenen Zahl beschriften («nach 7,4 Mrd. Jahren»), sonst gilt der laufende Zähler.
 - Massstab-Vergleich: Der grosse Körper bleibt ganz im Bild, der bekannte (Everest) schrumpft. Ragt der grosse aus dem Bild, erkennt man ihn nicht mehr.
 - `git pull` holte im mitgelieferten Klon die ganze Vorgeschichte (Zeitlimit): in einem neuen Ordner schlank klonen (`--filter=blob:none --sparse`, 90 s) und dort arbeiten.
+
+## Umbau: dino-asteroid-3d (Produktions-Agent 2, 24.12.2026)
+- Ein Aufbau-Modell mit Deckel (`krater_block`: Bild 38 offen, 0 zu) erklärt «liegt darunter» und «Rand oben sichtbar» in einem Zug; Marken auf dem Deckel mit derselben Projektion rechnen (`bk()` in der Szene).
+- Grösse muss von Szene zu Szene stimmen: Nach «grösser als der Everest» darf der Brocken nicht wieder klein über den Dinos hängen. Was im Dunkeln stirbt, muss auch im Bild welken (`wiese_stirbt()` blendet zur kahlen Wiese über). Beides fand der Bildprüfer.
+- `P.trail` mit grosser Dicke (60) kostet 5 s pro Bild: breite Lichtstrahlen klein (1/8) rechnen und vergrössern. Zwei `Stage`-Prozesse gleichzeitig sprengen den Speicher und töten den Render.
+- Alte Zeilen mit «Er …» brauchen vorher den passenden Bezug: eine kurze neue Frage («Und der Asteroid selbst?») repariert das für wenige Credits.
