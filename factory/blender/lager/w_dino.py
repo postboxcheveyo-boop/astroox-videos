@@ -1,14 +1,18 @@
 """Dino-Asteroid: Urzeitwiese, Triceratops, Langhals, Loeffelstoer (normal und Roentgen), Knochenring, Baumscheibe, Kraterblock (Deckel hebt sich), Riesenwelle, Spatz, Zimmerfenster, Deutschlandkarte (24.12.2026, Short dino-asteroid-3d)"""
 _wz = lambda x, y: max(0, 49-x*x-y*y)**.5-7
-@M('urwiese', (5.4, 4.2, 0, -1.3), 9, anim='still', px=1500)
-def _(J):     # Fruehlingswiese der Kreidezeit: Moos, Farne, Magnolien-Blueten; fuellt das Bild als Boden
-    _kfeld('69a83f', 21); from random import Random; R_ = Random(5); F_ = [_c(c, .7, .1) for c in ('4f9a3a', '3d8a3c', '7cbb45')]; B_ = [_c(c, .45, .4) for c in ('ffffff', 'ff8fc0', 'ffd23e', 'ffb0d4')]; G_ = _c('ffb52e', .5, .3)
+def _urwiese(kahl):     # Fruehlingswiese der Kreidezeit: Moos, Farne, Blueten; fuellt das Bild als Boden. kahl = gleiche Wiese nach zwei Jahren ohne Licht
+    _kfeld('7a6650' if kahl else '69a83f', 21); from random import Random; R_ = Random(5); F_ = [_c(c, .7, .1) for c in (('6a5138', '5a452f', '7a5f42') if kahl else ('4f9a3a', '3d8a3c', '7cbb45'))]; B_ = [_c(c, .45, .4) for c in ('ffffff', 'ff8fc0', 'ffd23e', 'ffb0d4')]; G_ = _c('ffb52e', .5, .3)
     for i in range(150):
         x, y = R_.uniform(-3, 3), R_.uniform(-3.2, 2.6); z = _wz(x, y)+.05; s = R_.uniform(.6, 1.1)
         if i % 3 == 0:     # Farn
             for k in range(7): a = k*.9+i; tube([(x, y, z-.04), (x+.13*s*cs(a), y+.10*s*sn(a), z+.20*s), (x+.28*s*cs(a), y+.20*s*sn(a), z+.10*s)], .020*s, F_[k % 3])
+        elif kahl: tube([(x, y, z-.05), (x+.02, y, z+.10*s), (x+.09*s*(-1)**i, y, z+.07*s)], .013, F_[1]); sph(.030*s, F_[0], None, (x+.09*s*(-1)**i, y-.02, z+.055*s), (1, .8, 1.3), seg=12)     # welker Stengel
         else:     # Bluete
             c = B_[R_.randrange(4)]; tube([(x, y, z-.05), (x+.02, y, z+.13*s)], .012, F_[0]); [sph(.052*s, c, None, (x+.02+.060*s*cs(a), y-.02, z+.17*s+.060*s*sn(a)), (1, .5, 1), seg=14) for a in [q*2*math.pi/5+i for q in range(5)]]; sph(.036*s, G_, None, (x+.02, y-.05, z+.17*s), seg=14)
+@M('urwiese', (5.4, 4.2, 0, -1.3), 9, anim='still', px=1500)
+def _(J): _urwiese(False)
+@M('urwiese_kahl', (5.4, 4.2, 0, -1.3), 9, anim='still', px=1500)
+def _(J): _urwiese(True)
 def _auge(par, x, y, z, r, s=1): W_ = _c('ffffff', .15, 1); sph(r, W_, par, (x, y, z)); sph(r*.55, _c('16161e', .1, 1), par, (x+s*r*.12, y-r*.62, z+.01)); sph(r*.17, mat('ffffff', .1, emit=.8), par, (x-r*.12, y-r*1.08, z+r*.28))
 @M('trike', (3.7, 2.6, -.05, .0), 6, anim='still_an', px=760)
 def _(J):     # Triceratops, schaut nach links
@@ -119,3 +123,9 @@ def _(J):     # Deutschland mit Brandenburger Tor und Frauenkirche; Einheit: 1 B
     P_ = [X(*p) for p in U][::-1]; outline(P_, .30, _c('fff4dc', .5, .4), None, (0, .06, 0), -.045 if False else .02); outline([(x*.972, z*.978) for x, z in P_], .30, _c('5fb04c', .75, .15, bump=.3, bscale=9), None, (0, -.03, 0), .03); r = lambda P: tube([(*((X(*p)[0], -.19)), X(*p)[1]) for p in P], .018, mat('3fa9f5', .2, coat=1, emit=.3)); r([(7.7, 47.7), (7.8, 48.6), (8.4, 49.6), (7.6, 50.4), (6.9, 51.2), (6.3, 51.8)]); r([(14.3, 51.0), (13.2, 51.4), (12.0, 52.0), (11.6, 52.9), (10.0, 53.5), (9.0, 53.85)])
     S_ = _c('f0d6a4', .6, .3); g = empty(None, (X(13.4, 52.52)[0], -.30, X(13.4, 52.52)[1]+.10)); g.rotation_euler = (rad(8), 0, rad(-10)); [box((.065, .16, .34), S_, g, (-.30+.12*i, 0, 0), bev=.012) for i in range(6)]; box((.76, .22, .10), S_, g, (0, 0, .21), bev=.015); box((.46, .18, .10), S_, g, (0, 0, .30), bev=.015); box((.80, .24, .05), S_, g, (0, 0, -.19), bev=.012); q = _c('3fae94', .4, .6, metal=.3); [sph(.032, q, g, (-.09+.06*i, -.02, .39), (1, 1.2, 1.4), seg=14) for i in range(4)]
     Z_ = _c('c8643c', .7, .2); D_ = _c('3fae94', .4, .6); k = empty(None, (X(11.58, 48.14)[0], -.30, X(11.58, 48.14)[1]+.02)); k.rotation_euler = (rad(8), 0, rad(-10)); [(box((.15, .15, .52), Z_, k, (s*.14, 0, .06), bev=.015), sph(.088, D_, k, (s*.14, 0, .34), (1, 1, 1.15)), sph(.022, _c('ffc531', .2, 1), k, (s*.14, 0, .46), seg=12)) for s in (-1, 1)]; box((.16, .22, .24), Z_, k, (0, .04, -.08), bev=.012); outline([(-.09, 0), (.09, 0), (0, .12)], .2, _c('a8442c', .7, .2), k, (0, .04, .04), .01)
+@M('ammonit', (3.7, 2.4, -.28, .08), 0, amp=16, px=600)
+def _(J):     # Ammonit mit Gesicht, schaut nach links
+    A_ = _c('f0a85a', .35, .8, bump=.15, bscale=10); B_ = _c('b8642e', .4, .7); K_ = _c('ff9aa8', .4, .6); n = 74
+    for i in range(n): a = 2*math.pi*2.45*i/(n-1); r = .10+.70*(i/(n-1))**1.15; q = .10+.30*(i/(n-1))**1.05; o = sph(q, B_ if i % 5 == 0 else A_, None, (.30+r*cs(a+rad(18)), .10*(1-i/n), .12-r*sn(a+rad(18))), (1, .82, 1), seg=26)
+    e = Vector((.30+.80*cs(2*math.pi*2.45+rad(18)), 0, .12-.80*sn(2*math.pi*2.45+rad(18)))); h = empty(None, tuple(e+Vector((-.30, 0, -.02)))); sph(.36, K_, h, (0, 0, 0), (1.15, .85, .95)); [_auge(h, -.12+.26*k, -.27, .12, .10, -1) for k in (0, 1)]; tube([(-.10, -.32, -.10), (0, -.34, -.15), (.10, -.32, -.10)], .016, _c('8a3a4a'), h)
+    [tube([(-.28, -.08+.05*k, .10-.09*k), (-.50, -.10, .10-.12*k), (-.66, -.10, .16-.16*k)], .052, K_, h) for k in range(5)]
