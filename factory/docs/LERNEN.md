@@ -165,3 +165,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Eine Figur von hinten nie vor die Sonne setzen, um die es geht: Sonne links, Zuschauer rechts. Der Kraterrand verdeckt sonst auch die tiefe Sonne (`KANTE`).
 - `fertig.py <name>` erst starten, wenn im Oxi-Log «OXIDONE» steht. «LAEUFT NOCH» direkt davor heisst nicht fertig: Der Render nahm sonst nur die Testposen (9 Min. verloren). Auf einen Prozess nie mit `pgrep -f` in derselben Zeile warten, es findet sich selbst.
 - Dunkle Nachtszenen gelten in check3d als ruhig: langsame Kamerafahrt, treibender Staub und Sternschnuppen lösen es.
+
+## Umbau: wasserspeicher-3d (Produktions-Agent 1, 24.12.2026)
+- Ein Vergleichsding darf im ganzen Video nur eine Bedeutung haben: Erst war «1 Tropfen» die Milchstrasse, vier Sekunden später alle Ozeane. Das fand der Bildprüfer, jetzt sind es Mini-Wolken und Tropfen.
+- Zähler und Bild aus derselben Zahl rechnen (Zahl der sichtbaren Schwimmbecken = Zähler, Lichtweg = Milliarden Jahre). Meilensteine auf der Strecke mit ihrer eigenen Zahl beschriften («nach 7,4 Mrd. Jahren»), sonst gilt der laufende Zähler.
+- Massstab-Vergleich: Der grosse Körper bleibt ganz im Bild, der bekannte (Everest) schrumpft. Ragt der grosse aus dem Bild, erkennt man ihn nicht mehr.
+- `git pull` holte im mitgelieferten Klon die ganze Vorgeschichte (Zeitlimit): in einem neuen Ordner schlank klonen (`--filter=blob:none --sparse`, 90 s) und dort arbeiten.
