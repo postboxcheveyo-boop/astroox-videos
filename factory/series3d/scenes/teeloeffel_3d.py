@@ -46,7 +46,7 @@ def ruhig(P, k=.66, a=1130):      # unter dem Untertitel sanft abdunkeln
     g = 1 - (1 - k) * np.clip((np.arange(a, H) - a) / 220, 0, 1); z = P.img[a:H]; z[:] = cv2.multiply(z, np.broadcast_to((g * 255).astype(np.uint8)[:, None, None], z.shape), scale=1 / 255)
 def papiermann():      # Blatt mit flachgedrueckter Figur
     if "pm" not in _c:
-        q = prop("paper")["spr"][0].m[0].astype(np.float32); f = prop("mann_shock")["spr"][10].m[0].astype(np.float32); h, w = q.shape[:2]; q = cv2.resize(q, (650, 880), interpolation=cv2.INTER_CUBIC); h, w = q.shape[:2]; fh = int(h * .74); fw = int(f.shape[1] * fh / f.shape[0] * 1.12); f = cv2.resize(f, (fw, fh), interpolation=cv2.INTER_CUBIC); y, x = (h - fh) // 2, (w - fw) // 2; r = q[y:y + fh, x:x + fw]; al = np.clip(f[..., 3:] / 255, 0, 1); r[..., :3] = r[..., :3] * (1 - al) + (f[..., :3] * .86 + al * 255 * .14)
+        q = prop("paper")["spr"][0].m[0].astype(np.float32); f = prop("astronaut_shock")["spr"][10].m[0].copy(); al = f[..., 3:].copy(); f = np.dstack([cv2.pyrMeanShiftFiltering(f[..., :3].copy(), 14, 48), al]).astype(np.float32); h, w = q.shape[:2]; q = cv2.resize(q, (650, 880), interpolation=cv2.INTER_CUBIC); h, w = q.shape[:2]; fh = int(h * .74); fw = int(f.shape[1] * fh / f.shape[0] * 1.12); f = cv2.resize(f, (fw, fh), interpolation=cv2.INTER_CUBIC); y, x = (h - fh) // 2, (w - fw) // 2; r = q[y:y + fh, x:x + fw]; al = np.clip(f[..., 3:] / 255, 0, 1); r[..., :3] = r[..., :3] * (1 - al) + (f[..., :3] * .86 + al * 255 * .14)
         _c["pm"] = Spr(q.clip(0, 255).astype(np.uint8), True)
     return _c["pm"]
 def presskopf():      # oberer Balken nochmals vorn, damit die Stange darin verschwindet
@@ -55,7 +55,7 @@ def presskopf():      # oberer Balken nochmals vorn, damit die Stange darin vers
 def KRANE():      # Krane in Reihen bis zum Horizont, vorn gross
     if "kr" not in _c:
         A, y, k = [], 1130., 0
-        while y > 440 and len(A) < 420: s = .30 * .90 ** k; m = int(1240 / (760 * s)) + 1; A += [(540 + (i - (m - 1) / 2 + (k % 2) * .5) * 760 * s, y, s) for i in range(m)]; y -= 330 * s; k += 1
+        while y > 560 and len(A) < 420: s = .30 * .90 ** k; m = int(1240 / (760 * s)) + 1; A += [(540 + (i - (m - 1) / 2 + (k % 2) * .5) * 760 * s, y, s) for i in range(m)]; y -= 330 * s; k += 1
         _c["kr"] = A[::-1]
     return _c["kr"]
 def kran(P, x, y, s, w=0., schatten=.3):
@@ -72,11 +72,11 @@ def direct(V):
             land = h("wiegt"); boden(A, "earth", 1035, 900, (90, 150, 255)); k = spring((t - land) / 1., 1.7, 4.2) if t > land else 0; w = lerp(13, -13, k) + .6 * sn(t * 3); an = wippe(A, 540, 862, w, .84)
             for u, v, i in menge((7, 6, 5, 4), 58, 62):      # alle Menschen fliegen hoch
                 e = t - land - .04 - (i % 5) * .025; f = 0.
-                if e > 0: d = .95 + .10 * (i % 4); q = e / d; f = 4 * q * (1 - q) * (170 + 34 * (i % 3)) if q < 1 else 60 * abs(sn((e - d) * 7)) * math.exp(-(e - d) * 3)
+                if e > 0: d = .95 + .10 * (i % 4); q = e / d; f = 4 * q * (1 - q) * (105 + 26 * (i % 3)) if q < 1 else 60 * abs(sn((e - d) * 7)) * math.exp(-(e - d) * 3)
                 x, y = an(262 + u * .92, v + f); tp(A, (SCHOCK if e > 0 and f > 30 else LEUTE)[i], x, y + 6, .235, rot=w * .5 + (24 * sn(e * 7 + i) if f > 40 else 0), foot=True, phase=i * .23, sh=.2)
             yl = -430 * (1 - ein(cl((t + .2) / (land + .2)), 3)) if t < land else 0; x, y = an(-300, 26); x = lerp(x, 250, 1 - ss(.2, land, t)); loeffel(A, x, y + yl * .62 - (10 if t < land else 0), .40, rot=w * (1 if t > land else .4))
             t > land and A.burst(x, y + 30, land, 44, "spark", 420); t > land and A.burst(x, y + 40, land, 18, "star", 380, 1.1, 3)
-            A.fixed.word("1 TEELÖFFEL", 540, 285, 172, -.8, None, "gold", .03, "pop") if t < h[1] - .4 else A.word("1 TEELÖFFEL", 540, 285, 172, -9, None, "gold", 0, "pop"); A.word("SCHWERER ALS ALLE", 540, 408, 92, h("mehr") - .1, None, "cream", .02, "pop")
+            A.fixed.word("1 TEELÖFFEL", 540, 285, 172, -.8, None, "gold", .03, "pop") if t < h[1] - .4 else A.word("1 TEELÖFFEL", 540, 285, 172, -9, None, "gold", 0, "pop"); A.word("SCHWERER ALS ALLE MENSCHEN", 540, 400, 90, h("mehr") - .1, None, "cream", .02, "pop")
         B = P.teil(h[1] - .12, None, "rechts")
         if B:
             kueche(B); hb = 14 * sn(t * 2.6); tp(B, "kaffeetasse", 330, 930, .43, sh=.4); dampf(B, 310, 780, .8); loeffel(B, 250, 560 + hb, .42, rot=-6); B.p("fragezeichen", 480, 360, .75, h("Kaffee") - .1, sh=.3)
@@ -93,7 +93,7 @@ def direct(V):
         if B:      # Riesenstern explodiert, ein kleiner Rest bleibt
             e = h("Explosion") - .02; r0 = h("riesigen") - .25; g = back((t - r0) / .7, 1.3); zit = ss(e - .9, e, t)
             if t < e:
-                R = lerp(70, 285, g) * (1 + .05 * zit * sn(t * 34)) * (1 - .30 * ss(e - .16, e, t)); B.sonne(540 + 7 * zit * sn(t * 51), 660, R, "stern_riese"); B.eyes(540 + 7 * zit * sn(t * 51), 660, R * .86, "happy" if t < h("nach") else "wow", t)
+                R = lerp(150, 285, g) * (1 + .05 * zit * sn(t * 34)) * (1 - .30 * ss(e - .16, e, t)); B.sonne(540 + 7 * zit * sn(t * 51), 660, R, "stern_riese"); B.eyes(540 + 7 * zit * sn(t * 51), 660, R * .86, "happy" if t < h("nach") else "wow", t)
                 B.tag("RIESENSTERN", 540, 290, 72, "rot", h("riesigen"), e - .15)
             else:
                 u = t - e; stern(B, 540, 660, 40 + 5 * sn(t * 6), None)
@@ -101,13 +101,14 @@ def direct(V):
                 B.ablauf("nova", 540, 660, 1.9, e); B.burst(540, 660, e, 90, "spark", 900, 1.2, 4); B.burst(540, 660, e, 30, "star", 760, 1.2, 6); B.tag("Rest: Neutronenstern", 540, 830, 58, "blau", e + .45)
         C = P.teil(h[2] - .1, None, "rechts")
         if C:      # Presse: Proton + Elektron = Neutron
-            d = h("zusammengepresst"); u1 = d + .95; y0, s = 750, .70; kp = ein(cl((t - d + .1) / .75), 2) * (1 - .62 * ss(h("fast"), h("fast") + .5, t)); unten = y0 + 372 * s * 1.0; sy = lerp(-250, 118, kp); pl = y0 + sy * s + 226 * s
+            d = h("zusammengepresst"); u1 = d + .95; y0, s = 750, .70; kp = ein(cl((t - d + .1) / .75), 2) * (1 - .33 * ss(h("fast"), h("fast") + .4, t)); unten = y0 + 372 * s * 1.0; sy = lerp(-250, 118, kp); pl = y0 + sy * s + 226 * s
             zi = 6 * sn(t * 60) * (d < t < u1); tp(C, "presse_gestell", 540, y0 + zi * .4, s, sh=.35); C.halo(540, y0 + 130, 330, (255, 120, 90), .7 * ss(d, d + .6, t) * (1 - ss(u1 + .2, u1 + 1., t)))
             n = 7; raum = unten - pl; mix = ss(d + .35, d + .80, t)
             for i in range(n):
                 x = 540 + (i - (n - 1) / 2) * 60; wa = i * 1.9 + t * 2.4; hh = max(0, raum - 90); yy = unten - 34 - hh * (.5 + .42 * sn(wa)) * (1 - mix); dx = 26 * (1 - mix)
                 if mix < .98: tp(C, "proton", x - dx, yy, .165, a=1 - ss(.8, 1, mix)); tp(C, "elektron", x + dx, yy + 26 * cs(wa * 1.7) * (1 - mix) - 6, .115, a=1 - ss(.8, 1, mix))
-                if mix > .8: hu = max(0, t - h("fast") - i * .05); neutron(C, x, unten - 34 - 70 * abs(sn(hu * 6)) * math.exp(-hu * 1.7) * (hu > 0) - 60 * (i % 2) * ss(h("fast"), h("fast") + .3, t), .235, ss(.8, 1, mix))
+            if mix > .8:      # dicht an dicht, der Stempel bleibt drauf
+                for i in range(17): zw = i >= 9; xx = 540 + ((i - 9 - 3.5) if zw else (i - 4)) * 50; yy = min(unten - 29 - 44 * zw, unten - 29); yy = max(yy, pl + 24) if zw else yy; neutron(C, xx + 1.6 * sn(t * 31 + i * 2), yy + 1.2 * sn(t * 37 + i), .195, ss(.8, 1, mix))
             tp(C, "presse_stempel", 540, y0 + sy * s + zi, s, sh=.2); X, Y, z = C.xy(540, y0 + zi * .4); S3.blit(C.img, presskopf(), X, Y, s * z)
             for i in range(3): kk = (t * 2.2 + i / 3) % 1; a_ = ss(h("stark") - .2, h("stark"), t) * (1 - ss(u1 - .1, u1 + .1, t)); a_ > .02 and [_keil(C, 540 + q * 300, 540 + 90 * i + 50 * kk, 34, (255, 190, 70), a_ * sn(pi * kk)) for q in (-1, 1)]
             C.burst(540, unten - 30, d + .72, 46, "spark", 520); C.word("ZUSAMMENGEPRESST", 540, 300, 100, h("stark") - .1, h("fast") - .25, "cream", .015, "pop"); C.word("NEUTRONEN", 540, 300, 150, h("Neutronen", 2) - .12, None, "blau", .025, "pop")
@@ -124,8 +125,8 @@ def direct(V):
         B = P.teil(c, None, "rechts")
         if B:      # Wippe: Sonne gegen Neutronenstern
             land = h("schwerer") + .12; k = spring(t - land, 1.5, 3.8) if t > land else 0; w = lerp(12, -14, k) + .5 * sn(t * 3); an = wippe(B, 540, 850, w, .92); boden_ = B.halo(540, 1090, 420, (120, 110, 220), .5)
-            e = t - land; f = max(0, 4 * (e / 1.0) * (1 - e / 1.0) * 190) if 0 < e < 1 else 0; x, y = an(300, 150 + f); B.sonne(x, y, 150, "sun"); B.eyes(x, y, 130, "wow" if t > land else "happy", t); x, y = an(-340, 44); yl = -620 * (1 - ein(cl((t - c) / (land - c)), 2)) if t < land else 0; stern(B, x, y + yl, 44, "joy")
-            B.burst(x, y + 40, land, 46, "spark", 440); B.tag("Sonne", 860, 330, 54, "orange", c + .1, h("Sonne") - .3); B.tag("Neutronenstern", 300, 1068, 50, "blau", land + .15); B.word("SCHWERER!", 540, 300, 150, h("als") - .1, None, "gold", .025, "pop")
+            e = t - land; f = max(0, 4 * (e / 1.0) * (1 - e / 1.0) * 120) if 0 < e < 1 else 0; x, y = an(300, 150 + f); B.sonne(x, y, 150, "sun"); B.eyes(x, y, 130, "wow" if t > land else "happy", t); x, y = an(-340, 44); yl = -620 * (1 - ein(cl((t - c) / (land - c)), 2)) if t < land else 0; stern(B, x, y + yl, 44, "joy")
+            B.burst(x, y + 40, land, 46, "spark", 440); B.tag("Sonne", 860, 330, 54, "orange", c + .1, h("schwerer") + .15); B.tag("Neutronenstern", 300, 1068, 50, "blau", land + .15); B.word("SCHWERER!", 540, 300, 150, h("als") - .1, None, "gold", .025, "pop")
         oxi()
 
     def waage(P, t, oxi):     # 27.93 - 37.29
@@ -156,23 +157,22 @@ def direct(V):
     def kranszene(P, t, oxi):     # 37.29 - 46.41
         h = Z["kran"]; m = h("Du") - .15; A = P.teil(h.a, h[1] - .1, None, "links")
         if A:      # Kran kippt, Loeffel bleibt liegen
-            boden(A, "stern_neutron", 1050, 1100, (120, 170, 255)); zu = h("könnte"); ki = 15 * ss(zu, h("heben"), t) + 2.2 * sn(t * 24) * ss(zu, zu + .3, t); xs, ys = 640, 1012; sp = kran(A, 440, 1070, .60, ki)
-            loeffel(A, xs, ys, .30, rot=0); seil(A, sp, (xs, ys - 118), 1.)
-            for i in range(3): kk = (t * 1.8 + i / 3) % 1; t > zu and _keil(A, 860, 860 - 120 * kk - 0, 32, (255, 190, 70), sn(pi * kk), -1)
-            A.word("KEINE CHANCE", 540, 300, 128, h("heben") - .15, None, "gold", .02, "pop"); A.tag("hebt sich: 0 mm", 770, 1090, 46, "rot", h("heben") + .1)
+            boden(A, "stern_neutron", 1050, 1100, (120, 170, 255)); zu = h("könnte"); ki = 8 * ss(zu, h("heben"), t) + 1.4 * sn(t * 24) * ss(zu, zu + .3, t); xs, ys = 716, 1012; sp = kran(A, 440, 1070, .60, ki)
+            loeffel(A, xs, ys, .30, rot=0); kh = (xs - 26 * (1 - ss(zu, zu + .5, t)), ys - 190); [linie(A, (kh[0], kh[1] + 62), (xs + q * 122, ys - 4), th, c) for q in (-1, 1) for th, c in ((9, (30, 26, 48)), (5, (255, 190, 50)))]; seil(A, sp, kh, 1.)
+            A.word("KEINE CHANCE", 540, 300, 128, h("heben") - .15, None, "gold", .02, "pop"); A.tag("hebt sich: 0 mm", 846, 640, 40, "rot", h("heben") + .1)
             t > zu and [A.halo(230 + 60 * sn(i * 2 + t), 1040 - 90 * ((t * 1.2 + i / 5) % 1), 60, (210, 200, 220), .25 * (1 - (t * 1.2 + i / 5) % 1)) for i in range(5)]
         B = P.teil(h[1] - .1, m, "rechts", "links")
         if B:      # Rekord: zwei Eiffeltuerme
-            hub = 90 * ss(h("schafft"), h("Tonnen"), t); B.p("boden_metall", 540, 1130, 1.9, sh=0, anchor=None) if False else None; B.halo(540, 1130, 620, (90, 160, 200), .5); linie(B, (-40, 1120), (1120, 1120), 26, (36, 60, 84)); linie(B, (-40, 1108), (1120, 1108), 5, (150, 220, 240)); sp = kran(B, 400, 1112, .62, 1.2 * sn(t * 2)); xx = sp[0] + 60; ya = 560 - hub
-            seil(B, sp, (sp[0], ya), 0); [linie(B, (sp[0], ya), (sp[0] + q * 150, ya + 110), 5, (232, 236, 246)) for q in (-1, 1)]; linie(B, (sp[0] - 165, ya + 112), (sp[0] + 165, ya + 112), 16, (255, 178, 30)); [tp(B, "eiffelturm", sp[0] + q * 110, ya + 118 + prop("eiffelturm")["spr"][0].h * .20, .40, rot=2 * sn(t * 2 + q), sh=.3) for q in (-1, 1)]
-            B.count(tausend(20000 * ss(h("rund") - .2, h("20") + .25, t)) + " t", 540, 300, 165, h("rund") - .2, None, "gold"); B.tag("so schwer wie 2 Eiffeltürme", 540, 1060, 46, "blau", h("Tonnen") - .1)
+            hub = 75 * ss(h("schafft"), h("Tonnen"), t); B.p("boden_metall", 540, 1130, 1.9, sh=0, anchor=None) if False else None; B.halo(540, 1130, 620, (90, 160, 200), .5); linie(B, (-40, 1120), (1120, 1120), 26, (36, 60, 84)); linie(B, (-40, 1108), (1120, 1108), 5, (150, 220, 240)); sp = kran(B, 400, 1112, .62, 1.2 * sn(t * 2)); xx = sp[0] + 60; ya = 505 - hub
+            seil(B, sp, (sp[0], ya), 0); [linie(B, (sp[0], ya), (sp[0] + q * 150, ya + 110), 5, (232, 236, 246)) for q in (-1, 1)]; linie(B, (sp[0] - 165, ya + 112), (sp[0] + 165, ya + 112), 16, (255, 178, 30)); [tp(B, "eiffelturm", sp[0] + q * 110, ya + 118 + prop("eiffelturm")["spr"][0].h * .185, .37, rot=2 * sn(t * 2 + q), sh=.3) for q in (-1, 1)]
+            B.count(tausend(20000 * ss(h("rund") - .2, h("20") + .25, t)) + " t", 540, 300, 165, h("rund") - .2, None, "gold"); B.tag("so schwer wie 2 Eiffeltürme", 540, 1150, 48, "blau", h("rund") - .1)
         C = P.teil(m, None, "rechts")
         if C:      # Krane bis zum Horizont
             K = KRANE(); n = len(K); a = h("bräuchtest"); e = h("100") + .30; g = ss(a - .2, e, t); C.halo(540, 470, 720, (120, 170, 255), .55)
             for i, (x, y, s) in enumerate(K):
                 j = (n - i) / n; k = back((g * 1.15 - j * .98) / .07, 1.6) if i < n - 6 else back((t - m) / .3, 1.5)
                 if k > .02: kran(C, x + 60 * s, y + 6 * sn(t * 5 + i) * s, s * k, 1.6 * sn(t * 3 + i * .7), .0 if s < .12 else .25)
-            C.count(tausend(100000 * g ** 1.5) + ("+" if t > e else ""), 540, 300, 190, a - .15, None, "gold"); C.tag("Krane", 540, 420, 64, "orange", h("100"))
+            C.count(tausend(100000 * g ** 1.5) + ("+" if t > e else ""), 540, 290, 185, a - .15, None, "gold"); C.tag("Krane", 540, 440, 64, "orange", h("100"))
         oxi()
 
     def drehszene(P, t, oxi):     # 46.41 - 57.60
@@ -192,8 +192,8 @@ def direct(V):
             a, e = h("1") - .05, h("Erde") - .05; k = ss(a, e, t) * .35 + .65 * cl((t - a) / (e - a)); x, y, R = 540, 760, 205; B.planet("earth", x, y, R, lon=-20 + t * 6, glow=(110, 170, 255)); wi = -90 + 360 * k; r = 290
             f = lambda g: (x + r * cs(rad(g)), y + r * sn(rad(g))); [B.halo(*f(g), 11, (180, 200, 255), .5) for g in range(0, 360, 15)]
             if t > a: B.trail([f(-90 + (wi + 90) * i / 40) for i in range(41)], (90, 200, 255), 20, 1.); fx, fy = f(wi); B.halo(fx, fy, 120, (255, 220, 130), .8)
-            fx, fy = x + (R + 2) * cs(rad(wi)), y + (R + 2) * sn(rad(wi)); tp(B, "sportler_sprint", fx, fy, .40, rot=wi + 90, sh=.2, foot=True, fps=60); t > e and B.burst(*f(-90), e, 40, "confetti", 420, 1.2)
-            B.p("stoppuhr", 175, 400, .50, h("schnell"), frame=0) if t < a else B.p("stoppuhr", 175, 400, .50, h("schnell"), frame=cl((t - a) / (e - a)) * .999 * prop("stoppuhr")["n"]); B.count(f"{cl((t - a) / (e - a)):.1f}".replace(".", ",") + " s", 640, 262, 135, h("schnell"), None, "gold"); B.tag("45'000 km pro Sekunde", 540, 760, 54, "blau", h("schnell"), a - .05)
+            fx, fy = x + (R + 2) * cs(rad(wi)), y + (R + 2) * sn(rad(wi)); tp(B, "sportler_sprint", fx, fy, .47, tint=(1.12, 1.12, 1.12), rot=wi + 90, sh=.2, foot=True, fps=60); t > e and B.burst(*f(-90), e, 40, "confetti", 420, 1.2)
+            B.p("stoppuhr", 175, 400, .50, h("schnell"), frame=0) if t < a else B.p("stoppuhr", 175, 400, .50, h("schnell"), frame=cl((t - a) / (e - a)) * .999 * prop("stoppuhr")["n"]); B.count(f"{cl((t - a) / (e - a)):.1f}".replace(".", ",") + " s", 640, 262, 135, h("schnell"), None, "gold"); B.tag("45'000 km pro Sekunde", 540, 1120, 54, "blau", h("schnell"), a + .1)
         C = P.teil(h[2] - .22, None, "rechts")
         if C:      # Oxi ist schwindlig
             tp(C, "stadtinsel", 540, 610, .62, frame=(t - h[2]) * 26, sh=.0, a=.95) if False else None; stern(C, 540, 520, 120, None)
@@ -207,10 +207,10 @@ def direct(V):
         for i in range(5):      # Schwerkraft-Pfeile fallen
             for j in range(3): u = (t * (1.3 + .9 * druck) + j / 3 + i * .13) % 1; a = ss(h("Schwerkraft") - .1, h("Schwerkraft") + .15, t) * (1 - ss(f + .3, f + .6, t)) * sn(pi * u); a > .02 and _keil(P, 200 + i * 170, 420 + 520 * u, 46, (255, 176, 60), a)
         if t < b + .1:
-            q = prop("mann_shock" if t > h("Schwerkraft") else "mann_wave"); sp = q["spr"][int(t * 30) % q["n"]]; X, Y, z = P.xy(540 + 5 * druck * sn(t * 50), 1062); hy = lerp(1.05 * (1 - .16 * druck), .035, k); S3.blit(P.img, sp, X, Y, hy * z, 0, 1 - ss(b - .02, b + .1, t), None, sp.h * .985, lerp(1.05 * (1 + .10 * druck), 1.9, k) / hy)
+            q = prop("astronaut_shock" if t > h("Schwerkraft") else "astronaut_wave"); sp = q["spr"][int(t * 30) % q["n"]]; X, Y, z = P.xy(540 + 5 * druck * sn(t * 50), 1062); hy = lerp(1.05 * (1 - .16 * druck), .035, k); S3.blit(P.img, sp, X, Y, hy * z, 0, 1 - ss(b - .02, b + .1, t), None, sp.h * .985, lerp(1.05 * (1 + .10 * druck), 1.9, k) / hy)
         P.burst(540, 1040, f + .04, 50, "spark", 560)
         if t > b:      # Blatt Papier mit Abdruck
-            u = t - b; g = back(u / .45, 1.8); sp = papiermann(); X, Y, z = P.xy(540 + 26 * sn(u * 2.2), lerp(1010, 700, eout(u / .5, 3)) + 14 * sn(u * 3)); P.strahlen(540, 700, 560, (255, 214, 130), 14, .5, 9); ro = 7 * sn(u * 2.2); S = sp.shadow(); fl = .90 + .10 * cs(u * 3.1); S3.blit(P.img, S, X + 22, Y + 34, .80 * g * z * 4, ro, .4, sx=fl); S3.blit(P.img, sp, X, Y, .80 * g * z, ro, 1, sx=fl)
+            u = t - b; g = back(u / .45, 1.8); sp = papiermann(); X, Y, z = P.xy(540 + 26 * sn(u * 2.2), lerp(1010, 700, eout(u / .5, 3)) + 14 * sn(u * 3)); P.strahlen(540, 700, 560, (255, 214, 130), 14, .5, 9); ro = 7 * sn(u * 2.2); S = sp.shadow(); fl = (cs(2 * pi * ss(.30, .85, u)) if u < .85 else .92 + .08 * cs((u - .85) * 3.1)); fl = fl if abs(fl) > .035 else .035; S3.blit(P.img, S, X + 22, Y + 34, .80 * g * z * 4, ro, .4, sx=fl); S3.blit(P.img, sp, X, Y, .80 * g * z, ro, 1, sx=fl)
         P.word("SCHWERKRAFT", 540, 300, 128, h("Schwerkraft") - .1, f - .1, "cream", .02, "pop"); P.word("FLACH!", 540, 270, 190, f, None, "gold", .02, "pop"); oxi()
 
     def kaffee(P, t, oxi):     # 62.20 - 70.30
@@ -219,9 +219,12 @@ def direct(V):
             u = t - e; kueche(A, hell=1. if u < 0 else lerp(.30, .22, cl(u))); d = ss(h("Ohne"), e, t); zi = 9 * d * sn(t * 58) * (u < 0)
             if u < 0:
                 tp(A, "kaffeetasse", 560, 960, .52, sh=.4); dampf(A, 540, 780, .9); y = lerp(420, 590, eout((t - h.a) / .8, 2)) + 8 * sn(t * 2.6); loeffel(A, 470 + zi, y, .52 * (1 + .10 * d), rot=-5 + zi * .3, glut=1 + 1.1 * d); r = 150 + 40 * d
-                if t > h("Ohne") - .2:      # der Druck fehlt: Pfeile druecken erst hinein, dann heraus
-                    for i in range(8): w = i * pi / 4 + .2; weg = ss(h("Druck") + .1, h("würde"), t); q = (t * 2 + i * .3) % 1; ab = lerp(230 - 60 * q, 170 + 130 * q, weg); a = ss(h("Ohne") - .2, h("Ohne"), t) * sn(pi * q); _pf(A, 470 + ab * cs(w), y - 40 + ab * .82 * sn(w), math.degrees(w) + (180 if weg < .5 else 0), 40, (120, 200, 255) if weg < .5 else (255, 110, 70), a)
-                    A.tag("kein Druck mehr!", 540, 300, 62, "rot", h("Sterns") - .1, e - .1)
+                o = h("Ohne")      # erst haelt der Sterndruck alles zusammen, dann faellt er weg
+                for i in range(8):
+                    w = i * pi / 4 + .2; q = (t * 2 + i * .3) % 1; b_ = sn(pi * q); a1 = b_ * ss(h.a + .1, h.a + .4, t) * (1 - ss(o - .05, o + .25, t)); a2 = b_ * ss(h("Druck"), h("Druck") + .3, t)
+                    if a1 > .03: ab = 240 - 60 * q; _pf(A, 470 + ab * cs(w), y - 40 + ab * .82 * sn(w), math.degrees(w) + 180, 42, (120, 200, 255), a1)
+                    if a2 > .03: ab = 165 + (130 + 40 * d) * q; _pf(A, 470 + ab * cs(w), y - 40 + ab * .82 * sn(w), math.degrees(w), 42 + 10 * d, (255, 100, 60), a2)
+                A.tag("Druck des Sterns", 540, 300, 60, "blau", h.a + .2, o); A.tag("kein Druck mehr!", 540, 300, 62, "rot", h("Druck") - .05, e - .1)
             else:
                 A.halo(540, 640, 900 * (1 - .4 * cl(u)), (255, 170, 80), 1.1 * (1 - ss(.25, 1.0, u))); A.ablauf("nova", 540, 640, 2.2, e); A.p("explosion", 540, 690, 1.75 * (1 + .12 * u), e, None, sh=0, rot=6 * sn(t * 20) * (1 - cl(u))); A.burst(540, 640, e, 100, "spark", 980, 1.2, 4)
                 for i in range(7): w = -2.7 + i * .42; r = 760 * eout(u / 1.0, 2); tp(A, "wolke", 540 + r * cs(w) * .62, 700 + r * sn(w) * .45, .40 + .2 * u, tint=(.32, .32, .36), a=.75 * (1 - ss(.6, 1.1, u)))
