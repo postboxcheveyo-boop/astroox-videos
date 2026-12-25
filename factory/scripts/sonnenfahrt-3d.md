@@ -21,4 +21,4 @@ Umbau von `sonnenfahrt.mp4`. Prüfer: Runde 1 **8.2**, umgesetzt: offene Frage n
 
 ## Posting
 - YouTube-Titel: Mit dem Auto zur Sonne: so lange dauert es 🚗☀️ #shorts
-- Caption: 170 Jahre mit dem Auto zur Sonne 🚗☀️ Um heute anzukommen, hättest du 1857 losfahren müssen. Das Problem: Da gab es noch gar kein Auto von Carl Benz. #sonne #auto #weltall #space #fakten #wissen #astronomie #fy #fürdich
+- Caption: 170 Jahre mit dem Auto zur Sonne 🚗☀️ Und das Licht schafft es in 8 Minuten. Würdest du losfahren? Ja oder Nein? #sonne #weltall #space #fakten #wissen #astronomie #fy #fürdich
