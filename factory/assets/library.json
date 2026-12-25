@@ -210,6 +210,14 @@
     72.0
    ]
   },
+  "mysterious_2": {
+   "file": "music/mysterious_2.ogg",
+   "dur": 60.0,
+   "loop": [
+    11.5,
+    41.64
+   ]
+  },
   "playful": {
    "file": "music/playful.ogg",
    "dur": 75.0,
@@ -218,12 +226,36 @@
     74.0
    ]
   },
+  "playful_2": {
+   "file": "music/playful_2.ogg",
+   "dur": 60.0,
+   "loop": [
+    17.0,
+    53.75
+   ]
+  },
   "suspense": {
    "file": "music/suspense.ogg",
    "dur": 75.0,
    "loop": [
     0.0,
     74.0
+   ]
+  },
+  "suspense_2": {
+   "file": "music/suspense_2.ogg",
+   "dur": 60.0,
+   "loop": [
+    7.25,
+    48.65
+   ]
+  },
+  "suspense_3": {
+   "file": "music/suspense_3.ogg",
+   "dur": 60.0,
+   "loop": [
+    4.0,
+    32.17
    ]
   },
   "upbeat": {

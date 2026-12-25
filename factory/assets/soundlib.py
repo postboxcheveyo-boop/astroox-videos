@@ -9,7 +9,8 @@
 
 Categories: see library.json (whoosh, impact, hit, pop, sparkle, riser, ding, correct, wrong, rumble, heartbeat,
 glitch, shutter, boing, oxi_blip, oxi_jump, radio, rocket, explosion, drumroll, sting, crack, tick_loop,
-space_ambience_loop). Music moods: mysterious, upbeat, playful, suspense, epic, warm.
+space_ambience_loop). Music moods: mysterious, upbeat, playful, suspense, epic, warm,
+plus variants mysterious_2, playful_2, suspense_2, suspense_3 (alternate them between videos, see FACTORY.md).
 All effects are peak-normalised to -1 dBFS, music to about -16 LUFS: always set the level with g.
 """
 import json, os

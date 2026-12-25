@@ -24,6 +24,9 @@ for i, c in enumerate(V.scenes):
     if stf and (k in stf or k in ("da", "wende")): s = 0 if k == "da" else (stf.index(k) + 1) / len(stf) if k in stf else 1.; v = max(0, s - 1 / len(stf)); body.append(f'        P.extrem("kaelte", {v:.2f} + {s - v:.2f} * ss(h.a, h.a + 1.5, t)); test(P)')
     body.append("        oxi()\n"); links = i % 2 == 0
     for m, (j, l) in enumerate(L): po = POSE[(i * 2 + m) % 6][0 if not links else 1]; plan.append(f'(Z["{k}"]{".a" if m == 0 else f"[{j}]"}, {(q + ("links" if links else "rechts") + q) if m == 0 else "None"}, "{po}", "{GES[(i + m) % 4]}")')
+def musik(st):     # Stuecke einer Stimmung der Reihe nach (suspense, suspense_2, suspense_3 ...), damit nicht jeden Tag dasselbe laeuft
+    import json, glob; H = os.path.dirname(os.path.abspath(__file__)); M = json.load(open(os.path.join(H, "..", "assets", "library.json")))["music"]; v = sorted(m for m in M if re.fullmatch(st + r"(_\d+)?", m)); z = sum(bool(re.search(r'\bmood="' + st + r'(_\d+)?"', open(g, encoding="utf-8").read())) for g in glob.glob(os.path.join(H, "scenes", "*.py")) if g != f); return v[z % len(v)]
+MU = musik("playful" if fakten else "suspense" if stf else "mysterious")
 out = f'''"""{n}: Regie im 3D-Look v2 (Geruest aus new3d.py). Bausteine: scenes/README.md, katalog_ablaeufe.jpg, katalog_bausteine.jpg"""
 import math, bausteine, ablaeufe
 from ablaeufe import worte, oxi_plan, ton, ort
@@ -35,7 +38,7 @@ def direct(V):
 
 {chr(10).join(body)}
     return dict(
-        mood="{"playful" if fakten else "suspense" if stf else "mysterious"}", counter={'"FAKT"' if fakten else None}, theme=dict({", ".join(f"{id_(k)}={q}{TH[i % 7]}{q}" for i, k in enumerate(K))}), trans=dict({", ".join(f"{id_(k)}={q}{TR[(i - 1) % 7]}{q}" for i, k in enumerate(K) if i)}),
+        mood="{MU}", counter={'"FAKT"' if fakten else None}, theme=dict({", ".join(f"{id_(k)}={q}{TH[i % 7]}{q}" for i, k in enumerate(K))}), trans=dict({", ".join(f"{id_(k)}={q}{TR[(i - 1) % 7]}{q}" for i, k in enumerate(K) if i)}),
         scenes=dict({", ".join(f"{id_(k)}={id_(k)}" for k in K)}),
         cam=[(0, (0, 0, 1.0))], shake=[], blur=[], warp=[(.05, .5)], flash=[],
         # Oxi: (zeit, platz, pose, gesicht, dict(zu=(x, y), huepf=True)); seine eigenen Saetze kommen von selbst gross ins Bild
