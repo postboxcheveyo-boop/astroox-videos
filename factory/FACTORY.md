@@ -105,7 +105,7 @@ Artefakt «astroox Studio», slug `c1eb72e6-49ac-4736-95ef-7b926e68fe76`. Tools:
 ## Skript, Stimme, Abgabe (gilt für alle Shorts)
 1. **Skript-Agent**: aus Idee (+ note) 6–9 Zeilen, 30–45 s. Eintrag in `series/lines.py`:
    `VIDEOS["<name>"] = [(szenen_key, gesprochen, angezeigt), ...]`, Oxi-Zwischenrufe mit viertem Element `"oxi"` (docs/OXI.md); erste Szene `hook`, letzte `end` (Pointe, keine Frage an die Zuschauer). **Schluss kurz (seit 17.12.2026):** Die Kommentarfrage höchstens 8 Wörter, danach kein weiterer Satz. Gesprochen: Zahlen als Wörter, schwierige Namen phonetisch; angezeigt: Ziffern.
-2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
+2. **Prüfer-Agent**: starte einen *separaten Sub-Agenten* (Agent-Tool), der nur das Skript, den Favoriten-Titel, die Thumbnail-Idee und VIRALITAET.md sieht. Er gibt Scores, Gesamt-Score, 3 Änderungen, Faktencheck. Überarbeiten, bis Score ≥ 8.0 (max. 3 Runden). Unter 8 nach 3 Runden: job.error setzen und Idee dem Nutzer melden.
 3. **Stimmen-Agent**: Helmut erzählt, Oxi ruft dazwischen (siehe docs/OXI.md). ElevenLabs-Connector `creative_generate_speech`, model `eleven_v4`, generations_count 1:
    - Helmut: voice_id `JiW03c2Gt43XNUQAumRP`, Text = alle Helmut-Zeilen, getrennt durch Leerzeilen.
    - Oxi: voice_id `pZAYVvMsEfWO2GZq8aRA` («Oxi (astroox)», eigene Stimme seit 21.12.2026), Text = alle Oxi-Zeilen, getrennt durch Leerzeilen.

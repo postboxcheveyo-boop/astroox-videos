@@ -54,6 +54,14 @@ Gilt für jedes **neue** Skript, Shorts und lange Videos. Nicht für fertige und
 
 **Prüfer:** Zu jedem Punkt die Sekunde und den Satz nennen, dazu «hält» oder «fehlt». Fehlt Punkt 1 oder 2: Neugier-Lücke höchstens 5. Fehlt Punkt 3: Ende höchstens 5. Zu jedem fehlenden Punkt einen fertigen, faktentreuen Ersatzsatz vorschlagen. Passt ein Punkt bei einem Thema wirklich nicht, ohne etwas zu erfinden, darf er mit Begründung entfallen, ohne Abzug.
 
+## Titel und Thumbnail als Paar (vom Nutzer beschlossen am 25.12.2026)
+Gilt für neue Videos, nicht für fertige und geplante; beim Umbau bleiben Titel und Text aus posting_plan.json. Der Skript-Agent legt dem Prüfer den Favoriten-Titel und die Thumbnail-Idee (Bild in einem Satz und die Wörter darauf) mit vor, bei langen Videos beide Varianten A und B. Der Prüfer beurteilt sie **zusammen**, ja oder nein:
+1. **Ergänzen sie sich?** Kein Wort des Thumbnails steht im Titel, und das Bild zeigt etwas, das der Titel nicht sagt. Beide versprechen das Gleiche.
+2. **Auf dem Handy verständlich?** Das Wichtigste steht in den ersten 40 Zeichen des Titels. Thumbnail: ein Hauptding, höchstens 3 Wörter (lang: 4), auch 200 Pixel breit noch lesbar.
+3. **Konkret?** Ding, Ort, Zahl oder Person statt «unglaublich» oder «krass». Höchstens ein Wort in Grossbuchstaben im Titel.
+4. **Ehrlich?** Das Video löst genau dieses Versprechen ein, und der erste Satz passt dazu.
+Bei «nein» einen fertigen Ersatz vorschlagen; vor dem Bau korrigieren. Kein eigener Punktwert, keine zusätzliche Runde nur deswegen. Das fertige Thumbnail einmal auf 200 Pixel Breite verkleinert ansehen.
+
 ## Zusätzlich seit 22.12.2026 (STRATEGIE.md)
 - Der Prüfer nennt zuerst die **eine Hauptfrage** des Videos und die Sekunde der Antwort. Fehlt sie oder ist es eine Liste: Neugier-Lücke höchstens 4 Punkte (gilt nicht für die geplanten 3D-Umbauten der 7-Fakten-Videos).
 - Er prüft die **Steigerung**: Ist jede Stufe grösser oder schlimmer als die davor? Austauschbare Reihenfolge = Tempo höchstens 6.

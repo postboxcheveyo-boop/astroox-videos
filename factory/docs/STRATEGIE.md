@@ -31,6 +31,7 @@ Den Wechsel in die nächste Phase entscheidet **immer der Nutzer** anhand der Za
 ## Titel und Thumbnail (vor dem Skript festlegen: 3 Titel, 2 Thumbnail-Ideen)
 - Gut: «Was passiert, wenn …», Rekorde, unglaubliche wahre Ergebnisse. Schlecht: Ja-Nein-Fragen, Pro und Kontra, Fachwörter, «X erklärt».
 - Das Thumbnail zeigt EIN Ereignis oder Ding, höchstens 3 Wörter, und wiederholt den Titel nicht. Keine geteilten Bilder.
+- Der Prüfer beurteilt Titel und Thumbnail als Paar: `docs/VIRALITAET.md`, Abschnitt «Titel und Thumbnail als Paar».
 - **Abstand zu Kurzgesagt:** keine Titel, Skripte, Vögel oder Bildideen übernehmen. Weisse Grossbuchstaben oben auf dunkelviolettem Grund meiden. Klingt ein Titel wie einer von dort: neu formulieren.
 
 ## Nicht machen
