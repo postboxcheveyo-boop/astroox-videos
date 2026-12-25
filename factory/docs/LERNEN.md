@@ -177,3 +177,10 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Grösse muss von Szene zu Szene stimmen: Nach «grösser als der Everest» darf der Brocken nicht wieder klein über den Dinos hängen. Was im Dunkeln stirbt, muss auch im Bild welken (`wiese_stirbt()` blendet zur kahlen Wiese über). Beides fand der Bildprüfer.
 - `P.trail` mit grosser Dicke (60) kostet 5 s pro Bild: breite Lichtstrahlen klein (1/8) rechnen und vergrössern. Zwei `Stage`-Prozesse gleichzeitig sprengen den Speicher und töten den Render.
 - Alte Zeilen mit «Er …» brauchen vorher den passenden Bezug: eine kurze neue Frage («Und der Asteroid selbst?») repariert das für wenige Credits.
+
+## Umbau: sonnenfahrt-3d (Produktions-Agent 1, 25.12.2026)
+- Zeigt das Bild eine Auflösung (Tafel mit Jahreszahl), darf der Untertitel sie nicht vorher verraten: `schnitt(P.st)` aus scenes/sonnenfahrt_3d.py teilt den Kasten genau vor der Zahl. Sterne dabei immer hinter die Tafel zeichnen.
+- Ein Ring mit Speichen und rotem Punkt vor einem Gesicht liest sich als Fadenkreuz (Lenkrad). Runde Dinge auf Brusthöhe halten, Mitte neutral färben. Das fand der Bildprüfer.
+- Viele gleiche Dinge («300 Tanklaster») nie als flaches Raster zeigen, das flimmert. `LKW()` stellt sie in Reihen bis zum Horizont, vorn gross.
+- Oxi in einem Fahrzeug: zwei Schichten rendern (`cabrio_h`, `cabrio_v`) und ihn mit `oxi_an(P, x, y, s)` dazwischen zeichnen, so fährt er bei jedem Übergang mit.
+- `pack_library.py` kodiert auch entpackte alte Teile neu: danach `git status` ansehen und geänderte alte Dateien mit `git checkout` zurückholen, nur die neuen committen.
