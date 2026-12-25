@@ -44,6 +44,16 @@ Gleiche Tabelle und Gewichte, aber strenger gelesen:
 - Bereits geplante oder erstellte Videos werden nicht verändert – der Prüfer gilt nur für neue Videos.
 
 
+## Spannungsaufbau: drei Pflichtpunkte (vom Nutzer beschlossen am 25.12.2026)
+Gilt für jedes **neue** Skript, Shorts und lange Videos. Nicht für fertige und geplante Videos; bei Umbauten mit vorhandenen Aufnahmen nur, was mit den ohnehin neuen Sätzen geht.
+1. **Einsatz früh** (Short: bis Sekunde 8; lang: bis Sekunde 30). Der Zuschauer weiss: Mit wem fiebere ich mit (Oxi oder eine echte Person)? Was steht auf dem Spiel (Leben, Luft, Rückweg, Mission, Geld, Ruf)? Warum drängt es (eine Uhr, ein Vorrat, eine Grenze)? Meist reichen 1–2 kurze Sätze. Beispiel: statt «Auf der Venus ist es 465 Grad heiss» besser «Oxis Kapsel hält hier zwei Stunden. Schafft er es zurück?»
+2. **Neuer Haken in der Mitte** (Short: Sekunde 30–40; lang: an jedem Kapitelwechsel). Eine zweite Frage oder ein neues Problem geht auf, **bevor** die Hauptfrage beantwortet ist. Sie gehört zur gleichen Geschichte und wird im Video beantwortet; es bleibt bei EINER Hauptfrage. Nicht als Ankündigung («gleich kommt …»), sondern als Ereignis.
+3. **Früh zeigen, was am Schluss zählt.** Ein Ding, ein Satz oder eine Zahl ist in den ersten 15 Sekunden gut sichtbar, scheinbar nebenbei, und wird am Schluss zur Lösung oder Pointe. Im Skript notieren: «Gegenstand: …, gezeigt bei …, eingelöst bei …», damit die Regie ihn zeigt.
+
+**Grenzen:** Der Einsatz muss stimmen. Keine erfundene Gefahr, keine erfundenen Fristen, bei echten Personen nur Belegtes; bei Oxi darf die Lage gespielt sein, Zahlen und Wirkung müssen stimmen (die Frist mit Quelle oder Rechnung). Bei Todesfällen und Unglücken zurückhaltend, ohne Reisserton. Nicht jedes Video mit dem gleichen Muster beginnen («Oxi hat X Minuten»): Der Anfang muss sich von den letzten 5 Videos unterscheiden. Das Video wird dadurch nicht länger, dafür schwächere Sätze streichen.
+
+**Prüfer:** Zu jedem Punkt die Sekunde und den Satz nennen, dazu «hält» oder «fehlt». Fehlt Punkt 1 oder 2: Neugier-Lücke höchstens 5. Fehlt Punkt 3: Ende höchstens 5. Zu jedem fehlenden Punkt einen fertigen, faktentreuen Ersatzsatz vorschlagen. Passt ein Punkt bei einem Thema wirklich nicht, ohne etwas zu erfinden, darf er mit Begründung entfallen, ohne Abzug.
+
 ## Zusätzlich seit 22.12.2026 (STRATEGIE.md)
 - Der Prüfer nennt zuerst die **eine Hauptfrage** des Videos und die Sekunde der Antwort. Fehlt sie oder ist es eine Liste: Neugier-Lücke höchstens 4 Punkte (gilt nicht für die geplanten 3D-Umbauten der 7-Fakten-Videos).
 - Er prüft die **Steigerung**: Ist jede Stufe grösser oder schlimmer als die davor? Austauschbare Reihenfolge = Tempo höchstens 6.

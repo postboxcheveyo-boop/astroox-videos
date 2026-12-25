@@ -25,6 +25,7 @@ Den Wechsel in die nächste Phase entscheidet **immer der Nutzer** anhand der Za
 - **Massstab** (höchstens einmal pro Woche): ein Alltagsding als Mass, 5–6 wachsende Stufen, am Schluss zurück zum Menschen.
 - **Keine neuen Listen:** kein «7 Fakten», kein «Erstens, zweitens», kein Zähler. Pro Video genau EINE Hauptfrage, die Antwort kommt erst im letzten Drittel.
 - **Oxi ist Hauptfigur:** Er erlebt das Experiment selbst (Taucherkapsel, Polarjacke, Mini-Oxi in der Ader, stiller Zeitreisender). Bei ernsten Momenten schweigt er.
+- **Spannungsaufbau in jedem neuen Skript (vom Nutzer am 25.12.2026):** Einsatz bis Sekunde 8, neuer Haken bei Sekunde 30–40, ein früh gezeigtes Ding wird am Schluss die Lösung. Genau erklärt in `docs/VIRALITAET.md`, Abschnitt «Spannungsaufbau».
 - **Schluss ohne Aufforderung:** keine Kommentarfrage, kein «Folge uns».
 
 ## Titel und Thumbnail (vor dem Skript festlegen: 3 Titel, 2 Thumbnail-Ideen)

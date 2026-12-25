@@ -15,6 +15,7 @@ Gilt für Jobs mit format «Langes Video». `<name>` nur aus a–z, 0–9 und «
    - 7–9 Kapitel (CHAPTERS-Einträge inkl. Einstieg und Fazit, deren Titel `None` ist). Jede Szene 3–8 Zeilen.
    - **Länge: 1'100–1'250 Wörter.** Gemessen: rund 1'200 Wörter ergeben mit Pausen, Kapitelkarten und 19 s Endbild 9:40–9:58. (1'300–1'600 Wörter wären 10:30–13 Min.) Mass ist die Laufzeit: 8–10 Min., nie über 11.
    - Einstieg: in den ersten 30 s die verblüffende Behauptung, was auf dem Spiel steht und eine Frage, die erst am Schluss beantwortet wird. Kein «Hallo» und kein «In diesem Video zeige ich».
+   - **Spannungsaufbau (Pflicht seit 25.12.2026):** die drei Punkte aus docs/VIRALITAET.md, Abschnitt «Spannungsaufbau»: Einsatz bis Sekunde 30, neuer Haken an jedem Kapitelwechsel, ein früh gezeigtes Ding wird am Schluss die Lösung.
    - Spannungsbogen: Jedes Kapitel endet mit einer offenen Frage oder einem Versprechen für das nächste. Mindestens ein Alltagsvergleich pro Kapitel.
    - Jede Zahl mit Quelle und Rechnung in `factory/lang/<name>/skript.md`.
    - Oxi: ein Satz pro 45–60 s (10–12 insgesamt), mit `_oxi(scene, text)` immer als letzte Zeile der Szene.
