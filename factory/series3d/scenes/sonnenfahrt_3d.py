@@ -74,21 +74,33 @@ def tafel(P, x, y, s, ziffern, titel="ABFAHRT", gold=False, roll=0., t0=None):
         poly(P, [(X - w, Y - 3 * s), (X + w, Y - 3 * s), (X + w, Y + 3 * s), (X - w, Y + 3 * s)], (10, 7, 24))
 def ruhig(P, k=.70):      # unter dem Untertitel sanft abdunkeln
     a = 1150; g = 1 - (1 - k) * np.clip((np.arange(a, H) - a) / 260, 0, 1); z = P.img[a:H]; z[:] = cv2.multiply(z, np.broadcast_to((g * 255).astype(np.uint8)[:, None, None], z.shape), scale=1 / 255)
+def schnitt(st):      # Untertitel: «1857» erst zeigen, wenn es gesprochen wird
+    for i, c in enumerate(st.cap):
+        k = [j for j, w in enumerate(c["w"]) if w[0].startswith("1857")]
+        if k and len(c["w"]) > 5: a, b = c["w"][:k[0]], c["w"][k[0]:]; st.cap[i:i + 1] = [dict(w=a, oxi=False, t0=c["t0"], t1=b[0][1]), dict(w=b, oxi=False, t0=b[0][1], t1=c["t1"])]; return
+def LKW():      # 300 Tanklaster in Reihen bis zum Horizont, vorn gross; Liste (x, y Raeder, Groesse), die Mitte vorn zuerst
+    if "lkw" not in _c:
+        A, y, k = [], 1040., 0
+        while len(A) < 300:
+            s = .38 * .955 ** k; m = max(2, int(1120 / (925 * s))) + (k % 2 == 1 and s > .2); m = 3 if k == 0 else m; A += sorted([(540 + (i - (m - 1) / 2) * 925 * s, y, s) for i in range(m)], key=lambda c: abs(c[0] - 540)); y -= 132 * s; k += 1
+        _c["lkw"] = A[:300]
+    return list(_c["lkw"])
+_c = {}
 def tausend(v): return f"{int(v):,}".replace(",", "'")
 
 def direct(V):
     Z = worte(V); T = V.dur
 
     def hook(P, t, oxi):     # 0.0 - 4.8  Strasse direkt in die Sonne, Cabrio von hinten
-        h = Z["hook"]; w = Weg(540, 545, wb=560, kurve=150, ph=.4); los = h("fährst"); P.sonne(540, 395, 235 + 6 * sn(t * 2)); P.eyes(540, 395, 200, "happy" if t < los else "joy", t); strasse(P, w, t * 5.2 + 6 * ss(los, h.z, t))
-        zs = ((los - .7) - t) * 9 + 1.05      # Schild kommt entgegen
-        if .75 < zs < 20: x, y, b = w.an(zs); schild(P, x + b * 1.62, y - 330 / zs, .86 / zs, ("SONNE", "150 Mio. km"), 92)
+        h = Z["hook"]; w = Weg(540, 500, wb=560, kurve=150, ph=.4); los = h("fährst"); P.sonne(540, 365, 205 + 6 * sn(t * 2)); P.eyes(540, 365, 175, "happy" if t < los else "joy", t); strasse(P, w, t * 5.2 + 6 * ss(los, h.z, t))
+        zs = ((los + 1.35) - t) * 7 + 1.05      # Schild kommt entgegen
+        if .75 < zs < 8 and t > los - .15: x, y, b = w.an(zs); schild(P, x + b * 1.62, y - 330 / zs, .86 / zs, ("SONNE", "150 Mio. km"), 92)
         for i in range(3):      # Leitpfosten
             z = 1 + ((i * 7.5 - t * 9) % 22); x, y, b = w.an(z)
             for s in (-1, 1): xx = x + s * b * 1.24; poly(P, [(xx - 13 / z, y - 150 / z), (xx + 13 / z, y - 150 / z), (xx + 13 / z, y), (xx - 13 / z, y)], (248, 244, 255)); poly(P, [(xx - 13 / z, y - 128 / z), (xx + 13 / z, y - 128 / z), (xx + 13 / z, y - 92 / z), (xx - 13 / z, y - 92 / z)], (255, 90, 70))
-        z = lerp(1.62, 4.6, ein((t - los) / (h.z - los), 1.6)); x, y, b = w.an(z); s = 1.62 / z * .64; yy = y - 300 * s + 5 * sn(t * 19) * s
-        P.halo(x, y - 40 * s, 420 * s, (255, 120, 90), .35); tp(P, "heck_h", x, yy, s, sh=.35); oxi_an(P, x + 6 * s, yy + 40 * s, .60 * s); tp(P, "heck_v", x, yy, s)
-        P.word("170 JAHRE", 540, 690, 210, -.8, los - .1, "gold", .03, "pop"); P.word("ZUR SONNE!", 540, 1040, 140, h("Auto") - .05, None, "gold", .02, "pop")
+        z = lerp(1.62, 4.6, ein((t - los) / (h.z - los), 1.6)); x, y, b = w.an(z); s = 1.62 / z * .58; yy = y - 300 * s + 5 * sn(t * 19) * s
+        P.halo(x, y - 40 * s, 420 * s, (255, 120, 90), .35); tp(P, "heck_h", x, yy, s, sh=.35); oxi_an(P, x - 62 * s, yy + 40 * s, .60 * s); tp(P, "heck_v", x, yy, s)
+        P.word("170 JAHRE", 540, 610, 205, -.8, los - .1, "gold", .03, "pop"); P.word("ZUR SONNE", 540, 752, 112, h("Jahre") - .1, los - .1, "cream", .02, "pop"); P.word("ZUR SONNE!", 540, 1040, 140, h("Auto") - .05, None, "gold", .02, "pop")
 
     def start(P, t, oxi):     # 4.8 - 17.2
         h = Z["start"]; A = P.teil(h.a, h[1] - .1, None, "links")
@@ -104,7 +116,7 @@ def direct(V):
         if B:      # Seitenansicht mit Tacho, Rastplaetze fliegen vorbei
             km = t * 900; hd = h("Ohne"); B.halo(900, 420, 420, (255, 170, 80), .35)
             tc = 1 - ss(hd - .25, hd + .1, t); 
-            if tc > .02: s = .66 * tc; tp(B, "tacho", 540, 510, s, sh=.4); v = 100 * eout((t - h("fährst")) / .9, 3) + 1.4 * sn(t * 17); tp(B, "tacho_nadel", 540, 510, s, rot=-135 + 270 * v / 240); B.word(str(int(min(100, v + 1.4))), 540, 632, 110 * tc, h("100") - .1, None, "gold", 0, "pop", 1., True); B.label("km/h", 540, 700, int(42 * tc), (255, 255, 255))
+            if tc > .02: s = .66 * tc; tp(B, "tacho", 540, 485, s, sh=.4); v = 100 * eout((t - h("fährst")) / .9, 3) + 1.4 * sn(t * 17); tp(B, "tacho_nadel", 540, 485, s, rot=-135 + 270 * v / 240); B.word(str(int(min(100, v + 1.4))), 540, 607, 110 * tc, h("100") - .1, None, "gold", 0, "pop", 1., True); B.label("km/h", 540, 673, int(42 * tc), (255, 255, 255))
             for i, tx in enumerate(("WC", "KAFFEE", "MOTEL")):
                 t0 = hd - .05 + i * .52; e = (t - t0) / 1.05
                 if 0 < e < 1.1: x = lerp(1420, -420, e); schild(B, x, 660, .60, (tx,), 170)
@@ -126,51 +138,46 @@ def direct(V):
                 A.word(f"{n} MONATE", 540, 330, 170, h("5") - .1, None, "gold", 0, "pop", 1., True)
             A.tag("MOND", xm + 270, 545, 58, "blau", h("Mond") - .1)
         B = P.teil(ox, None, "zoom", None)
-        if B: nah(B, t, "frau_shock" if t > h("da") - .05 else "frau_hold", (90, 60, 160)); B.word("NEIN.", 700, 400, 170, h("da") + .28, None, "rot", .02, "drop")
+        if B: nah(B, t, "frau_shock" if t > h("da") - .05 else "frau_hold", (90, 60, 160)); B.blase("Nein.", 800, 560, 92, h("da") + .28)
         etappe(P, .0026 * ss(h.a, h("Mond"), t))
     def nah(P, t, fahrer, kante):      # Nahaufnahme im Auto
         P.halo(850, 420, 520, (255, 170, 80), .4); fahrbahn(P, 1090, t * 1300, kante=(255, 120, 190)); auto(P, 520, 1230, 1.22, fahrer, ox=(-.62, .66, .74))
 
     def venus(P, t, oxi):     # 21.9 - 26.5  Alter laeuft mit
-        h = Z["venus"]; t1 = h("65"); k = ss(h("18") + .4, t1, t); alt = 18 + 47 * k; xv = lerp(1500, 850, ss(h("los"), h("Venus") + .3, t)); P.planet("earth", lerp(160, -260, ss(h("18"), h("Venus"), t)), 560, 130, lon=t * 12, glow=(110, 170, 255)); P.halo(xv, 560, 420, (255, 200, 110), .45); P.planet("venus", xv, 560, 235, lon=t * 7); t > h("Venus") and P.eyes(xv, 560, 190, "wow" if t > t1 else "happy", t, (-14, 8)); P.tag("VENUS", xv, 846, 58, "orange", h("Venus") + .05)
-        fahrbahn(P, 1010, t * 1000); neu = t > t1 - .02; f = "frau_hold" if t < t1 - .02 else "oma_shock"; auto(P, 500, 1098, .78, f, fs=.92 + (.14 * math.exp(-(t - t1) * 5) if neu else 0)); P.burst(555, 800, t1 - .02, 22, "star", 330, .8)
-        P.word(str(int(round(alt))), 420, 430, 300 + 60 * (math.exp(-(t - t1) * 4) if neu else 0), h("18") - .1, None, "gold", 0, "pop", 1., True); P.word("JAHRE ALT", 420, 610, 82, h("18") + .1, None, "cream", .02, "pop"); etappe(P, lerp(.0026, .277, k))
+        h = Z["venus"]; t1 = h("65"); k = ss(h("18") + .4, t1, t); alt = 18 + 47 * k; xv = lerp(1500, 850, ss(h("los"), h("Venus") + .3, t)); P.planet("earth", lerp(160, -260, ss(h("18"), h("Venus"), t)), 560, 130, lon=t * 12, glow=(110, 170, 255)); P.halo(xv, 560, 420, (255, 200, 110), .45); P.planet("venus", xv, 560, 235, lon=t * 7); t > h("Venus") and P.eyes(xv, 560, 190, "wow" if t > t1 else "happy", t, (-14, 8)); P.burst(555, 800, t1 - .02, 22, "star", 330, .8); P.tag("VENUS", xv, 846, 58, "orange", h("Venus") + .05)
+        fahrbahn(P, 1010, t * 1000); neu = t > t1 - .02; f = "frau_hold" if t < t1 - .02 else "oma_shock"; auto(P, 500, 1098, .78, f, fs=.92 + (.14 * math.exp(-(t - t1) * 5) if neu else 0)); 
+        P.word(str(int(round(alt))), 370, 430, 300 + 60 * (math.exp(-(t - t1) * 4) if neu else 0), h("18") - .1, None, "gold", 0, "pop", 1., True); P.word("JAHRE ALT", 370, 610, 80, h("18") + .1, None, "cream", .02, "pop"); etappe(P, lerp(.0026, .277, k))
 
     def benzin(P, t, oxi):     # 26.5 - 32.7
-        h = Z["benzin"]; r = h("Rund") - .1; A = P.teil(h.a, r, None, "links"); a, b = h("schluckt"), h("Benzin") + .25
+        h = Z["benzin"]; r = h("Rund") - .1; A = P.teil(h.a, r, None, "links"); a, b = h("schluckt"), h("Liter")
         if A:      # Zapfsaeule rattert
             q = ss(a - .3, b, t) ; v = 10e6 * ein(q, 2) if q < 1 else 10e6; wk = 1.2 * sn(t * 38) * (a < t < b); A.halo(300, 640, 460, (255, 150, 70), .4); A.p("zapfsaeule", 270, 728, .88, h.a - .3, rot=wk, sh=.4); X, Y, z = A.xy(242, 657)
             S3.label(A.img, tausend(v), X, Y - 12, 38, (120, 255, 170)); S3.label(A.img, "LITER", X, Y + 26, 24, (120, 255, 170)); fahrbahn(A, 1070, 0); auto(A, 735, 1150, .62, "oma_hold", v=0)
             for i in range(6):      # Tropfen fliegen zum Tank
                 u = (t * 1.5 + i / 6) % 1
                 if a < t < b: tp(A, "kugel", lerp(425, 560, u), 680 + 330 * u * u - 260 * u * (1 - u), 40 / prop("kugel")["spr"][0].w, tint=(.25, .72, 1.25))
-            A.word("10 MIO. LITER", 560, 325, 128, h("10") - .1, None, "gold", .015, "pop", maxw=820)
+            A.word("10 MIO. LITER", 560, 290, 128, b - .05, None, "gold", .015, "pop", maxw=820)
         B = P.teil(r, None, "rechts", None)
         if B:      # ein Tanklaster, dann zieht die Kamera auf: 300
-            ta, tb = h("300"), h("Tanklaster") + .25; q = ss(ta - .05, tb, t); g = lerp(1, .088, q ** .55 if q else 0); cx, cy = 540, 650; W_ = 940; H_ = 318
-            order = sorted([(i, j) for i in range(-6, 6) for j in range(-12, 13)], key=lambda c: abs(c[0]) * 1.5 + abs(c[1])); sicht = 1 + int(299 * q)
-            for m, (i, j) in enumerate(order):
-                x = cx + (i + .5 * ss(0, .6, q)) * W_ * g + 22 * g * sn(t * 5 + i + j); y = cy + j * H_ * g
-                if m < sicht and -200 < x < 1280 and 180 < y < 1190: tp(B, "tanklaster", x, y, .92 * g, frame=int(t * 30 + m * 3))
-            B.fixed.tag(f"{sicht} Tanklaster", 540, 1115, 84, "orange", ta - .1)
-        etappe(P, lerp(.277, 1., ss(a, b, t)))
+            ta, tb = h("300"), h("Tanklaster") + .35; q = ss(ta - .05, tb, t); n = int(1.01 + 299 * q ** 1.6); g = lerp(2.0, 1, ss(0, .55, q)); L = LKW(); L[0] = (540, 1040, .38)
+            for x, y, s in sorted(L[:n], key=lambda c: c[1]): tp(B, "tanklaster", 540 + (x - 540) * g + 14 * s * sn(t * 5 + x), 1040 + (y - 1040) * g - 150 * (g - 1) - 164 * s * g, s * g, frame=int(t * 30 + x))
+            B.fixed.tag(f"{n} Tanklaster", 540, 1125, 80, "orange", ta - .1)
 
     def pausen(P, t, oxi):     # 32.7 - 41.5
         h = Z["pausen"]; A = P.teil(h.a, h[1] - .1, None, "oben"); ox = h[2] - .25
         if A:      # Motel auf dem Asteroiden, dann tanken, Jahre springen auf 500
-            sh_, tk = h("Schlafen"), h("Tanken"); A.halo(540, 640, 560, (110, 90, 220), .4); y = 760 + 10 * sn(t * 1.6); tp(A, "rasthof", 560, y, .84); q = h("500") - .1
-            auto(A, 300, y + 330, .40, "oma_hold" if t < sh_ else None, v=0, oxi=True); A.p("zapfsaeule", 830, y + 170, .42, tk - .1, sh=.3)
+            sh_, tk = h("Schlafen"), h("Tanken"); A.halo(540, 640, 560, (110, 90, 220), .4); y = 745 + 10 * sn(t * 1.6); tp(A, "rasthof", 560, y, .76); q = h("500") - .1
+            auto(A, 320, y + 292, .37, "oma_hold", v=0); A.p("zapfsaeule", 810, y + 150, .38, tk - .1, sh=.3)
             for i in range(4): u = ((t - sh_) * .55 + i / 4) % 1; t > sh_ and A.word("Z", 270 + 60 * u + 20 * sn(u * 9), y + 60 - 230 * u, 40 + 50 * u, -9, None, "eis", 0, "pop", shine=-9)
-            v = lerp(170, 500, ss(q, q + .55, t)); A.word(f"{int(v)} JAHRE", 540, 340, 190, h("wären") - .15, None, "gold" if t < q + .5 else "rot", 0, "pop", 1., True); A.tag("bei 8 Stunden Fahrt pro Tag", 540, 1130, 50, "blau", h("wären"))
+            v = lerp(170, 500, ss(q, q + .55, t)); A.word(f"{int(v)} JAHRE", 540, 290, 190, h("wären") - .15, None, "gold" if t < q + .5 else "rot", 0, "pop", 1., True); A.tag("bei 8 Stunden Fahrt pro Tag", 540, 1140, 50, "blau", h("wären"))
         B = P.teil(h[1] - .1, ox, "links", "zoom")
         if B:      # Lenkrad wandert von Generation zu Generation
-            a, b = h("rund"), h("Generationen") + .75; q = 1 + 19 * cl((t - a) / (b - a)); dx = 250; m = int(q); u = q - m; F = [f"{x}_hold" for x in ("mann", "forscherin", "junge", "bauer", "maedchen", "pilot", "reporterin", "sportler", "aerztin", "professor", "frau", "chef", "ingenieurin", "richter", "ingenieur", "polizist", "praesident", "astronautin", "koenig", "alien_blau")]
+            a, b = h("rund"), h("Generationen") + .35; q = 1 + 19 * cl((t - a) / (b - a)); dx = 250; m = int(q); u = q - m; F = [f"{x}_hold" for x in ("mann", "forscherin", "junge", "bauer", "maedchen", "pilot", "reporterin", "galilei", "aerztin", "professor", "oma", "chef", "ingenieurin", "richter", "ingenieur", "polizist", "praesident", "sportler", "koenig", "astronautin")]
             fahrbahn(B, 960, q * dx, h=90)
             for i in range(max(1, m - 3), min(20, m + 4) + 1): x = 540 + (i - q) * dx; hop = 46 * sn(pi * u) if i in (m, m + 1) and q < 20 else 0; tp(B, F[i - 1], x, 1030 - hop * .5, .92, foot=True, sh=.35)
-            x = 540 + (m - q) * dx + dx * ss(0, 1, u); tp(B, "lenkrad", x, 925 - 300 * sn(pi * u), .24, rot=360 * u); B.fixed.word(str(int(q + .02)), 540, 400, 300, h("rund") - .1, None, "gold", 0, "pop", 1., True); B.fixed.tag("Generationen am Steuer", 540, 580, 56, "lila", h("Generationen") - .1)
+            x = 540 + (m - q) * dx + dx * ss(0, 1, u); tp(B, "lenkrad", x, 862 - 26 * sn(pi * u), .20, rot=360 * u); B.fixed.word(str(int(q + .02)), 540, 400, 300, h("rund") - .1, None, "gold", 0, "pop", 1., True); B.fixed.tag("Generationen am Steuer", 540, 580, 56, "lila", h("Generationen") - .1)
         C_ = P.teil(ox, None, "zoom", None)
-        if C_: nah(C_, t, "alien_blau_shock" if t > h("jetzt") else "alien_blau_hold", 0); C_.word("NEIN!", 730, 400, 190, h("da") + .30, None, "rot", .02, "drop")
-        etappe(P, .52 * ss(h.a + .3, h[2], t))
+        if C_: nah(C_, t, "astronautin_shock" if t > h("jetzt") else "astronautin_hold", 0); C_.blase("NEIN!", 800, 560, 100, h("da") + .30)
 
     def sonde(P, t, oxi):     # 41.5 - 51.8
         h = Z["sonde"]; A = P.teil(h.a, h[1] - .1, None, "rechts"); ox = h[2] - .2
@@ -181,7 +188,7 @@ def direct(V):
             a = h("schnellste"); t > a - .1 and A.fixed.word(tausend(692000 * ss(a, h("Menschen") + .2, t)), 340, 330, 180, a - .05, None, "gold", 0, "pop", 1., True, 0., 580); A.tag("km/h", 200, 450, 60, "orange", a + .1); A.stempel("REKORD!", 730, 1040, h("gebaut"), None, "gruen", 90, -8)
         B = P.teil(h[1] - .1, ox, "links", "weich")
         if B:      # Ueberholt: Strasse zur Sonne, Auto kriecht, Parker schiesst vorbei
-            w = Weg(540, 530, wb=520, kurve=-130, ph=.2); B.sonne(540, 395, 205); B.eyes(540, 395, 172, "wow" if t > h("Spitzentempo") else "happy", t); strasse(B, w, t * 2.2); z = 1.75; x, y, b_ = w.an(z); s = .54; yy = y - 300 * s; tp(B, "heck_h", x - 90, yy, s, sh=.3); oxi_an(B, x - 88, yy + 40 * s, .66 * s); tp(B, "heck_v", x - 90, yy, s); u = (t - h("Spitzentempo") + .25) / 1.5
+            w = Weg(540, 530, wb=520, kurve=-130, ph=.2); B.sonne(540, 395, 205); B.eyes(540, 395, 172, "wow" if t > h("Spitzentempo") else "happy", t); strasse(B, w, t * 2.2); z = 1.75; x, y, b_ = w.an(z); s = .54; yy = y - 300 * s; tp(B, "heck_h", x - 90, yy, s, sh=.3); oxi_an(B, x - 90 - 62 * s, yy + 40 * s, .60 * s); tp(B, "heck_v", x - 90, yy, s); u = (t - h("Spitzentempo") + .25) / 1.5
             if 0 < u < 1: z = lerp(.8, 14, ein(u, 2)); x, y, b_ = w.an(max(.8, z)); x += 300 / z; y -= 330 / z; B.trail([(x, y), (lerp(x, 980, .5), lerp(y, 1300, .5)), (980, 1300)], (150, 210, 255), 26 / z + 5, .7); B.halo(x, y, 380 / z, (255, 170, 90), .7); tp(B, "parker_glut", x, y, 1.05 / z, rot=6)
             u >= 1 and B.burst(540, 395, h("Spitzentempo") + 1.25, 34, "star", 420, .9); d = min(9, 1 + int(max(0, t - h("9") + .12) / .05)); B.word(f"{d} TAGE", 540, 655, 175, h("9") - .12, None, "gold", 0, "pop", 1., True)
         C_ = P.teil(ox, None, "weich", None)
@@ -195,30 +202,31 @@ def direct(V):
         h = Z["licht"]; A = P.teil(h.a, h[1] - .1, None, "links"); a, b = h("Nur") - .1, h("Sekunden") + .3; k = cl((t - a) / (b - a))
         if A:      # ein Lichtteilchen reist von der Sonne zur Erde, Stoppuhr laeuft
             A.sonne(250, 420, 215); A.eyes(250, 420, 175, "joy", t); A.planet("earth", 850, 1010, 130, lon=t * 14, glow=(110, 170, 255)); A.eyes(850, 1010, 105, "wow" if k >= 1 else "happy", t, (-14, -10)); p = lambda q: (lerp(330, 730, q), lerp(570, 960, q) + 34 * sn(q * pi * 2)); x, y = p(k); S = [p(k * i / 14) for i in range(15)]; k > .02 and A.trail(S, (120, 214, 255), 16, .8); t > h("Licht") - .3 and lichtlein(A, x, y, 52 * back((t - h("Licht") + .3) / .35))
-            sek = int(500 * k); A.p("stoppuhr", 800, 400, .52, a - .15, frame=int((sek % 60) / 60 * prop("stoppuhr")["n"]), sh=.4); t > a and A.word(f"{sek // 60}:{sek % 60:02d}", 800, 610, 165, a, None, "gold", 0, "pop", 1., True); A.tag("Minuten", 800, 715, 44, "orange", a + .1); k >= 1 and A.burst(800, 950, b, 20, "star", 250, .9)
+            sek = int(500 * k); A.p("stoppuhr", 800, 400, .52, a - .15, frame=int((sek % 60) / 60 * prop("stoppuhr")["n"]), sh=.4); t > a and A.word(f"{sek // 60}:{sek % 60:02d}", 800, 610, 165, a, None, "gold", 0, "pop", 1., True); A.tag("Minuten", 800, 715, 44, "orange", a + .1); k >= 1 and A.burst(800, 950, b, 10, "star", 230, .9)
             if t > h("Licht") - .3 and t < a + .1: A.word("UND DAS LICHT?", 540, 790, 130, h("Licht") - .3, a, "cream", .015, "pop")
         B = P.teil(h[1] - .1, None, "rechts", None)
         if B:      # Strand: jedes Lichtteilchen ist 8 Minuten alt
-            B.sonne(200, 380, 150); tp(B, "strand", 540, 1370, 1.0); tp(B, "sonnenschirm", 830, 800, 1.0, sh=.2); tp(B, "liegestuhl", 520, 960, .95, sh=.35); tp(B, "frau_idle", 650, 1030, .84, foot=True, rot=-52); n = 9; g8 = h("8", 2) - .1
-            for i in range(n):
-                u = ((t - h[1]) * .62 + i / n) % 1; x0, y0 = 260 + 30 * i, 450; x, y = lerp(x0, 150 + 95 * i, u), lerp(y0, 1060, u); r = 13 + 6 * u; lichtlein(B, x, y, r, a=cl(u * 6) * cl((1 - u) * 6))
-            e = back((t - h("gerade") + .1) / .4); 
-            if e > .02: yy = 700 + 14 * sn(t * 3); lichtlein(B, 175, yy, 80 * e, "wow" if t > g8 else "joy"); B.word("8 MINUTEN ALT", 690, 440, 110, g8, None, "gold", .02, "pop", maxw=690); t > g8 and B.burst(175, yy, g8, 30, "confetti", 380, 1.0)
+            for k_ in range(24): u = k_ / 24; poly(B, [(-200, -60 + 44 * k_), (1280, -60 + 44 * k_), (1280, -14 + 44 * k_), (-200, -14 + 44 * k_)], (lerp(64, 176, u), lerp(140, 222, u), lerp(222, 250, u)))
+            B.sonne(200, 390, 130); tp(B, "strand", 540, 1370, 1.0); tp(B, "sonnenschirm", 850, 800, .95, sh=.2); tp(B, "liegestuhl", 520, 960, .95, sh=.35); tp(B, "frau_idle" if t < h("gerade") else "frau_cheer", 650, 1030, .84, foot=True, rot=-52); n = 8; g8 = h("8", 2) - .1
+            for i in range(n): u = ((t - h[1]) * .62 + i / n) % 1; lichtlein(B, lerp(250, 380, u) + 10 * sn(i * 2), lerp(480, 800, u), 12 + 5 * u, a=cl(u * 6) * cl((1 - u) * 8))
+            e = back((t - h("gerade") + .1) / .4)
+            if e > .02: u = ss(h("gerade") - .1, h("siehst") + .5, t); x, yy = lerp(250, 335, u), lerp(480, 690, u) + 10 * sn(t * 3); lichtlein(B, x, yy, 74 * e, "wow" if t > g8 else "joy"); t > g8 and B.burst(x, yy, g8, 24, "confetti", 380, 1.0); B.tag("8 Minuten alt", 680, 440, 82, "orange", g8, None, 2 * sn(t * 3))
             ruhig(B); oxi()
         etappe(P, 1 - k if t < h[1] - .1 else 0., "licht", stopp=False)
 
     def ende(P, t, oxi):     # 60.1 - 69.9
-        h = Z["ende"]; A = P.teil(h.a, h[1] - .1, None, "links"); r0, r1 = h("Du", 2) - .1, h("1857") + 1.15
+        h = Z["ende"]; A = P.teil(h.a, h[1] - .1, None, "links"); r0, r1 = h("Du", 2) - .1, h("1857") + .12
+        schnitt(P.st)
         if A:      # Tafel vom Anfang rattert zurueck und bleibt auf 1857 stehen; Auto wird zur Kutsche
-            roll = r0 < t < r1; tafel(A, 540, 540, .92, "????" if t < r0 else "1857", gold=t >= r1, roll=1. if roll else 0.); t >= r1 and A.burst(540, 560, r1, 44, "star", 560, 1.); A.halo(540, 560, 640, (255, 190, 90), .28); po = h("losfahren") + .25; fahrbahn(A, 1010, t * 700 if t < po else po * 700 + (t - po) * 260)
+            roll = r0 < t < r1; A.halo(540, 560, 640, (255, 190, 90), .28); A.burst(540, 560, r1, 44, "star", 700, 1.); tafel(A, 540, 540, .92, "????" if t < r0 else "1857", gold=t >= r1, roll=1. if roll else 0.); po = h("losfahren") + .25; fahrbahn(A, 1010, t * 700 if t < po else po * 700 + (t - po) * 260)
             if t < po: auto(A, 540, 1098, .66, "oma_hold" if t < r1 else "oma_shock")
             else: A.p("pferdekutsche", 560, 948, .74, po, sh=.35, fps=30); A.burst(540, 900, po, 60, "spark", 560, .8)
         B = P.teil(h[1] - .1, None, "rechts", None)
         if B:      # 1857 Kutsche, 30 Jahre spaeter erst der Motorwagen
-            m = h("Carl") - .15; e = h("30") - .1; fahrbahn(B, 560, t * 260, h=64); tp(B, "pferdekutsche", 400 + 8 * sn(t * 2), 462, .62, sh=.3); B.tag("1857", 880, 370, 88, "blau", h[1]); B.word("30 JAHRE ZU FRÜH!", 540, 752, 112, e, None, "gold", .02, "pop"); fahrbahn(B, 1066, t * 420, kante=(255, 190, 90), h=70)
-            if t > m: x = lerp(1500, 620, eout((t - m) / .8, 3)); tp(B, "motorwagen", x, 990, .52, sh=.3); B.tag("1886", 930, 878, 66, "orange", h("Benz"))
+            m = e = h("30") - .1; fahrbahn(B, 560, t * 260, h=64); tp(B, "pferdekutsche", 400 + 8 * sn(t * 2), 462, .62, sh=.3); B.tag("1857", 880, 370, 88, "blau", h[1]); B.word("30 JAHRE ZU FRÜH!", 540, 742, 112, e, None, "gold", .02, "pop"); fahrbahn(B, 1066, t * 420, kante=(255, 190, 90), h=70)
+            if t > m: x = lerp(1500, 620, eout((t - m) / .8, 3)); tp(B, "motorwagen", x, 990, .52, sh=.3); B.tag("1886: erstes Auto", 820, 846, 44, "orange", m + .5)
             oxi()
-            if t > h("sein") - .2: B.fixed.p("lenkrad", 165, 1010, .20, h("sein") - .2, rot=20 * sn(t * 5), sh=.3)
+            if t > h("sein") - .2: B.fixed.p("lenkrad", 160, 1026, .17, h("sein") - .2, rot=20 * sn(t * 5), sh=.3)
     rad_ = math.radians
     zi = lambda t: Z[t]
     return dict(
