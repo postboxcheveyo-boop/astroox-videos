@@ -28,6 +28,7 @@
 |---|---|
 | Grössen im echten Massstab | `P.vergleich(t0, [(planet, durchmesser, "Name", "Zahl"), ...])` |
 | Zahlen vergleichen | `P.balken(t0, werte, texte, namen)` · `P.skala(t0, [(anteil, "Text")], zeiger)` · `P.fuellen(t0, x, y, R, n, "earth")` («passt 1300-mal hinein») |
+| Folgen | `P.folge_schild(x, y, t0)` Schild am Stiel «Mehr davon? Folge astroox», einmal, nur nach der Regel in FACTORY.md |
 | Zeit | `P.zeitstrahl(t0, [(t, "Jahr", "Text", requisite, grösse)])` · `P.countdown(t0, 10, 1., ende="START!")` |
 | Bewegung im Raum | `P.umlauf(x, y, "sun", R, [(planet, bahn, grösse, tempo, phase)])` · `P.reise(t0, t1, von, nach, "rakete_flug")` · `P.bahn(...)` |
 | Zwei Dinge gegeneinander | `P.gegen(t0, ("Text", "blau"), ("Text", "orange"))` |

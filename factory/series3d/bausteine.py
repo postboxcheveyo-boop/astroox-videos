@@ -205,3 +205,12 @@ def bildschirm(P, t0, x, y, w, h, fn, t1=None, farbe=(16, 28, 48)):
     X, Y, z = P.xy(x, y); w2, h2 = w * z * k / 2, h * z * k / 2; r = [int(v) for v in (X - w2, Y - h2, X + w2, Y + h2)]; cv2.rectangle(P.img, (r[0] - 22, r[1] - 22 + 10), (r[2] + 22, r[3] + 22 + 14), (40, 26, 22), -1, cv2.LINE_AA); cv2.rectangle(P.img, (r[0] - 20, r[1] - 20), (r[2] + 20, r[3] + 20), (206, 196, 190), -1, cv2.LINE_AA); a = max(0, r[1]), min(H, r[3]), max(0, r[0]), min(W, r[2])
     if a[1] > a[0] and a[3] > a[2]:
         alt = P.img.copy(); P.img[a[0]:a[1], a[2]:a[3]] = farbe[::-1]; fn(P); neu = P.img[a[0]:a[1], a[2]:a[3]].copy(); neu[::4] = (neu[::4] * .86).astype(np.uint8); P.img[:] = alt; P.img[a[0]:a[1], a[2]:a[3]] = neu
+@add
+def folge_schild(P, x, y, t0, dauer=2.2, sz=46, txt="Mehr davon?\nFolge astroox", farbe="orange"):
+    """Bitte ums Folgen, nur im Bild (Regel «Folgen, Liken, Kommentieren» in FACTORY.md): Schild am Stiel neben Oxi. (x, y) = Mitte der Tafel, t0 = Auftritt; Stiel reicht bis unter Oxis Hand. Nie sprechen, hoechstens einmal pro Short."""
+    t1 = t0 + dauer; k = _inout(P.t, t0, t1)
+    if k <= .01: return
+    X, Y, z = P.xy(x, y + 4 * sn(P.t * 3)); w = 3.5 * sn((P.t - t0) * 5) * math.exp(-(P.t - t0) * 1.3); L = sz * 5.2 * z * k; q = math.radians(w)
+    a = (int(X), int(Y)); b = (int(X - L * sn(q)), int(Y + L * cs(q)))
+    for c, br, dx in (((52, 74, 112), .30, 0), ((96, 134, 186), .13, -.06)): cv2.line(P.img, (a[0] + int(dx * sz * z), a[1]), (b[0] + int(dx * sz * z), b[1]), c, max(2, int(sz * br * z * k)), cv2.LINE_AA)
+    P.tag(txt, x, y + 4 * sn(P.t * 3), sz, farbe, t0, t1, rot=w)

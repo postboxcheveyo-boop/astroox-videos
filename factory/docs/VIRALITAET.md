@@ -15,7 +15,7 @@ Danach geht es mit Score und den 3 wichtigsten Änderungen zur Freigabe an den N
 | Alltagsbezug / Vergleich | 15 % | mindestens ein greifbarer Vergleich (Fussballfeld, Auto, Teelöffel…) |
 | Bildstärke | 10 % | jeder Satz lässt sich in ein klares Bild übersetzen; Einblendung alle 1–2 Sek. möglich |
 | Fakten-Sicherheit | 10 % | jede Zahl mit Quelle; gerundet, aber nicht falsch; keine Gerüchte |
-| Ende | 5 % | Pointe, die zum Anfang passt (Loop). **Keine** Kommentarfrage, keine Aufforderung; bei Teasern Verweis aufs lange Video |
+| Ende | 5 % | Pointe, die zum Anfang passt (Loop). **Keine** Kommentarfrage, keine Aufforderung am Schluss von Shorts; bei Teasern Verweis aufs lange Video. (Das stumme Schild «Folge astroox» bei zwei Dritteln und die zwei kurzen Bitten in langen Videos sind vom Nutzer gewollt: kein Abzug) |
 
 Gesamt-Score = gewichtete Summe. **Fakten-Sicherheit < 7 → automatisch durchgefallen**, egal wie hoch der Rest ist.
 

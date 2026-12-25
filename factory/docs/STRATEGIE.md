@@ -26,7 +26,7 @@ Den Wechsel in die nächste Phase entscheidet **immer der Nutzer** anhand der Za
 - **Keine neuen Listen:** kein «7 Fakten», kein «Erstens, zweitens», kein Zähler. Pro Video genau EINE Hauptfrage, die Antwort kommt erst im letzten Drittel.
 - **Oxi ist Hauptfigur:** Er erlebt das Experiment selbst (Taucherkapsel, Polarjacke, Mini-Oxi in der Ader, stiller Zeitreisender). Bei ernsten Momenten schweigt er.
 - **Spannungsaufbau in jedem neuen Skript (vom Nutzer am 25.12.2026):** Einsatz bis Sekunde 8, neuer Haken bei Sekunde 30–40, ein früh gezeigtes Ding wird am Schluss die Lösung. Genau erklärt in `docs/VIRALITAET.md`, Abschnitt «Spannungsaufbau».
-- **Schluss ohne Aufforderung:** keine Kommentarfrage, kein «Folge uns».
+- **Schluss ohne Aufforderung (Shorts):** keine Kommentarfrage, kein «Folge uns» am Ende, der Schluss ist die Pointe. Ums Folgen bittet nur das Schild im Bild, siehe «Folgen, Liken, Kommentieren» in FACTORY.md.
 
 ## Titel und Thumbnail (vor dem Skript festlegen: 3 Titel, 2 Thumbnail-Ideen)
 - Gut: «Was passiert, wenn …», Rekorde, unglaubliche wahre Ergebnisse. Schlecht: Ja-Nein-Fragen, Pro und Kontra, Fachwörter, «X erklärt».
