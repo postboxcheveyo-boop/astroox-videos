@@ -117,7 +117,10 @@ def direct(V):
     def stadt(P, t, oxi):     # 19.58 - 27.93
         h = Z["stadt"]; c = h("Aber") - .12; A = P.teil(h.a, c, None, "links")
         if A:      # Kugel und Stadt im gleichen Massstab
-            q = ss(h[1] - .15, h[1] + .45, t); R = 232; y = lerp(650, 542, q) + 8 * sn(t * 2); stern(A, 540, y, R * back((t - h.a) / .5, 1.3) if t < h.a + .5 else R, "happy" if q < .5 else "wow")
+            q = ss(h[1] - .15, h[1] + .45, t); R = 232; y = lerp(650, 542, q) + 8 * sn(t * 2); n_ = h("nur") - .15; gr = lerp(1.72, 1., back((t - n_) / .6, 1.5)) if t > n_ else 1.72 + .10 * sn((t - h.a) * 5)
+            for i in range(26):      # Sternenstaub wird vom Stern angezogen
+                u = (t * .75 + i * .618) % 1; b_ = i * 2.399 + 2.2 * u; rr = lerp(620, R * gr * .95, u ** 1.5); q < .5 and A.halo(540 + rr * cs(b_), y + rr * .85 * sn(b_), 22 * (1 - .4 * u), (170, 215, 255), .95 * sn(pi * u))
+            stern(A, 540, y, R * gr, "happy" if q < .5 else "wow")
             if q > 0: yc = lerp(1500, 985, eout((t - h[1] + .15) / .6, 3)); A.halo(540, yc, 420, (90, 200, 255), .4); tp(A, "stadtinsel", 540, yc, 232 / 528, frame=0, sh=.4)
             for x in (540 - R, 540 + R):
                 for i in range(12): yy = y + 30 + i * 42; k = ss(h("20") + i * .03, h("20") + .2 + i * .03, t); yy < lerp(900, 950, q) and A.halo(x, yy, 13 * k, (255, 226, 140), .95 * k)
@@ -134,11 +137,11 @@ def direct(V):
         if A:      # Digitalwaage gibt auf
             au = h("Milliarden") - .05; br = h("Tonnen") + .10; pl = ss(br, br + .13, t); zi = 7 * sn(t * 55) * (au < t < br); fall = eout((t - h.a) / .45, 2); s = 1.02; ky = 1 - .62 * pl; q = prop("waage_digital")["spr"][0]; X, Y, z = A.xy(540 + zi, 1150); S3.blit(A.img, q, X, Y, s * ky * z, 0, 1, None, q.h * .985, (1 + .16 * pl) / ky)
             yo = 1150 - 478 * s * .80 * ky; loeffel(A, 330 + zi, yo - 30 - 700 * (1 - fall), .52, rot=-2 + 5 * pl)
+            A.burst(540, 1050, br, 60, "spark", 620); A.burst(540, 1050, br, 16, "star", 560, 1.1, 5)
             if pl < .3: v = 4.0e9 * ein(cl((t - h("wiegt") + .5) / (br - h("wiegt") + .5)), 3); S3.label(A.img, tausend(v) if t > h.a + .5 else "0", X, A.xy(0, 1150 - 478 * s * .5 + 105 * s)[1], 50, (120, 255, 170))
             else: A.tag("FEHLER", 540, 1150 - 62, 50, "rot", br + .1)
-            A.burst(540, 1050, br, 60, "spark", 620); A.burst(540, 1050, br, 16, "star", 520, 1.1, 5)
             A.word("MILLIARDEN", 540, 300, 160, au, None, "gold", .02, "pop"); A.word("TONNEN", 540, 440, 130, h("Tonnen") - .1, None, "cream", .02, "pop")
-        B = P.teil(h[1] - .1, h[2] - .22, "rechts", "oben")
+        B = P.teil(h[1] - .1, h[2] - .04, "rechts", "oben")
         if B:      # alle Menschen auf der Waage, Messlatte bis 1 Milliarde
             q = prop("waage_digital")["spr"][0]; X, Y, z = B.xy(400, 1150); S3.blit(B.img, q, X, Y, .80 * z, 0, 1, None, q.h * .985); yo = 1150 - 478 * .80 * .80
             for u, v, i in menge((7, 6, 5, 4, 3), 78, 88):
@@ -147,8 +150,8 @@ def direct(V):
             v = .39 * ss(h("Menschen"), h("nicht"), t); S3.label(B.img, f"{v:.2f}".replace(".", ",") + " Mrd. t", X, B.xy(0, 1150 - 478 * .80 * .5 + 105 * .80)[1], 44, (120, 255, 170))
             x, y0, y1 = 860, 1050, 470; linie(B, (x, y0), (x, y1), 60, (24, 18, 46)); linie(B, (x, y0), (x, y0 - (y0 - y1) * v), 44, (90, 230, 140)); kk = back((t - h("eine") + .1) / .4, 1.8)
             if t > h("eine") - .1: linie(B, (x - 80 * kk, y1), (x + 80 * kk, y1), 12, (255, 90, 80))
-            B.tag("1 Milliarde t", 835, 412, 46, "rot", h("eine") - .1); B.tag("0,39", x, y0 - (y0 - y1) * v - 56, 50, "gruen", h("zusammen")); B.word("ALLE MENSCHEN", 540, 262, 112, h("Alle") - .1, None, "cream", .02, "pop")
-        C = P.teil(h[2] - .22, None, "unten")
+            B.tag("1 Milliarde t", 835, 412, 46, "rot", h("eine") - .1); B.tag("0,39", x, y0 - (y0 - y1) * v, 50, "gruen", h("zusammen")); B.word("ALLE MENSCHEN", 540, 262, 112, h("Alle") - .1, None, "cream", .02, "pop")
+        C = P.teil(h[2] - .04, None, "unten")
         if C:      # Oxi bricht auf
             C.strahlen(800, 480, 520, (130, 180, 255), 14, .4, 8); stern(C, 800, 480, 150, "happy"); tp(C, "loeffel_leer", 760, 960 + 10 * sn(t * 3), .36, rot=-24, sh=.35)
             for i in range(9): u = i / 9; k = ss(h("hol") + i * .05, h("hol") + .1 + i * .05, t); C.halo(lerp(470, 690, u) - 60 * sn(pi * u), lerp(700, 560, u) - 130 * sn(pi * u), 20 * k, (255, 220, 130), k)
@@ -182,11 +185,11 @@ def direct(V):
             for q in (0, pi):      # Leuchtturm-Strahlen, schwenken mit
                 w = .55 * sn(ph); L = 640; dx, dy = cs(b + q + w * .35) * L, sn(b + q + w * .35) * L; A.trail([(x + dx * i / 14, y + dy * i / 14) for i in range(15)][::-1], (255, 200, 130), 34, .30 + .35 * abs(cs(ph)))
             A.sonne(x, y, R, "stern_neutron", lon=math.degrees(ph) % 360)
-            for j in (1, 0) if k > .3 else (0,):      # Gesicht mit Nachbildern
+            for j in (0,):      # Gesicht mit Nachbildern
                 q = ph - j * .30 * k; c_ = cs(q); c_ > .12 and A.eyes(x + R * .72 * sn(q), y, R * .74 * (.55 + .45 * c_), "wow" if t > v0 else "happy", t, (0, 0), (1, .24)[j] * ss(.12, .4, c_))
             for i in range(4):      # Tempo-Ringe
                 rr = R * (1.28 + .15 * i); q0 = ph * (1 - .1 * i) + i * 1.7; k > .05 and A.trail([(x + rr * cs(q0 + g * .13), y + (i - 1.5) * 74 + rr * .20 * sn(q0 + g * .13)) for g in range(14)], (255, 226, 170), 9, k * .8)
-            n = 700 * ss(v0, h("700") + .45, t); A.count(tausend(n) + ("+" if t > h("700") + .5 else ""), 540, 295, 210, h("sich") - .2, None, "gold"); A.word("pro Sekunde", 540, 425, 92, h("pro") - .1, None, "cream", .02, "pop"); A.tag("Neutronenstern", 540, 1010, 54, "blau", h.a + .5, v0 + .2)
+            n = 700 * ss(v0, h("700") + .25, t); A.count(tausend(n) + ("+" if t > h("700") + .5 else ""), 540, 295, 210, h("sich") - .2, None, "gold"); A.word("pro Sekunde", 540, 425, 92, h("pro") - .1, None, "cream", .02, "pop"); A.tag("Neutronenstern", 540, 1010, 54, "blau", h.a + .5, v0 + .2)
         B = P.teil(h[1] - .1, h[2] - .22, "rechts", "links")
         if B:      # in 1 Sekunde um die Erde
             a, e = h("1") - .05, h("Erde") - .05; k = ss(a, e, t) * .35 + .65 * cl((t - a) / (e - a)); x, y, R = 540, 760, 205; B.planet("earth", x, y, R, lon=-20 + t * 6, glow=(110, 170, 255)); wi = -90 + 360 * k; r = 290
@@ -210,7 +213,7 @@ def direct(V):
             q = prop("astronaut_shock" if t > h("Schwerkraft") else "astronaut_wave"); sp = q["spr"][int(t * 30) % q["n"]]; X, Y, z = P.xy(540 + 5 * druck * sn(t * 50), 1062); hy = lerp(1.05 * (1 - .16 * druck), .035, k); S3.blit(P.img, sp, X, Y, hy * z, 0, 1 - ss(b - .02, b + .1, t), None, sp.h * .985, lerp(1.05 * (1 + .10 * druck), 1.9, k) / hy)
         P.burst(540, 1040, f + .04, 50, "spark", 560)
         if t > b:      # Blatt Papier mit Abdruck
-            u = t - b; g = back(u / .45, 1.8); sp = papiermann(); X, Y, z = P.xy(540 + 26 * sn(u * 2.2), lerp(1010, 700, eout(u / .5, 3)) + 14 * sn(u * 3)); P.strahlen(540, 700, 560, (255, 214, 130), 14, .5, 9); ro = 7 * sn(u * 2.2); S = sp.shadow(); fl = (cs(2 * pi * ss(.30, .85, u)) if u < .85 else .92 + .08 * cs((u - .85) * 3.1)); fl = fl if abs(fl) > .035 else .035; S3.blit(P.img, S, X + 22, Y + 34, .80 * g * z * 4, ro, .4, sx=fl); S3.blit(P.img, sp, X, Y, .80 * g * z, ro, 1, sx=fl)
+            u = t - b; g = back(u / .45, 1.8); sp = papiermann(); X, Y, z = P.xy(540 + 26 * sn(u * 2.2), lerp(1010, 700, eout(u / .5, 3)) + 14 * sn(u * 3)); P.strahlen(540, 700, 560, (255, 214, 130), 14, .5, 9); ro = 7 * sn(u * 2.2); S = sp.shadow(); fl = (cs(2 * pi * ss(-.08, .42, u)) if u < .42 else .92 + .08 * cs((u - .42) * 3.1)); fl = fl if abs(fl) > .035 else .035; S3.blit(P.img, S, X + 22, Y + 34, .80 * g * z * 4, ro, .4, sx=fl); S3.blit(P.img, sp, X, Y, .80 * g * z, ro, 1, sx=fl)
         P.word("SCHWERKRAFT", 540, 300, 128, h("Schwerkraft") - .1, f - .1, "cream", .02, "pop"); P.word("FLACH!", 540, 270, 190, f, None, "gold", .02, "pop"); oxi()
 
     def kaffee(P, t, oxi):     # 62.20 - 70.30

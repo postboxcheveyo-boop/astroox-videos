@@ -1,7 +1,7 @@
 # Dieser Teelöffel wiegt mehr als alle Menschen (Umbau in 3D)
 
 Short · Datei `teeloeffel-3d.mp4` · Thumbnail `teeloeffel-3d.png` · Sendetag 19.1.2027, 18:00
-Umbau von `teeloeffel.mp4`. Prüfer: Runde 1 7.65; umgesetzt: offene Frage «Darf der in meinen Kaffee?» schon nach dem ersten Satz, Antwort erst am Schluss; Oxi will sich einen Löffel holen, jede Szene ist ein neues Hindernis (Gewicht, Kran, Drehung, Schwerkraft, Explosion); Mixer-Vergleich ersetzt durch Erdumrundung in 1 Sekunde; «das Material» statt «er» explodiert (Schätzung des Prüfers danach 8.4–8.6). Neu: 4 Helmut-Zeilen, 3 Oxi-Rufe. Text: `series/lines.d/teeloeffel-3d.py`.
+Umbau von `teeloeffel.mp4`. Prüfer: Runde 1 7.65; umgesetzt: offene Frage «Darf der in meinen Kaffee?» schon nach dem ersten Satz, Antwort erst am Schluss; Oxi will sich einen Löffel holen, jede Szene ist ein neues Hindernis (Gewicht, Kran, Drehung, Schwerkraft, Explosion); Mixer-Vergleich ersetzt durch Erdumrundung in 1 Sekunde; «das Material» statt «er» explodiert (Schätzung des Prüfers danach 8.4–8.6). Bildprüfung: zwei Runden, Urteil «kann freigegeben werden»; danach nachgebessert: Waage-Gag frei lesbar, Stern schrumpft bei «nur», Papierblatt früher sichtbar. Neu: 4 Helmut-Zeilen, 3 Oxi-Rufe. Text: `series/lines.d/teeloeffel-3d.py`.
 
 ## Fakten (nachgerechnet)
 - Zuckerwürfel (1 cm³) Neutronenstern = rund 1 Mrd. t (NASA). Teelöffel 5 ml = mehrere Mrd. t. Kontrolle: 1,4 Sonnenmassen in 11 km Radius = 5·10^17 kg/m³ · 5 ml = 2,5 Mrd. t.

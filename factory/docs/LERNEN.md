@@ -184,3 +184,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Viele gleiche Dinge («300 Tanklaster») nie als flaches Raster zeigen, das flimmert. `LKW()` stellt sie in Reihen bis zum Horizont, vorn gross.
 - Oxi in einem Fahrzeug: zwei Schichten rendern (`cabrio_h`, `cabrio_v`) und ihn mit `oxi_an(P, x, y, s)` dazwischen zeichnen, so fährt er bei jedem Übergang mit.
 - `pack_library.py` kodiert auch entpackte alte Teile neu: danach `git status` ansehen und geänderte alte Dateien mit `git checkout` zurückholen, nur die neuen committen.
+
+## Umbau: teeloeffel-3d (Produktions-Agent 2, 25.12.2026)
+- Eine Faktenliste bekommt Spannung durch einen Wunsch: Oxi will den Löffel in den Kaffee, jede Tatsache wird ein Hindernis (Gewicht, Kran, Drehung, Schwerkraft, Explosion). Drei Oxi-Rufe und vier neue Zeilen genügten dafür (177 Credits).
+- Zeigt ein Bild «hält zusammen» und danach «fällt weg», den ersten Zustand schon einen Satz früher zeigen und beschriften, sonst stehen die Pfeile genau beim Wort «ohne» falsch herum. Das fand der Bildprüfer.
+- Dinge am Haken brauchen eine sichtbare Schlinge und ein senkrechtes Seil, sonst wirkt «lässt sich nicht heben» wie «nicht eingehängt».
+- `h("Wort")` findet auch längere Wörter («Neutronen» trifft zuerst «Neutronenstern»): zweites Vorkommen mit `h("Neutronen", 2)`.
