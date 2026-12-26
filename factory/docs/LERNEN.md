@@ -196,3 +196,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Zwei verschiedene «helle Himmel» brauchen klar verschiedene Farben und Muster (Sonnenlicht gelb, Mikrowellen rosa gefleckt), sonst widerspricht das zweite Bild dem ersten. Das fand der Bildprüfer.
 - Brille vor Oxis Visier: Die Augen werden sonst auf die Gläser gemalt. `_mitbrille` in scenes/schwarz_3d.py lässt dann nur den Mund zeichnen.
 - Ruhige Nachtszenen: Sternschnuppen, Lichtstrahlen und eine schnelle Kamerafahrt gleich mit einplanen, das spart zwei Render-Runden.
+
+## Fabrik-Short: zwei-sonnen (Produktions-Agent 2, 26.12.2026)
+- Zahlen gelten nur für einen Standort: Von der Erde aus kostet die Finsternis von Kepler-16 13 % Licht, vom Planeten aus rund ein Viertel, weil die kleine Sonne dort näher steht. Der Faktencheck muss immer fragen: von wo aus gesehen?
+- Eine laufende Anzeige (`P.anzeige`) fängt 1,5 s vor der nächsten Stufe an zu laufen, auch über das Szenenende: für jede Szene nur die Stufen bis dorthin übergeben (`stufen(t)`), sonst steigt sie schon wieder, während «schwächer» gesagt wird. Das fand der Bildprüfer.
+- `flirren()` (Staub im Licht) und `schnuppe()` gleich von Anfang an in ruhige Szenen setzen: Standbilder sanken von 43 auf 1.
+- Oxi trägt Kleidung mit Ärmeln (`jacke_rot`, `jacke_blau`), das trägt eine Pointe ohne Worte.
