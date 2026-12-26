@@ -5,7 +5,13 @@ from PIL import Image, ImageDraw
 from ablaeufe import worte, oxi_plan, ton
 from stage3d import ss, back, eout, ein, spring, lerp, track, cl, halo, prop, Spr, F, W, H
 sn, cs, pi, rad = math.sin, math.cos, math.pi, math.radians
-_c = {}
+_c = {}; _z = dict(t=0., brille=[])
+_gesicht = S3.draw_face
+def _mitbrille(b, grid, *a, **k):      # traegt Oxi die Brille vor dem Visier, wird vom Gesicht nur der Mund gezeichnet (sonst lagen die Augen auf den Glaesern)
+    v = b.copy() if any(p <= _z["t"] < q for p, q in _z["brille"]) else None; o = _gesicht(b, grid, *a, **k)
+    if v is not None: g = np.array(grid, float).reshape(7, 9, -1)[..., :2]; p, q = g[4, 0] * .7 + g[3, 0] * .3, g[4, 8] * .7 + g[3, 8] * .3; yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]]; m = yy < p[1] + (xx - p[0]) * (q[1] - p[1]) / (q[0] - p[0]); b[m] = v[m]
+    return o
+S3.draw_face = _mitbrille
 
 # ------------------------------------------------------------------ Helfer
 def tp(P, name, x, y, s, tint=(1, 1, 1), rot=0., frame=None, a=1., fps=30, flip=False, foot=False, phase=0., sh=0., sx=1.):      # tint = BGR
@@ -91,7 +97,7 @@ def waldflug(P, w, zu=0., hor=800):
     for z, x, n, fl, s, hy, i in sorted(A, key=lambda q: -q[0]):
         X = 540 + 640 * x / z; sc = 1.02 * s / z; q = cl(zu * 1.6 - .6 * ((i * .618) % 1)) if zu > 0 else 0.; q = ss(0, 1, q); nebel = cl((z - 1.2) / 11); a = cl((16.5 - z) / 2.5) * cl((z - .55) / .35)
         if abs(X - 540) > 760 + 260 * sc * 3 or a < .02: continue
-        if q < 1: d = lerp(1, .55, nebel); tp(P, n, X, hor + 520 / z, sc, (lerp(1., 1.45, nebel) * d * 1.05, lerp(1., 1.20, nebel) * d, lerp(1.06, .62, nebel) * d), flip=fl, foot=True, a=a * (1 - q), sx=1 - .6 * q)
+        if q < 1: d = lerp(1, .55, nebel); tp(P, n, X, hor + 520 / z, sc, (lerp(1., 1.45, nebel) * d * 1.05, lerp(1., 1.20, nebel) * d, lerp(1.06, .62, nebel) * d), flip=fl, foot=True, a=a * (1 - q), sx=1 - .6 * q); yo = hor + 520 / z - prop(n)["spr"][0].h * .97 * sc; yo > -260 and [tp(P, "laubdach", X + kx * sc, yo + ky * sc, sc * ks, (lerp(.9, 1.5, nebel) * d, lerp(1., 1.18, nebel) * d, lerp(.95, .70, nebel) * d), flip=(i + j) % 2 == 0, rot=wr, a=a * (1 - q)) for j, (kx, ky, ks, wr) in enumerate(((0, -330, .95, 180), (-330, -60, .75, 20), (330, -90, .75, -16), (0, 60, .95, 0)))]
         if q > .02: R = min(150, 150 / z * s * 1.25) * q; X = lerp(X, 540 + 640 * x / z ** .62, q); y = lerp(hor + 140 / z ** .8, 640 + hy / z ** .45, q); P.halo(X, y, R * 2.7, (255, 180, 80), .7 * a * q); P.planet("sun", X, y, R, lon=i % 4 * 80, lat=5, a=a)
 def waldboden(P, k, hor=800):
     sp = prop("waldboden")["spr"][0]; s = 1.24 * (1 + .18 * k); X, Y, z = P.xy(540, hor); S3.blit(P.img, sp, X, Y, s * z, 0, 1, None, sp.h * .222, tint=(1.0, .92, .82)); u = int(Y + sp.h * .778 * s * z - 4); l, r = max(0, int(P.xy(-120, 0)[0])), min(W, int(P.xy(1200, 0)[0]))
@@ -157,11 +163,11 @@ def spektrum(P, x, y, w, h, k):
     X, Y, z = P.xy(x, y); S3.blit(P.img, _c["sp"], X, Y, w / 800 * z * k)
 
 def direct(V):
-    Z = worte(V); T = V.dur
+    Z = worte(V); T = V.dur; _z["brille"] = [(Z["hell"]("Brille") - .05, Z["dichter"].a), (Z["glut"]("richtige") - .02, Z["ende"].a - .05)]
 
     def hook(P, t, oxi):     # 0.00 - 8.08   Himmel voller Sterne -> Fragezeichen -> alles gleissend hell
-        h = Z["hook"]; q = h("hell") - .30; k = ss(q, q + .95, t); nachthimmel(P); R_ = lambda i: 1. if i < 130 else cl((t - h("Milliarden") - (i - 130) * .011 + .35) / .3)
-        k < .95 and sterne(P, 1 - .5 * k, ss(h("Warum") - .15, h("Himmel") + .55, t), 0, R_)
+        _z["t"] = t; h = Z["hook"]; q = h("hell") - .30; k = ss(q, q + .95, t); nachthimmel(P); R_ = lambda i: 1. if i < 130 else cl((t - h("Milliarden") - (i - 130) * .011 + .35) / .3)
+        k < .95 and sterne(P, 1 - .5 * k, ss(h("Warum") - .15, h("Himmel") + .55, t) * (1 - ss(h[1] - .25, h[1] + .35, t)), 0, R_)
         if k > 0: sonnenwand(P, lerp(.0, 1, k))
         hl = lerp(1., 3.1, k); alp(P, (hl * lerp(1, .80, k), hl, hl * lerp(1, 1.35, k)))
         if t < h("Warum") - .05: P.word("MILLIARDEN STERNE", 540, 300, 104, -9, h("Warum") - .35, "gold", 0, "pop")
@@ -178,7 +184,7 @@ def direct(V):
         k > .3 and ruhig(P, .60); nachhall(P); oxi()
 
     def wald(P, t, oxi):     # 8.08 - 16.29
-        h = Z["wald"]; c1, c2 = h[1] - .12, h[2] - .14
+        _z["t"] = t; h = Z["wald"]; c1, c2 = h[1] - .12, h[2] - .14
         A = P.teil(h.a, c1, None, "oben")
         if A:
             himmel(A, (12, 44, 58), (120, 176, 140), 1., 0, 900); [A.halo(200 + 330 * i, 380 + 90 * sn(i * 2 + t * .5), 420, (150, 210, 160), .30) for i in range(3)]; w = (t - h.a) * 1.9 + 1.2 * ss(h("riesigen"), h("Wald") + .5, t); waldboden(A, (t - h.a) / 2.5); waldflug(A, w)
@@ -198,7 +204,7 @@ def direct(V):
         ruhig(P); nachhall(P); oxi()
 
     def hell(P, t, oxi):     # 16.29 - 29.23
-        h = Z["hell"]; c0, c1, c2, c3 = h("mit") - .30, h[1] - .12, h[3] - .12, h("Sogar") - .10
+        _z["t"] = t; h = Z["hell"]; c0, c1, c2, c3 = h("mit") - .30, h[1] - .12, h[3] - .12, h("Sogar") - .10
         A = P.teil(h.a, c0, None, "zoom")
         if A:      # aus jedem Stamm wird ein Stern, endlos
             m = ss(h("Weltall") - .55, h("Weltall") + .45, t); himmel(A, tuple(lerp(p, q, m) for p, q in zip((12, 44, 58), (4, 5, 18))), tuple(lerp(p, q, m) for p, q in zip((120, 176, 140), (16, 14, 44))), 1., 0, 900)
@@ -228,7 +234,7 @@ def direct(V):
         P.t > c1 and ruhig(P, .58); nachhall(P); oxi()
 
     def dichter(P, t, oxi):     # 29.23 - 39.83
-        h = Z["dichter"]; c0, c1 = h("Wo") - .14, h[1] - .14
+        _z["t"] = t; h = Z["dichter"]; c0, c1 = h("Wo") - .14, h[1] - .14
         A = P.teil(h.a, c0, None, "links")
         if A:
             himmel(A, (3, 4, 14), (20, 16, 54)); sterne(A, tief=True); q = spring(t - h("sie") + .15, 1.9, 5) if t > h("sie") - .15 else 0; q > 0 and (A.halo(540, 680, 520 * q, (70, 130, 255), .5), A.planet("earth", 540, 680, max(2, 240 * q), lon=20 + t * 14), A.eyes(540, 680, 220 * q, "happy", t)); A.burst(540, 680, h("sie") - .1, 34, "star", 520, 1., 4); A.word("NOCH DA!", 540, 320, 150, h("noch") - .1, None, "gruen", .03, "pop")
@@ -249,7 +255,7 @@ def direct(V):
         nachhall(P); oxi()
 
     def alter(P, t, oxi):     # 39.83 - 48.26
-        h = Z["alter"]; c1 = h[1] - .14
+        _z["t"] = t; h = Z["alter"]; c1 = h[1] - .14
         A = P.teil(h.a, c1, None, "links")
         if A:      # Geburtstag des Weltalls
             A.strahlen(540, 640, 760, (120, 190, 255), 16, .30, 8); z0 = h("13") - .12; v = 13.8 * eout((t - z0) / 1.15, 2); g = back((t - h("Weltall") + .15) / .6, 1.4) if t > h("Weltall") - .15 else 0
@@ -271,7 +277,7 @@ def direct(V):
         nachhall(P); oxi()
 
     def dehn(P, t, oxi):     # 48.26 - 54.76
-        h = Z["dehn"]; c1 = h[1] - .14
+        _z["t"] = t; h = Z["dehn"]; c1 = h[1] - .14
         A = P.teil(h.a, c1, None, "oben")
         if A:      # das Netz dehnt sich, die Galaxien bleiben gleich gross
             k = lerp(.62, 1.18, ss(h("Universum") - .3, h[1] + .1, t)); mx, my = 540, 610; himmel(A, (8, 8, 34), (34, 18, 74))
@@ -291,7 +297,7 @@ def direct(V):
         nachhall(P); oxi()
 
     def glut(P, t, oxi):     # 54.76 - 66.56
-        h = Z["glut"]; br = h("richtige") + .10; c2 = h[2] - .10; c3 = h("Älter") - .12
+        _z["t"] = t; h = Z["glut"]; br = h("richtige") + .10; c2 = h[2] - .10; c3 = h("Älter") - .12
         A = P.teil(h.a, c3, None, "links")
         if A:
             nachthimmel(A); sterne(A, .9); u = eout((t - h("leuchtet") + .1) / .8, 3) if t > h("leuchtet") - .1 else 0; zu = ss(h("Auge") - .1, h("nicht") + .5, t); x0 = lerp(1240, 540, u) if t < h[1] - .3 else lerp(540, 1240, ss(h[1] - .3, h[1] + .1, t)); t < h[1] + .15 and u > 0 and cmb(A, x0, 1., .38)
@@ -309,7 +315,7 @@ def direct(V):
         P.t > br + .5 and ruhig(P, .60); nachhall(P); oxi()
 
     def ende(P, t, oxi):     # 66.56 - 72.20   aus dem Fragezeichen wird ein Ausrufezeichen
-        h = Z["ende"]; nachthimmel(P); an_ = h("Anfang") - .15; g = ss(an_ - .2, an_ + .45, t) * (1 - ss(T - .95, T - .1, t)); g > .01 and cmb(P, -120, .78 * g, .14); fr = 1 - ss(T - .8, T - .1, t)
+        _z["t"] = t; h = Z["ende"]; nachthimmel(P); an_ = h("Anfang") - .15; g = ss(an_ - .2, an_ + .45, t) * (1 - ss(T - .95, T - .1, t)); g > .01 and cmb(P, -120, .78 * g, .14); fr = 1 - ss(T - .8, T - .1, t)
         sterne(P, 1., fr, ss(h("verrät") - .1, h("also") + .5, t)); g > .1 and P.halo(540, 500, 620, (255, 226, 160), .35 * g); alp(P, (lerp(1, .9, g), lerp(1, 1.1, g), lerp(1, 1.6, g)))
         P.burst(540, 690, h("also") + .1, 34, "spark", 460); P.word("EIN ANFANG!", 650, 890, 106, an_, T - .75, "blau", .025, "pop"); nachhall(P); oxi()
 
@@ -343,4 +349,4 @@ def direct(V):
                          (Z["ende"].a, "links", "point", "happy", dict(zu=(540, 450))),
                          (Z["ende"]("Anfang") - .1, None, "up", "joy", dict(zu=(540, 450), huepf=True))],
                      start="da", hops=[], spins=[], props=[("mwbrille_hoch", -1, Z["hell"]("Brille") + .1), ("mwbrille", Z["hell"]("Brille") - .15, Z["dichter"].a + .1), ("mwbrille_hoch", Z["dichter"].a - .1, Z["glut"]("richtige") + .1), ("mwbrille", Z["glut"]("richtige") - .1, Z["ende"].a), ("mwbrille_hoch", Z["ende"].a - .25, T + 1)]),
-        sfx=ton("schwarz-3d", dazu=[(.02, "whoosh", .22)]))
+        sfx=ton("schwarz-3d", dazu=[(.02, "whoosh", .22), (Z["hook"]("hell") - .75, "riser", .16, .9), (Z["hell"]("überall") - .5, "riser", .14, .9), (Z["dichter"]("Gruseldichter") - .02, "explosion", .20), (Z["glut"]("richtige") + .15, "sparkle", .34), (Z["ende"]("Anfang") - .9, "riser", .15, .9)]))
