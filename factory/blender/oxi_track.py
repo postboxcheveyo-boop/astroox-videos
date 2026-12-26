@@ -85,6 +85,22 @@ def _oximw(hoch):
         T.append(ns['tube']([(q*.55, .05, 0), (q*.66, .28, .0 if hoch else -.01), (q*.60, .62, -.02)], .045, D_, f))
     T += [ns['tube']([(-.18*s, 0, .05*s), (0, -.07*s, .12*s), (.18*s, 0, .05*s)], .07*s, C_, f), ns['tube']([(.40, .02, .24), (.43, .02, .36), (.47, .02, .46)], .018, G_, f), sphere(1, G_, f, (.485, .02, .50), (.11, .11, .035), seg=32), sphere(.03, L_, f, (.50, .01, .58), seg=16)]; return Gruppe(e, T)
 PROPS['mwbrille'] = _oximw(False); PROPS['mwbrille_hoch'] = _oximw(True)
+# «jacke_rot»: rote Daunenjacke mit Aermeln; «jacke_blau»: blaue Weste darueber (zweite Jacke); «pudelmuetze»   ["jacke_rot", t0, t1]
+AERMEL = []
+def _oxijacke(zwei):
+    e = bpy.data.objects.new('jk', None); C.objects.link(e); e.parent = body; e.location = (0, 0, 0); A_ = mat('jka%d' % zwei, '2f7fe8' if zwei else 'e8383a', .5, coat=.35); F_ = mat('jkf%d' % zwei, 'fff3dc', .95, coat=.02); G_ = mat('jkg%d' % zwei, 'ffd23f', .3, coat=.7); T = []
+    R_, r_ = (.60, .150) if zwei else (.535, .135)
+    for z in ((-.20, .03, .24) if zwei else (-.42, -.22, -.02, .18, .36)): T.append(torus(R_*(.90 if z > .3 else 1), r_, A_, e, (0, .02, z), scale=(1, .90, .95)))
+    T.append(torus(.44 if zwei else .37, .105 if zwei else .10, F_, e, (0, 0, .46 if zwei else .52), scale=(1, .92, .85)))
+    T.append(rbox((.07, .06, .72 if zwei else .95), .02, G_, e, (0, -(R_*.90+r_)+.01, .03 if zwei else -.04), (0, 0, 0)))
+    if not zwei:
+        for i in range(2): o = ns['tube']([(0, 0, .01*k) for k in range(4)], .215, A_, body); T.append(o); AERMEL.append((o, i)); [T.append(torus(.17, .075, F_, HAND[i], (0, 0, -.16)))]
+    return Gruppe(e, T)
+PROPS['jacke_rot'] = _oxijacke(0); PROPS['jacke_blau'] = _oxijacke(1)
+def _oxipudel():
+    e = bpy.data.objects.new('pm', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .78); e.rotation_euler = (math.radians(-10), 0, 0); B_, W_, R_ = mat('pma', '2f7fe8', .85, coat=.05), mat('pmb', 'fff6e6', .9, coat=.03), mat('pmc', 'e8383a', .85, coat=.05); T = [torus(.585, .125, W_, e, (0, .02, .02)), sphere(1, B_, e, (0, .02, .06), (.585, .585, .50), seg=64), torus(.515, .055, R_, e, (0, .02, .26)), sphere(.17, W_, e, (0, .02, .66), seg=40)]
+    return Gruppe(e, T)
+PROPS['pudelmuetze'] = _oxipudel()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
@@ -126,8 +142,10 @@ def state(t):
         u = t-h; hq += (-.10*math.exp(-((u+.07)/.05)**2) + .09*math.exp(-((u-.10)/.09)**2) - .11*math.exp(-((u-.42)/.055)**2) + .04*math.exp(-((u-.54)/.05)**2)) if -.3 < u < .8 else 0; tk = max(tk, .7*math.exp(-((u-.2)/.13)**2))
     return dict(arms=a, rot=(pit+2*sn(t*1.7), rol+2.5*sn(t*1.1), yaw+3*sn(t*.9)+sp), hd=(-lp+2.5*sn(t*1.9)+talk*4*sn(t*7.3), tl+3.5*sn(t*1.25)+talk*5*sn(t*3.9), ly+3*sn(t*1.05)), sq=1+.012*sn(t*3.2)+hq,
                 ant=(9*sn(t*5.3)+60*hq, 8*sn(t*4.4)), tuck=tk, fy=fy, lk=.08*sn(t*2.2)*(1-.6*fy)+fy*.05*sn(t*9), fl=fl*(1+.18*sn(t*65)), props=[(nm, max(0, bk((t-p)/.4, 2)*(1-ss(q-.25, q, t)))*(1+.05*max(0, sn(t*8)))) for nm, p, q in TR.get('props', []) if p < t < q])
+def aermel_(o, i):     # Jackenaermel folgt Oxis Arm, etwas kuerzer
+    P_ = [p.co for p in (ARM[i].data.splines[0].bezier_points or ARM[i].data.splines[0].points)]; Q_ = [Vector(p[:3]) for p in P_]; Q_[-1] = Q_[-2].lerp(Q_[-1], .80); ns['setp'](o, [tuple(q) for q in Q_])
 def apply(s):
-    a = s['arms']; arm(0, a[0], a[1]); arm(1, a[2], a[3]); root.location = (0, 0, 0); root.rotation_euler = [math.radians(x) for x in s['rot']]; head.rotation_euler = [math.radians(x) for x in s['hd']]
+    a = s['arms']; arm(0, a[0], a[1]); arm(1, a[2], a[3]); [aermel_(o, i) for o, i in AERMEL]; root.location = (0, 0, 0); root.rotation_euler = [math.radians(x) for x in s['rot']]; head.rotation_euler = [math.radians(x) for x in s['hd']]
     q = s['sq']; body.scale = (1/q**.5, 1/q**.5, q); ant.rotation_euler = (math.radians(s['ant'][0]), math.radians(s['ant'][1]), 0); lk, tk, fy = s['lk'], s['tuck'], s['fy']; ft = -1.10+.24*tk
     leg(0, (-.25, -.12-lk-.16*tk+.22*fy, -.80), (-.27, .06+lk+.42*fy, ft+.08*fy), .15+lk*2+.3*tk+.7*fy); leg(1, (.25, -.12+lk-.16*tk+.16*fy, -.80), (.27, .06-lk+.34*fy, ft+.03*fy), .15-lk*2+.3*tk+.7*fy)
     for i, o in enumerate(FL): o.scale = (1, 1, 1.4+2.2*s['fl']); o.location.z = -.55-.09*s['fl']
