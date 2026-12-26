@@ -183,7 +183,7 @@ def direct(V):
             e = ss(h("geht") - .3, unter + .25, t); lg = 1 - ss(.45, 1, e); r = h("Reicht"); ky = lerp(300, 420, ss(h.a, c1, t)); gk = 1 + .35 * ss(r - .1, r + .3, t); welt(Q, lg, 1, (330, lerp(520, 1060, e), 128), (735, ky, 46 * gk), planet=(960, 640, 80)); t > r - .1 and Q.eyes(735, ky + 4, 46 * gk * 1.25, "wow", t); hk = lerp(1, .10, ss(.35, 1, e)); heizung(Q, 720, 1125, .50, hk, licht(lg, 1)); lg < .9 and funken(Q, 740, ky + 60, 730, 770, ROT, 5, .5 * (1 - lg), .6, 8); oxi_licht(oxi, tuple(lerp(1, v + .22, 1 - lg) for v in licht(lg, 1))); schnuppe(Q, h("unter") + .05, 180, 300); schnuppe(Q, h("Reicht") + .3, 120, 520, 300, 90); P.p("fragezeichen", 900, 400, .42, r + .15, c1 - .25, frame=0)
         Q = P.teil(c1, c2, "rechts", "weich")
         if Q:
-            himmel(Q, (8, 6, 22), (54, 14, 26)); n0 = h("Nein") + .02
+            himmel(Q, (8, 6, 22), (54, 14, 26)); flirren(Q, .8, (255, 120, 80), 300, 1300); n0 = h("Nein") + .02
             for i in range(100):
                 xx, yy = i % 10, i // 10; X, Y = 252 + xx * 64, 432 + yy * 62; blb = i in (44, 45, 54, 55); an = 1. if blb else 1 - ss(0, .22, t - n0 - .55 * math.hypot(xx - 4.5, yy - 4.5) / 6.4); c = ROT if blb else ORG
                 if an < 1: x_, y_, z_ = Q.xy(X, Y); cv2.circle(Q.img, (int(x_ * 8), int(y_ * 8)), int(17 * z_ * 8), (74, 50, 48), -1, cv2.LINE_AA, 3)
@@ -217,7 +217,7 @@ def direct(V):
             Q.word("1 : 7", 690, 470, 190, sb, None, "gold", .03, "pop"); Q.word("SO HELL LEUCHTEN SIE", 540, 270, 84, c3 + .15, None, "cream", .012, "pop"); oxi()
         Q = P.teil(c4, None, "rechts")
         if Q:
-            himmel(Q, (8, 10, 30), (44, 34, 74)); L_ = h("Lagerfeuer") - .25; k1 = h("Kerzen") - .30; n = ss(L_, L_ + .3, t); tp(Q, "moonfloor", 540, 1347, 1.08, tuple(lerp(a, b, n) for a, b in ((.52, .46), (.40, .52), (.36, .84)))); Q.halo(300, 1010, 420, (255, 170, 80), .30)
+            himmel(Q, (8, 10, 30), (44, 34, 74)); L_ = h("Lagerfeuer") - .25; k1 = h("Kerzen") - .30; n = ss(L_, L_ + .3, t); tp(Q, "moonfloor", 540, 1347, 1.08, tuple(lerp(a, b, n) for a, b in ((.52, .46), (.40, .52), (.36, .84)))); Q.halo(300, 1010, 420 + 26 * sn(t * 9), (255, 170, 80), .34 + .05 * sn(t * 13)); flirren(Q, .9, (255, 200, 150), 350, 1250); schnuppe(Q, h("Kerzen") + .15, 420, 260); schnuppe(Q, h("ersetzen") + .35, 560, 420, 380, 100)
             for x, tt, s_, md in ((140, c4 + .15, .62, 0), (320, k1, .48, 0)):
                 if t > tt: tp(Q, "fackel_kerze", x, 1040, s_ * back((t - tt) / .35, 2), foot=True, phase=x * .01); Q.halo(x, 1040 - 470 * s_, 130 * s_ * 2, (255, 170, 70), .7); Q.eyes(x, 1040 - 190 * s_, 98 * s_, "wow" if n > .5 else "happy", t)
             if t > L_: tp(Q, "lagerfeuer", 815, 1110, .60 * back((t - L_) / .42, 1.8), foot=True, fps=20); Q.halo(815, 880, 470, (255, 130, 40), .75 * n); Q.burst(790, 800, L_ + .15, 34, "spark", 420, 1., 8)
@@ -241,7 +241,7 @@ def direct(V):
     return dict(
         mood="suspense_3", counter=None, theme=dict(hook="zs_tag", ort="space", schatten="zs_tag", loch="zs_tag", abend="zs_rot", loesung="zs_kalt", ende="zs_heim"), trans=dict(ort="left", schatten="right", loch="left", abend="right", loesung="left", ende="right"),
         scenes=dict(hook=hook, ort=ort_, schatten=schatten_, loch=loch, abend=abend, loesung=loesung, ende=ende),
-        cam=[(0, (0, 0, 1.0)), (2.2, (0, 0, 1.03), 1.6), (pk - .2, (0, 0, 1.), .4), (pk + .2, (0, 0, 1.07), 3.0), (hz - .2, (0, 0, 1.), .4), (SA.a, (0, 0, 1.05), 4.5), (SA[1] - .1, (0, 60, 1.16), 2.2), (SA.z - .35, (0, 0, 1.), .5), (AB.a + .2, (0, 0, 1.07), 3.4), (AB[1] - .3, (0, 0, 1.), .4)], shake=[(HK("erfrierst"), 10), (AB[2] + .3, 8)], blur=[], warp=[(.05, .4)], flash=[],
+        cam=[(0, (0, 0, 1.0)), (2.2, (0, 0, 1.03), 1.6), (pk - .2, (0, 0, 1.), .4), (pk + .2, (0, 0, 1.07), 3.0), (hz - .2, (0, 0, 1.), .4), (SA.a, (0, 0, 1.05), 4.5), (SA[1] - .1, (0, 60, 1.16), 2.2), (SA.z - .35, (0, 0, 1.), .5), (AB.a + .2, (0, 0, 1.07), 3.4), (AB[1] - .3, (0, 0, 1.), .4), (AB[1] + .1, (0, 0, 1.05), 2.8), (AB[2] - .4, (0, 0, 1.), .3), (LS[4] - .1, (0, 0, 1.045), 2.8), (EN.a - .3, (0, 0, 1.), .3)], shake=[(HK("erfrierst"), 10), (AB[2] + .3, 8)], blur=[], warp=[(.05, .4)], flash=[],
         oxi=oxi_plan(V, [(HK.a, (250, 1165, .56), "wave", "joy", dict(zu=(540, 700))), (HK("trotzdem") - .1, None, "shock", "wow", dict(zu=(540, 640))),
                          (pk, (150, 1165, .46), "think", "think", dict(zu=(540, 600))), (HK("aber") - .05, None, "shrug", "meh", dict(zu=(540, 520))), (hz, (230, 1165, .52), "side", "happy", dict(zu=(690, 900))), (HK("braucht"), None, "up", "wow", dict(zu=(560, 400))),
                          (HK[3] - .1, (300, 1185, .80), "up", "joy", dict(zu=(420, 400), huepf=True)), 
