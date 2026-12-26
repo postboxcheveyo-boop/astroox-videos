@@ -1,6 +1,7 @@
 VIDEOS["zwei-sonnen"] = [
     ('hook', 'Hier scheinen zwei Sonnen. Und trotzdem erfrierst du.', 'Hier scheinen zwei Sonnen. Und trotzdem erfrierst du.'),
-    ('hook', 'Warum? Oxi hat Sonnencreme, aber keine Jacke. Und seine Heizung braucht Sonnenlicht!', 'Warum? Oxi hat Sonnencreme, aber keine Jacke. Und seine Heizung braucht Sonnenlicht!'),
+    ('hook', 'Warum? Oxi hat Sonnencreme, aber keine Jacke.', 'Warum? Oxi hat Sonnencreme, aber keine Jacke.'),
+    ('hook', 'Und seine Heizung braucht Sonnenlicht!', 'Und seine Heizung braucht Sonnenlicht!'),
     ('hook', 'Zwei Sonnen! Doppelt braun!', 'Zwei Sonnen! Doppelt braun!', 'oxi'),
     ('ort', 'Den Planeten gibt es wirklich: Kepler sechzehn b, zweihundertfünfundvierzig Lichtjahre entfernt.', 'Den Planeten gibt es wirklich: Kepler-16b, 245 Lichtjahre entfernt.'),
     ('ort', 'Er hat keinen festen Boden. Also erfinden wir einen Mond zum Landen.', 'Er hat keinen festen Boden. Also erfinden wir einen Mond zum Landen.'),
@@ -14,7 +15,8 @@ VIDEOS["zwei-sonnen"] = [
     ('abend', 'Meine Creme ist gefroren!', 'Meine Creme ist gefroren!', 'oxi'),
     ('loesung', 'Und auch mit beiden Sonnen hat der Planet im Schnitt nur etwa minus fünfundachtzig Grad.', 'Und auch mit beiden Sonnen hat der Planet im Schnitt nur etwa minus 85 Grad.'),
     ('loesung', 'Dabei ist er näher dran als wir an unserer Sonne!', 'Dabei ist er näher dran als wir an unserer Sonne!'),
-    ('loesung', 'Aber es sind zwei kleine, kühle Sterne. Zusammen leuchten sie nur etwa ein Siebtel so stark wie unsere Sonne.', 'Aber es sind zwei kleine, kühle Sterne. Zusammen leuchten sie nur etwa ein Siebtel so stark wie unsere Sonne.'),
+    ('loesung', 'Aber es sind zwei kleine, kühle Sterne.', 'Aber es sind zwei kleine, kühle Sterne.'),
+    ('loesung', 'Zusammen leuchten sie nur etwa ein Siebtel so stark wie unsere Sonne.', 'Zusammen leuchten sie nur etwa ein Siebtel so stark wie unsere Sonne.'),
     ('loesung', 'Zwei Kerzen ersetzen eben kein Lagerfeuer.', 'Zwei Kerzen ersetzen eben kein Lagerfeuer.'),
     ('ende', 'Für die nächste Reise packt Oxi um.', 'Für die nächste Reise packt Oxi um.'),
     ('ende', 'Zwei Sonnen, zwei Jacken!', 'Zwei Sonnen, zwei Jacken!', 'oxi'),
