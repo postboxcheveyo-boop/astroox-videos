@@ -76,6 +76,15 @@ def _oxidetektiv():
     T += [sphere(1, B_, e, (0, s*.60, .02), (.46, .36, .055), seg=48) for s in (-1, 1)]; T += [ns['tube']([(.60*math.sin(a), .02, .06), (.44*math.sin(a), .02+.0*a, .06+.36*1), (0, .02, .555)], .022, D_, e) for a in (-math.pi/2, math.pi/2)]; T.append(ns['tube']([(0, -.62, .08), (0, -.46, .40), (0, .02, .555), (0, .50, .40), (0, .66, .08)], .022, D_, e))
     T += [sphere(1, B_, e, (s*.52, .02, .30), (.12, .22, .26), seg=40) for s in (-1, 1)]; T += [sphere(.075, D_, e, (0, .02, .565), seg=24)]; return Gruppe(e, T)
 PROPS['detektivhut'] = _oxidetektiv()
+# «mwbrille»: Spezialbrille (Messing, orange Glaeser) vor dem Visier; «mwbrille_hoch»: dieselbe auf die Stirn geschoben   ["mwbrille", t0, t1]
+def _oximw(hoch):
+    e = bpy.data.objects.new('mw', None); C.objects.link(e); e.parent = head; f = bpy.data.objects.new('mwf', None); C.objects.link(f); f.parent = e; f.location = (0, -.47, .93) if hoch else (0, -.70, .47); f.rotation_euler = (math.radians(-46 if hoch else -2), 0, 0); s = .50; T = []
+    G_, D_, C_, L_, K_ = mat('mwg', 'e0a030', .2, coat=.9), mat('mwd', '5a3320', .55, coat=.3), mat('mwc', 'c96a3a', .25, coat=.8), mat('mwl', 'ff6a1e', .05, coat=1), mat('mwk', 'ffe0a0', .1, coat=1)
+    for q in (-1, 1):
+        x = q*.62*s; r9 = (math.radians(90), 0, 0); T += [torus(.46*s, .125*s, G_, f, (x, 0, 0), r9), sphere(1, L_, f, (x, -.01, 0), (.42*s, .10*s, .42*s), seg=48), torus(.44*s, .10*s, D_, f, (x, .09*s, 0), r9), torus(.24*s, .016*s, K_, f, (x, -.105*s, 0), r9), sphere(.07*s, K_, f, (x-.16*s, -.10*s, .18*s), (1.3, .4, .8), seg=16)]
+        T.append(ns['tube']([(q*.55, .05, 0), (q*.66, .28, .0 if hoch else -.01), (q*.60, .62, -.02)], .045, D_, f))
+    T += [ns['tube']([(-.18*s, 0, .05*s), (0, -.07*s, .12*s), (.18*s, 0, .05*s)], .07*s, C_, f), ns['tube']([(.40, .02, .24), (.43, .02, .36), (.47, .02, .46)], .018, G_, f), sphere(1, G_, f, (.485, .02, .50), (.11, .11, .035), seg=32), sphere(.03, L_, f, (.50, .01, .58), seg=16)]; return Gruppe(e, T)
+PROPS['mwbrille'] = _oximw(False); PROPS['mwbrille_hoch'] = _oximw(True)
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
