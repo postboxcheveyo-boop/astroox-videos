@@ -8,6 +8,6 @@ def hook(P, t, oxi):
     import numpy as np; yy, xx = np.mgrid[0:S.H, 0:S.W]; m = cv2.GaussianBlur((xx > 640 - (yy - 900) * .22).astype(np.float32), (0, 0), 3)[..., None]; P.img[:] = (P.img * (1 - m) + b * m).astype(np.uint8)
     a_, e_ = (640 + 900 * .22, 0), (640 - 1020 * .22, 1920); M.linie(P, a_, e_, 14, (255, 250, 235)); M.alp(P, (1.2, 1.3, 1.45))
     P.word("LICHT", 540, 300, 270, -3, None, "cream", 0, wave=0, shine=-9); P.word("VERMISST!", 540, 520, 200, -3, None, "rot", 0, wave=0, shine=-9)
-    f = 1842; st._oxi_bild(P.img, t, f, 540, 1640, 1.18, "wow", -9)
+    M._z["t"] = 61.4; f = 1842; st._oxi_bild(P.img, t, f, 540, 1640, 1.18, "wow", -9)
 st.D["scenes"]["hook"] = hook; st.D["cam"] = [(0, (0, 0, 1.))]; st.D["shake"] = []; st.D["flash"] = []; st.D["warp"] = []; st.D["rumble"] = []
 cv2.imwrite("/home/claude/astroox-videos/schwarz-3d.png", st.frame(int(t * 30))); print("ok")

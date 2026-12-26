@@ -168,11 +168,11 @@ def direct(V):
     def hook(P, t, oxi):     # 0.00 - 8.08   Himmel voller Sterne -> Fragezeichen -> alles gleissend hell
         _z["t"] = t; h = Z["hook"]; q = h("hell") - .30; k = ss(q, q + .95, t); nachthimmel(P); R_ = lambda i: 1. if i < 130 else cl((t - .08 - (i - 130) * .013) / .3)
         k < .95 and sterne(P, 1 - .5 * k, ss(h("Warum") - .15, h("Himmel") + .55, t) * (1 - ss(h[1] - .25, h[1] + .35, t)), 0, R_)
-        for a_, xa, ya, xe, ye in ((.05, 980, 80, 330, 640), (1.25, 130, 120, 560, 520)):      # Sternschnuppen
-            u = (t - a_) / .55; 0 < u < 1.3 and P.trail([(lerp(xa, xe, q_), lerp(ya, ye, q_)) for q_ in np.linspace(max(0, u - .38), min(1, u), 10)], (255, 236, 200), 13, 1 - ss(.9, 1.3, u))
+        for a_, xa, ya, xe, ye in ((-.05, 1000, 60, 300, 660), (.42, 60, 130, 700, 760), (.85, 1040, 380, 420, 860), (1.35, 130, 120, 620, 560)):      # Sternschnuppen
+            u = (t - a_) / .55; 0 < u < 1.3 and P.trail([(lerp(xa, xe, q_), lerp(ya, ye, q_)) for q_ in np.linspace(max(0, u - .38), min(1, u), 10)], (255, 236, 200), 17, 1 - ss(.9, 1.3, u))
         if k > 0: sonnenwand(P, lerp(.0, 1, k))
         hl = lerp(1., 3.1, k); alp(P, (hl * lerp(1, .80, k), hl, hl * lerp(1, 1.35, k)))
-        if t < h("Warum") - .05: P.word("MILLIARDEN STERNE", 540, 300, 104, -9, h("Warum") - .35, "gold", 0, "pop")
+        if t < h("Warum") - .05: P.word("MILLIARDEN STERNE", 540, 320, 96, -9, h("Warum") - .35, "gold", 0, "pop")
         P.word("SCHWARZ?", 640, 890, 136, h("schwarz") - .12, h[1] - .1, "cream", .03, "pop")
         # du: steht neben Oxi, wird im Licht zu Staub
         w = h("nicht") - .12; d0 = h[1] - .05
@@ -319,12 +319,14 @@ def direct(V):
     def ende(P, t, oxi):     # 66.56 - 72.20   aus dem Fragezeichen wird ein Ausrufezeichen
         _z["t"] = t; h = Z["ende"]; nachthimmel(P); an_ = h("Anfang") - .15; g = ss(an_ - .2, an_ + .45, t) * (1 - ss(T - .95, T - .1, t)); g > .01 and cmb(P, -120, .78 * g, .14); fr = 1 - ss(T - .8, T - .1, t)
         sterne(P, 1., fr, ss(h("verrät") - .1, h("also") + .5, t)); g > .1 and P.halo(540, 500, 620, (255, 226, 160), .35 * g); alp(P, (lerp(1, .9, g), lerp(1, 1.1, g), lerp(1, 1.6, g)))
-        P.burst(540, 690, h("also") + .1, 34, "spark", 460); P.word("EIN ANFANG!", 650, 890, 106, an_, T - .75, "cream", .025, "pop"); nachhall(P); oxi()
+        for a_, xa, ya, xe, ye in ((h("dunkle"), 1000, 60, 300, 660), (h("verrät") - .1, 60, 130, 640, 760), (h("Weltall") - .1, 1040, 300, 420, 860), (h("hatte") - .2, 100, 90, 620, 560)):
+            u = (t - a_) / .55; 0 < u < 1.3 and P.trail([(lerp(xa, xe, q_), lerp(ya, ye, q_)) for q_ in np.linspace(max(0, u - .38), min(1, u), 10)], (255, 236, 200), 17, 1 - ss(.9, 1.3, u))
+        P.strahlen(540, 480, 620, (150, 180, 255), 14, .45 * ss(h("also"), h("also") + .3, t) * (1 - g), 16); P.burst(540, 690, h("also") + .1, 34, "spark", 460); P.word("EIN ANFANG!", 650, 890, 106, an_, T - .75, "cream", .025, "pop"); nachhall(P); oxi()
 
     return dict(
         mood="mysterious_2", counter=None, theme=dict(hook="space", wald="teal", hell="deep", dichter="space", alter="deep", dehn="deep", glut="space", ende="space"), trans=dict(wald="left", hell="left", dichter="right", alter="right", dehn="left", glut="right", ende="left"),
         scenes=dict(hook=hook, wald=wald, hell=hell, dichter=dichter, alter=alter, dehn=dehn, glut=glut, ende=ende),
-        cam=[(0, (0, 0, 1.0)), (Z["hook"].a + .1, (0, 0, 1.05), 4.5), (Z["wald"].a - .02, (0, 0, 1.0), .02), (Z["hell"][1], (0, -10, 1.06), 3), (Z["hell"][3] - .1, (0, 0, 1.0), .3), (Z["dichter"][1] + .3, (0, 0, 1.06), 5), (Z["alter"].a - .02, (0, 0, 1.0), .02), (Z["ende"].a, (0, 0, 1.05), 4)], shake=[(Z["wald"]("Autsch"), .5)], blur=[], warp=[], flash=[(Z["hook"]("hell") - .1, .5)],
+        cam=[(0, (0, 0, 1.0)), (.01, (0, -34, 1.08), 2.3, "out"), (2.4, (0, 0, 1.05), 2.6), (Z["wald"].a - .02, (0, 0, 1.0), .02), (Z["hell"][1], (0, -10, 1.06), 3), (Z["hell"][3] - .1, (0, 0, 1.0), .3), (Z["dichter"][1] + .3, (0, 0, 1.06), 5), (Z["alter"].a - .02, (0, 0, 1.0), .02), (Z["ende"].a, (0, -34, 1.09), 3.2), (T - 1.1, (0, 0, 1.0), 1.0)], shake=[(Z["wald"]("Autsch"), .5)], blur=[], warp=[], flash=[(Z["hook"]("hell") - .1, .5)],
         oxi=oxi_plan(V, [(Z["hook"].a, "links", "up", "joy", dict(zu=(540, 300))),
                          (Z["hook"]("Warum") - .1, None, "think", "think", dict(zu=(540, 450))),
                          (Z["hook"]("hell") - .15, None, "shock", "wow", dict(zu=(560, 700))),

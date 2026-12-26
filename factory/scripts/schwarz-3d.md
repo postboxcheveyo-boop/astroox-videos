@@ -23,7 +23,12 @@ Gegenstand: Oxis Spezialbrille (trägt er ab Sekunde 1 auf der Stirn), eingelös
 - Kosmische Hintergrundstrahlung: 2,7 K, rund 1100-fach gestreckt, kommt aus allen Richtungen, Mikrowellen.
 
 ## Quellen
-- https://en.wikipedia.org/wiki/Olbers%27_paradox
 - https://www.scientificamerican.com/article/why-is-the-night-sky-dark-olbers/
 - https://www.uwa.edu.au/news/article/2023/june/why-is-the-sky-dark-at-night-the-200-year-history-of-a-question-that-transformed-our-understanding-of-the-universe
-- https://www.amnh.org/exhibitions/journey-to-the-stars/educator-resources/stars/olbers-paradox
+- https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_reveals_an_almost_perfect_Universe
+- https://en.wikipedia.org/wiki/Olbers%27_paradox
+
+## Posting
+- YouTube-Titel: Warum ist das Weltall schwarz, obwohl es Milliarden Sterne gibt? 🌌 #shorts
+- Caption: Milliarden Sterne – warum ist der Himmel nachts trotzdem schwarz? 🌌 Die Antwort verrät, dass das Weltall einen Anfang hatte. #universum #urknall #space #weltall #fakten #wissen #fy #fürdich
+- Quellen: die ersten drei Links oben

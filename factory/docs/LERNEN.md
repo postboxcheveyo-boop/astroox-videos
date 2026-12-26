@@ -190,3 +190,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Zeigt ein Bild «hält zusammen» und danach «fällt weg», den ersten Zustand schon einen Satz früher zeigen und beschriften, sonst stehen die Pfeile genau beim Wort «ohne» falsch herum. Das fand der Bildprüfer.
 - Dinge am Haken brauchen eine sichtbare Schlinge und ein senkrechtes Seil, sonst wirkt «lässt sich nicht heben» wie «nicht eingehängt».
 - `h("Wort")` findet auch längere Wörter («Neutronen» trifft zuerst «Neutronenstern»): zweites Vorkommen mit `h("Neutronen", 2)`.
+
+## Umbau: schwarz-3d (Produktions-Agent 1, 26.12.2026)
+- Zwei Karten mit denselben Plätzen (Bäume von oben, dann Sterne, `karte()`) erklären einen Vergleich ohne Worte: Jeder Blickstrahl ist echt gerechnet und endet an einem Ding.
+- Zwei verschiedene «helle Himmel» brauchen klar verschiedene Farben und Muster (Sonnenlicht gelb, Mikrowellen rosa gefleckt), sonst widerspricht das zweite Bild dem ersten. Das fand der Bildprüfer.
+- Brille vor Oxis Visier: Die Augen werden sonst auf die Gläser gemalt. `_mitbrille` in scenes/schwarz_3d.py lässt dann nur den Mund zeichnen.
+- Ruhige Nachtszenen: Sternschnuppen, Lichtstrahlen und eine schnelle Kamerafahrt gleich mit einplanen, das spart zwei Render-Runden.
