@@ -37,7 +37,7 @@ def stern(P, x, y, s, a=1., col=(255, 244, 220)): X, Y, z = P.xy(x, y); S3.blit(
 _R = np.random.default_rng(12); NS = 240; SX, SY, SZ, SF = _R.uniform(-60, 1140, NS), _R.uniform(40, 900, NS), _R.uniform(.32, 1.0, NS) ** 1.5, _R.uniform(0, 6.28, NS)
 def frage(n=20):      # Punkte eines Fragezeichens um (540, 500)
     A = [(540 + 118 * cs(rad(w)), 400 + 112 * sn(rad(w))) for w in np.linspace(-185, 62, 13)]; return A + [(566, 536), (543, 576), (540, 622)] + [(526, 712), (554, 712), (540, 700), (540, 726)]
-def ausruf(): return [(540 + (12 if i % 2 else -12) * (1 - i / 22), lerp(290, 622, i / 15)) for i in range(16)] + [(526, 712), (554, 712), (540, 700), (540, 726)]
+def ausruf(): return [(540 + (34 if i % 2 else -34) * (1 - i / 21), lerp(290, 622, i / 15)) for i in range(16)] + [(526, 712), (554, 712), (540, 700), (540, 726)]
 FR, AU = frage(), ausruf(); ZU = sorted(range(NS), key=lambda i: -SZ[i])[:20]; ZU.sort(key=lambda i: SY[i] + SX[i] * .2)
 def sterne(P, a=1., f=0., r=0., an=None, linien=1., tief=False):
     """Sternenhimmel; f = 0..1 zwanzig Sterne wandern zum Fragezeichen, r = 0..1 vom Frage- zum Ausrufezeichen; an(i) = 0..1 Stern ist an"""
@@ -50,10 +50,12 @@ def sterne(P, a=1., f=0., r=0., an=None, linien=1., tief=False):
         o > .01 and stern(P, x, y, s * (.75 + .25 * sn(t * 2.6 + SF[i])) * back(o, 3) * (1.35 if i in ZU and f > .5 else 1), a * q * min(1, o * 2), ((255, 244, 220), (205, 224, 255), (255, 214, 170))[i % 3])
     if tief: [stern(P, SX[-i - 1], SY[i] + 900, SZ[i] * .9, a * .8) for i in range(NS)]
     lk = ss(.75, 1, f) * linien * (1 - ss(.02, .25, r) + ss(.8, 1, r)) * a
-    if lk > .02: [linie(P, pt[k], pt[k + 1], 3, (150, 190, 255), .55 * lk) for k in range(15)] if r < .5 else [linie(P, pt[k], pt[k + 2], 3, (150, 190, 255), .55 * lk) for k in range(14)]
+    if lk > .02: [linie(P, pt[k], pt[k + 1], 3, (150, 190, 255), .55 * lk) for k in range(15)] if r < .5 else [linie(P, pt[k], pt[k + 2], 3, (150, 190, 255), .55 * lk) for k in range(14)] + [linie(P, pt[a], pt[b], 3, (150, 190, 255), .55 * lk) for a, b in ((0, 1), (14, 15))]
 def alp(P, tint=(1, 1, 1), dx=-330, y=1945, s=1.20):
     """Alp bei Nacht mit Huette, Boden laeuft nach unten aus"""
-    sp = prop("almnacht")["spr"][0]; X, Y, z = P.xy(540 + dx, y); S3.blit(P.img, sp, X, Y, s * z, 0, 1, None, sp.h, tint=tint); u = int(Y - 5); l, r = max(0, int(P.xy(-120, 0)[0])), min(W, int(P.xy(1200, 0)[0]))
+    sp = prop("almnacht")["spr"][0]; X, Y, z = P.xy(540 + dx, y); u = int(Y - 5); l, r = max(0, int(P.xy(-120, 0)[0])), min(W, int(P.xy(1200, 0)[0])); g = max(0, int(P.xy(0, 1410)[1]))
+    if g < H and r > l: P.img[g:, l:r] = tuple(int(c * k) for c, k in zip((52, 30, 20), tint))
+    S3.blit(P.img, sp, X, Y, s * z, 0, 1, None, sp.h, tint=tint)
     if 0 < u < H and r > l: P.img[u:, l:r] = P.img[u - 3:u, l:r].mean((0, 1)).astype(np.uint8)
 def nachthimmel(P, hell=0.): himmel(P, (3, 4, 14), (14, 20, 48), 1., 0, 1000)
 
@@ -137,7 +139,7 @@ def cmb(P, x0, a=1., fleck=0., puls=0., R=None, mitte=(540, 700)):
         C = np.array([(20, 40, 150), (50, 120, 220), (150, 210, 235), (255, 226, 150), (255, 160, 60), (214, 60, 34), (120, 14, 24)], np.float32)[:, ::-1]; u = np.clip((g + 2.3) / 4.6, 0, 1) * 5.999; i = u.astype(int); d = (u - i)[..., None]; _c["cm"] = cv2.resize((C[i] * (1 - d) + C[i + 1] * d).astype(np.uint8), (1280, 2200), interpolation=cv2.INTER_CUBIC)
     l, r = max(0, int(P.xy(x0, 0)[0])), min(W, int(P.xy(1200, 0)[0])); o, u = max(0, int(P.xy(0, -700)[1])), min(H, int(P.xy(0, 2600)[1]))
     if r <= l or u <= o or a < .01: return
-    dx, dy = int(60 + 40 * sn(P.t * .25)), int(80 + 14 * P.t % 100); g = np.array((138, 220, 255), np.float32) * (1 + .05 * sn(P.t * 3) + puls); z = P.img[o:u, l:r]; f = np.broadcast_to(g.clip(0, 255).astype(np.uint8), z.shape) if fleck < .01 else cv2.addWeighted(_c["cm"][o + dy:u + dy, l + dx:r + dx], fleck, np.full_like(z, g.clip(0, 255).astype(np.uint8)), 1 - fleck, 0)
+    dx, dy = int(60 + 40 * sn(P.t * .25)), int(80 + 14 * P.t % 100); g = np.array((190, 120, 255), np.float32) * (1 + .05 * sn(P.t * 3) + puls); z = P.img[o:u, l:r]; f = np.broadcast_to(g.clip(0, 255).astype(np.uint8), z.shape) if fleck < .01 else cv2.addWeighted(_c["cm"][o + dy:u + dy, l + dx:r + dx], fleck, np.full_like(z, g.clip(0, 255).astype(np.uint8)), 1 - fleck, 0)
     if R is None: cv2.addWeighted(f, a, z, 1 - a, 0, z); return
     X, Y, _ = P.xy(*mitte); m = np.zeros((H // 4, W // 4), np.float32); cv2.circle(m, (int(X / 4 * 8), int(Y / 4 * 8)), int(R / 4 * 8), 1., -1, cv2.LINE_AA, 3); m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 4), (W, H))[o:u, l:r, None] * a; z[:] = (z * (1 - m) + f * m).astype(np.uint8)
 def welle(P, xa, xe, y, L, A, col, th=13, a=1., ph=0.):
@@ -161,13 +163,13 @@ def direct(V):
         h = Z["hook"]; q = h("hell") - .30; k = ss(q, q + .95, t); nachthimmel(P); R_ = lambda i: 1. if i < 130 else cl((t - h("Milliarden") - (i - 130) * .011 + .35) / .3)
         k < .95 and sterne(P, 1 - .5 * k, ss(h("Warum") - .15, h("Himmel") + .55, t), 0, R_)
         if k > 0: sonnenwand(P, lerp(.0, 1, k))
-        hl = lerp(1., 2.1, k); alp(P, (hl * lerp(1, .80, k), hl, hl * lerp(1, 1.35, k)))
+        hl = lerp(1., 3.1, k); alp(P, (hl * lerp(1, .80, k), hl, hl * lerp(1, 1.35, k)))
         if t < h("Warum") - .05: P.word("MILLIARDEN STERNE", 540, 300, 104, -9, h("Warum") - .35, "gold", 0, "pop")
         P.word("SCHWARZ?", 640, 890, 136, h("schwarz") - .12, h[1] - .1, "cream", .03, "pop")
         # du: steht neben Oxi, wird im Licht zu Staub
         w = h("nicht") - .12; d0 = h[1] - .05
         if t > d0:
-            if t < w + .05: P.figur("junge_wave" if t < q + .1 else "junge_shock", 600, 1165, .95, d0, None); P.tag("DU", 600, 590, 66, "blau", d0 + .25, w - .05)
+            if t < w + .05: P.figur("junge_wave" if t < q + .1 else "junge_shock", 600, 1165, .95, d0, None, a=1 - .5 * ss(h("gäbe"), h("dich"), t)); P.tag("DU", 600, 590, 66, "blau", d0 + .25, w - .05)
             if t > q + .3 and t < w: [P.halo(600 + 70 * sn(i * 2.4 + t * 3), 1120 - 420 * ((t * .9 + i / 9) % 1), 44, (255, 250, 235), .5 * sn(pi * ((t * .9 + i / 9) % 1))) for i in range(9)]
             e = t - w
             if e > 0:
@@ -208,7 +210,7 @@ def direct(V):
             B.tag("Jeder Blick: ein Stern!", 540, 300, 66, "orange", h("Sternen") + .05)
         C = P.teil(c1, c2, "rechts", "oben")
         if C:      # der Himmel fuellt sich lueckenlos
-            k = ss(h[1] - .1, h("hell") + .45, t) ** 1.15; nachthimmel(C); k < .6 and sterne(C, 1 - k); sonnenwand(C, k); hl = lerp(1., 2.1, k); alp(C, (hl * lerp(1, .80, k), hl, hl * lerp(1, 1.35, k)))
+            k = ss(h[1] - .1, h("hell") + .45, t) ** 1.15; nachthimmel(C); k < .6 and sterne(C, 1 - k); sonnenwand(C, k); hl = lerp(1., 3.1, k); alp(C, (hl * lerp(1, .80, k), hl, hl * lerp(1, 1.35, k)))
             C.word("ÜBERALL HELL", 540, 300, 128, h("überall") - .1, None, "blau", .03, "pop")
         D = P.teil(c2, c3, "unten", "links")
         if D:      # die Brille nuetzt nichts
@@ -216,10 +218,10 @@ def direct(V):
             D.stempel("NÜTZT NICHTS", 540, 960, h("nichts") - .12)
         E = P.teil(c3, None, "rechts")
         if E:      # die Erde verdampft
-            sonnenwand(E, 1); v = h("verdampfen") - .05; hz = ss(c3 + .15, v, t); d = ss(v, h.z - .15, t); R = lerp(250, 96, d); x, y = 540 + 7 * hz * sn(t * 47), 660
+            sonnenwand(E, 1); v = h("verdampfen") - .05; hz = ss(c3 + .15, v, t); d = ss(v, h.z - .15, t); R = lerp(250, 96, d); x, y = 540 + 7 * hz * sn(t * 47), 700
             for q_ in range(2): E.halo(x, y, R * 1.9, (120, 30, 0), .0)
             X, Y, z = E.xy(x, y); cv2.circle(E.img, (int(X), int(Y)), int(R * 1.10 * z), (30, 60, 150), -1, cv2.LINE_AA) if d < .9 else None
-            E.planet("earth", x, y, R, lon=20 + t * 14, a=1 - hz ** 2); hz > .1 and E.planet("erde_verbrannt", x, y, R, lon=20 + t * 14, a=hz * (1 - .3 * d)); E.halo(x, y, R * 1.5, (255, 90, 20), .55 * hz); E.eyes(x, y, R * .92, "wow", t, (0, 0), 1 - ss(.75, 1, d))
+            E.planet("earth", x, y, R, lon=20 + t * 14, a=1.); hz > .1 and E.planet("erde_verbrannt", x, y, R, lon=20 + t * 14, a=.62 * hz); E.halo(x, y, R * 1.5, (255, 90, 20), .55 * hz); E.eyes(x, y, R * .92, "wow", t, (0, 0), 1 - ss(.75, 1, d))
             for i in range(30):      # Dampf stroemt in alle Richtungen weg
                 u = (t * (.7 + .5 * d) + i * .618) % 1; a_ = i * 2.399; st_ = ss(h("Erde") - .2, v, t); rr = R * .8 + (130 + 420 * d) * u; wolk(E, x + rr * cs(a_), y + rr * sn(a_) * .95, (.12 + .30 * u) * (1 + .6 * d), ((255, 250, 245), (255, 214, 180), (200, 150, 140))[i % 3], .85 * st_ * sn(pi * u))
             E.tag("rund 5500 °C", 540, 310, 74, "rot", h("Erde") - .15)
@@ -240,8 +242,8 @@ def direct(V):
             if f > .05: p_ = [(430, 60), (470, 170), (440, 250), (500, 360), (470, 450), (520, 560)]; [linie(C, a, b, 12, (240, 244, 255), min(1, f * 1.5)) for a, b in zip(p_, p_[1:])]
             fl = .5 + .06 * sn(t * 11) + .04 * sn(t * 17); g = .42 + .5 * f; tp(C, "zimmerfenster", 540, 900, 1.12, (g * 1.35, g * .82, g * .86), frame=0); C.halo(890, 740, 620, (255, 160, 70), fl * .9)
             fg = "dichter_think" if t < h("ausgerechnet") else "dichter_point" if t < h("Gruseldichter") - .05 else "dichter_shock" if t < h("Edgar") - .15 else "dichter_point"; tp(C, fg, 560, 1010, 1.24, (.80 + f * .4, .86 + f * .3, 1.0), foot=True)
-            tp(C, "dichterpult", 540, 985, .92, (.86, .92, 1.0), sh=.35); C.halo(860, 800, 260, (255, 190, 90), .55 + .1 * sn(t * 13)); kr = h("Gruseldichter") - .05; fr = 26 + int(((t - kr) * 24) % 8) if kr < t < kr + 1.1 else int(((t * 12) % 22)); tp(C, "rabe", 268, 706, .56, (1.05, 1.0, 1.0), frame=fr, foot=True, sh=.3)
-            C.count("1848", 540, 285, 190, h("1848") - .1, h("ausgerechnet") - .1, "gold"); C.word("KRAAH!", 250, 400, 92, kr, h("Edgar") - .15, "cream", .02, "pop"); C.tag("Edgar Allan Poe, Dichter", 540, 270, 62, "lila", h("Edgar") - .1); e = ss(h("Edgar") - .1, h("Edgar") + .3, t)
+            tp(C, "dichterpult", 540, 985, .92, (.86, .92, 1.0), sh=.35); C.halo(860, 800, 260, (255, 190, 90), .55 + .1 * sn(t * 13)); kr = h("Gruseldichter") - .05; fr = 26 + int(((t - kr) * 24) % 8) if kr < t < kr + 1.1 else int(((t * 12) % 22)); tp(C, "rabe", 292, 872, .56, (1.05, 1.0, 1.0), frame=fr, foot=True, sh=.3)
+            C.count("1848", 540, 285, 190, h("1848") - .1, h("ausgerechnet") - .1, "gold"); C.word("KRAAH!", 235, 520, 92, kr, h("Edgar") - .15, "cream", .02, "pop"); C.tag("Edgar Allan Poe, Dichter", 540, 270, 62, "lila", h("Edgar") - .1); e = ss(h("Edgar") - .1, h("Edgar") + .3, t)
             if e > 0: C.p("gedankenwolke", 790, 480, .34, h("Edgar") + .05, None, frame=0, sh=.3); e > .9 and (photon(C, 724 + 90 * cl((t - h("Allan")) / 1.3), 478, 26, "happy"), [C.halo(724 + 26 * i, 512, 9, (255, 226, 130), .8 * ((t * 3 - i) % 6 < 3)) for i in range(6)])
             ruhig(P, .60)
         nachhall(P); oxi()
@@ -257,49 +259,49 @@ def direct(V):
         B = P.teil(c1, None, "rechts")
         if B:      # Lichtgrenze: nur was innerhalb liegt, ist schon da
             himmel(B, (4, 6, 22), (12, 24, 60)); mx, my = 540, 690; R = lerp(190, 262, eout((t - c1) / 1.2)) + 5 * (t - c1); r = np.random.default_rng(5); B.halo(mx, my, R * 1.55, (90, 150, 255), .55)
-            for i in range(46):
-                w_ = i * 2.399; q = R * .30 + 640 * ((i + .5) / 46) ** .62 if i > 5 else 110 + 24 * i; x, y = mx + q * cs(w_), my + q * sn(w_) * .92; inn = q < R - 14
+            for i in range(33):
+                w_ = i * 2.399; q = R * .30 + 660 * ((i + .5) / 33) ** .62 if i > 5 else 110 + 24 * i; x, y = mx + q * cs(w_), my + q * sn(w_) * .92; inn = q < R - 14
                 if abs(q - R) < 26 or not (-20 < x < 1100 and 200 < y < 1160): continue
                 if inn: linie(B, (x, y), (mx + 50 * cs(w_), my + 46 * sn(w_)), 4, (255, 226, 130), .5); B.halo(x, y, 60, (255, 210, 120), .8); B.planet("sun", x, y, 22, lon=i % 4 * 80)
                 else:
                     B.planet("sun", x, y, 20 + i % 3 * 5, lon=i % 4 * 80, a=.85); u = .10 + .13 * (t - c1); u = min(u, (q - R - 26) / q); px, py = lerp(x, mx, u), lerp(y, my, u); linie(B, (x, y), (px, py), 3, (255, 226, 130), .55)
-                    if i % 3 == 0 and q > R + 90: photon(B, px, py + 5 * abs(sn(t * 9 + i)), 33, "happy", 1.); tp(B, "koffer", px + 36, py + 26 + 5 * abs(sn(t * 9 + i)), .115, sh=.2)
+                    if i in (12, 14, 18, 21, 24) and q > R + 90: u = min(.07 + .05 * (t - c1), (q - R - 60) / q); px, py = lerp(x, mx, u), lerp(y, my, u); photon(B, px, py + 5 * abs(sn(t * 9 + i)), 36, "happy", 1., (0, 0), (250, 250, 255)); tp(B, "koffer", px + 36, py + 26 + 5 * abs(sn(t * 9 + i)), .115, sh=.2)
                     else: B.halo(px, py, 26, (255, 236, 160), .95)
-            X, Y, z = B.xy(mx, my); cv2.ellipse(B.img, (int(X * 8), int(Y * 8)), (int(R * z * 8), int(R * .92 * z * 8)), 0, 0, 360, (255, 196, 120), 6, cv2.LINE_AA, 3); B.planet("earth", mx, my, 46, lon=20 + t * 14, glow=(80, 150, 255)); B.tag("Licht schon da", mx, my + 108, 40, "blau", h("Licht") - .05); B.tag("Licht noch unterwegs", 540, 290, 64, "orange", h("noch") - .25)
+            X, Y, z = B.xy(mx, my); cv2.ellipse(B.img, (int(X * 8), int(Y * 8)), (int(R * z * 8), int(R * .92 * z * 8)), 0, 0, 360, (255, 196, 120), 6, cv2.LINE_AA, 3); B.planet("earth", mx, my, 46, lon=20 + t * 14, glow=(80, 150, 255)); B.tag("So weit sehen wir", mx, my + 112, 42, "blau", c1 + .35); B.tag("Licht noch unterwegs", 540, 290, 64, "orange", h("noch") - .25)
         nachhall(P); oxi()
 
     def dehn(P, t, oxi):     # 48.26 - 54.76
         h = Z["dehn"]; c1 = h[1] - .14
         A = P.teil(h.a, c1, None, "oben")
         if A:      # das Netz dehnt sich, die Galaxien bleiben gleich gross
-            k = lerp(.62, 1.18, ss(h("Universum") - .3, h[1] + .1, t)); mx, my = 540, 600; himmel(A, (8, 8, 34), (34, 18, 74))
+            k = lerp(.62, 1.18, ss(h("Universum") - .3, h[1] + .1, t)); mx, my = 540, 610; himmel(A, (8, 8, 34), (34, 18, 74))
             for i in range(-5, 6):
                 for a_, b_ in (((i * 150, -760), (i * 150, 760)), ((-760, i * 150), (760, i * 150))):
                     p_ = [(mx + k * lerp(a_[0], b_[0], j / 14), my + k * lerp(a_[1], b_[1], j / 14) + 12 * sn(j + t * 2)) for j in range(15)]; [linie(A, u, v, 3, (110, 120, 220), .5) for u, v in zip(p_, p_[1:]) if -80 < u[0] < 1160 and 80 < u[1] < 1500]
-            for i, (gx, gy) in enumerate(((0, 0), (-300, -150), (300, -150), (-300, 300), (300, 150), (0, -300), (-150, 150), (150, 300), (450, -300), (-450, 0), (450, 450), (-450, -300))): A.galaxie(("galaxie", "galaxie_gold", "galaxie_blau", "galaxie_andromeda")[i % 4], mx + k * gx, my + k * gy, 98, 55, 20 + 40 * i, 20)
+            for i, (gx, gy) in enumerate(((0, 0), (-300, -150), (300, -150), (-300, 300), (290, 130), (0, -300), (-150, 150), (300, -450), (450, -300), (-450, 0), (450, 0), (-450, -300))): A.galaxie(("galaxie", "galaxie_gold", "galaxie_blau", "galaxie_andromeda")[i % 4], mx + k * gx, my + k * gy, 98, 55, 20 + 40 * i, 20)
             for q in range(4): w_ = pi / 4 + q * pi / 2; u = ss(h("dehnt") - .1, h("dehnt") + .5, t); u > 0 and A.pfeil(mx + 150 * cs(w_), my + 150 * sn(w_), mx + (150 + 190 * u) * cs(w_), my + (150 + 190 * u) * sn(w_), 15, (120, 210, 255), .95)
-            A.word("DEHNT SICH AUS", 540, 290, 116, h("dehnt") - .1, None, "cream", .02, "pop"); A.folge_schild(610, 925, h.a + .32, 2.2)
+            A.word("DEHNT SICH AUS", 540, 290, 116, h("Universum") - .1, None, "cream", .02, "pop"); A.folge_schild(610, 925, h.a + .32, 2.2)
         B = P.teil(c1, None, "unten")
         if B:      # Welle wird lang, rot, unsichtbar
             k = ss(h("fernes") - .1, h("nicht") + .1, t); weg = ss(h("nicht") - .15, h("sehen") + .2, t); himmel(B, (6, 6, 26), (30, 14, 56)); xa, xe = lerp(290, 150, k), lerp(790, 930, k); y = 600; col = farbe(.10 + .84 * k); L = lerp(46, 300, k ** 1.3); hd = lerp(xa + 90, xe - 95, .35 + .65 * k)
             for i in range(-1, 9): gx = 540 + (i - 3.5) * lerp(118, 178, k); linie(B, (gx, 400), (gx, 800), 3, (110, 120, 220), .4)
             B.galaxie("galaxie_gold", xa - 20, y, 105, 58, 24, 14); B.planet("earth", xe + 20, y, 62, lon=20 + t * 14, glow=(80, 150, 255)); B.eyes(xe + 20, y, 58, "happy" if weg < .5 else "sad", t); a_ = 1 - .86 * weg; welle(B, xa + 70, hd - 26, y, L, lerp(48, 74, k), col, 13, a_, t * 9); photon(B, hd, y, 44, "happy" if k < .5 else "wow", a_, (.5, 0), col); weg > .3 and B.p("fragezeichen", hd, y - 8, .30, h("sehen") - .15, sh=.3)
             B.word("GESTRECKT", 540, 300, lerp(110, 150, ss(h("gestreckt"), h("gestreckt") + .6, t)), h("gestreckt") - .1, h("nicht") - .1, "cream", .03, "pop"); B.word("UNSICHTBAR", 540, 300, 140, h("nicht"), None, "rot", .02, "pop")
-            spektrum(B, 465, 930, 700, 84, back((t - c1) / .5, 1.3)); mx = lerp(155, 775, .02 + .98 * k); B.tag("sichtbar", 290, 1020, 42, "weiss", c1 + .3); B.tag("unsichtbar", 690, 1020, 42, "dunkel", c1 + .4); X, Y, z = B.xy(mx, 930); cv2.circle(B.img, (int(X), int(Y)), int(50 * z), (255, 255, 255), 9, cv2.LINE_AA); B.halo(mx, 930, 90, (255, 255, 255), .5)
+            spektrum(B, 465, 930, 700, 84, back((t - c1) / .5, 1.3)); mx = 115 + 700 * (.05 + .56 * k ** .6 + .29 * weg); B.tag("sichtbar", 290, 1020, 42, "weiss", c1 + .3); B.tag("unsichtbar", 690, 1020, 42, "dunkel", c1 + .4); X, Y, z = B.xy(mx, 930); cv2.circle(B.img, (int(X), int(Y)), int(50 * z), (255, 255, 255), 9, cv2.LINE_AA); B.halo(mx, 930, 90, (255, 255, 255), .5)
         nachhall(P); oxi()
 
     def glut(P, t, oxi):     # 54.76 - 66.56
         h = Z["glut"]; br = h("richtige") + .10; c2 = h[2] - .10; c3 = h("Älter") - .12
         A = P.teil(h.a, c3, None, "links")
         if A:
-            nachthimmel(A); sterne(A, .9); u = eout((t - h("leuchtet") + .1) / .8, 3) if t > h("leuchtet") - .1 else 0; zu = ss(h("Auge") - .1, h("nicht") + .5, t); x0 = lerp(1240, 540, u) if t < h[1] - .3 else lerp(540, 1240, ss(h[1] - .3, h[1] + .1, t)); t < h[1] + .15 and u > 0 and cmb(A, x0, 1.)
-            rr = 1750 * ein(cl((t - br) / 1.0), 2); fk = ss(h("Nachglühen") + .2, h("Urknalls") + .5, t); ox = (320, 640)
-            if t > br: cmb(A, -120, 1., fk * .85, 0., None if rr > 1650 else rr, ox)
-            if 0 < u and t < h[1] + .1: linie(A, (x0, -200), (x0, 2300), 10, (255, 250, 235)); A.halo(x0, 500, 260, (255, 220, 150), .5)
+            nachthimmel(A); sterne(A, .9); u = eout((t - h("leuchtet") + .1) / .8, 3) if t > h("leuchtet") - .1 else 0; zu = ss(h("Auge") - .1, h("nicht") + .5, t); x0 = lerp(1240, 540, u) if t < h[1] - .3 else lerp(540, 1240, ss(h[1] - .3, h[1] + .1, t)); t < h[1] + .15 and u > 0 and cmb(A, x0, 1., .38)
+            rr = 1750 * ein(cl((t - br) / 1.0), 2); dk = .40 * ss(c2, c2 + .5, t); fk = ss(h("Nachglühen") + .2, h("Urknalls") + .5, t); ox = (320, 640)
+            if t > br: cmb(A, -120, 1., .38 + fk * .47, 0., None if rr > 1650 else rr, ox); himmel(A, (34, 14, 64), (60, 20, 40), dk)
+            if 0 < u and t < h[1] + .1: linie(A, (x0, -200), (x0, 2300), 10, (255, 250, 235)); A.halo(x0, 500, 260, (255, 190, 230), .45)
             g = cl(max(u * .5 * (t < h[1]), rr / 1700)); alp(A, (lerp(1, .85, g), lerp(1, 1.12, g), lerp(1, 1.75, g)))
-            A.tag("Dein Auge", 270, 330, 58, "blau", h("leuchtet") + .25, h[1] - .35); A.tag("Mikrowellen", 805, 330, 58, "orange", h("Mikrowellen") - .1, h[1] - .35); A.p("mikrowelle", 805, 520, .62, h("Mikrowellen") - .05, h[1] - .35, sh=.4)
+            A.tag("Dein Auge", 270, 330, 58, "blau", h("leuchtet") + .25, h[1] - .35); A.tag("Mikrowellen", 805, 330, 58, "orange", h("Mikrowellen") - .1, h[1] - .35); A.p("parabolantenne", 805, 620, .80, h("Mikrowellen") - .05, h[1] - .35, sh=.4)
             if h("dein") - .1 < t < h[1] - .1: e_ = back((t - h("dein") + .1) / .4, 1.8) * (1 - ss(h[1] - .35, h[1] - .1, t)); X, Y, z = A.xy(270, 540); [cv2.ellipse(A.img, (int(X), int(Y)), (int(a_ * e_ * z), int(b_ * e_ * z)), 0, 0, 360, c_, -1, cv2.LINE_AA) for a_, b_, c_ in ((132, 84, (250, 246, 244)), (62, 62, (190, 120, 40)), (30, 30, (30, 18, 20)))]; cv2.circle(A.img, (int(X - 18 * e_), int(Y - 20 * e_)), max(1, int(12 * e_)), (255, 255, 255), -1, cv2.LINE_AA); A.p("kreuz", 270, 540, .62, h("nicht") - .1, h[1] - .35, sh=.3)
-            t > c2 and (A.word("NACHGLÜHEN", 540, 330, 138, h("Nachglühen") - .1, None, "weiss", .02, "pop"), A.word("DES URKNALLS", 540, 460, 118, h("Urknalls") - .15, None, "weiss", .02, "pop"), A.tag("Unterschiede stark verstärkt, Falschfarben", 540, 590, 34, "dunkel", h("Urknalls") + .25))
+            t > c2 and (A.word("NACHGLÜHEN", 540, 330, 138, h("Nachglühen") - .1, None, "cream", .02, "pop"), A.word("DES URKNALLS", 540, 460, 118, h("Urknalls") - .15, None, "gold", .02, "pop"), A.tag("Unterschiede stark verstärkt, Falschfarben", 540, 590, 34, "dunkel", h("Urknalls") + .25))
         B = P.teil(c3, None, "rechts")
         if B:      # das aelteste Licht neben Baby-Sternen
             cmb(B, -120, 1., .85); himmel(B, (30, 14, 60), (60, 20, 40), .42); B.halo(370, 720, 620, (255, 220, 130), .8); B.strahlen(370, 700, 560, (255, 226, 150), 14, .30, 9); B.p("lichtopa", 370, 740, .70, None, None, sh=.4); B.word("ÄLTER ALS JEDER STERN", 540, 320, 104, h("Älter") - .1, None, "cream", .012, "pop")
@@ -307,9 +309,9 @@ def direct(V):
         P.t > br + .5 and ruhig(P, .60); nachhall(P); oxi()
 
     def ende(P, t, oxi):     # 66.56 - 72.20   aus dem Fragezeichen wird ein Ausrufezeichen
-        h = Z["ende"]; nachthimmel(P); an_ = h("Anfang") - .15; g = ss(an_ - .2, an_ + .45, t) * (1 - ss(T - .95, T - .1, t)); g > .01 and cmb(P, -120, .80 * g, .45); fr = 1 - ss(T - .8, T - .1, t)
+        h = Z["ende"]; nachthimmel(P); an_ = h("Anfang") - .15; g = ss(an_ - .2, an_ + .45, t) * (1 - ss(T - .95, T - .1, t)); g > .01 and cmb(P, -120, .78 * g, .14); fr = 1 - ss(T - .8, T - .1, t)
         sterne(P, 1., fr, ss(h("verrät") - .1, h("also") + .5, t)); g > .1 and P.halo(540, 500, 620, (255, 226, 160), .35 * g); alp(P, (lerp(1, .9, g), lerp(1, 1.1, g), lerp(1, 1.6, g)))
-        P.burst(540, 690, h("also") + .1, 34, "spark", 460); P.word("EIN ANFANG!", 540, 905, 134, an_, T - .75, "gold", .025, "pop"); nachhall(P); oxi()
+        P.burst(540, 690, h("also") + .1, 34, "spark", 460); P.word("EIN ANFANG!", 650, 890, 106, an_, T - .75, "blau", .025, "pop"); nachhall(P); oxi()
 
     return dict(
         mood="mysterious_2", counter=None, theme=dict(hook="space", wald="teal", hell="deep", dichter="space", alter="deep", dehn="deep", glut="space", ende="space"), trans=dict(wald="left", hell="none", dichter="zoom", alter="right", dehn="left", glut="right", ende="left"),
@@ -333,12 +335,12 @@ def direct(V):
                          (Z["alter"].a, "links", "up", "joy", dict(zu=(540, 560), huepf=True)),
                          (Z["alter"][1], "klein_links", "point", "think", dict(zu=(540, 640))),
                          (Z["dehn"].a, "rechts", "sideL", "happy", dict(zu=(600, 930))),
-                         (Z["dehn"][1], None, "think", "think", dict(zu=(540, 620))),
+                         (Z["dehn"][1], "klein_rechts", "think", "think", dict(zu=(540, 620))),
                          (Z["dehn"]("nicht"), None, "shrug", "sad", dict(zu=(700, 620))),
                          (Z["glut"].a, "links", "point", "wow", dict(zu=(700, 400))),
                          (Z["glut"][2] - .05, "links", "up", "joy", dict(zu=(540, 400))),
                          (Z["glut"]("Älter"), "klein_rechts", "sideL", "love", dict(zu=(400, 700))),
                          (Z["ende"].a, "links", "point", "happy", dict(zu=(540, 450))),
                          (Z["ende"]("Anfang") - .1, None, "up", "joy", dict(zu=(540, 450), huepf=True))],
-                     hops=[], spins=[], props=[("mwbrille_hoch", -1, Z["hell"]("Brille") + .1), ("mwbrille", Z["hell"]("Brille") - .15, Z["dichter"].a + .1), ("mwbrille_hoch", Z["dichter"].a - .1, Z["glut"]("richtige") + .1), ("mwbrille", Z["glut"]("richtige") - .1, Z["ende"].a), ("mwbrille_hoch", Z["ende"].a - .25, T + 1)]),
+                     start="da", hops=[], spins=[], props=[("mwbrille_hoch", -1, Z["hell"]("Brille") + .1), ("mwbrille", Z["hell"]("Brille") - .15, Z["dichter"].a + .1), ("mwbrille_hoch", Z["dichter"].a - .1, Z["glut"]("richtige") + .1), ("mwbrille", Z["glut"]("richtige") - .1, Z["ende"].a), ("mwbrille_hoch", Z["ende"].a - .25, T + 1)]),
         sfx=ton("schwarz-3d", dazu=[(.02, "whoosh", .22)]))
