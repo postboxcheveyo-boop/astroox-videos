@@ -6,7 +6,7 @@ TRACK.json: {"fps":30,"dur":67.2,"keys":[[t,"pose",{"yaw":10,"pitch":0,"roll":0,
 Jede Pose geht weich in die naechste ueber (kein Schnitt). Bilder werden nach Inhalt zwischengespeichert:
 aendert sich der Ablauf an einer Stelle, werden nur diese Bilder neu gerendert.
 Ausgabe: OUTDIR/<hash>.png (480x676, Alpha, ohne Gesicht) + OUTDIR/index.json (Bild -> Datei, Visier-Gitter, Fuss, Kopf).
-Posen: down wave point pointL up talk hug shock sad think shrug thumbs fly salute hold hips
+Posen: down wave point pointL up talk hug shock sad think shrug thumbs fly salute hold hips stemm (rechter Arm gestreckt nach oben)
 """
 import sys, os, json, math, hashlib
 TR = json.load(open(sys.argv[1])); OUT = os.path.abspath(sys.argv[2]); SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 6; ONLY = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else None
@@ -132,7 +132,8 @@ def P(nm, t):
             'sad': ((-.62, -.10, -.06), (-.58, -.24, -.44), (.62, -.10, -.06), (.58, -.24, -.44)), 'think': ((-.68, -.24, -.06), (-.30, -.62, -.10), (.62, -.40, .14), (.26, -.74, .66+.02*sn(t*3))),
             'shrug': ((-.72, -.14, .06), (-1.02, -.40, .20+g*.5), (.72, -.14, .06), (1.02, -.40, .20+g*.5)), 'thumbs': ((-.68, -.05, -.02+z), (-.80, -.18, -.38+z), (.70, -.38, .12), (.62, -.80, .40+g*.5)),
             'fly': ((-.62, .10, .0), (-.74, .30, -.28+g), (.76, -.12, .44), (.92, -.40, .98)), 'salute': ((-.66, -.05, -.06), (-.72, -.14, -.42), (.84, -.12, .42), (.56, -.52, .92)),
-            'hold': ((-.66, -.34, .0), (-.42, -.78, .16+g*.4), (.66, -.34, .0), (.42, -.78, .16+g*.4)), 'hips': ((-.82, .0, .04), (-.50, -.22, -.24), (.82, .0, .04), (.50, -.22, -.24))}[nm]
+            'hold': ((-.66, -.34, .0), (-.42, -.78, .16+g*.4), (.66, -.34, .0), (.42, -.78, .16+g*.4)), 'hips': ((-.82, .0, .04), (-.50, -.22, -.24), (.82, .0, .04), (.50, -.22, -.24)),
+            'stemm': ((-.82, .0, .04), (-.50, -.22, -.24), (1.20, -.04, 1.02+z*.5), (1.02, -.10, 2.02+z))}[nm]
 K = sorted(TR['keys'], key=lambda k: k[0]); DEF = dict(yaw=0, pitch=0, roll=0, look=[0, 0], tilt=0, fl=.45, legs='hang')
 FULL = []; cur_ = dict(DEF)
 for t_, nm, kw in K: cur_ = dict(DEF, **kw); FULL.append((t_, nm, cur_))

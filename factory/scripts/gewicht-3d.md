@@ -37,7 +37,7 @@ Gegenstand: die 100-Kilo-Hantel, gezeigt ab Sekunde 5, eingelöst auf dem Mond (
 ## Fakten (NASA Fact Sheets)
 - Anziehung in m/s²: Erde 9,81 · Mond 1,62 · Mars 3,71 · Jupiter 24,79 (Höhe mit 1 bar, ohne Fliehkraft; am Äquator mit Drehung 23,1, also rund 165 kg) · Sonne 274.
 - 70 kg: Mond 11,6 · Mars 26,5 · Jupiter 177 · Sonne 1955. Hantel 100 kg: Mars 37,8 · Mond 16,5.
-- Saturn: 568 / 5,97 = 95 Erdmassen, Halbmesser 9,4-fach. In den Wolken am Äquator rund 64 kg mit Drehung, 75 kg ohne, an den Polen rund 86 kg: darum «fast gleich viel», das Bild zeigt den Äquator.
+- Saturn: 568 / 5,97 = 95 Erdmassen, Halbmesser 9,4-fach. In den Wolken am Äquator rund 64 kg mit Drehung, 75 kg ohne, an den Polen rund 86 kg: darum «fast gleich viel».
 - Jupiter, Saturn und Sonne haben keinen festen Boden: Die Figur steht auf einem schwebenden Deck.
 - Mond: Sprung von 45 cm auf der Erde ergibt rund 2,7 m (ohne schweren Raumanzug).
 
