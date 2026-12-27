@@ -101,6 +101,13 @@ def _oxipudel():
     e = bpy.data.objects.new('pm', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .78); e.rotation_euler = (math.radians(-10), 0, 0); B_, W_, R_ = mat('pma', '2f7fe8', .85, coat=.05), mat('pmb', 'fff6e6', .9, coat=.03), mat('pmc', 'e8383a', .85, coat=.05); T = [torus(.585, .125, W_, e, (0, .02, .02)), sphere(1, B_, e, (0, .02, .06), (.585, .585, .50), seg=64), torus(.515, .055, R_, e, (0, .02, .26)), sphere(.17, W_, e, (0, .02, .66), seg=40)]
     return Gruppe(e, T)
 PROPS['pudelmuetze'] = _oxipudel()
+# «stirnband»: Schweissband mit Knoten und zwei Armbaendern, wie ein Gewichtheber   ["stirnband", t0, t1]
+def _oxiband():
+    e = bpy.data.objects.new('sb', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .80); e.rotation_euler = (math.radians(-10), 0, 0); R_, W_ = mat('sba', 'e8303f', .85, coat=.05), mat('sbb', 'fff6e6', .85, coat=.05); T = [torus(.590, .085, R_, e, (0, .02, .0), scale=(1, 1, 1.35)), torus(.612, .070, W_, e, (0, .02, .0), scale=(1, 1, .55))]
+    T.append(sphere(.11, R_, e, (.50, -.36, .02), (1, .8, .9), seg=24)); T += [ns['tube']([(.52, -.38, .02), (.70, -.42, -.05+.10*k), (.90+.06*k, -.38, -.20+.24*k)], .055, R_, e) for k in (0, 1)]
+    for i in range(2): T += [torus(.155, .060, R_, HAND[i], (0, 0, -.16), scale=(1, 1, 1.3)), torus(.170, .040, W_, HAND[i], (0, 0, -.16))]
+    return Gruppe(e, T)
+PROPS['stirnband'] = _oxiband()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):

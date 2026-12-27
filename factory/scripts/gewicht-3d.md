@@ -1,7 +1,7 @@
 # So viel würdest du auf anderen Planeten wiegen (Umbau in 3D)
 
 Short · Datei `gewicht-3d.mp4` · Thumbnail `gewicht-3d.png` · Sendetag 22.1.2027, 18:00
-Umbau von `gewicht.mp4`. 9 alte Helmut-Zeilen, 8 neue, 3 neue Oxi-Rufe. Prüfer: Runde 1 7.4; alle drei Änderungen umgesetzt (Oxis Wette als Einsatz, Jupiter gekürzt, Schluss löst die Wette ein und führt zum Anfang), seine Erwartung damit rund 8.2.
+Umbau von `gewicht.mp4`. 9 alte Helmut-Zeilen, 8 neue, 3 neue Oxi-Rufe. Prüfer: Runde 1 7.4, Runde 2 **8.05** (nach drei Änderungen: Oxis Wette als Einsatz, Jupiter gekürzt, Schluss löst die Wette ein und führt zum Anfang).
 Gegenstand: die 100-Kilo-Hantel, gezeigt ab Sekunde 5, eingelöst auf dem Mond (68 s).
 
 ## Text
