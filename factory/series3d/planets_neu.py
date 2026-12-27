@@ -11,12 +11,14 @@ NEU = {
  # Exoplaneten
  "exo_lava": A((1.3, .4, .1), .9, e=.62), "exo_ozean": A((.25, .6, 1.3), 1.1, e=.5), "exo_eis": A((.6, .9, 1.2), .6, e=.4), "exo_schwarz": A((1.1, .12, .05), .55, e=.5), "exo_glasregen": A((.2, .45, 1.3), 1.0, e=.52), "exo_heiss": A((1.3, .7, .4), 1.2, e=.5), "exo_rosa": A((1.2, .4, .8), .8, e=.5), "exo_wueste": A((1, .7, .4), .5, e=.48),
  "exo_wald": A((.4, .9, .8), .9, e=.5), "exo_diamant": A((.8, .9, 1.2), .4, e=.45), "exo_gestreift": A((.6, .8, 1.2), .6, e=.48), "exo_auge": A((.5, .8, 1.2), .6, e=.45), "exo_lila": A((.8, .4, 1.3), .8, e=.52), "exo_ringe": A((1, .7, .5), .4, e=.46, rings=True),
+ # Neptun in echter Farbe (blass blaugruen, Irwin u. a. 2024), gleiche Baender wie "neptune"
+ "neptune_blass": A((.55, .85, .95), .55, e=.50),
  # Sterne (leuchten selbst)
  "stern_rot": A((1.7, .5, .2), 1.4, emit=1.1), "stern_blau": A((.5, .8, 1.9), 1.7, emit=1.25), "stern_weiss": A((1.2, 1.3, 1.6), 1.5, emit=1.2), "stern_orange": A((1.6, .8, .3), 1.4, emit=1.15), "stern_neutron": A((.7, .9, 1.9), 1.8, emit=1.3), "stern_braun": A((1.2, .3, .3), .8, emit=.8), "stern_riese": A((1.8, .45, .12), 1.7, emit=1.05)}
 
 def make(n, K):
     """K = Modul planets (fbm, ramp, bands, craters, _P, _la, _lo, TW, TH). Rueckgabe: Bild, Hoehenfeld oder None"""
-    f, R, bands, cr = K.fbm, K.ramp, K.bands, K.craters; la, lo = K._la, K._lo; P = K._P; H = None; sd = 200 + 7 * sorted(NEU).index(n); one = np.ones_like(lo); cl = np.clip; ab = np.abs
+    f, R, bands, cr = K.fbm, K.ramp, K.bands, K.craters; la, lo = K._la, K._lo; P = K._P; H = None; sd = 200 + 7 * (sorted(set(NEU) - {"neptune_blass"}) + ["neptune_blass"]).index(n); one = np.ones_like(lo); cl = np.clip; ab = np.abs
     def pt(lon, lat): a, b = math.radians(lon), math.radians(lat); return np.array([math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)], np.float32)
     def dist(lon, lat): return np.arccos(cl(P @ pt(lon, lat), -1, 1))
     def risse(s, nr, br=.006, tiefe=4):     # Linien (Grosskreise, leicht gewellt)
@@ -24,6 +26,8 @@ def make(n, K):
         for _ in range(nr): k = rng.normal(size=3).astype(np.float32); k /= np.linalg.norm(k); m = np.maximum(m, np.exp(-((P @ k + .10 * (w - .5) + rng.uniform(-.4, .4)) / (br * rng.uniform(.6, 2))) ** 2) * rng.uniform(.4, 1))
         return m
     def mix(a, b, m): return a * (1 - m[..., None]) + np.array(b, np.float32) * m[..., None] if not isinstance(b, np.ndarray) else a * (1 - m[..., None]) + b * m[..., None]
+    if n == "neptune_blass":
+        b, q = bands(73, 10, .06); im = R(.5 * b + .5 * q, [(0, (92, 160, 186)), (.6, (120, 188, 206)), (1, (168, 218, 226))]); c = np.array([math.cos(math.radians(-20)), 0, math.sin(math.radians(-20))], np.float32); e = cl(1 - np.arccos(cl(P @ c, -1, 1)) / .06, 0, 1) ** .8; return mix(im, (70, 126, 156), .5 * e), None
     if n == "io":
         a = f(sd, 7, 2.2, warp=.6); im = R(a, [(0, (150, 96, 40)), (.35, (222, 176, 66)), (.6, (246, 220, 120)), (1, (252, 244, 206))]); rng = np.random.default_rng(sd)
         for _ in range(46): d = dist(rng.uniform(-180, 180), math.degrees(math.asin(rng.uniform(-.9, .9)))); r = rng.uniform(.012, .05); im = mix(im, (206, 84, 34), .55 * np.exp(-((d - r * 1.7) / (r * .5)) ** 2)); im = mix(im, (40, 24, 20), np.exp(-(d / r) ** 4) * .9)

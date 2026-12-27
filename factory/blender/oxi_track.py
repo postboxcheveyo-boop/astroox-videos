@@ -108,6 +108,26 @@ def _oxiband():
     for i in range(2): T += [torus(.155, .060, R_, HAND[i], (0, 0, -.16), scale=(1, 1, 1.3)), torus(.170, .040, W_, HAND[i], (0, 0, -.16))]
     return Gruppe(e, T)
 PROPS['stirnband'] = _oxiband()
+# «eimer»: gelber leerer Eimer an der linken Hand; «bart»: langer weisser Bart; «partyhut»: Geburtstagshut   ["eimer", t0, t1]
+def _oxieimer():
+    e = bpy.data.objects.new('ei', None); C.objects.link(e); e.parent = body; Y_, D_, O_, G_ = mat('eia', 'ffc928', .3, coat=.9), mat('eib', '8a5a10', .75, coat=.05), mat('eic', 'ff7a26', .3, coat=.9), mat('eig', 'd5dae8', .2, coat=.8); T = []; k = .40; v, f = [], []; n = 40
+    PR = [(0, -.86), (.60, -.86), (.82, .44), (.90, .48), (.90, .57), (.80, .57), (.76, .42), (.58, -.72), (0, -.74)]
+    for r_, z in PR: v += [(max(r_, .002)*k*math.cos(2*math.pi*i/n), max(r_, .002)*k*math.sin(2*math.pi*i/n), z*k-.54) for i in range(n)]
+    for j in range(len(PR)-1): f += [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for i in range(n)]
+    for a, b, m in ((0, 5, Y_), (5, 8, D_)): me = bpy.data.meshes.new('ei'); me.from_pydata(v, [], f[a*n:b*n]); o = bpy.data.objects.new('ei', me); C.objects.link(o); o.data.materials.append(m); o.data.polygons.foreach_set('use_smooth', [True]*len(o.data.polygons)); o.parent = e; T.append(o)
+    T += [torus(.725*k, .035*k, O_, e, (0, 0, -.18*k-.54), scale=(1, 1, 1.6)), torus(.655*k, .03*k, O_, e, (0, 0, -.66*k-.54)), ns['tube']([(-.89*k, 0, .46*k-.54), (-.80*k, 0, 1.0*k-.54), (0, 0, .02), (.80*k, 0, 1.0*k-.54), (.89*k, 0, .46*k-.54)], .020, G_, e)]
+    return Gruppe(e, T)
+def _oxibart():
+    e = bpy.data.objects.new('bt', None); C.objects.link(e); e.parent = head; W_ = mat('bta', 'fbfaff', .75, coat=.05); W2 = mat('btb', 'e6e6f2', .8, coat=.05); T = []
+    for i, (x, l) in enumerate(((-.44, .30), (-.33, .62), (-.20, .92), (-.07, 1.14), (.07, 1.18), (.20, .96), (.33, .64), (.44, .32))):
+        o = ns['tube']([(x*1.05, -.44+.25*abs(x), .10+.30*abs(x)), (x*.98, -.66+.22*abs(x), -.06), (x*.86, -.72+.18*abs(x), -.06-l*.5), (x*.55+.03*(-1)**i, -.70, -.06-l)], .125, W_ if i % 2 else W2, e); [setattr(b, 'radius', r_) for b, r_ in zip(o.data.splines[0].bezier_points, (.9, 1.15, 1.0, .25))]; T.append(o)
+    for s in (-1, 1): o = ns['tube']([(s*.02, -.72, .07), (s*.22, -.74, .10), (s*.44, -.62, .02), (s*.58, -.52, .12)], .085, W_, e); [setattr(b, 'radius', r_) for b, r_ in zip(o.data.splines[0].bezier_points, (1.0, 1.1, .75, .25))]; T.append(o)
+    return Gruppe(e, T)
+def _oxiparty():
+    e = bpy.data.objects.new('ph', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .86); e.rotation_euler = (math.radians(-12), math.radians(9), 0); A_, B_, W_ = mat('pha', 'ff4f8a', .4, coat=.6), mat('phb', 'ffd23f', .4, coat=.6), mat('phc', 'fff6e6', .8, coat=.05); T = []; n = 48
+    for j in range(5): r0, r1 = .40*(1-j/5), .40*(1-(j+1)/5)+.004; z0, z1 = .80*j/5, .80*(j+1)/5; me = bpy.data.meshes.new('ph'); me.from_pydata([(r_*math.cos(2*math.pi*i/n), r_*math.sin(2*math.pi*i/n), z) for r_, z in ((r0, z0), (r1, z1)) for i in range(n)], [], [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)]); o = bpy.data.objects.new('ph', me); C.objects.link(o); o.data.materials.append(A_ if j % 2 == 0 else B_); o.data.polygons.foreach_set('use_smooth', [True]*n); o.parent = e; T.append(o)
+    T += [sphere(.12, W_, e, (0, 0, .82), seg=24), torus(.40, .05, W_, e, (0, 0, .0))]; return Gruppe(e, T)
+PROPS['eimer'] = _oxieimer(); PROPS['bart'] = _oxibart(); PROPS['partyhut'] = _oxiparty()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
@@ -158,6 +178,7 @@ def apply(s):
     leg(0, (-.25, -.12-lk-.16*tk+.22*fy, -.80), (-.27, .06+lk+.42*fy, ft+.08*fy), .15+lk*2+.3*tk+.7*fy); leg(1, (.25, -.12+lk-.16*tk+.16*fy, -.80), (.27, .06-lk+.34*fy, ft+.03*fy), .15-lk*2+.3*tk+.7*fy)
     for i, o in enumerate(FL): o.scale = (1, 1, 1.4+2.2*s['fl']); o.location.z = -.55-.09*s['fl']
     on = dict(s['props'])
+    if 'eimer' in on: PROPS['eimer'].location = tuple(HAND[0].location); PROPS['eimer'].rotation_euler = (-root.rotation_euler[0]*.7, -root.rotation_euler[1]*.7, 0)     # haengt immer senkrecht an der Hand
     for nm, o in PROPS.items(): k = on.get(nm, 0); o.hide_render = k < .02; o.scale = (max(k, .001),)*3
 r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'FAST'
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3; cy.blur_glossy = 1

@@ -18,6 +18,6 @@ VIDEOS["neptun-3d"] = [
     ("diamonds", "Forscher vermuten, dass es tief in seinem Inneren Diamanten regnet.", "Forscher vermuten, dass es tief in seinem Inneren Diamanten regnet."),
     ("diamonds", "Diamanten? Eimer runter!", "Diamanten?! Eimer runter!", "oxi"),
     ("diamonds", "Das Seil müsste von Zürich bis nach Peking reichen.", "Das Seil müsste von Zürich bis nach Peking reichen."),
-    ("ende", "Ich warte! Bis zu meinem Geburtstag!", "Ich warte! Bis zu meinem Geburtstag!", "oxi"),
-    ("ende", "Das kann hundertfünfundsechzig Jahre dauern, Oxi.", "Das kann 165 Jahre dauern, Oxi."),
+    ("end", "Ich warte! Bis zu meinem Geburtstag!", "Ich warte! Bis zu meinem Geburtstag!", "oxi"),
+    ("end", "Das kann hundertfünfundsechzig Jahre dauern, Oxi.", "Das kann 165 Jahre dauern, Oxi."),
 ]
