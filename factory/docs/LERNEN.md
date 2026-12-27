@@ -202,3 +202,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Eine laufende Anzeige (`P.anzeige`) fängt 1,5 s vor der nächsten Stufe an zu laufen, auch über das Szenenende: für jede Szene nur die Stufen bis dorthin übergeben (`stufen(t)`), sonst steigt sie schon wieder, während «schwächer» gesagt wird. Das fand der Bildprüfer.
 - `flirren()` (Staub im Licht) und `schnuppe()` gleich von Anfang an in ruhige Szenen setzen: Standbilder sanken von 43 auf 1.
 - Oxi trägt Kleidung mit Ärmeln (`jacke_rot`, `jacke_blau`), das trägt eine Pointe ohne Worte.
+
+## Umbau: gewicht-3d (Produktions-Agent 1, 27.12.2026)
+- Eine Zahlenliste (Kilo pro Planet) wird zur Geschichte, wenn ein Ding überallhin mitkommt: Oxis Wette mit der 100-Kilo-Hantel gibt Einsatz, Mitte und Pointe. Schild immer «wie 17 kg», denn die Masse bleibt gleich.
+- Wer an einem Ort schwer ist, darf dort nie fliegen oder springen, und auf der Erde darf Oxi die Hantel in keinem Bild halten. Beides las sich ohne Ton als «leicht». Das fand der Bildprüfer.
+- Abschnitte mit `himmel()` nur mit «links»/«rechts» wechseln: Bei «oben»/«unten» springt der Hintergrund sofort ins Bild (harter Sprung).
+- In Prüfbögen nur Bilder zeigen, für die Oxi schon gerendert ist, sonst bemängelt der Prüfer das orange Platzhalter-Oval.
