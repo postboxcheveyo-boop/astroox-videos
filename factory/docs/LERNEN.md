@@ -208,3 +208,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Wer an einem Ort schwer ist, darf dort nie fliegen oder springen, und auf der Erde darf Oxi die Hantel in keinem Bild halten. Beides las sich ohne Ton als «leicht». Das fand der Bildprüfer.
 - Abschnitte mit `himmel()` nur mit «links»/«rechts» wechseln: Bei «oben»/«unten» springt der Hintergrund sofort ins Bild (harter Sprung).
 - In Prüfbögen nur Bilder zeigen, für die Oxi schon gerendert ist, sonst bemängelt der Prüfer das orange Platzhalter-Oval.
+
+## Umbau: neptun-3d (Produktions-Agent 2, 27.12.2026)
+- Eine 7-Fakten-Liste trägt ein verlorenes Ding: Der Eimer wird bei Fakt 1 weggeweht, die Suche ist der Haken in der Mitte, bei Fakt 5 taucht er wieder auf und am Schluss bleibt er leer. Der alte Listen-Einstieg («Sieben Fakten über …») kostete beim Prüfer am meisten (6.7), ein neuer erster Satz reichte für 8.1.
+- Laufende Zähler nie mit «ÜBER» oder «ERST IN» beschriften: Zwischenwerte («ÜBER 16 KM/H», «ERST IN 77 JAHREN») sind im Standbild falsche Aussagen. Den Zusatz erst beim Endwert zeigen oder die Zahl fest hinstellen. Das fand der Bildprüfer.
+- Forscher mit weissen Wuschelhaaren (`professor_*`) liest man als Einstein: für Geschichten vor 1900 `rechner1846_*` oder eine eigene Rolle nehmen.
+- Szenen-Schlüssel des Schlusses bei Fakten-Videos `end` nennen, nicht `ende`, sonst zählt der Zähler einen Fakt zu viel.
