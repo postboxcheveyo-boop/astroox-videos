@@ -71,7 +71,7 @@ def direct(V):
     def hook(P, t, oxi):
         h = HK; c1 = h[1] - .14; Q = P.teil(0, c1, None, "links")
         if Q:
-            z = 1 + .05 * t; nep(Q, 540, 690, 372 * z, 0, lon=t * 14, glow=(80, 140, 255)); raetsel(Q, t); Q.word("NEPTUN", 540, 430, 250, -.5, None, "cream", .03, "pop", shine=.6); Q.tag("7 FAKTEN", 540, 245, 76, "orange", -.4, None, rot=-2 + 1.2 * sn(t * 2)); k = h("Kostbares") - .06; Q.burst(540, 690, k, 40, "star", 620, 1.1, 5); oxi()
+            z = 1 + .05 * t; nep(Q, 540, 690, 372 * z, 0, lon=t * 14, glow=(80, 140, 255)); raetsel(Q, t); Q.burst(540, 690, h("Kostbares") - .06, 24, "star", 620, 1.0, 5); Q.word("NEPTUN", 540, 430, 250, -.5, None, "cream", .03, "pop", shine=.6); Q.tag("7 FAKTEN", 540, 245, 76, "orange", -.4, None, rot=-2 + 1.2 * sn(t * 2)); k = h("Kostbares") - .06; oxi()
             Q.word("KOSTBAR!", 540, 620, 168, k, None, "gold", .02, "pop")
         Q = P.teil(c1, None, "rechts")
         if Q:
@@ -93,7 +93,7 @@ def direct(V):
             for i in range(20):      # Winde auf dem Planeten: Striche entlang der Breitengrade
                 la = rad(-62 + 6.6 * i); u = (t * (1.5 + .5 * sn(i * 2.3)) + i * .37) % 1.25; a0 = lerp(-1.45, 1.45, u); ry = R * .99 * cs(la); pts = [(x + ry * sn(b), y - R * .99 * (sn(la) * cs(rad(8)) - cs(la) * cs(b) * sn(rad(8)))) for b in np.linspace(max(-1.45, a0 - .55), min(1.45, a0), 8)]; a0 - .55 < 1.4 and Q.trail(pts, (220, 242, 255), 8, .75)
             if vorn: boe()
-            oxi(); k = ss(h("über") - .3, h("2000") + .3, t); Q.word("SCHNELLSTE WINDE", 540, 300, 104, h("schnellsten") - .1, h("über") - .35, "cream", .012, "pop"); t > h("über") - .3 and Q.count(f"ÜBER {int(2000 * k)} KM/H", 540, 315, 118, h("über") - .3, None, "gold"); Q.burst(540, 320, h("Kilometer") - .05, 26, "spark", 420, .8, 2)
+            oxi(); k = ss(h("über") - .15, h("2000") + .3, t); Q.word("SCHNELLSTE WINDE", 540, 300, 104, h("schnellsten") - .1, h("über") - .75, "cream", .012, "pop"); t > h("über") - .15 and Q.count(f"{int(2000 * k)} KM/H" if k < 1 else "ÜBER 2000 KM/H", 540, 315, 150 if k < 1 else 118, h("über") - .15 if k < 1 else h("2000") + .3, None, "gold"); Q.burst(540, 320, h("Kilometer") - .05, 26, "spark", 420, .8, 2)
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:
             himmel(Q, (24, 74, 168), (120, 196, 240), 1., -100, 1150); Q.wolken(-420, 380, 1080, 7, .55, .9, 4); sturm(Q, t, 12, 640, 960, 2600, .5, seed=3); t0, t1 = h("doppelt") - .35, h("Passagierjet") + .25; u = cl((t - t0) / (t1 - t0)); X0, X1 = 215, 905; xj, xb = lerp(X0, X1, .45 * u), lerp(X0, X1, u)
@@ -115,7 +115,7 @@ def direct(V):
         h = MT; c0, c1, c2 = h("Teleskop") - .30, h[1] - .14, h("Treffer") - .22; Q = P.teil(h.a, c0, None, "oben")
         if Q:
             sterne(Q, .8, 60, 1000); cx, cy = 540, 1010; el = lambda a, r: (cx + 1.0 * r * cs(rad(a)), cy - .92 * r * sn(rad(a))); kz = h("zuerst") - .1; kb = h("berechnet") - .05      # Uranus weicht von seiner Bahn ab, jemand Unsichtbares zieht: dort muss Neptun sein
-            Q.trail([el(a, 440) for a in range(15, 166, 6)], (150, 170, 220), 7, .7); u = cl((t - h.a) / (kb - h.a)); aw = lerp(158, 72, u); pull = lambda a: 440 + 62 * math.exp(-((a - 72) / 26) ** 2); Q.trail([el(a, pull(a)) for a in np.linspace(163, aw, 26)], (120, 240, 235), 12, .95); ux, uy = el(aw, pull(aw)); Q.planet("uranus", ux, uy, 44, lon=t * 40); Q.tag("Uranus", ux - 125, uy + 58, 42, "blau", h.a + .2)
+            Q.trail([el(a, 440) for a in range(15, 166, 6)], (150, 170, 220), 7, .7); u = cl((t - h.a) / (kb - h.a)); aw = lerp(158, 72, u); pull = lambda a: 440 + 62 * math.exp(-((a - 72) / 26) ** 2); Q.trail([el(a, pull(a)) for a in np.linspace(163, aw, 26)], (120, 240, 235), 12, .95); ux, uy = el(aw, pull(aw)); Q.planet("uranus", ux, uy, 44, lon=t * 40)
             nx, ny = el(60, 660); kk = back((t - kz) / .4, 1.8) if t > kz else 0; Q.halo(nx, ny, 210 * kk, (90, 150, 255), .8); ring_strich(Q, nx, ny, 66 * max(.01, kk), GELB, 12, 7, t * 60); t > kz and Q.pfeil(ux + 34, uy - 30, lerp(ux, nx, .66), lerp(uy, ny, .66), 11, (255, 214, 110)[::-1], .9)
             if t < kb + .12: Q.word("?", nx, ny + 34, 100 * max(.1, kk), kz, None, "gold", inn="pop", wave=0)
             else: nep(Q, nx, ny, 50 * back((t - kb) / .35, 2), 0, lon=t * 30); Q.burst(nx, ny, kb + .12, 22, "spark", 260, .7, 3)
@@ -123,7 +123,7 @@ def direct(V):
             r = np.random.default_rng(4)
             for i in range(26):      # Zahlen stroemen vom Pult zum Punkt
                 q = (t * .85 + i / 26) % 1; x = lerp(540 + r.uniform(-150, 150), nx, q) + 60 * sn(q * 9 + i) * (1 - q); y = lerp(760, ny, q); s = str(r.integers(0, 10)) if i % 4 else "+-="[i // 4 % 3]; t > kz - .3 and Q.label(s, x, y, 46, (GELB, CYAN)[i % 2], None) if .06 < q < .9 else None
-            Q.word("ZUERST BERECHNET", 540, 300, 104, kz, None, "gold", .012, "pop"); oxi()
+            Q.tag("Uranus", ux - 125, uy + 58, 42, "blau", h.a + .2); Q.word("ZUERST BERECHNET", 540, 300, 104, kz, None, "gold", .012, "pop"); oxi()
         Q = P.teil(c0, c1, "unten", "links")
         if Q:
             sterne(Q, 1., 110, 1100); k = back((t - c0 - .1) / .5, 1.3); f = h("gefunden") - .1; Q.p("telescope", 400, 860, 1.05, None, sh=.35); Q.trail([(lerp(560, 800, j / 7), lerp(700, 520, j / 7)) for j in range(8)], (130, 200, 255), 26, .35); q = back((t - f) / .4, 1.8) if t > f else 0; Q.halo(820, 505, 90 + 170 * q, (90, 150, 255), .9); nep(Q, 820, 505, 12 + 96 * q, 0, lon=t * 40); t > f and Q.eyes(820, 505, 108 * min(1, q), "happy", t); Q.word("GEFUNDEN!", 540, 300, 138, f, None, "gruen", .02, "pop"); Q.burst(820, 505, f, 26, "star", 330, .9, 4); oxi()
@@ -177,11 +177,11 @@ def direct(V):
             sterne(Q, .9, 90, 1150); schnuppe(Q, h("er"), 90, 420, 360, 110); schnuppe(Q, h("umrundet"), 600, 1060, 380, -90); cx, cy, rx, ry = 540, 748, 415, 255; e0, e1 = h("Entdeckung") + .2, h("Das") + .1; u = ss(0, 1, cl((t - e0) / (e1 - e0))) if t < e1 else 1 + .012 * (t - e1); J = 1846 + 165 * min(1, u); wi = lambda u: pi / 2 - 2 * pi * u; pt = lambda u, f=1.: (cx + rx * f * cs(wi(u)), cy + ry * f * sn(wi(u)))
             X = [Q.xy(*pt(i / 90))[:2] for i in range(91)]; cv2.polylines(Q.img, [np.int32(np.array(X) * 8)], True, (170, 130, 110), 5, cv2.LINE_AA, 3); Q.sonne(cx, cy, 62); [Q.trail([pt(u * j / 60) for j in range(int(60 * .5 * m), int(60 * .5 * (m + 1)) + 1)], (120, 190, 255), 15, .9) for m in (0, 1)] if u > .02 else None
             for jj, n, s, f in ((1886, "motorwagen", .26, .60), (1928, "radio", .24, .58), (1969, "saturn5", .27, .66), (1990, "hubble", .28, .52)):      # was in dieser einen Runde auf der Erde passierte
-                a = (jj - 1846) / 165; tt = next((e0 + (e1 - e0) * q for q in np.linspace(0, 1, 60) if ss(0, 1, q) >= a), e1); px, py = pt(a, f); Q.p(n, px, py, s, tt, None, sh=.3); Q.label(str(jj), px + (62 if n == "saturn5" else 0), py + (-40 if n == "saturn5" else 70), 36, GELB, tt); a_, b_ = pt(a); t > tt and Q.halo(a_, b_, 46, (255, 214, 120), 1.)
+                a = (jj - 1846) / 165; tt = next((e0 + (e1 - e0) * q for q in np.linspace(0, 1, 60) if ss(0, 1, q) >= a), e1); px, py = pt(a, f); Q.p(n, px, py, s, tt, None, sh=.3); Q.label(str(jj), px + (62 if n == "saturn5" else 0), py + (-40 if n == "saturn5" else -62 if n == "hubble" else 92 if n == "motorwagen" else 70), 36, GELB, tt); a_, b_ = pt(a); t > tt and Q.halo(a_, b_, 46, (255, 214, 120), 1.)
             sx, sy = pt(0); Q.tag("1846", sx, sy + 72, 48, "orange", h("Entdeckung") - .1, h("Das") - .1); Q.halo(sx, sy, 60, (255, 170, 80), 1.); x, y = pt(u); nep(Q, x, y, 58, 0, lon=t * 40, glow=(80, 140, 255)); Q.eyes(x, y, 58, "happy" if t > e1 else "wow", t); t > c1 + .3 and Q.count(f"{int(J)}", 540, 335, 180, c1 + .3, None, "gold" if t < e1 else "gruen"); f1 = h("einmal") - .05; Q.tag("1. Runde", 850, 480, 52, "blau", f1, None, rot=5); Q.burst(sx, sy, e1, 40, "confetti", 480, 1.1, 5); Q.tag("GESCHAFFT!", sx, sy + 98, 50, "gruen", e1 - .02); oxi()
         Q = P.teil(c2, None, "unten")
         if Q:
-            Q.strahlen(770, 780, 620, (120, 220, 210), 14, .35, 12); n = h("nie") - .05; Q.p("platform", 770, 1105, .74, None, sh=.35); k = t > n; tp(Q, "torte_alt" if k else "torte", 770, 905, .60 * (1 + .10 * math.exp(-max(0, t - n) * 8) if k else 1), sh=.35); k and Q.burst(770, 820, n, 26, "spark", 360, .8, 6, col=((190, 190, 196), (230, 230, 235))); Q.word("GEBURTSTAG!", 540, 330, 134, c2 + .2, h("Dann") - .2, "cream", .02, "pop"); J = int(165 * ss(h("Dann") - .1, h("Geburtstag") + .1, t)); t > h("Dann") - .1 and Q.count(f"ERST IN {J} JAHREN", 540, 335, 108, h("Dann") - .1, None, "gold" if J < 165 else "rot"); oxi()
+            Q.strahlen(770, 780, 620, (120, 220, 210), 14, .35, 12); n = h("nie") - .05; Q.p("platform", 770, 1105, .74, None, sh=.35); k = t > n; tp(Q, "torte_alt" if k else "torte", 770, 905, .60 * (1 + .10 * math.exp(-max(0, t - n) * 8) if k else 1), sh=.35); k and Q.burst(770, 820, n, 26, "spark", 360, .8, 6, col=((190, 190, 196), (230, 230, 235))); Q.word("GEBURTSTAG!", 540, 330, 134, c2 + .2, h("Dann") - .2, "cream", .02, "pop"); J = int(165 * ss(h("Dann") - .1, h("Geburtstag") + .1, t)); t > h("Dann") - .1 and Q.count("ERST IN 165 JAHREN", 540, 335, 108, h("Dann") - .1, None, "rot"); oxi()
         ruhig(P, .75); nachhall(P)
 
     def triton(P, t, oxi):
@@ -198,14 +198,14 @@ def direct(V):
             Q.tag("Neptun dreht so", 540, 455, 46, "gruen", h("Triton") - .3); k_ = h("kreist"); t > k_ and bogen(Q, x, y + 60, rx, ry * 1.6, 62, 118, 18, (255, 110, 100), .95); Q.tag("Triton kreist so", 540, 1070, 46, "rot", k_); Q.p("verbot", 165, 1010, .42, f, None, sh=.35); Q.word("FALSCHE RICHTUNG!", 540, 310, 112, f, None, "rot", .012, "pop"); oxi()
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:
-            sterne(Q, .9, 80, 1150); nep(Q, 930, 420, 150, 0, lon=-t * 40); xt, yt, rt = 590, 1075, 330; Q.planet("triton", xt, yt, rt, lon=20 + t * 12, lat=6, glow=(190, 190, 255)); k = h("da") - .05; q = back((t - k) / .4, 1.8) if t > k else 0; Q.halo(xt, 625, 330 * q, (255, 214, 110), .8); q > .02 and tp(Q, "eimer_leer", xt, 778 - 26 * abs(sn((t - k) * 6)) * math.exp(-(t - k) * 2), .46 * q, foot=True, frame=int(t * 10) % 60, sh=.4); Q.burst(xt, 625, k, 24, "star", 420, 1., 4); L = h("Eimer") - .1; u = eout((t - L) / .3) if t > L else 0; oxi(); hx, hy = 262, 985
+            sterne(Q, .9, 80, 1150); nep(Q, 945, 590, 125, 0, lon=-t * 40); xt, yt, rt = 590, 1075, 330; Q.planet("triton", xt, yt, rt, lon=20 + t * 12, lat=6, glow=(190, 190, 255)); k = h("da") - .05; q = back((t - k) / .4, 1.8) if t > k else 0; Q.halo(xt, 625, 330 * q, (255, 214, 110), .8); q > .02 and tp(Q, "eimer_leer", xt, 778 - 26 * abs(sn((t - k) * 6)) * math.exp(-(t - k) * 2), .46 * q, foot=True, frame=int(t * 10) % 60, sh=.4); Q.burst(xt, 625, k, 24, "star", 420, 1., 4); L = h("Eimer") - .1; u = eout((t - L) / .3) if t > L else 0; oxi(); hx, hy = 318, 1000
             u > 0 and seil(Q, (hx, hy), (lerp(hx, xt - 2, u), lerp(hy, 441, u)), 40 * (1 - u) - 10); u >= 1 and ring_strich(Q, xt - 2, 441, 26, (255, 240, 205), 1, 9, 0, 1.); Q.word("DA IST ER!", 540, 300, 124, k, None, "gold", .02, "pop")
         Q = P.teil(c2, None, "rechts")
         if Q:
             sterne(Q, .9, 80, 1150); z0 = h("zerreissen") - .02; J = ss(c2 + .2, z0 - .1, t); w = pi * .50 + (t - z0) * .52; xn, yn, rn = 540, 730, 220; rx, ry = lerp(430, 335, J), lerp(130, 96, J); k = eout((t - z0) / 1.0, 2) if t > z0 else 0; px, py = xn + rx * cs(w), yn + 10 + ry * sn(w); vo = sn(w) > 0
             def mond(): sp = S3.planet_img("triton", 58, 30 * int(t * 4) / 4 * 4, 10); X, Y, z = Q.xy(px, py); st = 1 + .55 * ss(z0 - .7, z0, t); S3.blit(Q.img, sp, X, Y, 58 / sp.R * z / st ** .5, math.degrees(math.atan2(yn - py, xn - px)), 1., sx=st); Q.eyes(px, py, 58, "sad" if t > c2 + .9 else "wow", t)
             k > 0 and zerreissen(Q, xn, yn + 10, rx, ry, k, pi * .50 + z0 * .9, False); (k <= 0 and not vo) and mond(); nep(Q, xn, yn, rn, 0, lon=-t * 55, lat=14, glow=(80, 140, 255)); k > 0 and zerreissen(Q, xn, yn + 10, rx, ry, k, pi * .50 + z0 * .9, True); (k <= 0 and vo) and mond(); Q.burst(px, py, z0, 34, "spark", 420, .8, 3); t < z0 and [Q.pfeil(lerp(px, xn, .30) + 0, lerp(py, yn, .30) + d, lerp(px, xn, .52), lerp(py, yn, .52) + d, 8, (110, 120, 255), .8) for d in (-22, 22)]
-            schnuppe(Q, c2 + .4, 60, 330, 380, 120); schnuppe(Q, h("dürfte"), 640, 1010, 360, -90); Q.count(f"in {('%.1f' % (3.6 * J)).replace('.', ',')} Mrd. Jahren", 540, 320, 92, h("Milliarden") - .4, z0 - .1, "cream") if t > h("Milliarden") - .4 else None; Q.word("ZERRISSEN!", 540, 320, 150, z0, None, "rot", .02, "pop"); oxi()
+            schnuppe(Q, c2 + .4, 60, 330, 380, 120); schnuppe(Q, h("dürfte"), 640, 1010, 360, -90); Q.word("in rund 3,6 Mrd. Jahren", 540, 320, 88, h("Milliarden") - .4, z0 - .3, "cream", .01, "pop"); Q.word("ZERRISSEN!", 540, 320, 150, z0, None, "rot", .02, "pop"); oxi()
         ruhig(P, .75); nachhall(P)
 
     def blau(P, t, oxi):
@@ -227,7 +227,7 @@ def direct(V):
             if t > d - .15:
                 for i in range(20):
                     a = rad(14 + 146 * ((i * .618 + .13) % 1)); q, w = r.uniform(.75, 1.25), r.uniform(0, 1); u = (t * .62 * q + w) % 1; f_ = 1 if a < 2.2 else .82; po = lambda v: (x + U * lerp(.68, .34, v) * f_ * cs(a) * .86, y - U * lerp(.68, .34, v) * f_ * sn(a) - .02 * U); k = ss(0, .12, u) * (1 - ss(.86, 1, u)) * ss(d - .15, d + .1, t); X, Y, zz = Q.xy(*po(u))
-                    Q.trail([po(max(0, u - .30) + (u - max(0, u - .30)) * m / 7) for m in range(8)], (170, 235, 255), 11, .7 * k); S3.blit(Q.img, D["spr"][int(t * 24 + 5 * i) % 48], X, Y, (.15 + .05 * (i % 3)) * z * zz, 10 * sn(t * 3 + i), k); f = max(0, sn(t * 6 + i * 1.7)) ** 14; f > .1 and S3.halo(Q.img, X, Y, 56, (230, 250, 255), f * k)
+                    Q.trail([po(max(0, u - .42) + (u - max(0, u - .42)) * m / 7) for m in range(8)], (190, 240, 255), 15, .95 * k); S3.blit(Q.img, D["spr"][int(t * 24 + 5 * i) % 48], X, Y, (.15 + .05 * (i % 3)) * z * zz, 10 * sn(t * 3 + i), k); f = max(0, sn(t * 6 + i * 1.7)) ** 14; f > .1 and S3.halo(Q.img, X, Y, 56, (230, 250, 255), f * k)
             Q.word("DIAMANTEN!", 540, 310, 148, d, None, "eis", .025, "pop"); oxi()
         def decke(Q, y=960): himmel(Q, (26, 88, 112), (150, 220, 226), 1., -100, 1100); Q.wolken(46, 420, 760, 5, .5, 1., 5, (1., .97, .85)); see(Q, y, t, BL)
         Q = P.teil(c1, c2, "rechts", "links")
@@ -239,22 +239,21 @@ def direct(V):
             sterne(Q, .8, 70, 1100); x, y, R, lo, la = 450, 690, 330, 62 + 2 * sn(t), 38; Q.planet("earth", x, y, R, lon=lo, lat=la, sun=(-20, 20), glow=(110, 170, 255)); vek = lambda p: np.array([cs(rad(p[1])) * cs(rad(p[0])), cs(rad(p[1])) * sn(rad(p[0])), sn(rad(p[1]))]); A, B = vek(ZH), vek(PK); W0 = math.acos(float(A @ B))
             def gk(u): v = (sn((1 - u) * W0) * A + sn(u * W0) * B) / sn(W0); return ort(math.degrees(math.atan2(v[1], v[0])), math.degrees(math.asin(v[2])), x, y, R, lo, la, 1 + .10 * sn(pi * u))
             z0, p0 = h("Zürich") - .05, h("Peking") + .05; u = ss(z0, p0, t); (ax, ay), (bx, by) = gk(0), gk(1)
-            if u > .01: q = [Q.xy(*gk(u * i / 40))[:2] for i in range(41)]; pp = [np.int32(np.array(q) * 8)]; cv2.polylines(Q.img, pp, False, (50, 70, 110), 17, cv2.LINE_AA, 3); cv2.polylines(Q.img, pp, False, (205, 240, 255), 11, cv2.LINE_AA, 3); ex, ey = gk(u); tp(Q, "eimer_leer", ex, ey + 52, .17, rot=12 * sn(t * 9), frame=3, sh=.3)
-            ph = 118 / prop("pin")["spr"][0].h; Q.p("pin", ax, ay, ph, z0 - .15, None, anchor="foot", inn="drop"); Q.p("pin", bx, by, ph, p0 - .35, None, anchor="foot", inn="drop"); Q.tag("Zürich", ax + 10, ay + 62, 48, "orange", z0); Q.tag("Peking", bx - 60, by + 120, 48, "orange", p0 - .2); Q.count(f"{int(8000 * u / 10) * 10} KM TIEF", 540, 320, 124, z0 - .1, None, "gold") if t > z0 - .1 else None; 
-            def tiefe(I): sx, sy = 885, 1065; tp(I, "schnitt_neptun", sx, sy, .36, (1.06, 1.16, 1.30), sh=0); y0, y1 = sy - 180, sy - 180 + 62 * u; seil(I, (sx - 14, y0 - 60), (sx - 14, y1), 0, 7); tp(I, "eimer_leer", sx - 14, y1 + 14, .055, frame=3)
-            okular(Q, 885, 985, 140, tiefe, (14, 40, 60)); Q.tag("Neptun", 885, 1128, 42, "blau", c2)
+            if u > .01: q = [Q.xy(*gk(u * i / 40))[:2] for i in range(41)]; pp = [np.int32(np.array(q) * 8)]; cv2.polylines(Q.img, pp, False, (50, 70, 110), 17, cv2.LINE_AA, 3); cv2.polylines(Q.img, pp, False, (205, 240, 255), 11, cv2.LINE_AA, 3); ex, ey = gk(u); Q.halo(ex, ey, 60, (255, 236, 190), .9)
+            ph = 118 / prop("pin")["spr"][0].h; Q.p("pin", ax, ay, ph, z0 - .15, None, anchor="foot", inn="drop"); Q.p("pin", bx, by, ph, p0 - .35, None, anchor="foot", inn="drop"); Q.tag("Zürich", ax + 10, ay + 62, 48, "orange", z0); Q.tag("Peking", bx - 60, by + 120, 48, "orange", p0 - .2); Q.count(f"{int(8000 * u / 10) * 10} KM LANG", 540, 320, 124, z0 - .1, None, "gold") if t > z0 - .1 else None; 
+            def tiefe(I): sx, sy = 870, 1050; tp(I, "schnitt_neptun", sx, sy, .42, (1.06, 1.16, 1.30), sh=0); y0, y1 = sy - 205, sy - 205 + 72 * u; seil(I, (sx - 14, y0 - 60), (sx - 14, y1), 0, 7); tp(I, "eimer_leer", sx - 14, y1 + 20, .085, frame=3)
+            okular(Q, 870, 960, 165, tiefe, (14, 40, 60)); Q.tag("im Neptun: 8000 km tief", 775, 1122, 44, "blau", c2)
             Q.burst(bx, by, p0, 24, "spark", 320, .8, 3); oxi()
         ruhig(P, .75); nachhall(P)
 
     def end(P, t, oxi):
         h = EN; k0 = h("165") - .05; k1 = h("Jahre") + .10; k = ss(k0, k1, t); Q = P; n = (t - k0) * 5.2; f = (.5 - .5 * cs(2 * pi * n)) if k0 < t < k1 else 0      # Tage und Naechte rasen vorbei
         himmel(Q, tuple(int(lerp(a, b, .8 * f)) for a, b in zip((26, 88, 112), (8, 14, 40))), tuple(int(lerp(a, b, .7 * f)) for a, b in zip((150, 220, 226), (50, 80, 120))), 1., -100, 1100); f > .05 and sterne(Q, f, 60, 760); w = pi * (n % 1); f and Q.sonne(540 + 620 * cs(w + pi), 640 - 330 * sn(w), 13)
-        Q.wolken(46 + 900 * (k0 < t < k1), 420, 760, 5, .5, 1., 5, (1., .97, .85)); alt = t > k1 - .25; see(Q, 1010, t, BL); wx, wy = 815, 700; ho = ss(k1, k1 + .7, t)     # am Schluss holt die Winde den Eimer herauf: immer noch leer
-        tp(Q, "seilwinde", wx, wy, .56, (.82, .86, .92) if alt else (1, 1, 1), frame=int(-ho * 70) % 48 if ho > 0 else 0, sh=.35); ye = lerp(1290, 905, eout(ho, 2)); seil(Q, (wx - 6, wy + 80), (wx - 6, ye - 125), 0, 8)
-        if ho > 0: tp(Q, "eimer_netz", wx - 6, ye, .36, frame=int(t * 12) % 60, sh=.3)
+        Q.wolken(46 + 900 * (k0 < t < k1), 420, 760, 5, .5, 1., 5, (1., .97, .85)); alt = t > k1 - .25; sturm(Q, t, 12, 420, 980, 1500, .5, (225, 250, 250), seed=11); see(Q, 1010, t, BL); wx, wy = 815, 700; ho = ss(k1, k1 + .7, t)     # am Schluss holt die Winde den Eimer herauf: immer noch leer
+        tp(Q, "seilwinde", wx, wy, .56, (.82, .86, .92) if alt else (1, 1, 1), frame=int(-ho * 70) % 48 if ho > 0 else 0, sh=.35); ye = lerp(1330, 870, eout(ho, 2)); seil(Q, (wx - 6, wy + 80), (wx - 6, ye - 170), 0, 8)
+        if ho > 0: tp(Q, "eimer_netz", wx - 6, ye, .48, frame=int(t * 12) % 60, sh=.3)
         see(Q, 1125, t, BL[1:])
-        if alt: tp(Q, "torte_alt", 528, 1072, .28, sh=.3)
-        oxi(); k0 - .1 < t and Q.count(f"{int(165 * k)} JAHRE", 540, 320, 160, k0 - .1, None, "gold"); Q.word("BIS ZUM GEBURTSTAG", 540, 310, 98, h("Bis") - .05, h[1] - .1, "cream", .012, "pop"); Q.tag("immer noch leer", wx, 1112, 44, "rot", k1 + .55, None, rot=-2); ruhig(P); nachhall(P)
+        flirren(Q, .9, (225, 250, 250), 350, 1150); oxi(); k0 - .1 < t and Q.count(f"{int(165 * k)} JAHRE", 540, 320, 160, k0 - .1, None, "gold"); Q.word("BIS ZUM GEBURTSTAG", 540, 310, 98, h("Bis") - .05, h[1] - .1, "cream", .012, "pop"); Q.tag("Immer noch leer!", wx - 40, 1112, 58, "rot", k1 + .55, None, rot=-2); ruhig(P); nachhall(P)
 
     G = "gross_links"
     return dict(
@@ -268,7 +267,7 @@ def direct(V):
                          (MT.a, "klein_links", "think", "think", dict(zu=(760, 480))), (MT("berechnet"), None, "point", "wow", dict(zu=(860, 440))), (MT("Teleskop") - .2, (880, 1165, .50), "sideL", "happy", dict(zu=(820, 505))), (MT("gefunden"), None, "up", "joy", dict(zu=(820, 505), huepf=True)), (MT[1] - .05, (540, 1165, .44), "think", "happy", dict(zu=(540, 500))), (MT("schaute"), None, "point", "wow", dict(zu=(620, 330))), (MT("Treffer") - .1, "links", "point", "joy", dict(zu=(560, 700), huepf=True)),
                          (EY.a, "links", "point", "happy", dict(zu=(400, 480))), (EY("nicht"), None, "shrug", "think", dict(zu=(690, 720))), (EY[1] - .1, (850, 1175, .54), "sideL", "think", dict(zu=(320, 900))), (EY("Eimer"), None, "point", "sad", dict(zu=(760, 640))),
                          (YE.a, (975, 1130, .40), "shrug", "wow", dict(zu=(500, 900))), (YE("Erdjahre"), None, "shock", "wow", dict(zu=(500, 330), huepf=True)), (YE[1] - .1, (130, 1175, .40), "side", "think", dict(zu=(540, 760))), (YE("Das"), None, "wave", "joy", dict(zu=(540, 1000))), (YE[2] - .15, (285, 1185, .78), "shock", "wow", dict(zu=(770, 850))), (YE("nie"), None, "sad", "sad", dict(zu=(770, 900))),
-                         (TR.a, "rechts", "sideL", "think", dict(zu=(540, 740))), (TR("falsche"), None, "shock", "wow", dict(zu=(400, 800))), (TR[1] - .1, (170, 1175, .54), "up", "joy", dict(zu=(590, 560), huepf=True)), (TR("Eimer"), None, "side", "joy", dict(zu=(590, 520))), (TR[2] - .05, (150, 1165, .48), "hug", "happy", dict(zu=(540, 740))), (TR("zerreissen"), None, "shock", "wow", dict(zu=(540, 760), huepf=True)),
+                         (TR.a, "rechts", "sideL", "think", dict(zu=(540, 740))), (TR("falsche"), None, "shock", "wow", dict(zu=(400, 800))), (TR[1] - .1, (170, 1175, .54), "up", "joy", dict(zu=(590, 560), huepf=True)), (TR("Eimer"), None, "side", "joy", dict(zu=(590, 520))), (TR[2] - .05, (150, 1165, .48), "hug", "sad", dict(zu=(540, 740))), (TR("zerreissen"), None, "shock", "wow", dict(zu=(540, 760), huepf=True)),
                          (BU.a, (190, 1175, .46), "point", "think", dict(zu=(415, 700))), (BU("nachbearbeitet"), (735, 1175, .44), "side", "wow", dict(zu=(915, 480))), (BU("Wahrheit"), None, "point", "think", dict(zu=(915, 660))), (BU("blass"), None, "thumbs", "joy", dict(zu=(415, 690), huepf=True)),
                          (DI.a, "rechts", "sideL", "think", dict(zu=(690, 640))), (DI("tief"), (900, 1175, .46), "think", "wow", dict(zu=(540, 740))), (DI("Diamanten"), None, "up", "love", dict(zu=(540, 600), huepf=True)), (DI[1] - .16, (330, 1190, .76), "talk", "joy", dict(zu=(770, 760), huepf=True)), (DI("runter"), None, "side", "joy", dict(zu=(770, 760))), (DI[2] - .1, "klein_links", "point", "wow", dict(zu=(540, 700))), (DI("Peking"), None, "shock", "wow", dict(zu=(700, 640))),
                          (EN.a, (330, 1190, .80), "hips", "joy", dict(zu=(760, 700), huepf=True)), (EN("Bis"), None, "thumbs", "joy", dict(zu=(540, 640))), (EN[1] - .05, (300, 1185, .72), "down", "happy", dict(zu=(760, 800))), (EN("Jahre"), None, "shrug", "meh", dict(zu=(760, 900)))],
