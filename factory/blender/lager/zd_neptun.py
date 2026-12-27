@@ -63,3 +63,12 @@ def _nregler():
 M('regler', (2.0, 4.7, 0, 0), 4, anim='still', px=1000, yaw=-10)(lambda J: _nregler())
 @M('regler_knopf', (1.7, 1.0, 0, 0), 4, anim='still', px=360, yaw=-10)
 def _(J): box((1.15, .42, .56), _c('fff6e6', .25, .9), None, (0, -.2, 0), bev=.12); box((1.17, .44, .09), _c('ff5a2a', .3, .9), None, (0, -.2, 0), bev=.03); [box((.95, .03, .03), _c('c9c2b6', .5, .2), None, (0, -.42, z), bev=.008) for z in (-.17, .17)]
+
+ROLLEN['rechner1846'] = dict(skin='hell', hair='8a6238', style='scheitel', top='2f6b52', leg='4a4038', shoe='241c1c', out='anzug', tie='fff6e6', schal='fff6e6', h=1.10)     # Mathematiker um 1846 (allgemeine Figur, kein Portraet)
+@M('rechenpult', (5.4, 4.2, 0, .22), 9, anim='still_an', px=1150, step=2)
+def _(J):     # dichterpult ohne Schaedel
+    f = REG['dichterpult'][0](J)
+    for o in C.objects:
+        p = o.parent
+        if p and p.type == 'EMPTY' and abs(p.location.x+1.55) < .01 and p.location.z > .4: o.hide_render = True
+    return f
