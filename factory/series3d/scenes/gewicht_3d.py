@@ -46,7 +46,7 @@ def sterne(P, a=1., n=90, y1=1000, seed=4):
     for i in range(n):
         x, y, q, w = r.uniform(-40, 1120), r.uniform(-60, y1), r.uniform(.2, 1), r.uniform(0, 40); X, Y, _ = P.xy(x, y); xi, yi = int(X), int(Y)
         if 6 < xi < W - 6 and 6 < yi < H - 6: k = a * q * (.65 + .35 * sn(P.t * 3 + w)); c = P.img[yi, xi].astype(float); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int((1.2 + 2.4 * q) * 16), tuple(float(b_ + (e - b_) * k) for b_, e in zip(c, (255, 238, 224))), -1, cv2.LINE_AA, 4)
-def zahl(v, e=" kg"): return f"{int(round(v)):,}".replace(",", "'") + e
+def zahl(v, e=" kg"): return f"{int(round(v))}" + e
 def wiegen(P, x, y, s, fig, kg, col=GELB, fs=1.3, sh=.45, einheit=" kg", zit=0., vor="", **k):
     """Digitalwaage bei (x, y) mit Figur darauf; fig = Name oder (Name, Massstab)"""
     P.p("waage_digital", x, y, s, None, sh=sh); n, m = fig if isinstance(fig, tuple) else (fig, 1.)
@@ -110,7 +110,8 @@ def direct(V):
             for i, (n, R, x, y) in enumerate((("mars", 66, 130, 610), ("saturn", 66, 175, 370), ("sun", 80, 540, 300), ("jupiter", 98, 895, 360), ("moon", 50, 960, 630))):
                 tt = w0 + .16 * i; q = back((t - tt) / .4, 2) if t > tt else 0; hop = 24 * (n != "sun") * max(0, sn((t - h("Nur") + .1) * 9 - i * .9)) if t > h("Nur") - .1 else 0
                 if q > .02: n == "sun" and Q.halo(x, y, 210, (255, 170, 60), .6); Q.planet(n, x, y - hop + 7 * sn(t * 2 + i), R * q, lon=t * 14 + 40 * i)
-            for i in (-1, 1): Q.trail([(540 + i * 520 + (-i * 330) * j / 8, 260 + 760 * j / 8) for j in range(9)], (255, 214, 190), 60, .10)
+            schnuppe(Q, h("Weltall") + .1, 60, 700, 420, 90); schnuppe(Q, h("stemmt") + .1, 640, 480, 380, 120); schnuppe(Q, h("diese") + .25, 120, 480, 300, 100); flirren(Q, .8, (200, 180, 255), 260, 900)
+            for i in (-1, 1): Q.trail([(540 + i * (520 + 60 * sn(t * 2.2 + i)) + (-i * 330) * j / 8, 260 + 760 * j / 8) for j in range(9)], (255, 214, 190), 60, .10)
             buehne(Q); oxi(); hz = h("100"); q = 1 + .10 * math.exp(-abs(t - hz) * 5); hantel(Q, 540, 1010 - 6 * abs(sn(t * 9)) * (h("stemmt") < t < h("diese")), .62 * q, schild="100 kg" if t > hz - .1 else None, sy=-4)
             Q.stempel("WETTE!", 540, 285, h("wettet") - .05, w0 + .05, "rot", 104, -6); Q.word("WO?", 540, 500, 180, h("Nur") - .05, None, "gold", .05, "pop")
         ruhig(P); nachhall(P)
@@ -147,23 +148,23 @@ def direct(V):
             [Q.burst(*st(q), j0 + (m + 1) * D_, 10, "spark", 160, .5, 5 + m) for m, q in enumerate((1, 3, 5))]; Q.word("WENIGER ALS", 540, 215, 92, c1 + .2, None, "cream", .015, "pop"); Q.word("DIE HÄLFTE", 540, 320, 128, h("Hälfte") - .15, None, "gold", .02, "pop"); oxi()
         Q = P.teil(c2, None, "unten")
         if Q:
-            mboden(Q); buehne(Q, 1140, .74); tf = h("schwer") - .02; k = ss(h("38") + .2, h("Für") + .3, t) * (1 - ss(tf, tf + .12, t)); k3 = t > h("38") - .05; w = 5 * sn(t * 44) * (k > .05); oxi(); hantel(Q, 540 + w, 1040 - 62 * k, .74, rot=w * .5, schild="38 kg" if k3 else "100 kg", col="orange" if k3 else "gold", sy=-4); k > .1 and schweiss(Q, 540, 640, k, 6, 190); bruch(Q, 540, 1165, tf + .1, 1.1); staub(Q, 540, 1165, tf + .1, (.50, .66, .95))
+            mboden(Q); buehne(Q, 1140, .74); tf = h("schwer") - .02; k = ss(h("38") + .2, h("Für") + .3, t) * (1 - ss(tf, tf + .12, t)); k3 = t > h("38") - .05; w = 5 * sn(t * 44) * (k > .05); oxi(); hantel(Q, 540 + w, 1040 - 62 * k, .74, rot=w * .5, schild="wie 38 kg" if k3 else "100 kg", col="orange" if k3 else "gold", sy=-4); k > .1 and schweiss(Q, 540, 640, k, 6, 190); bruch(Q, 540, 1165, tf + .1, 1.1); staub(Q, 540, 1165, tf + .1, (.50, .66, .95))
             Q.word("WIE 38 KILO", 540, 250, 138, h("38") - .1, h("noch") - .2, "gold", .02, "pop"); Q.word("ZU SCHWER!", 540, 250, 150, h("noch") - .05, None, "rot", .02, "pop")
         ruhig(P); nachhall(P)
 
     def sboden(P, f=.95): himmel(P, (120, 88, 70), (246, 206, 146), 1., -100, 1000); P.trail([(-150 + 1400 * j / 9, 330 - 26 * sn(j / 9 * pi)) for j in range(10)], (210, 236, 255), 7, .55); P.wolken(60, 420, 700, 6, .45, 1.1, 8, (.62, .84, 1.)); see(P, 1010, P.t, ((.60, .80, .98), (.66, .86, 1.), (.72, .90, 1.)))
     def saturn(P, t, oxi):
-        h = SA; zq = h("Zerquetscht") - .16; c1, c2 = h[1] - .14, h[2] - .14; Q = P.teil(h.a, zq, None, "oben")
+        h = SA; zq = h("Zerquetscht") - .16; c1, c2 = h[1] - .14, h[2] - .14; Q = P.teil(h.a, zq, None, "unten")
         if Q:
             sterne(Q, .9, y1=1250); n0 = h("95") - .30; k = ss(n0 + .95, n0 + 1.5, t); wi = 13 * (1 - eout(k, 2)) + 1.1 * sn(t * 5) * math.exp(-max(0, t - n0 - 1.5) * 2) * (k >= 1); y0 = 1010; tp(Q, "wippe_fuss", 540, y0 + 88, .62, foot=False, sh=.3); tp(Q, "wippe_brett", 540, y0, .92, rot=-wi)
             a = rad(-wi); q = lambda d: (540 + d * cs(a), y0 - 22 + d * sn(a)); x, y = q(-330); e = back((t - h("Saturn") + .15) / .45, 1.4) if t > h("Saturn") - .15 else 0; e > .02 and Q.planet("saturn", x + 20, y - 146, 150 * e, lon=t * 14, lat=9); x, y = q(300); n = erdhaufen(Q, x, y - 2, 15.5, n0, .0125)
             t > n0 and Q.word(f"{n} ERDEN", 805, 470, 92, -9, None, "blau", 0, "pop", maxw=430); Q.word("SATURN", 250, 470, 92, h("Saturn") - .1, None, "gold", .02, "pop", maxw=420); Q.word("GLEICH SCHWER", 540, 250, 120, h("schwer") - .05, None, "gruen", .02, "pop"); oxi()
-        Q = P.teil(zq, c1, "unten", "links")
+        Q = P.teil(zq, c1, "oben", "links")
         if Q: himmel(Q, (30, 18, 40), (120, 70, 64)); k = eout((t - zq) / 1.3, 2); Q.planet("saturn", 540, 40 + 260 * k + 6 * sn(t * 40), 330, lon=t * 12, lat=9); tp(Q, "astronautin_shock", 540, 1165 + 3 * sn(t * 50), .92, foot=True, sh=.5); [Q.trail([(x, 640 + 30 * j + (t * 600 + x) % 60) for j in range(4)], (150, 200, 255), 9, .5) for x in (190, 300, 780, 890)]; Q.word("PLATT?", 540, 330, 230, h("Zerquetscht") + .15, None, "rot", .03, "pop"); oxi()
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:
             sboden(Q); deck(Q, 520, 1085, .82); k = ss(h("wiegst") - .1, h("viel") + .1, t); hz = h("wie") - .3
-            if t > hz: tp(Q, "ballonhaus", 262, 1078 - 700 * (1 - eout((t - hz) / .4, 2)) + 0, .42, foot=True, sh=.3)
+            tp(Q, "ballonhaus", 262, 1078, .42, foot=True, sh=.3)
             wiegen(Q, 660, 1050, .72, "astronautin_idle" if t < h("fast") else "astronautin_laugh", 70 + 9 * sn((t - h("wiegst")) * 16) * (1 - k) if k > 0 else "? kg", GRUEN if k > .99 else GELB, vor="≈ " if k > .99 else ""); Q.word("NEIN!", 540, 280, 220, h[1] - .08, h("wiegst") - .12, "gruen", .03, "pop"); Q.word("FAST WIE", 540, 225, 116, h("fast") - .1, None, "cream", .02, "pop"); Q.word("ZU HAUSE", 540, 340, 138, h("zu") - .1, None, "gold", .02, "pop"); oxi()
         Q = P.teil(c2, None, "rechts")
         if Q:
@@ -188,7 +189,7 @@ def direct(V):
             jboden(Q); deck(Q, 700, 1105, .62); tp(Q, "huckepack", 745 + 2.5 * sn(t * 48), 1095, .60, foot=True, sh=.4); Q.tag("+107 kg", 925, 480, 50, "rot", h("mehr") - .1, None, rot=-5); Q.word("HUCKEPACK", 330, 250, 100, h("Als") + .1, None, "cream", .02, "pop", maxw=560); schweiss(Q, 745, 800, 1., 5, 150); oxi(); Q.folge_schild(330, 690, c1 + .30, 2.3, 44)
         Q = P.teil(c2, None, "unten")
         if Q:
-            jboden(Q); deck(Q, 540, 1050, .86); tb = h[2] + .10; e = min(1, (t - c2) / (tb - c2)) if t < tb else 1; oxi(); hantel(Q, 540 + 3 * sn(t * 50), 972 - 520 * (1 - e ** 2), .74, True, schild="wie 253 kg", col="rot", sy=-235); staub(Q, 540, 1070, tb, (.6, .75, 1.)); Q.word("UFF!", 540, 330, 250, h[2] - .02, h("kleb") - .2, "rot", .03, "pop"); Q.word("ICH KLEBE!", 540, 300, 160, h("ICH") - .1, None, "gold", .02, "pop")
+            jboden(Q); deck(Q, 540, 1050, .86); tb = h[2] + .10; e = min(1, (t - c2) / (tb - c2)) if t < tb else 1; oxi(); hantel(Q, 540 + 3 * sn(t * 50), 972 - 520 * (1 - e ** 2), .74, True, schild="wie 253 kg" if t > tb + .25 else None, col="rot", sy=-235); staub(Q, 540, 1070, tb, (.6, .75, 1.)); Q.word("UFF!", 540, 330, 250, h[2] - .02, h("kleb") - .2, "rot", .03, "pop"); Q.word("ICH KLEBE!", 540, 300, 160, h("ICH") - .1, None, "gold", .02, "pop")
         ruhig(P); nachhall(P)
 
     def sonne(P, t, oxi):
@@ -206,7 +207,7 @@ def direct(V):
     def mond(P, t, oxi):
         h = MO; c1, c2, c3 = h[1] - .14, h[2] - .14, h[3] - .22; Q = P.teil(h.a, c1, None, "links")
         if Q:
-            nboden(Q, (180, 480, 84)); flirren(Q, .5, (190, 210, 255)); k = ss(h("zeigt") - .1, h("12") + .25, t); wiegen(Q, 560, 1030, .86, "astronautin_idle" if k < .8 else "astronautin_cheer", lerp(70, 12, k), GRUEN if k > .99 else GELB); Q.word("MOND", 540, 235, 150, h.a + .1, h("12") - .25, "cream", .03, "pop"); Q.word("12 KILO", 540, 240, 176, h("12") - .08, None, "gold", .03, "pop"); Q.burst(560, 1130, h("12") + .25, 26, "spark", 400, .8, 2); schnuppe(Q, h.a + .7, 420, 330); oxi()
+            nboden(Q, (180, 480, 84)); flirren(Q, .5, (190, 210, 255)); k = ss(h("zeigt") - .25, h("12") - .06, t); wiegen(Q, 560, 1030, .86, "astronautin_idle" if k < .8 else "astronautin_cheer", lerp(70, 12, k), GRUEN if k > .99 else GELB); Q.word("MOND", 540, 235, 150, h.a + .1, h("12") - .25, "cream", .03, "pop"); Q.word("12 KILO", 540, 240, 176, h("12") - .08, None, "gold", .03, "pop"); Q.burst(560, 1130, h("12"), 26, "spark", 400, .8, 2); schnuppe(Q, h.a + .7, 420, 330); oxi()
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:
             nboden(Q, (170, 430, 70)); y0, m = 1105, 178.; j0 = h("Du") + .05; e = max(0, t - j0); z_ = min(2.7, 2.96 * e - .5 * 1.62 * e * e) if e < 1.83 else 2.7 - .81 * (e - 1.83) ** 2; X = 600
@@ -214,10 +215,10 @@ def direct(V):
             linie(Q, (415, y0), (415, y0 - 3 * m), 8, (255, 255, 255), .9); linie(Q, (450, y0 - .45 * m), (940, y0 - .45 * m), 7, (120, 200, 255), .75); Q.tag("Erde: 0,45 m", 850, y0 - .45 * m, 42, "blau", c1 + .25); huepf(Q, X, y0 - z_ * m, .50, t - j0 + .36, -5 * sn(e)); e > .1 and Q.trail([(X, y0 - 20 - z_ * m * v) for v in np.linspace(0, 1, 9)], (255, 220, 150), 12, .35); staub(Q, X, y0, j0, (.7, .7, .75), 10, 160, 60); Q.tag("2,7 m", 890, y0 - 2.7 * m, 60, "gold", h("meterhoch") + .35); Q.word("METERHOCH", 540, 235, 136, h("meterhoch") - .1, None, "gold", .02, "pop"); oxi()
         Q = P.teil(c2, c3, "rechts", None)
         if Q:
-            nboden(Q, (860, 400, 92)); k3 = t > h("17") - .05; buehne(Q, 1140, .74); oxi(); q = 1 + .09 * math.exp(-abs(t - h("17")) * 6); lf = 26 * abs(sn(t * 7)) * (t > h("Kilo")); hantel(Q, 540, 1040 - lf, .74 * q, schild="17 kg" if k3 else "100 kg", col="gruen" if k3 else "gold", sy=-4); Q.word("UND JETZT?", 540, 250, 140, h[2] + .1, h("wie") - .1, "cream", .02, "pop"); Q.word("NUR 17 KILO", 540, 250, 136, h("17") - .1, None, "gold", .02, "pop"); schnuppe(Q, h("Fühlt"), 260, 340)
+            nboden(Q, (860, 400, 92)); k3 = t > h("17") - .05; buehne(Q, 1140, .74); oxi(); q = 1 + .09 * math.exp(-abs(t - h("17")) * 6); lf = 26 * abs(sn(t * 7)) * (t > h("Kilo")); hantel(Q, 540, 1040 - lf, .74 * q, schild="wie 17 kg" if k3 else "100 kg", col="gruen" if k3 else "gold", sy=-4); Q.word("UND JETZT?", 540, 250, 140, h[2] + .1, h("wie") - .1, "cream", .02, "pop"); Q.word("NUR 17 KILO", 540, 250, 136, h("17") - .1, None, "gold", .02, "pop"); schnuppe(Q, h("Fühlt"), 260, 340)
         Q = P.teil(c3, None, None)
         if Q:
-            nboden(Q, (150, 480, 80)); buehne(Q, 1160, .74); Q.strahlen(540, 560, 620, (255, 214, 130), 14, .35, 12); e = eout((t - c3) / .35, 2); x, y = PL["hand"](t); lean = 3 * sn(t * 3.2); hantel(Q, lerp(540, x, e), lerp(1040, y, e) + 5 * sn(t * 3), lerp(.74, .60, e), rot=lean, schild="17 kg", col="gruen", sy=-118 * e); oxi(); tp(Q, "astronautin_cheer", 930, 1165, .62, foot=True, sh=.3); tp(Q, "pokal", 130, 1130 - 500 * (1 - eout((t - h[3] - .3) / .4, 2)) if t > h[3] + .3 else -900, .50, foot=True, sh=.3); Q.burst(540, 420, c3 + .3, 60, "confetti", 700, 1.9, 7); Q.burst(300, 500, h("Hand") - .1, 50, "confetti", 700, 1.8, 9)
+            nboden(Q, (150, 480, 80)); buehne(Q, 1160, .74); Q.strahlen(540, 560, 620, (255, 214, 130), 14, .35, 12); e = eout((t - c3) / .35, 2); x, y = PL["hand"](t); lean = 3 * sn(t * 3.2); hantel(Q, lerp(540, x, e), lerp(1040, y, e) + 5 * sn(t * 3), lerp(.74, .60, e), rot=lean, schild="wie 17 kg", col="gruen", sy=-118 * e); oxi(); tp(Q, "astronautin_cheer", 930, 1165, .62, foot=True, sh=.3); tp(Q, "pokal", 130, 1130 - 500 * (1 - eout((t - h[3] - .3) / .4, 2)) if t > h[3] + .3 else -900, .50, foot=True, sh=.3); Q.burst(540, 420, c3 + .3, 60, "confetti", 700, 1.9, 7); Q.burst(300, 500, h("Hand") - .1, 50, "confetti", 700, 1.8, 9)
         ruhig(P); nachhall(P)
 
     def leute(P, froh, t): [tp(P, f"{n}_{b if froh else c}", x, y, s, foot=True, sh=.3, phase=i * .3) for i, (n, b, c, x, y, s) in enumerate((("junge", "cheer", "laugh", 90, 960, .62), ("oma", "wave", "laugh", 245, 930, .62), ("bauer", "cheer", "shock", 835, 930, .62), ("maedchen", "cheer", "laugh", 990, 960, .62)))]
@@ -240,7 +241,7 @@ def direct(V):
                          (HK[1] - .12, HO, "hips", "joy", dict(zu=(540, 600))), (HK("Irgendwo") - .05, None, "up", "joy", dict(zu=(540, 350), huepf=True)), (HK("stemmt") - .05, None, "down", "happy", mitte), (HK("Nur") - .05, None, "shrug", "think", dict(zu=(540, 420))),
                          (ER[0] - .1, (540, 1125, .84), "down", "sad", dict(zu=(540, 900), tilt=6)), (ER[1] - .12, (930, 1165, .42), "pointL", "happy", dict(zu=(540, 760))), (ER("70"), None, "sideL", "joy", dict(zu=(540, 1100))), (ER[2] - .12, (935, 1165, .38), "think", "think", dict(zu=(540, 700))), (ER("Nur"), None, "shock", "wow", dict(zu=(540, 900))),
                          (MA.a, (140, 1165, .42), "side", "happy", dict(zu=(560, 800))), (MA("27"), None, "up", "joy", dict(zu=(560, 900), huepf=True)), (MA[1] - .12, (935, 1165, .36), "pointL", "wow", dict(zu=(500, 700))), (MA("wäre"), None, "up", "joy", dict(zu=(860, 400))), (MA[2] - .12, (540, 1125, .84), "down", "happy", mitte), (MA("38") + .1, None, "down", "sad", dict(zu=(540, 900), tilt=6)), (MA("Für") - .1, None, "down", "sad", dict(zu=(540, 800), tilt=-6)), (MA("schwer") - .02, None, "shock", "wow", mitte),
-                         (SA.a, (540, 830, .34), "point", "think", dict(zu=(300, 800))), (SA("95"), None, "up", "wow", dict(zu=(840, 800))), (SA("Zerquetscht") - .14, (160, 1165, .44), "shock", "sad", dict(zu=(540, 300))), (SA[1] - .1, (930, 1165, .42), "pointL", "joy", dict(zu=(600, 800))), (SA("zu") - .2, (255, 985, .30), "up", "joy", dict(zu=(540, 700), legs="tuck")), (SA[2] - .1, (292, 1165, .30), "side", "wow", dict(zu=(700, 600))), (SA("weit"), None, "point", "think", dict(zu=(700, 900))),
+                         (SA.a, (540, 830, .34), "point", "think", dict(zu=(300, 800))), (SA("95"), None, "up", "wow", dict(zu=(840, 800))), (SA("Zerquetscht") - .46, (160, 1165, .44), "shock", "sad", dict(zu=(540, 300))), (SA[1] - .1, (255, 985, .30), "wave", "joy", dict(zu=(600, 800), legs="tuck")), (SA("zu") - .2, None, "up", "joy", dict(zu=(540, 700), legs="tuck", huepf=True)), (SA[2] - .1, (292, 1165, .30), "side", "wow", dict(zu=(700, 600))), (SA("weit"), None, "point", "think", dict(zu=(700, 900))),
                          (JU.a, (130, 1165, .42), "shock", "wow", dict(zu=(540, 680))), (JU("Jupiter"), None, "up", "wow", dict(zu=(540, 600), huepf=True)), (JU("Wolken") + .02, (140, 1165, .42), "side", "think", dict(zu=(580, 800))), (JU("177") + .3, None, "shock", "wow", dict(zu=(580, 900))), (JU[1] - .1, (130, 1165, .46), "side", "happy", dict(zu=(420, 760))), (JU("Menschen") + .3, None, "side", "wow", dict(zu=(745, 600))),
                          (J, (540, 1090, .74), "up", "wow", dict(zu=(540, 300))), (tb, (762, 1088, .58), "hug", "sad", dict(roll=-84, look=[0, 6], yaw=0)),
                          (SO.a, (140, 1165, .42), "shock", "wow", dict(zu=(560, 800))), (SO("Tonnen"), None, "up", "wow", dict(zu=(600, 600))),
