@@ -83,8 +83,11 @@ def grad(P, x, y, s, wert, lo=-80, hi=20):
     for i in range(6): q = Y + h * .34 - h * .76 * i / 5; cv2.line(ov, (int(X + w * .26), int(q)), (int(X + w * .44), int(q)), (110, 90, 84), max(2, int(5 * s * z)), cv2.LINE_AA)
     if lo < 0 < hi and hi > 30: q = lerp(Y + h * .34, Y - h * .42, -lo / (hi - lo)); cv2.line(ov, (int(X - w * .62), int(q)), (int(X + w * .62), int(q)), (60, 50, 200), max(2, int(7 * s * z)), cv2.LINE_AA); P.label("0", x - 74 * s, y + (q - Y) / z + 14, 44, (255, 255, 255))
     cv2.circle(ov, (int(X - w * .22), int(Y + h / 2 - w * .2)), int(w * .12), (255, 255, 255), -1, cv2.LINE_AA)
+def flut(P, y0, oben, unten, y1=1300):      # Wasser ohne Sonnenstrahlen (es ist ja dunkel), faehrt mit dem Abschnitt mit
+    x0, o_, _ = P.xy(-120, y0); x1, B, _ = P.xy(1200, y1); l, r, o = max(0, int(x0)), min(W, int(x1)), max(0, int(o_))
+    if r > l and o < H: g = np.clip((np.arange(o, H) - o_) / (B - o_), 0, 1)[:, None]; P.img[o:H, l:r] = (np.array(oben[::-1]) * (1 - g) + np.array(unten[::-1]) * g)[:, None].astype(np.uint8)
 def tiefsee(P, hell=1.):
-    wasser(P, -900, 1., .42); tp(P, "tiefseeboden", 540, 1380, 1.10, (1.45, 1.05, .82)); blasen(P, 120, 1000, 6, 760, 60, 11, 7); blasen(P, 960, 1000, 6, 760, 60, 11, 8)
+    flut(P, -900, (4, 30, 66), (22, 84, 122), 1000); tp(P, "tiefseeboden", 540, 1380, 1.10, (1.45, 1.05, .82)); blasen(P, 120, 1000, 6, 760, 60, 11, 7); blasen(P, 960, 1000, 6, 760, 60, 11, 8)
     for i in range(40): x = (i * 211 + 26 * sn(P.t * .7 + i)) % 1080; y = (i * 337 + P.t * (20 + 9 * (i % 4))) % 1080; P.halo(x, y, 6 + 5 * (i % 3), (150, 200, 220), .5)
 def rauch(P, x, y, s, seed=0, n=15, hoch=620, a=.9):
     """dunkler Rauch aus dem Schlot, unten gluehend"""
@@ -157,7 +160,7 @@ def direct(V):
                 tp(Q, "sonnenschirm", 215, 850, .95, NT, sh=.3); a = ss(NACHT + .5, NACHT + 1.3, t); r_ = np.random.default_rng(3)
                 for i in range(int(260 * a)): u, v = r_.uniform(-.2, 1.2), r_.normal(0, .055); X, Y, z = Q.xy(1140 * u - 20, 640 - 420 * u + 1000 * v); 0 < X < W and 0 < Y < 780 and cv2.circle(Q.img, (int(X * 8), int(Y * 8)), int(r_.uniform(.9, 2.6) * 8), (255, 226, 206), -1, cv2.LINE_AA, 3)      # Milchstrasse wird sichtbar
                 schnuppe(Q, NACHT + .55, 520, 250, 420, 150); schnuppe(Q, NACHT + .95, 60, 330, 460, 160); schnuppe(Q, h("Hey") + .5, 120, 250, 420, 130); schnuppe(Q, h("Licht") + .1, 620, 330, 340, 110)
-            n > .5 and Q.halo(480, 830, 330, (150, 190, 255), .38); pool(Q, 540, 1060, .80, 0, bad(.62), n); Q.word("DUNKEL!", 540, 330, 200, NACHT + .02, None, "eis", .03, "pop")
+            n > .5 and flirren(Q, 1.7, (225, 255, 120), 780, 1190); n > .5 and Q.halo(480, 830, 330, (150, 190, 255), .38); pool(Q, 540, 1060, .80, 0, bad(.62), n); Q.word("DUNKEL!", 540, 330, 200, NACHT + .02, None, "eis", .03, "pop")
         Q = P.teil(c1, None, "rechts")
         if Q:      # die Schwerkraft bleibt: Erde kreist um die dunkle Sonne
             himmel(Q, (8, 12, 40), (18, 26, 72), 1., -100, 1300); sterne(Q, 1., 120, 1250); cx, cy, rx, ry = 540, 720, 400, 190; w = -.9 + (t - c1) * 1.75; ex, ey = cx + rx * cs(w), cy + ry * sn(w); vorn = sn(w) > 0; kg = h("Schwerkraft") - .1
@@ -225,7 +228,7 @@ def direct(V):
             flocken(Q, .8, 50, 1150); Q.word("MEER FRIERT ZU", 540, 285, 126, h("frieren") - .1, None, "eis", .014, "pop"); Q.burst(660, 900, h("zu") - .05, 26, "ice", 480, .9, 6); P.extrem("kaelte", .30 + .25 * e); oxi()
         Q = P.teil(c1, None, "rechts")
         if Q:      # Schnitt: Eis als Steppdecke
-            himmel(Q, (6, 9, 32), (40, 62, 120), 1., -100, 500); sterne(Q, 1., 60, 380, 8); wasser(Q, 560, 1., .18); kd = h("Decke") - .15; yd = 510 - 260 * (1 - back((t - c1 - .05) / .5, 1.3)) if t > c1 else 100
+            himmel(Q, (6, 9, 32), (40, 62, 120), 1., -100, 500); sterne(Q, 1., 60, 380, 8); flut(Q, 560, (40, 122, 184), (8, 34, 88)); flirren(Q, .5, (170, 220, 255), 640, 1190); kd = h("Decke") - .15; yd = 510 - 260 * (1 - back((t - c1 - .05) / .5, 1.3)) if t > c1 else 100
             for i, (nm, y, s, v, ph, fl) in enumerate((("fisch", 760, .40, 95, 0, 1), ("fisch", 900, .28, 130, 500, 0), ("loeffelstoer", 985, .55, 70, 300, 0), ("fisch", 690, .24, 110, 820, 0))): d = 1 if fl else -1; x = (ph + d * t * v) % 1500 - 200; tp(Q, nm, x, y + 14 * sn(t * 2 + i), s, (1, .92, .86), 4 * sn(t * 4 + i), flip=bool(fl))
             tp(Q, "krake", 890, 880 + 14 * sn(t * 1.7), .58, (1, .94, .90), 4 * sn(t * 1.3)); blasen(Q, 890, 760, 7, 170, 40, 10, 1); blasen(Q, 250, 1120, 9, 460, 60, 11, 2); tp(Q, "steppdecke", 540, yd, .86, (1., .96, .94), sh=.25); t > kd and [Q.halo(130 + 205 * i, 690 + 16 * sn(t * 3 + i), 130, (255, 170, 90), .32 * cl((t - kd) * 2)) for i in range(5)]
             for i in range(5): u = (t * .55 + i / 5) % 1; t > h("warm") - .1 and Q.pfeil(150 + 195 * i, 830 - 60 * u, 150 + 195 * i, 725 - 60 * u, 11, (90, 160, 255), .85 * sn(pi * u))
@@ -268,7 +271,9 @@ def direct(V):
         Q = P.teil(c1, None, "rechts")
         if Q:      # wie am Anfang, nur haengt jetzt die Schnur bis herunter
             welt(Q); sx, sy = 800, 385; Q.halo(sx, sy, 330, (255, 200, 110), .5); zx, zy = sonnenlampe(Q, sx, sy, 130, 1, 0, True, t * 8, "happy", 1.15); Q.tag("Nicht ziehen!", zx - 40, zy + 62, 46, "rot", c1 + .3, rot=4 * sn(t * 2.6)); tp(Q, "sonnenschirm", 215, 850, .95, sh=.3); pool(Q, 540, 1060, .80, 0, bad(.62)); flirren(Q, .8, (255, 244, 200), 600, 1100)
-            Q.word("AHHH …", 330, 330, 150, h("badet") - .05, None, "cream", .03, "pop") if False else None; [Q.burst(480 + 90 * i, 950, h("Oxi") + .25 + .45 * i, 16, "spark", 260, .7, 3 + i, col=((255, 230, 170), (255, 255, 255)), g=700) for i in range(3)]; Q.burst(480, 700, h("weiter") - .05, 9, "heart", 380, 1.1, 3)
+            Q.word("AHHH …", 330, 330, 150, h("badet") - .05, None, "cream", .03, "pop") if False else None; [Q.burst(480 + 90 * i, 950, h("Oxi") + .25 + .45 * i, 16, "spark", 260, .7, 3 + i, col=((255, 230, 170), (255, 255, 255)), g=700) for i in range(3)]; e = (t - c1 - .15) / .62
+            if 0 < e < 4: i = int(e); u = e - i; XB = (-120, 200, 480, 740, 1250); hB = (980, 640, 740, 900, 1000); tp(Q, "fussball", lerp(XB[i], XB[i + 1], u), lerp(hB[i], hB[i + 1], u) - 4 * u * (1 - u) * (260 if i < 3 else 330), .30, rot=e * 260, sh=.25)      # Ball huepft ueber Schirm, Oxi und Ente
+            Q.burst(480, 700, h("weiter") - .05, 9, "heart", 380, 1.1, 3)
         ruhig(P, .74); nachhall(P)
 
     X_ = (480, 1165, .62)      # Oxis Platz im Pool (nur fuer Blickrichtung)
