@@ -29,12 +29,12 @@ Thumbnail: Oxi mit Badeente im Pool: links heller Tag, rechts schwarze Nacht mit
 **luft**
 - Viel später fällt Schnee, der gar kein Wasser ist: Die Luft selbst gefriert. *(Flocken mit N₂ und O₂)*
 **quelle**
-- Doch an heissen Quellen in der Tiefsee könnte Leben weiter existieren. *(Schwarzer Raucher, daran leuchtende Bakterien als kleine Figuren)*
+- Doch an heissen Quellen in der Tiefsee könnte Leben weiter existieren. *(Schwarze Raucher, daran leuchtende Mikroben als kleine Figuren)*
 - Denn die Erde heizt von innen. Ganz ohne Sonne. *(Schnitt durch die Erde)*
 - Oxi: Ahhh! Endlich wieder baden! *(Oxi und Ente im warmen Wasser neben der Quelle)*
 **ende**
 - Keine Sorge: Unsere Sonne leuchtet noch Milliarden Jahre.
-- Und Oxi? Der badet in Ruhe weiter. *(gleiches Bild wie am Anfang)*
+- Und Oxi? Der badet in Ruhe weiter. *(gleiches Bild wie am Anfang, an der Sonne hängt jetzt das Schild «Nicht ziehen!»)*
 
 ## Fakten
 - Lichtweg 149,6 Mio. km / 299'792 km/s = 499 s = 8 min 19 s.

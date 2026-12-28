@@ -214,3 +214,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Laufende Zähler nie mit «ÜBER» oder «ERST IN» beschriften: Zwischenwerte («ÜBER 16 KM/H», «ERST IN 77 JAHREN») sind im Standbild falsche Aussagen. Den Zusatz erst beim Endwert zeigen oder die Zahl fest hinstellen. Das fand der Bildprüfer.
 - Forscher mit weissen Wuschelhaaren (`professor_*`) liest man als Einstein: für Geschichten vor 1900 `rechner1846_*` oder eine eigene Rolle nehmen.
 - Szenen-Schlüssel des Schlusses bei Fakten-Videos `end` nennen, nicht `ende`, sonst zählt der Zähler einen Fakt zu viel.
+
+## Umbau: sonne-aus-3d (Produktions-Agent 1, 28.12.2026)
+- Ein Ding, das die Lage misst, trägt eine Ereigniskette: Oxis Planschbecken ist erst sonnig, dann dunkel, dann Eisbahn, und die Badeente kommt überallhin mit. Der Haken in der Mitte («Ist es wenigstens dort noch warm?») wirkte erst, als er vor die nächste Verschlechterung rückte (Prüfer 7.4 auf 8.2).
+- Wechselt Oxi zwischen einem Abschnitt mit `oxi_an` und einem mit `oxi()`, stehen beim Wischen kurz zwei Oxis im Bild. In allen Abschnitten der Szene `oxi_an` nehmen, und jedem Abschnitt einen deckenden Himmel geben. Das fand der Bildprüfer.
+- Ohne Sonne keine Lichtstrahlen im Wasser: `flut()` statt `meer()` nehmen, es fährt auch mit dem Abschnitt mit (keine harten Sprünge).
+- Tiefsee-Schlote mit runder Kuppe wirken anzüglich, mit orangen Zacken wie Lagerfeuer. Kantige, schiefe Türme mit dunklem Krater und blauem Wasser lesen sich richtig. Röhrenwürmer dort weglassen: Sie brauchen Sauerstoff aus der Photosynthese.
