@@ -28,15 +28,20 @@ def _(J):     # Holzschlitten, vorn = rechts
         tube([(-1.5, s*.48, -.62), (-.6, s*.48, -.66), (.7, s*.48, -.66), (1.25, s*.48, -.55), (1.58, s*.48, -.10), (1.50, s*.48, .30), (1.22, s*.48, .34)], .075, g); [tube([(x, s*.48, -.62), (x, s*.44, .12)], .06, H_) for x in (-1.0, 0, .9)]
     [box((2.75, .19, .09), H_ if i != 2 else R_, None, (-.05, -.46+.23*i, .17), bev=.03) for i in range(5)]; [box((.14, 1.1, .08), H_, None, (x, 0, .09), bev=.02) for x in (-1.0, 0, .9)]; cyl(.05, 1.0, R_, None, (1.42, 0, .32), (rad(90), 0, 0))
 
-@M('raucher', (4.2, 4.4, 0, 0), 6, anim='still', px=1200)
-def _(J):     # Schwarzer Raucher: drei Schlote, oben gluehend; Rauch und Wasserflimmern kommen aus dem Code
-    from random import Random; R_ = Random(6); D_ = _c('4a3a48', .85, .05, bump=.8, bscale=7); O_ = _c('b0683a', .8, .05, bump=.6, bscale=9); G_ = mat('ff9a2a', .4, emit=2.6); Y_ = _c('e8c25a', .8, .05, bump=.5, bscale=12)
-    for i, (x, y, h, r) in enumerate(((0, 0, 3.7, .42), (-1.02, -.15, 2.3, .34), (1.05, -.20, 1.65, .31), (.55, .5, 2.6, .28))):
-        z0 = -2.05; prof = [(0, z0)] + [(r*(1.55-.95*q**.6+.14*sn(q*17+i*2)), z0+h*q) for q in [j/14 for j in range(15)]] + [(r*.42, z0+h+.02), (r*.34, z0+h-.10), (0, z0+h-.14)]
-        _noisy(lathe(prof, D_, None, (x, y, 0), sy=1), .16*r/.4, 2.6, i); sph(r*.42, G_, None, (x, y, z0+h-.03), (1, 1, .35)); torus(r*.50, r*.13, O_, None, (x, y, z0+h))
-        for j in range(9): a = R_.uniform(3.3, 6.1); q = R_.uniform(.05, .85); rr = r*(1.50-.92*q**.6); _noisy(sph(r*R_.uniform(.20, .42), O_ if j % 3 else Y_, None, (x+rr*cs(a), y+rr*sn(a), z0+h*q), (1.2, 1, .7), seg=28), .06, 4, j+9*i)
-        for j in range(3): a = rad(250+20*j+12*i); q = .30+.20*j; rr = r*(1.60-.93*q**.6)+.02; tube([(x+rr*cs(a), y+rr*sn(a), z0+h*q), (x+(rr-.02)*cs(a+.12), y+(rr-.02)*sn(a+.12), z0+h*(q+.09)), (x+(rr-.05)*cs(a+.02), y+(rr-.05)*sn(a+.02), z0+h*(q+.17))], .020, G_)
-    for i in range(20): a = R_.uniform(0, 6.28); d = R_.uniform(.6, 1.75); _noisy(sph(R_.uniform(.14, .40), D_ if i % 3 else Y_, None, (d*cs(a)*1.05, d*sn(a)*.6, -2.02), (1.3, 1, .6), seg=32), .12, 3, i+50)
+@M('raucher', (4.8, 4.2, 0, 0), 6, anim='still', px=1200)
+def _(J):     # Schwarze Raucher: zackige, schiefe Kamine mit Terrassen und offenem Krater; Rauch kommt aus dem Code
+    from random import Random; R_ = Random(6); D_ = _c('54404e', .85, .05, bump=.9, bscale=7); D2 = _c('3c2e3e', .9, .05, bump=.9, bscale=9); O_ = _c('b0683a', .8, .05, bump=.6, bscale=9); G_ = mat('ff9a2a', .4, emit=2.6); Y_ = _c('e8c25a', .8, .05, bump=.5, bscale=12); z0 = -1.95
+    def kamin(x, y, h, r, sch, i):      # sch = Schieflage
+        X = lambda q: x+sch*q+.10*sn(q*7+i); n = 11
+        for j in range(n):      # aufeinandergetuermte, kantige Brocken, nach oben schmaler
+            q = j/n; rr = r*(1.80-1.18*q)*(1.14 if j % 3 == 1 else .95); o = cyl(rr, h/n*1.55, D_ if (j+i) % 3 else D2, None, (X(q)+R_.uniform(-.05, .05), y, z0+h*q+.1), (rad(R_.uniform(-7, 7)), rad(R_.uniform(-9, 9)), R_.uniform(0, 3)), bev=.05, v=9); _noisy(o, .10, 2.4, i*20+j)
+            if j % 3 == 1: a = R_.uniform(3.5, 5.9); _noisy(sph(rr*.36, O_ if j % 2 else Y_, None, (X(q)+rr*.95*cs(a), y+rr*.9*sn(a), z0+h*q+.16), (1.3, 1, .60), seg=28), .06, 4, j+9*i)
+        xt, zt = X(1), z0+h; r1 = r*.70
+        cyl(r1*.62, .10, G_, None, (xt, y, zt+.02), bev=.02)
+        for k in range(9): a = 2*math.pi*k/9+R_.uniform(-.2, .2); l = R_.uniform(.22, .58); cone(.15*r/.4, .02, l, D_ if k % 2 else O_, None, (xt+r1*.80*cs(a), y+r1*.80*sn(a), zt-.05+l/2), (rad(-16*sn(a)), rad(16*cs(a)), 0), bev=.01)      # zackiger Kraterrand
+        for j in range(3): a = rad(250+22*j+12*i); q = .22+.22*j; rr = r*(1.75-1.05*q)+.05; tube([(X(q)+rr*cs(a), y+rr*sn(a), z0+h*q), (X(q)+(rr+.01)*cs(a+.25), y+(rr+.01)*sn(a+.25), z0+h*(q+.05)), (X(q)+rr*cs(a+.05), y+rr*sn(a+.05), z0+h*(q+.11))], .024, G_)
+    kamin(-.35, .1, 2.95, .50, .42, 1); kamin(-1.45, -.10, 1.75, .42, -.28, 2); kamin(1.05, -.15, 2.25, .46, .30, 3); kamin(.45, -.45, 1.05, .34, -.10, 4)
+    for i in range(26): a = R_.uniform(0, 6.28); d = R_.uniform(.8, 2.05); _noisy(sph(R_.uniform(.14, .42), D2 if i % 3 else Y_, None, (d*cs(a), d*sn(a)*.55, -1.98), (1.3, 1, .6), seg=32), .12, 3, i+50)
 
 @M('tiefseeboden', (5.4, 4.2, 0, -1.3), 9, anim='still', px=1500)
 def _(J):
