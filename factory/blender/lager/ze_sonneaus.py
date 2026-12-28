@@ -38,7 +38,7 @@ def _(J):     # Schwarze Raucher: zackige, schiefe Kamine mit Terrassen und offe
             if j % 3 == 1: a = R_.uniform(3.5, 5.9); _noisy(sph(rr*.36, O_ if j % 2 else Y_, None, (X(q)+rr*.95*cs(a), y+rr*.9*sn(a), z0+h*q+.16), (1.3, 1, .60), seg=28), .06, 4, j+9*i)
         xt, zt = X(1), z0+h; r1 = r*.70
         cyl(r1*.62, .10, G_, None, (xt, y, zt+.02), bev=.02)
-        for k in range(9): a = 2*math.pi*k/9+R_.uniform(-.2, .2); l = R_.uniform(.22, .58); cone(.15*r/.4, .02, l, D_ if k % 2 else O_, None, (xt+r1*.80*cs(a), y+r1*.80*sn(a), zt-.05+l/2), (rad(-16*sn(a)), rad(16*cs(a)), 0), bev=.01)      # zackiger Kraterrand
+        for k in range(9): a = 2*math.pi*k/9+R_.uniform(-.2, .2); l = R_.uniform(.14, .34); cone(.15*r/.4, .02, l, D_ if k % 2 else D2, None, (xt+r1*.80*cs(a), y+r1*.80*sn(a), zt-.05+l/2), (rad(-16*sn(a)), rad(16*cs(a)), 0), bev=.01)      # zackiger Kraterrand
         for j in range(3): a = rad(250+22*j+12*i); q = .22+.22*j; rr = r*(1.75-1.05*q)+.05; tube([(X(q)+rr*cs(a), y+rr*sn(a), z0+h*q), (X(q)+(rr+.01)*cs(a+.25), y+(rr+.01)*sn(a+.25), z0+h*(q+.05)), (X(q)+rr*cs(a+.05), y+rr*sn(a+.05), z0+h*(q+.11))], .024, G_)
     kamin(-.35, .1, 2.95, .50, .42, 1); kamin(-1.45, -.10, 1.75, .42, -.28, 2); kamin(1.05, -.15, 2.25, .46, .30, 3); kamin(.45, -.45, 1.05, .34, -.10, 4)
     for i in range(26): a = R_.uniform(0, 6.28); d = R_.uniform(.8, 2.05); _noisy(sph(R_.uniform(.14, .42), D2 if i % 3 else Y_, None, (d*cs(a), d*sn(a)*.55, -1.98), (1.3, 1, .6), seg=32), .12, 3, i+50)

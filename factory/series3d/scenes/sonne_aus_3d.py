@@ -49,8 +49,12 @@ def pool(P, x, y, s, eis=0., innen=None, n=0.):
     if innen:
         innen(P, x, yw)
         if eis < .5:
-            if "v" not in _pv: m = sp.m[0].copy(); k = np.clip((np.arange(sp.h) - (sp.h / 2 - .30 * u)) / 5, 0, 1); _pv["v"] = S3.Spr(m * k[:, None, None], True)
-            S3.blit(P.img, _pv["v"], X, Y, s * z, tint=t_)
+            kk = tuple(round(v / s) for q in getattr(innen, "kanten", ()) for v in q)
+            if kk not in _pv:      # Wasserlinie woelbt sich vor Oxi und Ente
+                xs = np.arange(sp.w) - sp.w / 2; yc = np.full(sp.w, sp.h / 2 - .30 * u)
+                for i in range(0, len(kk), 3): yc += kk[i + 2] * np.sqrt(np.clip(1 - ((xs - kk[i]) / kk[i + 1]) ** 2, 0, 1))
+                _pv[kk] = S3.Spr(sp.m[0] * np.clip((np.arange(sp.h)[:, None] - yc[None]) / 4, 0, 1)[..., None], True)
+            S3.blit(P.img, _pv[kk], X, Y, s * z, tint=t_)
             for i in range(2): q = (P.t * .7 + i / 2) % 1; r = (.42 + .30 * q) * u * s * z; cv2.ellipse(P.img, (int(X0 - .10 * u * s * z), int(Y0 + 8 * s * z)), (int(r), int(r * .41)), 0, 0, 180, (255, 246, 214) if n < .5 else (190, 140, 100), max(1, int(6 * (1 - q) * s * z)), cv2.LINE_AA)
 def sonnenlampe(P, x, y, R, an=1., zug=0., schnur=True, lon=0., gesicht=None, sl=1.):
     """Sonne als Lampe: an = 1 leuchtet, 0 aus; zug = Schnur gezogen 0..1"""
@@ -80,7 +84,7 @@ def grad(P, x, y, s, wert, lo=-80, hi=20):
     if lo < 0 < hi and hi > 30: q = lerp(Y + h * .34, Y - h * .42, -lo / (hi - lo)); cv2.line(ov, (int(X - w * .62), int(q)), (int(X + w * .62), int(q)), (60, 50, 200), max(2, int(7 * s * z)), cv2.LINE_AA); P.label("0", x - 74 * s, y + (q - Y) / z + 14, 44, (255, 255, 255))
     cv2.circle(ov, (int(X - w * .22), int(Y + h / 2 - w * .2)), int(w * .12), (255, 255, 255), -1, cv2.LINE_AA)
 def tiefsee(P, hell=1.):
-    himmel(P, (3, 14, 38), (12, 52, 84), 1., -100, 1100); tp(P, "tiefseeboden", 540, 1380, 1.10, (1.05, 1., 1.))
+    wasser(P, -900, 1., .42); tp(P, "tiefseeboden", 540, 1380, 1.10, (1.45, 1.05, .82)); blasen(P, 120, 1000, 6, 760, 60, 11, 7); blasen(P, 960, 1000, 6, 760, 60, 11, 8)
     for i in range(40): x = (i * 211 + 26 * sn(P.t * .7 + i)) % 1080; y = (i * 337 + P.t * (20 + 9 * (i % 4))) % 1080; P.halo(x, y, 6 + 5 * (i % 3), (150, 200, 220), .5)
 def rauch(P, x, y, s, seed=0, n=15, hoch=620, a=.9):
     """dunkler Rauch aus dem Schlot, unten gluehend"""
@@ -90,13 +94,17 @@ FARB = ((.55, 1.0, .62), (1.0, .80, .45), (.70, .62, 1.0), (.45, .85, 1.0), (1.0
 def mikrobe(P, x, y, s, i, t0, flip=False):
     e = P.t - t0
     if e > 0: k = back(e / .4, 1.8); c = FARB[i % 5]; P.halo(x, y, 190 * s * k, tuple(255 * v for v in c[::-1]), .75); tp(P, "bakterie", x + 10 * sn(P.t * 1.6 + i), y + 12 * sn(P.t * 2.1 + i * 2), s * k, c, 6 * sn(P.t * 1.8 + i), phase=i * .21, flip=flip)
+def farbe(name, bild, art):      # Teil umfaerben: rot = Farbkanaele tauschen, gelb = roter Ballon wird gelb
+    k = (name, bild, art)
+    if k not in _vs: m = prop(name)["spr"][bild].m[0].copy(); m = m[..., [2, 1, 0, 3]] if art == "rot" else np.dstack([m[..., 0], np.maximum(m[..., 1], (m[..., 2] * .74).astype(np.uint8)), m[..., 2], m[..., 3]]); _vs[k] = S3.Spr(m, True)
+    return _vs[k]
 def luftflocken(P, t0, n=26):
     """gefrorene Luft: grosse Molekuel-Paare N2 (blau) und O2 (rot) fallen als Schnee und bleiben liegen"""
     r = np.random.default_rng(21); t = P.t
     for i in range(n):
-        x0, q, w, yb = r.uniform(30, 1050), r.uniform(.8, 1.25), r.uniform(0, 2.9), r.uniform(1030, 1190); e = t - t0 - w * 1.15; c = (1, 1, 1) if i % 5 else (.30, .45, 2.1); s_ = .26 + .16 * q * (yb - 900) / 290
+        x0, q, w, yb = r.uniform(30, 1050), r.uniform(.8, 1.25), r.uniform(0, 2.9), r.uniform(1030, 1190); e = t - t0 - w * 1.15; c = i % 4; s_ = .26 + .16 * q * (yb - 900) / 290
         if e < 0: continue
-        y = min(yb, -60 + 620 * q * e); g = ss(yb - 60, yb, y); tp(P, "stickstoff", x0 + 34 * sn(t * 1.4 * q + i) * (1 - g) , y, s_, c, (e * 90 * q if g < .99 else (yb + 60) / (620 * q) * 90 * q) % 360 * (1 - .8 * g) + i * 20 * (1 - g), sh=.3)
+        y = min(yb, -60 + 620 * q * e); g = ss(yb - 60, yb, y); rt = (e * 90 * q if g < .99 else (yb + 60) / (620 * q) * 90 * q) % 360 * (1 - .8 * g) + i * 20 * (1 - g); xx = x0 + 34 * sn(t * 1.4 * q + i) * (1 - g); n_ = prop("stickstoff")["n"]; X, Y, z = P.xy(xx, y); tp(P, "stickstoff", xx, y, s_, (1.1, 1.1, 1.1), rt, sh=.3, frame=int(t * 30 + i) % n_) if c else S3.blit(P.img, farbe("stickstoff", 0, "rot"), X, Y, s_ * z, rt, tint=(.55, .42, 1.0))
 
 # ------------------------------------------------------------------ Regie
 def direct(V):
@@ -105,7 +113,7 @@ def direct(V):
     def bad(so, sente=.42, dx=-60, dy=165, ex=215):      # Oxi und Ente im Pool
         def f(P, xw, yw):
             oxi_an(P, xw + dx, yw + dy, so); tp(P, "badeente", xw + ex, yw - 38 + 9 * sn(P.t * 2.3), sente, rot=5 * sn(P.t * 1.9), flip=False)
-        return f
+        f.kanten = ((dx - 4, 122 * so, 27 * so), (ex + 6, 165 * sente, 42 * sente)); return f
 
     def hook(P, t, oxi):
         h = HK; c1 = h[1] - .12; Q = P.teil(0, c1, None, "links")
@@ -133,7 +141,7 @@ def direct(V):
             Q.planet("earth", ex, ey, 170, lon=t * 14 + 10, sun=(-62, 16), glow=(90, 160, 255)); x, y = P0(k); Q.trail([P0(max(0, k - .30 + .30 * i / 9)) for i in range(10)], (90, 214, 255), 34, .75)
             for i in range(9): u = (t * 1.7 + i / 9) % 1; Q.halo(x - 40 - 170 * u, y - 14 + 34 * sn(i * 4) * u, 24 * (1 - u) + 6, (255, 226, 140), .8 * (1 - u))
             tp(Q, "koffer", x - 60, y + 82 + 5 * sn(t * 9), .36, rot=8 * sn(t * 7), sh=.2); photon(Q, x, y, 76, "wow" if k > .97 else "happy", (8, 0)); Q.burst(ex - 170, ey, t1, 20, "spark", 260, .7, 4)
-            Q.tag("Das letzte Licht", max(x, 420), y - 145, 50, "gold", h("Licht") - .05); Q.tag("150 Mio. km", 480, 1045, 60, "blau", h("bis") - .35); s_ = int(round(500 * k)); Q.count(f"{s_ // 60}:{s_ % 60:02d} MIN", 540, 320, 160, h[0] - .05, None, "gold"); Q.tag("Reisezeit", 540, 178, 50, "dunkel", h.a + .1); oxi()
+            Q.tag("Das letzte Licht", max(x, 420), y - 145, 50, "gold", h("Licht") - .05); Q.tag("150 Mio. km", 480, 1045, 60, "blau", h("bis") - .35); s_ = int(round(500 * k)); Q.count(f"{s_ // 60}:{s_ % 60:02d} MIN", 540, 320, 160, h[0] - .05, None, "gold"); Q.tag("Reisezeit", 540, 178, 50, "dunkel", h.a + .1); oxi_an(Q, 140, 1175, .42)
         Q = P.teil(c1, None, "rechts")
         if Q:      # auf der Erde: Sommer wie immer, die Uhr laeuft ab
             welt(Q); sx, sy = 870, 345; Q.planet("sun", sx, sy, 105, lon=t * 8); Q.eyes(sx, sy, 105, "happy", t); tp(Q, "sonnenschirm", 215, 850, .95, sh=.3); pool(Q, 540, 1060, .80, 0, bad(.62)); tp(Q, "kokosdrink", 930, 1080, .46, sh=.4); flirren(Q, .8, (255, 244, 200), 600, 1100)
@@ -148,11 +156,11 @@ def direct(V):
             else:
                 tp(Q, "sonnenschirm", 215, 850, .95, NT, sh=.3); a = ss(NACHT + .5, NACHT + 1.3, t); r_ = np.random.default_rng(3)
                 for i in range(int(260 * a)): u, v = r_.uniform(-.2, 1.2), r_.normal(0, .055); X, Y, z = Q.xy(1140 * u - 20, 640 - 420 * u + 1000 * v); 0 < X < W and 0 < Y < 780 and cv2.circle(Q.img, (int(X * 8), int(Y * 8)), int(r_.uniform(.9, 2.6) * 8), (255, 226, 206), -1, cv2.LINE_AA, 3)      # Milchstrasse wird sichtbar
-                schnuppe(Q, h("Hey") + .5, 120, 250, 420, 130); schnuppe(Q, h("Licht") + .1, 620, 330, 340, 110)
+                schnuppe(Q, NACHT + .55, 520, 250, 420, 150); schnuppe(Q, NACHT + .95, 60, 330, 460, 160); schnuppe(Q, h("Hey") + .5, 120, 250, 420, 130); schnuppe(Q, h("Licht") + .1, 620, 330, 340, 110)
             n > .5 and Q.halo(480, 830, 330, (150, 190, 255), .38); pool(Q, 540, 1060, .80, 0, bad(.62), n); Q.word("DUNKEL!", 540, 330, 200, NACHT + .02, None, "eis", .03, "pop")
         Q = P.teil(c1, None, "rechts")
         if Q:      # die Schwerkraft bleibt: Erde kreist um die dunkle Sonne
-            sterne(Q, 1., 120, 1250); cx, cy, rx, ry = 540, 720, 400, 190; w = -.9 + (t - c1) * 1.75; ex, ey = cx + rx * cs(w), cy + ry * sn(w); vorn = sn(w) > 0; kg = h("Schwerkraft") - .1
+            himmel(Q, (8, 12, 40), (18, 26, 72), 1., -100, 1300); sterne(Q, 1., 120, 1250); cx, cy, rx, ry = 540, 720, 400, 190; w = -.9 + (t - c1) * 1.75; ex, ey = cx + rx * cs(w), cy + ry * sn(w); vorn = sn(w) > 0; kg = h("Schwerkraft") - .1
             q = [Q.xy(cx + rx * cs(a), cy + ry * sn(a))[:2] for a in np.linspace(0, 2 * pi, 90)]; cv2.polylines(Q.img, [np.int32(np.array(q) * 8)], True, (190, 140, 110), 5, cv2.LINE_AA, 3)
             def erde():
                 Q.trail([(cx + rx * cs(w - .9 + .1 * i), cy + ry * sn(w - .9 + .1 * i)) for i in range(9)], (255, 200, 120), 16, .55); s = 1 + .28 * sn(w); Q.planet("earth", ex, ey, 96 * s, lon=t * 60, sun=(98, 24), glow=(90, 150, 255)); Q.eyes(ex, ey, 96 * s, "happy", t); Q.planet("moon", ex + 142 * s * cs(t * 2.4), ey + 40 * s * sn(t * 2.4), 22 * s, sun=(98, 20))
@@ -162,7 +170,7 @@ def direct(V):
                 a = cl((t - kg) / .3); d = math.hypot(ex - cx, ey - cy); ux, uy = (ex - cx) / d, (ey - cy) / d
                 for i in range(7): u = (i / 7 - t * 1.1) % 1; q = lerp(170 * (.55 + .45 * abs(ux)), d - 108, u); X, Y = cx + ux * q, cy + uy * q; Q.halo(X, Y, 44, (130, 255, 170), .9 * a); Q.trail([(X + ux * 26, Y + uy * 26), (X, Y)], (150, 255, 130), 13, a)
             if vorn: erde()
-            Q.word("KREIST WEITER", 540, 270, 128, h("kreist") - .1, None, "gold", .014, "pop"); Q.tag("Licht: aus", 215, 985, 58, "rot", c1 + .2); Q.tag("Schwerkraft: an", 330, 1100, 58, "gruen", kg); oxi()
+            Q.word("KREIST WEITER", 540, 270, 128, h("kreist") - .1, None, "gold", .014, "pop"); Q.tag("Licht: aus", 215, 985, 58, "rot", c1 + .2); Q.tag("Schwerkraft: an", 330, 1100, 58, "gruen", kg); oxi_an(Q, 950, 1150, .36)
         ruhig(P, .74); nachhall(P)
     WO = KA("Woche")
 
@@ -173,8 +181,8 @@ def direct(V):
             Q.count(f"{int(round(v))} °C", 540, 280, 190, h.a + .15, None, "gold" if v > 11 else "eis"); P.extrem("kaelte", .30 * e)
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # Globus friert zu, sieben Tage
-            sterne(Q, 1., 110, 1200); k = cl((t - c1 - .1) / (WO - c1 + .05)); tag_ = min(7, 1 + int(k * 6.999)); eiserde(Q, 560, 720, 330, .02 + .66 * k ** 1.1, lon=t * 16 - 20); Q.halo(560, 720, 560, (110, 180, 255), .25); flocken(Q, .5 * k, 30, 1150)
-            Q.count(f"TAG {tag_}", 540, 265, 180, c1 + .1, None, "gold" if tag_ < 7 else "eis"); Q.tag("unter –18 °C", 690, 1055, 62, "blau", WO + .1); Q.burst(560, 720, WO, 26, "ice", 560, 1., 4); oxi()
+            himmel(Q, (6, 9, 32), (14, 22, 62), 1., -100, 1300); sterne(Q, 1., 110, 1200); k = cl((t - c1 - .1) / (WO - c1 + .05)); tag_ = min(7, 1 + int(k * 6.999)); eiserde(Q, 560, 720, 330, .02 + .66 * k ** 1.1, lon=t * 16 - 20); Q.halo(560, 720, 560, (110, 180, 255), .25); flocken(Q, .5 * k, 30, 1150)
+            Q.count(f"TAG {tag_}", 540, 265, 180, c1 + .1, None, "gold" if tag_ < 7 else "eis"); Q.burst(560, 720, WO, 26, "ice", 560, 1., 4); Q.tag("unter –18 °C", 690, 1055, 62, "blau", WO + .1); oxi_an(Q, 135, 1175, .44)
         Q = P.teil(c2, None, "rechts")
         if Q:      # Eisbahn
             welt(Q, 1, 1); Q.halo(520, 800, 420, (160, 200, 255), .45); x = 470 + 95 * sn((t - c2) * 2.4)
@@ -201,7 +209,7 @@ def direct(V):
             grad(Q, gx, 690, .98, v, -120); eiserde(Q, gx, 975, 104, .97, lon=t * 20); Q.count(f"–{abs(int(round(v)))} °C", gx - 15 * m, lerp(340, 300, m), lerp(200, 100, m), h("Jahr") - .1, None, "eis"); Q.tag("Nach 1 Jahr", 540, 172, 54, "dunkel", h("Jahr") - .1, ks)
             if t > ks:
                 q = back((t - ks) / .45, 1.4); grad(Q, 810, 640 - 900 * (1 - q), .84, -60, -120); tp(Q, "suedpolstation", 795, 1010 - 900 * (1 - q), .54, (.95, .88, .84), sh=.3); Q.word("–60 °C", 815, 300, 100, ks + .25, None, "cream", 0, "pop"); Q.tag("Erde", gx, 1125, 52, "blau", ks + .1); Q.tag("Südpol-Winter", 800, 1130, 52, "weiss", h("Südpol-Winter") - .25); Q.tag("kälter als", 572, 700, 50, "rot", ks + .3)
-            P.extrem("kaelte", lerp(.25, .45, ss(c1, h("70"), t))); oxi()
+            P.extrem("kaelte", lerp(.25, .45, ss(c1, h("70"), t))); oxi_an(Q, 118, 1180, .39)
         ruhig(P, .74); nachhall(P)
 
     def meer(P, t, oxi):
@@ -221,15 +229,15 @@ def direct(V):
             for i, (nm, y, s, v, ph, fl) in enumerate((("fisch", 760, .40, 95, 0, 1), ("fisch", 900, .28, 130, 500, 0), ("loeffelstoer", 985, .55, 70, 300, 0), ("fisch", 690, .24, 110, 820, 0))): d = 1 if fl else -1; x = (ph + d * t * v) % 1500 - 200; tp(Q, nm, x, y + 14 * sn(t * 2 + i), s, (1, .92, .86), 4 * sn(t * 4 + i), flip=bool(fl))
             tp(Q, "krake", 890, 880 + 14 * sn(t * 1.7), .58, (1, .94, .90), 4 * sn(t * 1.3)); blasen(Q, 890, 760, 7, 170, 40, 10, 1); blasen(Q, 250, 1120, 9, 460, 60, 11, 2); tp(Q, "steppdecke", 540, yd, .86, (1., .96, .94), sh=.25); t > kd and [Q.halo(130 + 205 * i, 690 + 16 * sn(t * 3 + i), 130, (255, 170, 90), .32 * cl((t - kd) * 2)) for i in range(5)]
             for i in range(5): u = (t * .55 + i / 5) % 1; t > h("warm") - .1 and Q.pfeil(150 + 195 * i, 830 - 60 * u, 150 + 195 * i, 725 - 60 * u, 11, (90, 160, 255), .85 * sn(pi * u))
-            flocken(Q, .7, 40, 330); Q.tag("–70 °C", 185, 265, 60, "blau", h("Eis") - .1); Q.word("EISDECKE", 640, 262, 122, h("Decke") - .15, None, "cream", .02, "pop", maxw=640); Q.tag("Noch flüssig!", 790, 1105, 62, "gruen", h("flüssig") - .25); oxi(); Q.folge_schild(545, 800, h("Darunter") - .05, 1.55)
+            flocken(Q, .7, 40, 330); Q.tag("–70 °C", 185, 265, 60, "blau", h("Eis") - .1); Q.word("EISDECKE", 640, 262, 122, h("Decke") - .15, None, "cream", .02, "pop", maxw=640); Q.tag("Noch flüssig!", 790, 1105, 62, "gruen", h("Darunter") + .35); oxi(); Q.folge_schild(545, 800, h("Darunter") - .05, 1.55)
         ruhig(P, .74); nachhall(P)
 
     def luft(P, t, oxi):
         h = LU; g0 = h("Luft") - .15; g1 = h("gefriert") + .30; himmel(P, (3, 4, 18), (26, 40, 92), 1., -100, 950); sterne(P, 1., 170, 860, 11); e = ss(h.a, h.z, t); land(P, "tagland", 540, 905, 1.02, 1, (.80, .60, .50)); tp(P, "schneefeld", 540, 1375 - 45 * e, 1.08, (.90, .76, .66))
-        P.halo(560, 700, 460, (120, 170, 255), .35); fr = int(2 * round(19 * ss(g0, g1, t))); tp(P, "luftballon", 540, 730 + lerp(12 * sn(t * 2), 70, ss(g0, g1, t)), .92, (1, .95, .95), 4 * sn(t * 1.6) * (1 - ss(g0, g1, t)), frame=fr, sh=.2)
+        P.halo(560, 700, 460, (120, 170, 255), .35); fr = int(2 * round(19 * ss(g0, g1, t))); S3.blit(P.img, farbe("luftballon", min(fr, prop("luftballon")["n"] - 1), "gelb"), 540, 730 + lerp(12 * sn(t * 2), 70, ss(g0, g1, t)), .92, 4 * sn(t * 1.6) * (1 - ss(g0, g1, t)))
         P.tag("Luft", 540, 720 + lerp(12 * sn(t * 2), 90, ss(g0, g1, t)), 66, "weiss", h.a + .2, g0 + .25); luftflocken(P, h("später") - .2); k0 = h("Schnee") - .1; oxi()
         P.tag("Viel später", 540, 178, 54, "dunkel", h.a + .1); P.word("SCHNEE OHNE WASSER", 540, 310, 104, k0, g0 - .05, "cream", .010, "pop"); P.word("LUFT GEFRIERT!", 540, 310, 136, g0 + .02, None, "eis", .012, "pop")
-        [P.tag(tx, x, 480, 50, f, q) for tx, x, f, q in (("Stickstoff", 200, "blau", g0 + .15), ("Sauerstoff", 880, "rot", g0 + .40))]
+        [P.tag(tx, x, 480, 50, f, q) for tx, x, f, q in (("Stickstoff", 200, "blau", h("Wasser") + .1), ("Sauerstoff", 880, "rot", h("Wasser") + .35))]
         ruhig(P, .74); nachhall(P)
 
     def schlot(P, x, y, s):
@@ -239,35 +247,35 @@ def direct(V):
         if Q:
             tiefsee(Q); schlot(Q, 600, 860, .66); l0 = h("Leben") - .1
             for i, (x, y, s, f) in enumerate(((230, 640, .40, 1), (890, 560, .36, 0), (330, 850, .30, 0), (870, 830, .42, 0), (200, 440, .26, 1), (760, 1040, .30, 1))): mikrobe(Q, x, y, s, i, l0 + .12 * i, bool(f))
-            Q.word("TIEFSEE", 540, 285, 170, h("Tiefsee") - .1, l0 - .05, "eis", .03, "pop"); Q.word("LEBEN OHNE LICHT", 540, 285, 116, l0, None, "gruen", .012, "pop"); Q.tag("Heisse Quelle", 590, 1125, 56, "orange", h("Quellen") - .1, l0 + .3); blasen(Q, 320, 1120, 8, 700, 70, 10, 3); oxi()
+            Q.word("TIEFSEE", 540, 285, 170, h("Tiefsee") - .1, l0 - .05, "eis", .03, "pop"); Q.word("LEBEN OHNE LICHT", 540, 285, 116, l0, None, "gruen", .012, "pop"); Q.tag("Heisse Quelle", 590, 1125, 56, "orange", h("Quellen") - .1, l0 + .3); blasen(Q, 320, 1120, 8, 700, 70, 10, 3); oxi_an(Q, 140, 1175, .44)
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # die Erde als Heizung
-            sterne(Q, .9, 100, 1200); x, y = 470, 700; hz = h("heizt") - .1; g = cl((t - hz) / .6); Q.halo(x, y, 640, (255, 120, 40), .55 * g); eiserde(Q, x, y, 292, .97, lon=t * 10); q = ss(c1 + .15, c1 + .55, t); q > .01 and (lambda X_, Y_, z_: S3.blit(Q.img, eisschnitt(), X_, Y_, 585 / (eisschnitt().w * .93) * z_, 0, q, tint=(1.05 + .1 * sn(t * 5), 1.05, 1.1)))(*Q.xy(x, y))
+            himmel(Q, (4, 8, 26), (12, 22, 52), 1., -100, 1300); sterne(Q, .9, 100, 1200); x, y = 470, 700; hz = h("heizt") - .1; g = cl((t - hz) / .6); Q.halo(x, y, 640, (255, 120, 40), .55 * g); eiserde(Q, x, y, 292, .97, lon=t * 10); q = ss(c1 + .15, c1 + .55, t); q > .01 and (lambda X_, Y_, z_: S3.blit(Q.img, eisschnitt(), X_, Y_, 585 / (eisschnitt().w * .93) * z_, 0, q, tint=(1.05 + .1 * sn(t * 5), 1.05, 1.1)))(*Q.xy(x, y))
             for i in range(3): u = (t * .8 + i / 3) % 1; X, Y, z = Q.xy(x, y); g > 0 and cv2.circle(Q.img, (int(X), int(Y)), int((300 + 170 * u) * z), (70, 150, 255), max(1, int(12 * (1 - u) * g)), cv2.LINE_AA)
             f = int(2 * round(19 * ss(hz - .35, h("innen") + .1, t))); tp(Q, "heizventil", 850, 960, .50, frame=f, sh=.45); linie(Q, (690, 850), (760, 900), 26, (190, 196, 214)); w = rad(-125 + 250 * f / 38); [Q.label(str(i), 850 + 118 * sn(rad(-125 + 50 * i)), 960 - 118 * cs(rad(-125 + 50 * i)) + 12, 34, (255, 110, 30) if i == round((f / 38) * 5) else (60, 56, 80)) for i in range(6)]
-            Q.word("HEIZT VON INNEN", 540, 285, 122, hz, h("Ganz") - .1, "gold", .012, "pop"); Q.word("OHNE SONNE!", 540, 285, 146, h("Ganz") - .05, None, "gold", .014, "pop"); sonnenlampe(Q, 905, 480, 78, 0, 0, False) if t > h("ohne") - .1 else None; Q.strike(905, 480, 190, -32, h("ohne") + .1); oxi()
+            Q.word("HEIZT VON INNEN", 540, 285, 122, hz, h("Ganz") - .1, "gold", .012, "pop"); Q.word("OHNE SONNE!", 540, 285, 146, h("Ganz") - .05, None, "gold", .014, "pop"); sonnenlampe(Q, 900, 470, 92, 1, 0, False, t * 8) if t > h("ohne") - .1 else None; Q.strike(900, 470, 260, -32, h("ohne") + .1); oxi_an(Q, 130, 1180, .42)
         Q = P.teil(c2, None, "rechts")
         if Q:      # endlich baden: warmes Wasser neben der Quelle
             tiefsee(Q); schlot(Q, 860, 830, .46); [Q.halo(400 + 260 * sn(i * 2.2 + t * .5), 800 + 140 * cs(i * 1.7), 260, (255, 150, 70), .20) for i in range(5)]; y = 1050 + 30 * sn(t * 2.2); blasen(Q, 300, 1130, 12, 760, 90, 13, 5); blasen(Q, 560, 1130, 10, 700, 80, 11, 6); oxi_an(Q, 375 + 14 * sn(t * 1.3), y, .80); tp(Q, "badeente", 720, 890 + 18 * sn(t * 2.4 + 1), .62, rot=9 * sn(t * 2)); mikrobe(Q, 170, 470, .27, 0, c2, True); mikrobe(Q, 640, 560, .24, 2, c2 + .15); mikrobe(Q, 930, 1080, .30, 3, c2 + .3)
-            Q.word("SCHÖN WARM!", 540, 285, 146, c2 + .12, None, "gold", .014, "pop"); Q.burst(720, 880, h("baden") - .05, 18, "heart", 340, 1., 5)
+            Q.word("SCHÖN WARM!", 540, 285, 146, c2 + .12, None, "gold", .014, "pop"); Q.burst(700, 640, h("baden") - .05, 6, "heart", 210, 1., 5, g=-120)
         ruhig(P, .74); nachhall(P)
 
     def ende(P, t, oxi):
         h = EN; c1 = h[1] - .14; Q = P.teil(h.a, c1, None, "links")
         if Q:
             sterne(Q, .8, 90, 1200); k = back((t - h.a) / .5, 1.3); x, y, R = 520, 660, 285 * k; q = .5 + .5 * sn(t * 3); [Q.trail([(x + (R * 1.12 + 26 * q) * cs(a), y + (R * 1.12 + 26 * q) * sn(a)), (x + (R * 1.32 + 40 * q) * cs(a), y + (R * 1.32 + 40 * q) * sn(a))], (70, 190, 255), 24, .8) for a in [2 * pi * i / 14 + t * .25 for i in range(14)]]
-            zx, zy = sonnenlampe(Q, x, y, R, 1, 0, True, t * 8, "happy", .36); Q.stempel("NICHT ZIEHEN!", zx - 40, zy + 88, h("leuchtet") - .1, None, "rot", 66, -5); Q.word("KEINE SORGE!", 540, 275, 132, h("Keine") - .05, h("noch") - .1, "cream", .012, "pop"); Q.word("NOCH MILLIARDEN JAHRE", 540, 275, 104, h("noch") - .05, None, "gold", .010, "pop"); Q.burst(x, y, h("Jahre") - .05, 40, "confetti", 620, 1.2, 4); oxi()
+            zx, zy = sonnenlampe(Q, x, y, R, 1, 0, True, t * 8, "happy", .36); Q.stempel("NICHT ZIEHEN!", zx - 40, zy + 88, h("leuchtet") - .1, None, "rot", 66, -5); Q.word("KEINE SORGE!", 540, 275, 132, h("Keine") - .05, h("noch") - .1, "cream", .012, "pop"); Q.word("NOCH MILLIARDEN JAHRE", 540, 275, 104, h("noch") - .05, None, "gold", .010, "pop"); Q.burst(x, y, h("Jahre") - .05, 40, "confetti", 620, 1.2, 4); oxi_an(Q, 150, 1175, .48)
         Q = P.teil(c1, None, "rechts")
         if Q:      # wie am Anfang, nur haengt jetzt die Schnur bis herunter
             welt(Q); sx, sy = 800, 385; Q.halo(sx, sy, 330, (255, 200, 110), .5); zx, zy = sonnenlampe(Q, sx, sy, 130, 1, 0, True, t * 8, "happy", 1.15); Q.tag("Nicht ziehen!", zx - 40, zy + 62, 46, "rot", c1 + .3, rot=4 * sn(t * 2.6)); tp(Q, "sonnenschirm", 215, 850, .95, sh=.3); pool(Q, 540, 1060, .80, 0, bad(.62)); flirren(Q, .8, (255, 244, 200), 600, 1100)
-            Q.word("AHHH …", 330, 330, 150, h("badet") - .05, None, "cream", .03, "pop") if False else None; Q.burst(480, 760, h("weiter") - .05, 16, "heart", 380, 1.1, 3)
+            Q.word("AHHH …", 330, 330, 150, h("badet") - .05, None, "cream", .03, "pop") if False else None; [Q.burst(480 + 90 * i, 950, h("Oxi") + .25 + .45 * i, 16, "spark", 260, .7, 3 + i, col=((255, 230, 170), (255, 255, 255)), g=700) for i in range(3)]; Q.burst(480, 700, h("weiter") - .05, 9, "heart", 380, 1.1, 3)
         ruhig(P, .74); nachhall(P)
 
     X_ = (480, 1165, .62)      # Oxis Platz im Pool (nur fuer Blickrichtung)
     return dict(
         mood="mysterious", counter=None, theme=dict(hook="sa_tag", licht="space", dunkel="sa_nacht", kalt="sa_nacht", jahr="cold", meer="deep", luft="sa_nacht", quelle="sa_tief", ende="gold"), trans=dict(licht="left", dunkel="none", kalt="left", jahr="left", meer="right", luft="left", quelle="right", ende="left"),
         scenes=dict(hook=hook, licht=licht, dunkel=dunkel, kalt=kalt, jahr=jahr, meer=meer, luft=luft, quelle=quelle, ende=ende),
-        cam=[(0, (0, 0, 1.0))], shake=[(AUS, 10), (NACHT, 14), (ME("zu") - .05, 10)], blur=[], warp=[], flash=[(AUS, .16)],
+        cam=[(0, (0, 0, 1.0)), (NACHT, (0, 0, 1.0)), (DU[2] - .6, (0, 0, 1.06)), (DU[2] - .1, (0, 0, 1.0)), (EN[1], (0, 0, 1.0)), (T, (0, 0, 1.07))], shake=[(AUS, 10), (NACHT, 14), (ME("zu") - .05, 10)], blur=[], warp=[], flash=[(AUS, .16)],
         # Oxi: (zeit, platz, pose, gesicht, dict(zu=(x, y), huepf=True)); seine eigenen Saetze kommen von selbst gross ins Bild
         oxi=oxi_plan(V, [(0, X_, "wave", "joy", dict(zu=(700, 700))), (AUS + .5, None, "hips", "happy", dict(zu=(760, 900))), (HK("8"), None, "thumbs", "joy", dict(zu=(540, 700))), (HK[1] - .1, None, "think", "think", dict(zu=(540, 400))), (HK("bevor"), None, "shock", "wow", dict(zu=(900, 700))),
                          (LI.a, (140, 1175, .42), "side", "wow", dict(zu=(600, 660))), (LI("Minuten"), None, "point", "happy", dict(zu=(700, 700))), (LI("Sekunden"), None, "shock", "wow", dict(zu=(880, 760), huepf=True)), (LI[1] - .1, X_, "wave", "joy", dict(zu=(870, 380))), (LI("einfach"), None, "hug", "love", dict(zu=(760, 900))),
