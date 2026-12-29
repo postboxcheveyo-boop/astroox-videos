@@ -71,6 +71,8 @@ def human(R, A):
             a = rr.uniform(0, 6.283); z = rr.uniform(-.25 if st == 'locken' else -.05, .98); r_ = math.sqrt(max(0, 1-z*z)); x, y = r_*cs(a), r_*sn(a)
             if y < -.25 and z < .62: continue
             sph(.17 if st == 'locken' else .15, hair, H, (x*.50, y*.48+.03, .1+z*.50), (1, 1, 1) if st == 'locken' else (1.5, .8, .8), (rr.uniform(-1, 1), rr.uniform(-1, 1), a), seg=20)
+    elif st == 'allonge':     # lange Lockenperuecke um 1690
+        capmesh(.575, lambda v: (v.y < -.10 and v.z < .24-.5*v.x**2 and abs(v.x) < .44) or v.z < -.34, hair, H, (0, .03, .13), (1.05, 1, 1.05)); [sph(.17-.012*j, hair, H, (s*(.50+.05*sn(j*2.1)), -.12+.05*cs(j*2.1), .20-.17*j), (1.05, 1.1, .85), seg=24) for s in (-1, 1) for j in range(7)]; [sph(.17, hair, H, (s*.46, .16, .22-.18*j), (1.1, 1.2, .9), seg=24) for s in (-1, 1) for j in range(6)]; sph(.40, hair, H, (0, .30, -.30), (1.2, .7, 1.45)); [sph(.15, hair, H, (s*.17, -.30, .60), (1.35, 1, .75), (0, s*rad(22), 0), seg=24) for s in (-1, 1)]
     elif st == 'glatze': [sph(.2, hair, H, (s*.44, .08, .1), (.55, 1.2, 1.1)) for s in (-1, 1)]; sph(.3, hair, H, (0, .34, .05), (1.4, .6, .9))
     elif st == 'antennen': AN = [(tube([(s*.18, 0, .52), (s*.24, -.02, .72), (s*.34, -.04, .88)], .028, skin, H), sph(.08, mat('ffd23e', .2, emit=.8), H, (s*.35, -.04, .92))) for s in (-1, 1)]
     if g('bart') == 'schnauz': [sph(.12, hair, H, (s*.085, -.47, -.055), (1.15, .45, .48), (0, s*rad(18), 0)) for s in (-1, 1)]

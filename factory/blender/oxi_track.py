@@ -128,6 +128,16 @@ def _oxiparty():
     for j in range(5): r0, r1 = .40*(1-j/5), .40*(1-(j+1)/5)+.004; z0, z1 = .80*j/5, .80*(j+1)/5; me = bpy.data.meshes.new('ph'); me.from_pydata([(r_*math.cos(2*math.pi*i/n), r_*math.sin(2*math.pi*i/n), z) for r_, z in ((r0, z0), (r1, z1)) for i in range(n)], [], [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)]); o = bpy.data.objects.new('ph', me); C.objects.link(o); o.data.materials.append(A_ if j % 2 == 0 else B_); o.data.polygons.foreach_set('use_smooth', [True]*n); o.parent = e; T.append(o)
     T += [sphere(.12, W_, e, (0, 0, .82), seg=24), torus(.40, .05, W_, e, (0, 0, .0))]; return Gruppe(e, T)
 PROPS['eimer'] = _oxieimer(); PROPS['bart'] = _oxibart(); PROPS['partyhut'] = _oxiparty()
+# «zylinder»: Zauberer-Zylinder mit lila Band und Stern; «zauberstab»: schwarzer Stab mit weissen Enden in der rechten Hand   ["zylinder", t0, t1]
+def _oxizylinder():
+    e = bpy.data.objects.new('zy', None); C.objects.link(e); e.parent = head; e.location = (.06, .03, .84); e.rotation_euler = (math.radians(-9), math.radians(9), 0); K_, B_, G_ = mat('zya', '241a3e', .28, coat=.9), mat('zyb', '8a4af0', .35, coat=.6), mat('zyc', 'ffd23f', .25, coat=.8); n = 64; T = []
+    PR = [(0, .0), (.40, .0), (.76, .02), (.80, .06), (.76, .10), (.45, .11), (.43, .16), (.44, .40), (.48, .74), (.47, .79), (.42, .81), (0, .81)]; v = [(max(r_, .002)*math.cos(2*math.pi*i/n), max(r_, .002)*math.sin(2*math.pi*i/n), z) for r_, z in PR for i in range(n)]; f = [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(len(PR)-1) for i in range(n)]
+    me = bpy.data.meshes.new('zy'); me.from_pydata(v, [], f); o = bpy.data.objects.new('zy', me); C.objects.link(o); o.data.materials.append(K_); o.data.polygons.foreach_set('use_smooth', [True]*len(f)); o.parent = e; T.append(o); T.append(torus(.435, .045, B_, e, (0, 0, .20), scale=(1, 1, 2.2)))
+    T.append(ns['outline']([(.15*(1 if i % 2 == 0 else .45)*math.sin(i*math.pi/5), .15*(1 if i % 2 == 0 else .45)*math.cos(i*math.pi/5)) for i in range(10)], .06, G_, e, (0, -.49, .46), .02)); return Gruppe(e, T)
+def _oxistab():
+    e = bpy.data.objects.new('zs', None); C.objects.link(e); e.parent = HAND[1]; e.rotation_euler = (math.radians(62), 0, math.radians(-14)); K_, W_ = mat('zsa', '1c1630', .25, coat=.9), mat('zsb', 'fffaf0', .3, coat=.7, )
+    return Gruppe(e, [ns['tube']([(0, 0, -.22), (0, 0, .30), (0, 0, .62)], .050, K_, e), ns['tube']([(0, 0, .62), (0, 0, .72), (0, 0, .84)], .054, W_, e), ns['tube']([(0, 0, -.34), (0, 0, -.28), (0, 0, -.22)], .054, W_, e)])
+PROPS['zylinder'] = _oxizylinder(); PROPS['zauberstab'] = _oxistab()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
