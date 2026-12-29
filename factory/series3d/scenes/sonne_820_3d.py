@@ -89,7 +89,7 @@ def direct(V):
             if t < WEG: Q.halo(x, y, R * 2.5, (255, 190, 80), .8); Q.planet("sun", x, y, R, lon=t * 14); Q.eyes(x, y, R, "wow" if t > .35 else "happy", t); tuch(Q, x, y - 330 * (1 - ss(0, .5, t)), R, 14 * ss(.12, .85, t) if t > .12 else 0)
             else:
                 e = t - WEG; leer(Q, x, y, R * .96, ss(.15, .5, e)); e < .62 and tuch(Q, x, y + 260 * ein(e / .62, 2), R, 14 + 24 * ss(0, .5, e), 1 - ss(.42, .62, e))
-                for i in range(14): a = i * 2 * pi / 14; u = eout(e / .8); X, Y, z = Q.xy(x + 400 * u * cs(a), y + 330 * u * sn(a)); e < .8 and S3.blit(Q.img, prop("wolke")["spr"][0], X, Y, (.20 + .24 * u) * z, i * 40, (1 - u) * .8, tint=(1.05, 1., .98))
+                for i in range(14): a = i * 2 * pi / 14; u = .36 + .64 * eout(e / .8); X, Y, z = Q.xy(x + 400 * u * cs(a), y + 330 * u * sn(a)); e < .8 and S3.blit(Q.img, prop("wolke")["spr"][0], X, Y, (.20 + .24 * u) * z, i * 40, (1 - u) * .8, tint=(1.05, 1., .98))
                 Q.burst(x, y, WEG, 46, "star", 640, 1.2, 3)
             buehne(Q); erde(Q, 850, 1030, 122, "wow" if t > WEG else "happy", 1, t * 16, (-46, 34), (-5, 5))
             Q.word("SIMSALABIM!", 540, 250, 122, -.6, WEG - .10, "cream", .0, "pop"); Q.word("WEG!", 540, 260, 210, WEG, None, "gold", .03, "pop"); Q.tag("Gedankenexperiment", 540, 388, 44, "dunkel", -.4); oxi_an(Q, 235, 1165, .66)
@@ -113,8 +113,8 @@ def direct(V):
             Q.word("8:20 MIN", 540, 285, 200, h("8") - .10, None, "gold", .02, "pop"); Q.tag("Noch unterwegs!", 505, 1105, 54, "blau", h("unterwegs") - .12); oxi_an(Q, 160, 1165, .42)
         Q = P.teil(c1, None, "rechts")
         if Q:      # am Strand merkt niemand etwas
-            strandtag(Q); sx, sy = 740, 430; Q.halo(sx, sy, 380, (255, 240, 180), .7); Q.planet("sun", sx, sy, 112, lon=t * 8); Q.eyes(sx, sy, 112, "happy", t); flirren(Q, .7, (255, 246, 210), 500, 1100); leute(Q); e = (t - c1) / .8; u = e % 1; tp(Q, "fussball", lerp(650, 940, u if int(e) % 2 == 0 else 1 - u), 930 - 210 * 4 * u * (1 - u), .24, rot=t * 200, sh=.2)
-            tw = h("ganz") - .1; Q.tag("Längst weggezaubert!", 745, 600, 54, "rot", tw); Q.tag("Noch hell:", 300, 215, 48, "dunkel", c1 + .1); Q.count(uhr(500 - 260 * (t - c1) / (h.z - c1)), 600, 232, 120, c1 + .1, None, "gold"); oxi_g(Q, (300, 1165, .50), (330, 1175, .70), h[2], h.ende(2))
+            strandtag(Q); sx, sy = 740, 430; Q.halo(sx, sy, 380, (255, 240, 180), .7); Q.planet("sun", sx, sy, 112, lon=t * 8); Q.eyes(sx, sy, 112, "happy", t); flirren(Q, .7, (255, 246, 210), 500, 1100); leute(Q); e = (t - c1) / .8; u = e % 1; tp(Q, "fussball", lerp(745, 890, u if int(e) % 2 == 0 else 1 - u), 890 - 190 * 4 * u * (1 - u), .24, rot=t * 200, sh=.2)
+            tw = h("ganz") - .1; Q.tag("Längst weggezaubert!", 750, 600, 46, "rot", tw); Q.tag("Noch hell:", 300, 215, 48, "dunkel", c1 + .1); Q.count(uhr(500 - 260 * (t - c1) / (h.z - c1)), 600, 232, 120, c1 + .1, None, "gold"); oxi_g(Q, (300, 1165, .50), (330, 1175, .70), h[2], h.ende(2))
         ruhig(P, .74); nachhall(P)
 
     def newton(P, t, oxi):
@@ -170,9 +170,9 @@ def direct(V):
             Q.word("2017 GEMESSEN", 540, 270, 146, KNALL + .02, None, "gold", .014, "pop"); oxi_an(Q, 160, 1165, .46)
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # die Messanlage zittert
-            himmel(Q, (24, 52, 120), (120, 150, 214), 1., -100, 1300); sterne(Q, .8, 90, 600, 3); an = h("Schwerkraftwellen") - .2; k = ss(an - .5, an + .2, t); zt = 5 * k * sn(t * 47); q0 = (t - an + .6) * .9
-            for i in range(4): q = q0 - i * .34; 0 < q < 1.3 and kurve(Q, ell(540, 130, 1050 * q, 1050 * q, .28, pi - .28, 40), GRUEN, 16, .85 * ss(0, .15, q), .9)
-            tp(Q, "messanlage", 520 + zt, 765 + .6 * zt, .80 + .012 * sn(t * 31) * k, sh=.4); chirp(Q, 480, 1085, 740, 160, .02 + .95 * cl((t - h("spürten")) / (h("Neutronensternen") + .5 - h("spürten")))); Q.tag("Messgerät", 240, 560, 52, "orange", h("Messgeräte") - .15); Q.pfeil(270, 600, 370, 690, 14, (255, 190, 110), 1., h("Messgeräte")); Q.word("SCHWERKRAFTWELLEN", 540, 265, 108, an + .1, None, "cream", .010, "pop")
+            himmel(Q, (24, 52, 120), (120, 150, 214), 1., -100, 1300); sterne(Q, .8, 90, 600, 3); an = h("Schwerkraftwellen") - .2; k = ss(c1 + .3, an + .2, t); zt = 5 * k * sn(t * 47); q0 = (t - c1 + .15) * .75; Q.wolken(70, 300, 520, 4, .30, .8, 4)
+            for i in range(9): q = q0 - i * .34; 0 < q < 1.3 and kurve(Q, ell(540, 130, 1050 * q, 1050 * q, .28, pi - .28, 40), GRUEN, 16, .85 * ss(0, .15, q), .9)
+            tp(Q, "messanlage", 520 + zt, 765 + .6 * zt, .80 + .012 * sn(t * 31) * k, sh=.4); chirp(Q, 480, 1085, 740, 160, .02 + .95 * cl((t - c1 - .1) / (h("Neutronensternen") + .5 - c1 - .1))); Q.tag("Messgerät", 240, 560, 52, "orange", c1 + .30); Q.pfeil(270, 600, 370, 690, 14, (255, 190, 110), 1., c1 + .40); Q.word("SCHWERKRAFTWELLEN", 540, 265, 108, an + .1, None, "cream", .010, "pop")
             if t > h("zwei") - .1: Q.tag("2 Neutronensterne", 730, 405, 50, "blau", h("zwei") - .05); w = t * 5; [stern(Q, 270 + 88 * cs(w + s), 395 + 40 * sn(w + s), 52, "happy") for s in sorted((0, pi), key=lambda s: sn(w + s))]
             oxi_an(Q, 960, 1168, .38)
         Q = P.teil(c2, c3, "rechts", "links")
