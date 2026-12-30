@@ -138,6 +138,11 @@ def _oxistab():
     e = bpy.data.objects.new('zs', None); C.objects.link(e); e.parent = HAND[1]; e.rotation_euler = (math.radians(62), 0, math.radians(-14)); K_, W_ = mat('zsa', '1c1630', .25, coat=.9), mat('zsb', 'fffaf0', .3, coat=.7, )
     return Gruppe(e, [ns['tube']([(0, 0, -.22), (0, 0, .30), (0, 0, .62)], .050, K_, e), ns['tube']([(0, 0, .62), (0, 0, .72), (0, 0, .84)], .054, W_, e), ns['tube']([(0, 0, -.34), (0, 0, -.28), (0, 0, -.22)], .054, W_, e)])
 PROPS['zylinder'] = _oxizylinder(); PROPS['zauberstab'] = _oxistab()
+# «golfkappe»: gruene Schirmmuetze mit weissem Knopf und Ballzeichen   ["golfkappe", t0, t1]
+def _oxikappe():
+    e = bpy.data.objects.new('gk', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .74); e.rotation_euler = (math.radians(-10), 0, 0); K_, W_, D_ = mat('gka', '17a562', .7, coat=.15), mat('gkb', 'fff6e6', .7, coat=.2), mat('gkc', '0d6b40', .7, coat=.1); T = [sphere(1, K_, e, (0, .02, .02), (.600, .600, .44), seg=64), torus(.590, .050, D_, e, (0, .02, .02)), sphere(.075, W_, e, (0, .02, .47), seg=24), sphere(1, D_, e, (0, -.60, .015), (.46, .40, .050), seg=48), sphere(1, W_, e, (0, -.500, .27), (.115, .055, .115), seg=24)]
+    return Gruppe(e, T)
+PROPS['golfkappe'] = _oxikappe()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
