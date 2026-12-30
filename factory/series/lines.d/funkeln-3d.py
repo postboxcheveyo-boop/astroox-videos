@@ -1,0 +1,21 @@
+# ENTWURF, noch nicht freigegeben und nicht vertont (Pruefer Runde 3: 7.95, siehe scripts/funkeln-3d.md)
+VIDEOS["funkeln-3d"] = [
+    ("hook", "Einer dieser Punkte ist ein Planet. Der andere verbrennt dich.", "Einer dieser Punkte ist ein Planet. Der andere verbrennt dich."),
+    ("hook", "Oxis Rakete startet gleich. Welcher ist der richtige?", "Oxis Rakete startet gleich. Welcher ist der richtige?"),
+    ("hook", "Äh… der linke?", "Äh… der linke?", "oxi"),
+    ("luft", "Schau genau hin: Einer funkelt. Schuld ist unsere Luft.", "Schau genau hin: Einer funkelt. Schuld ist unsere Luft."),
+    ("luft", "Warme und kalte Luft wirbelt durcheinander und lenkt sein Licht ständig ab.", "Warme und kalte Luft wirbelt durcheinander und lenkt sein Licht ständig ab."),
+    ("luft", "Wie bei einer Münze im Schwimmbad: Sie liegt still und zittert trotzdem.", "Wie bei einer Münze im Schwimmbad: Sie liegt still und zittert trotzdem."),
+    ("punkt", "Sterne sind so weit weg: für uns nur winzige Punkte.", "Sterne sind so weit weg: für uns nur winzige Punkte."),
+    ("punkt", "Ein Planet ist viel näher: eigentlich eine kleine Scheibe.", "Ein Planet ist viel näher: eigentlich eine kleine Scheibe."),
+    ("ruhig", "Flackert ein Teil davon, gleichen die anderen es aus.", "Flackert ein Teil davon, gleichen die anderen es aus."),
+    ("ruhig", "Darum leuchtet ein Planet ruhig.", "Darum leuchtet ein Planet ruhig."),
+    ("ruhig", "Der ruhige also! Einsteigen!", "Der ruhige also! Einsteigen!", "oxi"),
+    ("tief", "Doch der Planet sinkt zum Horizont. Plötzlich funkelt er auch!", "Doch der Planet sinkt zum Horizont. Plötzlich funkelt er auch!"),
+    ("tief", "Tief unten liegt fast vierzigmal so viel Luft im Weg wie hoch oben.", "Tief unten liegt fast 40-mal so viel Luft im Weg wie hoch oben."),
+    ("rohr", "Und jetzt?", "Und jetzt?", "oxi"),
+    ("rohr", "Das Fernrohr! Darin ist nur der Planet eine Scheibe.", "Das Fernrohr! Darin ist nur der Planet eine Scheibe."),
+    ("ende", "Nur: Im Weltall gibt es keine Luft. Hier funkelt keiner! Die Rakete dreht sich: Welcher war es noch mal?", "Nur: Im Weltall gibt es keine Luft. Hier funkelt keiner! Die Rakete dreht sich: Welcher war es noch mal?"),
+    ("ende", "Und das Fernrohr? Steht im Garten.", "Und das Fernrohr? Steht im Garten."),
+    ("ende", "Äh… der linke?", "Äh… der linke?", "oxi"),
+]
