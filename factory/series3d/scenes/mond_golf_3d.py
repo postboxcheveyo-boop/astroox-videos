@@ -33,11 +33,12 @@ def fenster(P, x, y, w, h, fn, farbe=(14, 16, 34), grau=0., zeilen=True):      #
     if grau: g = cv2.cvtColor(neu, cv2.COLOR_BGR2GRAY).astype(np.float32); g = np.clip(g * 1.05 + np.random.default_rng(int(P.t * 15)).normal(0, 9, g.shape), 0, 255)[..., None]; neu = (neu * (1 - grau) + g * np.array((1.06, 1., .93)) * grau).clip(0, 255).astype(np.uint8)
     if zeilen: neu[::4] = (neu[::4] * .84).astype(np.uint8)
     P.img[:] = alt; P.img[a[0]:a[1], a[2]:a[3]] = neu
+def spur(P, pts, *a): P.trail(list(pts)[::-1], *a)      # Punkte vom Ball weg nach hinten: vorn dick und hell, hinten duenn
 def bogen(p0, p1, hoch, q): return lerp(p0[0], p1[0], q), lerp(p0[1], p1[1], q) - 4 * hoch * q * (1 - q)
 def flug(P, p0, p1, hoch, q, r, col=(170, 232, 255), mood=None, n=14, l=.32, v=1.5, r1=None):      # Ball auf Wurfbahn mit Lichtspur
     if q <= 0: return p0
     q_ = min(1, q); x, y = bogen(p0, p1, hoch, q_); a = max(0, q_ - l) if q <= 1 else min(1, q_ - l + (q - 1)); r_ = lerp(r, r if r1 is None else r1, q_)
-    if a < .995: P.trail([bogen(p0, p1, hoch, lerp(q_, a, i / n)) for i in range(n)], col, max(5, r_ * .9), .8)
+    if a < .995: spur(P, [bogen(p0, p1, hoch, lerp(q_, a, i / n)) for i in range(n)], col, max(5, r_ * .9), .8)
     gball(P, x, y, r_, mood, (3, -3), v if q < 1 else 0, glut=.35); return x, y
 def treffer(P, x, y, t0, s=1.): staub(P, x, y, t0, (.86, .86, .95), 18, 230 * s, 130 * s, .42 * s, 1.1); P.burst(x, y, t0, 18, "spark", 300 * s, .5, 4)
 def band(P, x0, y, x1, m1, hoehe=46, schritt=5, kasten=.24, a=1.):      # Massband von x0 (Haken) bis x1; m1 = Meter bei x1
@@ -69,7 +70,7 @@ def direct(V):
             if e < 0: gball(Q, *p0, 24, sh=.4)
             else:
                 treffer(Q, *p0, T0, .9); u = e / 2.1; q = 1 - (1 - cl(u)) ** 1.7; x, y = lerp(p0[0], 640, q), lerp(p0[1], 372, q) - 130 * sn(pi * q); r = lerp(30, 10, q)
-                Q.trail([(lerp(p0[0], 640, k), lerp(p0[1], 372, k) - 130 * sn(pi * k)) for k in np.linspace(q, max(0, q - .5) + .5 * ss(.9, 1.5, u), 16)], (150, 226, 255), 24, .8 * (1 - ss(.9, 1.5, u))); gball(Q, x, y, r, None, v=2, glut=.8); u > .92 and Q.halo(x, y, 90 + 30 * sn(t * 9), (255, 246, 214), .9)
+                spur(Q, [(lerp(p0[0], 640, k), lerp(p0[1], 372, k) - 130 * sn(pi * k)) for k in np.linspace(q, max(0, q - .5) + .5 * ss(.9, 1.5, u), 16)], (150, 226, 255), 24, .8 * (1 - ss(.9, 1.5, u))); gball(Q, x, y, r, None, v=2, glut=.8); u > .92 and Q.halo(x, y, 90 + 30 * sn(t * 9), (255, 246, 214), .9)
             wort(Q, "GOLF AUF DEM MOND", 540, 262, 118, -.7, h("Angeblich") - .14, "cream", .0, "pop"); wort(Q, "MEILENWEIT?", 540, 258, 168, h("meilenweit") - .12, None, "gold", .022, "pop"); oxi_an(Q, 905, 1168, .56)
         Q = P.teil(c1, None, "rechts")
         if Q:      # das Massband rollt los, Oxi hinterher
@@ -138,14 +139,14 @@ def direct(V):
             def mond_(P): himmel(P, (4, 5, 18), (30, 31, 70), 1., -100, 1000); sterne(P, 1., 110, 900, 7); tp(P, "moonfloor", 810, 1347, 1.08)
             fenster(Q, 270, 960, 540, 2100, erde_, zeilen=False); fenster(Q, 810, 960, 540, 2100, mond_, zeilen=False); linie(Q, (540, -80), (540, 2000), 12, WEISS); T_E = .56; hE = 98; yb = 1010
             for x, g, mo in ((270, 1., "sad"), (810, 1 / 6, "happy")):
-                y = yb - fluege(e, g, hE, T_E); kurve(Q, ell(x, yb + 58, 60 * (1 - .5 * (yb - y) / 600), 12), (20, 24, 50), 10, .5); [linie(Q, (x - 95, yb + 58 - hE / g), (x + 95, yb + 58 - hE / g), 7, (255, 226, 130), .9)]; Q.trail([(x, yb - fluege(max(0, e - .03 * i), g, hE, T_E)) for i in range(9)], (180, 236, 255), 40, .45) if g < 1 else None; gball(Q, x, y, 58, "wow" if g < 1 else "happy", (0, -5 if g < 1 else 3), 0)
+                y = yb - fluege(e, g, hE, T_E); kurve(Q, ell(x, yb + 58, 60 * (1 - .5 * (yb - y) / 600), 12), (20, 24, 50), 10, .5); [linie(Q, (x - 95, yb + 58 - hE / g), (x + 95, yb + 58 - hE / g), 7, (255, 226, 130), .9)]; spur(Q, [(x, yb - fluege(max(0, e - .03 * i), g, hE, T_E)) for i in range(9)], (180, 236, 255), 40, .45) if g < 1 else None; gball(Q, x, y, 58, "wow" if g < 1 else "happy", (0, -5 if g < 1 else 3), 0)
             Q.tag("Erde", 270, 385, 60, "gruen", h.a + .1); Q.tag("Mond", 810, 1110, 60, "lila", h("Mond") - .1); Q.tag("1-mal", 270, 770, 50, "dunkel", h("6-mal") - .05); Q.tag("6-mal so hoch", 810, 292, 52, "gold", h("6-mal") - .05); oxi_an(Q, 540, 1168, .40)
         Q = P.teil(c1, None, "rechts")
         if Q:      # Luft bremst, im Vakuum fliegt der Ball weiter
             kl = h("keine") - .08; himmel(Q, (60, 150, 240), (170, 220, 250), 1., -100, 640); fenster(Q, 540, 1330, 1400, 1300, lambda P: (himmel(P, (4, 5, 18), (34, 35, 78), 1., 600, 1300), sterne(P, 1., 150, 1100, 7), tp(P, "moonfloor", 540, 1530, 1.08)), zeilen=False); linie(Q, (-90, 680), (1170, 680), 12, WEISS); Q.wolken(-60, 260, 330, 3, .6, .6, 3)
             e = t - c1; x1 = 160 + 420 * (1 - math.exp(-e * 1.5)); luft(Q, 330, 540, x1, 62, t); [Q.trail([(x1 + 80 + 26 * j, 435 + 30 * i) for j in range(4)], WEISS, 8, .8) for i in (-1, 0, 1)]; gball(Q, x1 + 5 * sn(t * 40) * math.exp(-e), 435, 62, "sad", (6, 0), .3); Q.tag("Erde: Luft bremst", 540, 590, 50, "blau", c1 + .15)
             e2 = t - kl
-            if e2 > 0: xx = [-80 + (e2 * 900 + 560 * i) % 1680 for i in range(3)]; [(Q.trail([(x - 26 * i, 890) for i in range(9)], (170, 232, 255), 50, .7), gball(Q, x, 890, 62, "happy", (6, 0), 1.5)) for x in xx]
+            if e2 > 0: xx = [-80 + (e2 * 900 + 560 * i) % 1680 for i in range(3)]; [(spur(Q, [(x - 26 * i, 890) for i in range(9)], (170, 232, 255), 50, .7), gball(Q, x, 890, 62, "happy", (6, 0), 1.5)) for x in xx]
             wort(Q, "KEINE LUFT", 540, 768, 130, kl, None, "gold", .02, "pop"); Q.tag("Mond: nichts bremst", 400, 1060, 50, "gruen", h("bremst") - .1); oxi_an(Q, 975, 1168, .35)
         ruhig(P, .74); nachhall(P)
 
@@ -181,7 +182,7 @@ def direct(V):
         if Q:      # Kamera fliegt mit, der Zaehler dreht durch
             e = t - c1; himmel(Q, (4, 5, 18), (34, 34, 78), 1., -100, 1000); sterne(Q, 1., 120, 950, 7); xb = 1230 - (e * 90); Q.halo(xb - 330, 760, 170, (110, 170, 255), .5); Q.planet("earth", xb - 330, 760, 66, lon=t * 9, sun=(-50, 14)); sp = prop("moonfloor")["spr"][0]; sh_ = (e * 1150) % 1560
             [tp(Q, "moonfloor", 540 + 1560 * j - sh_, 1440, 1.08, flip=(int(e * 1150 // 1560) + j) % 2 == 1) for j in (0, 1)]
-            x, y = 730 + 60 * sn(t * 2.2), 490 + 34 * sn(t * 3.1); [Q.trail([(x - 100 - 46 * i - 10 * abs(d), y + d) for i in range(10)], (140, 222, 255), 24, .55) for d in (-52, 0, 52)]; gball(Q, x, y, 104, "wow" if t < h("meilen") - .1 else "happy", (6, -2), 0, glut=.5)
+            x, y = 730 + 60 * sn(t * 2.2), 490 + 34 * sn(t * 3.1); [spur(Q, [(x - 100 - 46 * i - 10 * abs(d), y + d) for i in range(10)], (140, 222, 255), 24, .55) for d in (-52, 0, 52)]; gball(Q, x, y, 104, "wow" if t < h("meilen") - .1 else "happy", (6, -2), 0, glut=.5)
             mz = h("meilen") - .12; wort(Q, "MEILENWEIT?", 540, 262, 170, mz, None, "gold", .02, "pop"); tp(Q, "ev1_cheer", 210, 1150, .88, foot=True, sh=.35); Q.blase("Meilen und\nMeilen und\nMeilen!", 335, 625, 50, mz, seite=-1); Q.tag("sagt Shepard", 215, 1130, 44, "rot", h("sagt") - .1); oxi_an(Q, 915, 1168, .50)
         ruhig(P, .74); nachhall(P)
 
@@ -239,7 +240,7 @@ def direct(V):
         if Q:      # der Mond nimmt die Baelle mit auf seine Reise um die Erde
             himmel(Q, (5, 6, 24), (28, 22, 66), 1., -100, 1300); sterne(Q, 1., 170, 1250, 12); cx, cy, rx, ry = 540, 715, 365, 250; w = rad(-155) + (t - c1) * 1.35; mx, my = cx + rx * cs(w), cy + ry * sn(w); R = 104 * (1 + .28 * sn(w)); hin = sn(w) < 0
             kurve(Q, ell(cx, cy, rx, ry), (150, 160, 235), 5, .55); sp = [(cx + rx * cs(w - .07 * i), cy + ry * sn(w - .07 * i)) for i in range(18)]
-            def m_(): Q.trail(sp, (140, 222, 255), 40, .7); Q.halo(mx, my, R * 2.3, (200, 200, 255), .45); Q.planet("moon", mx, my, R, lon=t * 5, sun=(-40, 20)); [gball(Q, mx + R * a, my + R * b, R * c, "happy", (0, 0), sh=.5) for a, b, c in ((-.34, -.40, .25), (.30, .30, .33))]
+            def m_(): spur(Q, sp, (140, 222, 255), 40, .7); Q.halo(mx, my, R * 2.3, (200, 200, 255), .45); Q.planet("moon", mx, my, R, lon=t * 5, sun=(-40, 20)); [gball(Q, mx + R * a, my + R * b, R * c, "happy", (0, 0), sh=.5) for a, b, c in ((-.34, -.40, .25), (.30, .30, .33))]
             hin and m_(); Q.halo(cx, cy, 350, (90, 160, 255), .55); Q.planet("earth", cx, cy, 138, lon=t * 22, sun=(-46, 16)); Q.eyes(cx, cy, 138, "wow" if t < h("rund") else "happy", t, ((mx - cx) / 60, (my - cy) / 50)); hin or m_()
             mw = h("meilenweit") - .1; wort(Q, "DOCH MEILENWEIT!", 540, 262, 134, mw, None, "gold", .014, "pop"); Q.burst(540, 420, mw + .1, 44, "confetti", 760, 1.5, 7); [schnuppe(Q, c1 + a, x, y, 380, 130) for a, x, y in ((.4, 80, 380), (2.6, 560, 360), (4.6, 200, 420))]; Q.tag("Die Bälle fliegen mit", 600, 1130, 50, "lila", h("mit") - .05); oxi_an(Q, 170, 1168, .52)
         ruhig(P, .74); nachhall(P)

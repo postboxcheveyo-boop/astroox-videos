@@ -231,3 +231,10 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Zeitunterschiede in echter Zeit zeigen: Die Schwerkraft läuft durchs Ziel, das Licht genau 1,7 s später, die Uhr läuft mit.
 - Kontrollbögen vor dem Oxi-Render finden Verdecktes nur, wenn auch die Flugbahnen geprüft werden: Was wegfliegt (Erde, Ball), nie durch die Titelzone schicken, Abflugwinkel darum flach wählen.
 - Schilder ohne Ton lesen: «In echt: schon weg!» widersprach «Gedankenexperiment», jetzt «Längst weggezaubert!».
+
+## Umbau: mond-golf-3d (Produktions-Agent 1, 30.12.2026)
+- `P.trail` will die Punkte von alt nach neu: Beginnt die Liste beim Ball, ist der Schweif verkehrt herum (dick am Ende). Helfer `spur()` in scenes/mond_golf_3d.py dreht sie um. Farben sind dort BGR.
+- Schlusspointe, die den Anfang umdreht («Angeblich meilenweit» → die Bälle fliegen mit dem Mond um die Erde), ersetzt Schlussfrage und Museums-Fakt mit einem einzigen neuen Satz.
+- Figuren ohne Helm (`alan_*`) nie auf den Mondboden stellen, dafür `ev1_*` nehmen. Zwei weisse Kugeln oben auf dem Mond sehen aus wie Ohren: Dinge auf die Vorderseite legen.
+- Massstab-Balken als Vieleck zeichnen, runde Linienenden machen kurze Striche dreimal zu lang. Das fand der Bildprüfer.
+- Prüfer-Regel in der Praxis (funkeln-3d): 7.6, 7.98, 7.95, dann Schluss. Verrät der feste Titel die Antwort, fehlen dem Skript beim Umbau rund 0,5 Punkte.

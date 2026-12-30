@@ -40,3 +40,9 @@ Gestrichen (zu lang): Füsse, Hobbygolfer, Golfmuseum, Schlussfrage. Neu: letzte
 
 
 - Neuer Schlusssatz: Der Mond umkreist die Erde (Bahn rund 2,4 Mio. km lang), die Bälle liegen darauf und fliegen mit.
+
+## Posting
+- **Termin:** Mi 27.1.2027, 18:00 (ersetzt mond-golf.mp4)
+- **YouTube-Titel:** Der Astronaut, der auf dem Mond Golf spielte ⛳🌕 #shorts
+- **Caption:** 1971 schlug Alan Shepard auf dem Mond zwei Golfbälle ⛳🌕 Einhändig, im steifen Raumanzug – der zweite flog rund 37 Meter. Hättest du weiter geschlagen? #mond #apollo14 #golf #nasa #weltall #space #fakten #wissen #fy #fürdich
+- **Quellen:** https://www.usga.org/content/usga/home-page/articles/2021/02/shepard-moon-club-50th-anniversary-usga-museum.html · https://www.space.com/apollo-14-moon-landing-golf-shot-analysis · https://www.smithsonianmag.com/smithsonian-institution/when-astronaut-alan-shepard-hit-golf-shot-heard-round-world-180976903/
