@@ -73,9 +73,9 @@ def direct(V):
             wort(Q, "GOLF AUF DEM MOND", 540, 262, 118, -.7, h("Angeblich") - .14, "cream", .0, "pop"); wort(Q, "MEILENWEIT?", 540, 258, 168, h("meilenweit") - .12, None, "gold", .022, "pop"); oxi_an(Q, 905, 1168, .56)
         Q = P.teil(c1, None, "rechts")
         if Q:      # das Massband rollt los, Oxi hinterher
-            mond(Q, (955, 420, 52)); k = ss(h("Jahre"), h("nachgemessen") + .25, t); x0, x1 = 330, lerp(480, 905, k); y = 1010; band(Q, x0, y, x1, max(.5, (x1 - x0) / 27), 58, 5); tp(Q, "massband", x1 + 66, y - 50, .37 + .004 * sn(t * 40), frame=0, rot=3 * sn(t * 22) * (k < 1), sh=.45)
-            gball(Q, 330, 932, 40, "wow", (6, -2), sh=.35); fahne(Q, 950, 850, .40, "?", h("jemand") - .1, 1, 70)
-            wort(Q, "50 JAHRE SPÄTER", 540, 262, 128, h("50") - .06, None, "cream", .014, "pop"); wort(Q, "?? m", 560, 560, 270, h("Jahre"), None, "gold", .03, "pop"); oxi_an(Q, 165, 1168, .50)
+            mond(Q, (955, 420, 52)); k = ss(h("Jahre"), h("nachgemessen") + .25, t); x0, x1 = 330, lerp(480, 850, k); y = 1010; band(Q, x0, y, x1, max(.5, (x1 - x0) / 27), 58, 5); tp(Q, "massband", x1 + 66, y - 50, .37 + .004 * sn(t * 40), frame=0, rot=3 * sn(t * 22) * (k < 1), sh=.45)
+            gball(Q, 330, 932, 40, "wow", (6, -2), sh=.35); fahne(Q, 885, 850, .40, "?", h("jemand") - .1, 1, 70)
+            wort(Q, "50 JAHRE SPÄTER", 540, 262, 128, h("50") - .06, None, "cream", .014, "pop"); wort(Q, "?? m", 500, 560, 250, h("Jahre"), None, "gold", .03, "pop"); oxi_an(Q, 165, 1168, .50)
         ruhig(P, .74); nachhall(P)
 
     def socke(P, t, oxi):
@@ -89,10 +89,10 @@ def direct(V):
             for i, x in enumerate((180, 865)):
                 a = zb + i * .16; e = (t - rein - i * .20) / .42
                 if t > a and e < 1:
-                    X, Y = (x, 520 - 700 * (1 - eout((t - a) / .3, 2)) - 26 * abs(sn((t - a) * 6))) if e < 0 else bogen((x, 520), (sx - 58 + i * 8, sy - 270), 210, e); gball(Q, X, Y, lerp(104, 62, cl(e)), "happy", ((sx - x) / 60, 5), .6 if e > 0 else 0, sh=.3)
+                    X, Y = (x, 520 - 700 * (1 - eout((t - a) / .3, 2)) - 26 * abs(sn((t - a) * 6))) if e < 0 else bogen((x, 520), (sx - 58 + i * 8, sy - 270), 110, e); gball(Q, X, Y, lerp(104, 62, cl(e)), "happy", ((sx - x) / 60, 5), .6 if e > 0 else 0, sh=.3)
             dr = 1 - eout((t - c1) / .34, 2); q = 1 + .10 * math.exp(-max(0, t - rein - .42) * 6) * (t > rein + .42); tp(Q, "socke_gross", sx, sy - 700 * dr, .78 * q, frame=0, rot=wk, sh=.4)
             if t > rein + .62: [Q.halo(sx - 62 + d, sy - 40 + 130 * i, 60, (255, 255, 255), .22) for i, d in ((0, 0), (1, 14))]
-            wort(Q, "2 GOLFBÄLLE", 540, 262, 150, zb, rein + .3, "cream", .018, "pop"); wort(Q, "IN EINER SOCKE!", 540, 262, 140, rein + .36, None, "gold", .014, "pop"); Q.burst(sx - 50, sy - 150, rein + .60, 22, "star", 330, 1., 5); oxi_an(Q, 905, 1168, .56)
+            wort(Q, "2 GOLFBÄLLE", 540, 262, 150, zb, rein + .3, "cream", .018, "pop"); wort(Q, "IN EINER SOCKE!", 540, 262, 140, rein + .36, None, "gold", .014, "pop"); Q.burst(sx - 50, sy - 150, rein + .60, 22, "star", 330, 1., 5); oxi_an(Q, 955, 1168, .50)
         ruhig(P, .74); nachhall(P)
 
     def schlaeger(P, t, oxi):
@@ -107,7 +107,7 @@ def direct(V):
             tp(Q, "mondstiel", X, by, s, rot=kipp, sh=.35); k = (t - KLICK + .32) / .32
             if k > 0: tp(Q, "eisenkopf", X + 620 * (1 - ein(k, 2)), by + 150 * (1 - ein(k, 2)), s, rot=50 * (1 - ein(k, 2)), sh=.35)
             Q.burst(X - 40, by + 340 * s, KLICK, 34, "spark", 480, .8, 4); Q.halo(X - 40, by + 340 * s, 420, (255, 246, 200), 1.1 * math.exp(-max(0, t - KLICK) * 5) * (t > KLICK))
-            t < ab and (Q.tag("Stiel", 225, 560, 52, "dunkel", h("Stiel") - .05, ab - .2), Q.pfeil(305, 560, 392, 560, 13, WEISS, .9, h("Stiel")) if t < ab - .1 else None, Q.tag("Mondgestein-Schaufel", 770, 640, 46, "blau", gr - .05, ab - .2), t > gst and [tp(Q, "mondgestein", *bogen((760, 1040), (455, 985), 230, cl((t - gst - .12 * i) / .55)), .15, rot=t * 300) for i in range(1) if (t - gst) < .62])
+            t < ab and (Q.tag("Stiel", 225, 560, 52, "dunkel", h("Stiel") - .05, ab - .2), Q.pfeil(305, 560, 392, 560, 13, WEISS, .9, h("Stiel")) if t < ab - .1 else None, Q.tag("Mondgestein-Schaufel", 730, 790, 46, "blau", gr - .05, ab - .2), t < ab - .1 and Q.pfeil(600, 838, 490, 965, 13, WEISS, .9, gr), t > gst and [tp(Q, "mondgestein", *bogen((760, 1040), (455, 985), 230, cl((t - gst - .12 * i) / .55)), .15, rot=t * 300) for i in range(1) if (t - gst) < .62])
             wort(Q, "SEIN SCHLÄGER", 540, 262, 138, h("Schläger") - .08, h("Eisen") - .25, "cream", .016, "pop"); wort(Q, "EISEN 6", 720, 500, 170, h("Eisen") - .08, None, "gold", .025, "pop"); oxi_an(Q, 905, 1168, .50)
         Q = P.teil(c2, None, "rechts")
         if Q:      # Oxi staunt
@@ -126,7 +126,7 @@ def direct(V):
             himmel(Q, (30, 20, 84), (150, 80, 200), 1., -100, 1300); Q.strahlen(520, 700, 1000, (210, 180, 255), 16, .18, 12); tp(Q, "boden_mond", 510, 1095, 1.12, sh=0); ei = h("einer") - .08; X, Y, s = 520, 735, 1.15; golfer(Q, X, Y, s, T1, .95); p0 = tee(X, Y, s); e = t - T1
             if e < 0: gball(Q, *p0, 26, sh=.4)
             else: treffer(Q, *p0, T1, .8); flug(Q, p0, (1250, 420), 160, e / .55, 26)
-            if t < T1 + .1: Q.pfeil(925, 715, 875, 765, 12, WEISS, 1., c1 + .3); Q.tag("Zu steif", 920, 665, 50, "rot", c1 + .25)
+            if t < T1 + .1: Q.pfeil(865, 700, 762, 738, 13, WEISS, 1., c1 + .3); Q.tag("Zu steif", 925, 640, 50, "rot", c1 + .25)
             wort(Q, "NUR 1 HAND!", 540, 262, 180, ei, None, "gold", .02, "pop"); oxi_an(Q, 955, 1168, .42)
         ruhig(P, .74); nachhall(P)
 
@@ -146,7 +146,7 @@ def direct(V):
             e = t - c1; x1 = 160 + 420 * (1 - math.exp(-e * 1.5)); luft(Q, 330, 540, x1, 62, t); [Q.trail([(x1 + 80 + 26 * j, 435 + 30 * i) for j in range(4)], WEISS, 8, .8) for i in (-1, 0, 1)]; gball(Q, x1 + 5 * sn(t * 40) * math.exp(-e), 435, 62, "sad", (6, 0), .3); Q.tag("Erde: Luft bremst", 540, 590, 50, "blau", c1 + .15)
             e2 = t - kl
             if e2 > 0: xx = [-80 + (e2 * 900 + 560 * i) % 1680 for i in range(3)]; [(Q.trail([(x - 26 * i, 890) for i in range(9)], (170, 232, 255), 50, .7), gball(Q, x, 890, 62, "happy", (6, 0), 1.5)) for x in xx]
-            wort(Q, "KEINE LUFT", 540, 768, 130, kl, None, "gold", .02, "pop"); Q.tag("Mond: nichts bremst", 400, 1060, 50, "gruen", h("bremst") - .1); oxi_an(Q, 925, 1168, .40)
+            wort(Q, "KEINE LUFT", 540, 768, 130, kl, None, "gold", .02, "pop"); Q.tag("Mond: nichts bremst", 400, 1060, 50, "gruen", h("bremst") - .1); oxi_an(Q, 975, 1168, .35)
         ruhig(P, .74); nachhall(P)
 
     KX, KY, KS = 560, 790, .80      # Kraterinsel
@@ -154,12 +154,15 @@ def direct(V):
         h = SL; c1 = h("Der") - .12; Q = P.teil(h.a, c1, None, "links")
         if Q:      # live im Wohnzimmer
             himmel(Q, (120, 62, 44), (232, 158, 96), 1., -100, 1300); poly(Q, [(-120, 1010), (1200, 1010), (1200, 2100), (-120, 2100)], (112, 58, 44)); poly(Q, [(-120, 1000), (1200, 1000), (1200, 1022), (-120, 1022)], (250, 226, 190)); live = h("live") - .08; fl = .8 + .2 * sn(t * 17); Q.halo(560, 760, 620, (170, 196, 255), .5 * fl); X, Y, s = 560, 745, .82; tp(Q, "tv_gross", X, Y, s, sh=.45)
-            def drin(P): himmel(P, (6, 6, 12), (30, 30, 44), 1., 400, 1000); sterne(P, .8, 90, 900, 5); tp(P, "moonfloor", 480, 1216, .62); golfer(P, 400, 772, .56, TV1, .9, sh=.3); p0 = tee(400, 772, .56); (gball(P, *p0, 12) if t < TV1 else flug(P, p0, (900, 640), 120, (t - TV1) / .6, 13))
+            def drin(P): himmel(P, (6, 6, 12), (30, 30, 44), 1., 400, 1000); sterne(P, .8, 90, 900, 5); tp(P, "moonfloor", 480, 1216, .62); golfer(P, 380, 812, .50, TV1, .9, sh=.3); p0 = tee(380, 812, .50); (gball(P, *p0, 12) if t < TV1 else flug(P, p0, (900, 640), 120, (t - TV1) / .6, 13))
             fenster(Q, X - 120 * s, Y + 99 * s, 672 * s, 510 * s, drin, grau=1.)
-            t > live and (Q.tag("LIVE", 330, 690, 46, "rot", live)); wort(Q, "6. FEBRUAR 1971", 540, 262, 128, h("6") - .06, None, "cream", .014, "pop"); f = ("oma_cheer" if t > TV1 else "oma_idle"); tp(Q, f, 965, 1150, .92, foot=True, sh=.35); oxi_an(Q, 170, 1168, .56)
+            for i in range(7):      # Kalenderblaetter fliegen vorbei
+                e = t - h.a - .10 - i * .24
+                if 0 < e < 1.5: x, y = 1180 - 900 * e, 400 + 90 * (i % 4) + 160 * e * e; tp(Q, "kalenderblatt_leer", x, y, .20, rot=-30 + 260 * e + 40 * i, sh=.3)
+            t > live and (Q.tag("LIVE", 655, 672, 46, "rot", live)); wort(Q, "6. FEBRUAR 1971", 540, 262, 128, h("6") - .06, None, "cream", .014, "pop"); f = ("oma_cheer" if t > TV1 else "oma_idle"); tp(Q, f, 965, 1150, .92, foot=True, sh=.35); oxi_an(Q, 170, 1168, .56)
         c3 = h[1] - .30; Q = P.teil(c1, None, "rechts")
         if Q:      # Ball 1 landet im Krater
-            mond(Q, (170, 470, 74), boden=False); z = ss(c3 - .05, c3 + .4, t); tp(Q, "kraterinsel", KX, KY + 60, KS * (1 + .16 * z), sh=0.); p1 = (KX + 5, KY + 26); t0 = c1 - .1; u = (t - t0) / (PLOPP - t0); golfer(Q, 195, 640, .34, c1 - .1, sh=.3); p0 = tee(195, 640, .34)
+            mond(Q, (930, 440, 60), boden=False); z = ss(c3 - .05, c3 + .4, t); tp(Q, "kraterinsel", KX, KY + 60, KS * (1 + .16 * z), sh=0.); p1 = (KX + 5, KY + 26); t0 = c1 - .1; u = (t - t0) / (PLOPP - t0); golfer(Q, 195, 640, .34, c1 - .1, sh=.3); p0 = tee(195, 640, .34)
             e = t - PLOPP
             if e < 0: flug(Q, p0, p1, 330, u, 24, v=2, r1=44)
             else: b_ = 34 * abs(sn(e * 9)) * math.exp(-e * 4); staub(Q, p1[0], p1[1] + 14, PLOPP, (.88, .88, .96), 26, 330, 210, .55, 1.3); gball(Q, p1[0] + 46 * (1 - math.exp(-e * 3)), p1[1] - b_, 46, "sad" if e > .35 else "wow", (0, 4), .8 * math.exp(-e * 3), sh=.35)
@@ -176,22 +179,22 @@ def direct(V):
             wort(Q, "GETROFFEN!", 540, 262, 180, T2 + .02, None, "gold", .018, "pop"); Q.tag("Zweiter Versuch", 540, 285, 62, "dunkel", h.a + .1, T2 - .1); oxi_an(Q, 905, 1168, .52)
         Q = P.teil(c1, None, "rechts")
         if Q:      # Kamera fliegt mit, der Zaehler dreht durch
-            e = t - c1; himmel(Q, (4, 5, 18), (34, 34, 78), 1., -100, 1000); sterne(Q, 1., 120, 950, 7); xb = 1230 - (e * 90); Q.halo(xb - 300, 470, 170, (110, 170, 255), .5); Q.planet("earth", xb - 300, 470, 74, lon=t * 9, sun=(-50, 14)); sp = prop("moonfloor")["spr"][0]; sh_ = (e * 1150) % 1560
+            e = t - c1; himmel(Q, (4, 5, 18), (34, 34, 78), 1., -100, 1000); sterne(Q, 1., 120, 950, 7); xb = 1230 - (e * 90); Q.halo(xb - 330, 760, 170, (110, 170, 255), .5); Q.planet("earth", xb - 330, 760, 66, lon=t * 9, sun=(-50, 14)); sp = prop("moonfloor")["spr"][0]; sh_ = (e * 1150) % 1560
             [tp(Q, "moonfloor", 540 + 1560 * j - sh_, 1440, 1.08, flip=(int(e * 1150 // 1560) + j) % 2 == 1) for j in (0, 1)]
-            x, y = 600 + 40 * sn(t * 2.2), 700 + 34 * sn(t * 3.1); [Q.trail([(x - 100 - 46 * i - 10 * abs(d), y + d) for i in range(10)], (140, 222, 255), 24, .55) for d in (-52, 0, 52)]; gball(Q, x, y, 104, "wow" if t < h("meilen") - .1 else "happy", (6, -2), 0, glut=.5)
-            mz = h("meilen") - .12; wort(Q, "MEILENWEIT?", 540, 262, 170, mz, None, "gold", .02, "pop"); tp(Q, "ev1_cheer", 210, 1150, .88, foot=True, sh=.35); Q.blase("Meilen und\nMeilen und\nMeilen!", 330, 470, 50, mz, seite=-1); Q.tag("sagt Shepard", 215, 1130, 44, "rot", h("sagt") - .1); oxi_an(Q, 915, 1168, .50)
+            x, y = 730 + 60 * sn(t * 2.2), 490 + 34 * sn(t * 3.1); [Q.trail([(x - 100 - 46 * i - 10 * abs(d), y + d) for i in range(10)], (140, 222, 255), 24, .55) for d in (-52, 0, 52)]; gball(Q, x, y, 104, "wow" if t < h("meilen") - .1 else "happy", (6, -2), 0, glut=.5)
+            mz = h("meilen") - .12; wort(Q, "MEILENWEIT?", 540, 262, 170, mz, None, "gold", .02, "pop"); tp(Q, "ev1_cheer", 210, 1150, .88, foot=True, sh=.35); Q.blase("Meilen und\nMeilen und\nMeilen!", 335, 625, 50, mz, seite=-1); Q.tag("sagt Shepard", 215, 1130, 44, "rot", h("sagt") - .1); oxi_an(Q, 915, 1168, .50)
         ruhig(P, .74); nachhall(P)
 
     def messung(P, t, oxi):
         h = MS; c1 = h("und") - .12; Q = P.teil(h.a, c1, None, "links")
         if Q:      # der alte Film, Bild fuer Bild
-            himmel(Q, (12, 40, 66), (30, 110, 130), 1., -100, 1300); fi = h("Film") - .3; X, Y, s = 625, 655, .80; k = back((t - h.a - .1) / .5, 1.2); Q.halo(X, Y, 640, (120, 220, 255), .30); tp(Q, "monitor", X, Y, s, sh=.45); f_ = int((t - h.a) * 9) % 48; tz = t - (bild(0) / 30)
-            def drin(P): himmel(P, (6, 6, 12), (30, 30, 44), 1., 300, 760); sterne(P, .8, 90, 700, 5); tp(P, "moonfloor", 600, 1010, .62); tp(P, "golfer_mond", 560, 550, .47, frame=(f_ // 2) * 2, sh=.3); q = f_ / 47; r = tee(560, 550, .47); gball(P, *(r if f_ < 27 else bogen(r, (930, 560), 60, (f_ - 27) / 20)), 11); [linie(P, (X - 330, yy), (X + 330, yy), 3, (120, 255, 200), .22) for yy in range(380, 760, 62)]; [linie(P, (xx, 330), (xx, 760), 3, (120, 255, 200), .22) for xx in range(290, 990, 66)]; sx = X - 330 + 660 * ((t * .55) % 1); linie(P, (sx, 320), (sx, 770), 9, (130, 255, 210)); P.halo(sx, 540, 130, (110, 255, 200), .5)
+            himmel(Q, (12, 40, 66), (30, 110, 130), 1., -100, 1300); fi = h("Film") - .3; X, Y, s = 625, 672, .80; k = back((t - h.a - .1) / .5, 1.2); Q.halo(X, Y, 640, (120, 220, 255), .30); tp(Q, "monitor", X, Y, s, sh=.45); f_ = int((t - h.a) * 9) % 48; tz = t - (bild(0) / 30)
+            def drin(P): himmel(P, (6, 6, 12), (30, 30, 44), 1., 300, 760); sterne(P, .8, 90, 700, 5); tp(P, "moonfloor", 600, 1010, .62); tp(P, "golfer_mond", 560, 550, .47, frame=(f_ // 2) * 2, sh=.3); q = f_ / 47; r = tee(560, 550, .47); bp = r if f_ < 27 else bogen(r, (900, 560), 60, (f_ - 27) / 20); f_ > 28 and (linie(P, r, bp, 6, (255, 110, 90)), P.halo(*bp, 40, (255, 120, 90), .8)); gball(P, *bp, 11); [linie(P, (X - 330, yy), (X + 330, yy), 3, (120, 255, 200), .22) for yy in range(380, 760, 62)]; [linie(P, (xx, 330), (xx, 760), 3, (120, 255, 200), .22) for xx in range(290, 990, 66)]; sx = X - 330 + 660 * ((t * .55) % 1); linie(P, (sx, 320), (sx, 770), 9, (130, 255, 210)); P.halo(sx, 540, 130, (110, 255, 200), .5)
             fenster(Q, X, Y - 114 * s, 714 * s, 440 * s, drin, grau=.75)
             for i in range(8):      # Filmstreifen laeuft unten durch
                 x = -130 + ((i * 180 - (t - h.a) * 190) % 1440); y = 972; poly(Q, [(x - 91, y - 92), (x + 91, y - 92), (x + 91, y + 92), (x - 91, y + 92)], (20, 18, 30)); [poly(Q, [(x + d - 13, y + g - 9), (x + d + 13, y + g - 9), (x + d + 13, y + g + 9), (x + d - 13, y + g + 9)], (236, 232, 224)) for d in (-60, -20, 20, 60) for g in (-76, 76)]
                 fenster(Q, x, y, 160, 118, lambda P: (himmel(P, (22, 22, 34), (70, 70, 92), 1., 900, 1040), tp(P, "golfer_mond", x, y + 2, .125, frame=(i * 6 + 3) % 48)), grau=1., zeilen=False)
-            tp(Q, "mann_point" if t > fi else "mann_think", 170, 1090, .92, foot=True, sh=.35, flip=False); Q.tag("Andy Saunders", 235, 1112, 46, "blau", h("Andy") - .1); wort(Q, "2021", 540, 262, 230, h("2021") - .06, h("Andy") - .15, "gold", .03, "pop"); wort(Q, "DER ALTE FILM", 540, 262, 146, h("alten") - .1, None, "cream", .016, "pop"); oxi_an(Q, 930, 1168, .44)
+            tp(Q, "mann_point" if t > fi else "mann_think", 170, 1090, .92, foot=True, sh=.35, flip=False); Q.tag("Andy Saunders", 235, 1112, 46, "blau", h("Bildexperte") - .1); wort(Q, "2021", 540, 236, 185, h("2021") - .06, h("Andy") - .15, "gold", .03, "pop"); wort(Q, "DER ALTE FILM", 540, 262, 146, h("alten") - .1, None, "cream", .016, "pop"); oxi_an(Q, 930, 1168, .44)
         Q = P.teil(c1, None, "rechts")
         if Q:      # Fotos aus der Mondumlaufbahn
             himmel(Q, (4, 5, 18), (20, 22, 56), 1., -100, 1300); sterne(Q, 1., 150, 1000, 9); u = (t - c1) / 2.4; mx, my, R = 540, 1290, 560; a = rad(lerp(-122, -66, u)); x, y = mx + 780 * cs(a), my + 780 * sn(a); Q.planet("moon", mx, my, R, lon=t * 4, sun=(-30, 30)); fx, fy = mx + R * .80 * cs(a), my + R * .80 * sn(a); poly(Q, [(x - 14, y + 20), (x + 14, y + 20), (fx + 130, fy + 20), (fx - 130, fy + 20)], (130, 220, 255), .34, True); kurve(Q, ell(fx, fy + 16, 130, 34), (150, 230, 255), 7, .9)
@@ -214,14 +217,14 @@ def direct(V):
             wort(Q, "ERGEBNIS", 540, 262, 180, h("Ergebnis") - .06, F1, "cream", .02, "pop"); wort(Q, "22 METER", 540, 262, 200, L1, F2 + .1, "cream", .024, "pop"); wort(Q, "37 METER", 540, 262, 220, L2, None, "gold", .024, "pop"); Q.burst(xm(37), YB - 60, L2, 34, "confetti", 420, 1.2, 5); oxi_an(Q, 330, 1174, .30)
         Q = P.teil(c1, None, "rechts")
         if Q:      # eine Meile im gleichen Massstab
-            himmel(Q, (96, 22, 60), (246, 110, 84), 1., -100, 1300); Q.strahlen(640, 620, 1000, (255, 214, 170), 14, .20, 14); a = c1 + .25; k = eout((t - a) / .9, 2) if t > a else 0; x0, x1 = 110, 970; y = 560; ku = lambda y, x1, f, hh: (poly(Q, [(x0 + 6, y - hh + 12), (x1 + 6, y - hh + 12), (x1 + 6, y + hh + 12), (x0 + 6, y + hh + 12)], (50, 14, 40)), poly(Q, [(x0, y - hh), (x1, y - hh), (x1, y + hh), (x0, y + hh)], f)); k > .01 and ku(y, lerp(x0, x1, k), (255, 206, 80), 26); Q.tag("1 Meile = 1609 m", 540, 470, 58, "gold", a); b = h("Echt") - .15 - .55; t > b and (ku(710, x0 + (x1 - x0) * 37 / 1609, (255, 255, 255), 46), Q.halo(x0 + 10, 710, 90, WEISS, .5 + .3 * sn(t * 9)), Q.pfeil(270, 710, 160, 710, 15, WEISS, 1., b), Q.tag("37 m", 365, 710, 58, "blau", b)); gball(Q, 300, 985 - 60 * abs(sn(t * 4)), 100, "sad", (5, -2), sh=.35); wort(Q, "MEILENWEIT?!", 540, 262, 170, h("Meilenweit") - .06, h("Echt") - .12, "cream", .016, "pop"); wort(Q, "ECHT JETZT?!", 540, 262, 170, h("Echt") - .05, None, "rot", .016, "pop"); oxi_an(Q, 745, 1182, .74)
+            himmel(Q, (96, 22, 60), (246, 110, 84), 1., -100, 1300); Q.strahlen(640, 620, 1000, (255, 214, 170), 14, .20, 14); a = c1 + .02; k = eout((t - a) / .9, 2) if t > a else 0; x0, x1 = 110, 970; y = 560; ku = lambda y, x1, f, hh: (poly(Q, [(x0 + 6, y - hh + 12), (x1 + 6, y - hh + 12), (x1 + 6, y + hh + 12), (x0 + 6, y + hh + 12)], (50, 14, 40)), poly(Q, [(x0, y - hh), (x1, y - hh), (x1, y + hh), (x0, y + hh)], f)); k > .01 and ku(y, lerp(x0, x1, k), (255, 206, 80), 26); Q.tag("1 Meile = 1609 m", 540, 470, 58, "gold", a); b = h("Echt") - .15 - .55; t > b and (ku(710, x0 + (x1 - x0) * 37 / 1609, (255, 255, 255), 46), Q.halo(x0 + 10, 710, 90, WEISS, .5 + .3 * sn(t * 9)), Q.pfeil(270, 710, 160, 710, 15, WEISS, 1., b), Q.tag("37 m", 365, 710, 58, "blau", b)); gball(Q, 300, 985 - 60 * abs(sn(t * 4)), 100, "sad", (5, -2), sh=.35); wort(Q, "MEILENWEIT?!", 540, 262, 170, h("Meilenweit") - .06, h("Echt") - .12, "cream", .016, "pop"); wort(Q, "ECHT JETZT?!", 540, 262, 170, h("Echt") - .05, None, "rot", .016, "pop"); oxi_an(Q, 745, 1182, .74)
         ruhig(P, .74); nachhall(P)
 
     def becken(P, t, oxi):
         h = BE; Q = P.teil(h.a, None, None, "links")
         if Q:      # der Ball schafft es nicht ueber das Becken; Wasser = 50 m
             himmel(Q, (40, 140, 232), (196, 234, 252), 1., -100, 900); Q.wolken(26, 390, 560, 4, .8, .8, 3); poly(Q, [(-120, 800), (1200, 800), (1200, 2100), (-120, 2100)], (240, 206, 150)); poly(Q, [(-120, 792), (1200, 792), (1200, 806), (-120, 806)], (255, 240, 206)); tp(Q, "palme", 90, 640, .62, sh=.2); tp(Q, "palme", 1000, 650, .56, sh=.2, flip=True); tp(Q, "sonnenschirm", 800, 706, .42, sh=.3); tp(Q, "liegestuhl", 690, 770, .30, sh=.3)
-            s = .72; X, Y = 540, 965; tp(Q, "becken50", X, Y, s, sh=.4); q = 1500 / 11.4 * s; wx = lambda m: X - 5 * q + 10 * q * m / 50; t0 = h("nicht") - .1; tl = h("Olympia") + .55; u = (t - t0) / (tl - t0); p0, p1 = (wx(0) - 20, 880), (wx(37), 965); golfer(Q, 128, 760, .36, t0, sh=.3); 
+            s = .72; X, Y = 540, 965; tp(Q, "becken50", X, Y, s, sh=.4); q = 1500 / 11.4 * s; wx = lambda m: X - 5 * q + 10 * q * m / 50; t0 = h("nicht") - .1; tl = h("Olympia") + .55; u = (t - t0) / (tl - t0); p0, p1 = tee(105, 700, .36), (wx(37), 965); golfer(Q, 105, 700, .36, t0, sh=.3); 
             if t < tl: flug(Q, p0, p1, 330, u, 24)
             else: e = t - tl; [Q.burst(p1[0], p1[1], tl, 30, "ice", 330, .9, 3)]; [kurve(Q, ell(p1[0], p1[1] + 4, 210 * v, 70 * v), WEISS, 6, .8 * (1 - v)) for v in [((e * .9 + j / 3) % 1) for j in range(3)] if e > v * .3]; gball(Q, p1[0], p1[1] - 6 + 5 * sn(t * 6), 24, None)
             Q.tag("37 m", p1[0] - 20, p1[1] - 92, 54, "blau", tl); la = h("Olympia") - .1; Q.dim(wx(0), wx(50), 1108, la); Q.tag("50 m", 540, 1108, 56, "orange", la + .1); wort(Q, "NICHT MAL EIN BECKEN!", 540, 262, 108, h("einmal") - .05, None, "gold", .010, "pop"); oxi_an(Q, 945, 1016, .34)
@@ -251,7 +254,7 @@ def direct(V):
                          (SC.a, (905, 1168, .50), "sideL", "happy", dict(zu=(560, 760))), (SC("unten") - .1, None, "pointL", "wow", dict(zu=(520, 860))), (KLICK + .1, None, "shock", "wow", dict(zu=(520, 860), huepf=True)), (SC[1] - .1, (300, 1180, .86), "point", "wow", dict(zu=(740, 640), huepf=True)), (SC("Golfschläger") - .05, None, "shrug", "wow", dict(zu=(700, 700))),
                          (AN.a, (930, 1168, .48), "pointL", "joy", dict(zu=(520, 760))), (AN("dass") - .1, (955, 1168, .42), "think", "think", dict(zu=(520, 760))), (T1 + .1, None, "thumbs", "joy", dict(zu=(560, 700), huepf=True)),
                          (SW.a, (540, 1168, .40), "wave", "joy", dict(zu=(810, 700))), (SW("6-mal") - .1, None, "up", "wow", dict(zu=(810, 480))), (SW("und") - .1, (925, 1168, .40), "pointL", "wow", dict(zu=(500, 800))), (SW("bremst") - .1, None, "up", "joy", dict(zu=(700, 850), huepf=True)),
-                         (SL.a, (170, 1168, .56), "side", "happy", dict(zu=(520, 760))), (TV1 + .1, None, "up", "joy", dict(zu=(520, 760), huepf=True)), (SL("Der") - .1, (905, 1168, .46), "sideL", "wow", dict(zu=(560, 760))), (PLOPP + .1, None, "shock", "wow", dict(zu=(560, 820))), (SL[1] - .1, (865, 1180, .84), "shock", "sad", dict(zu=(560, 800), huepf=True)), (SL("Ganz") - .1, None, "shrug", "sad", dict(zu=(560, 800))),
+                         (SL.a, (170, 1168, .56), "side", "happy", dict(zu=(520, 760))), (TV1 + .1, None, "up", "joy", dict(zu=(520, 760), huepf=True)), (SL("Der") - .1, (905, 1168, .46), "sideL", "wow", dict(zu=(560, 760))), (PLOPP + .1, None, "shock", "wow", dict(zu=(560, 820))), (SL[1] - .1, (865, 1180, .84), "shock", "wow", dict(zu=(560, 800), huepf=True)), (SL("Ganz") - .1, None, "shrug", "wow", dict(zu=(560, 800))),
                          (ME.a, (905, 1168, .52), "hug", "happy", dict(zu=(480, 760))), (T2 + .08, None, "up", "joy", dict(zu=(700, 500), huepf=True)), (ME("Der") - .1, (915, 1168, .50), "pointL", "wow", dict(zu=(600, 700))), (ME("meilen") - .1, None, "shock", "wow", dict(zu=(600, 500))),
                          (MS.a, (930, 1168, .44), "sideL", "happy", dict(zu=(600, 620))), (MS("alten") - .1, None, "think", "think", dict(zu=(600, 620))), (MS("und") - .1, (925, 1168, .46), "pointL", "wow", dict(zu=(560, 640))),
                          (ER.a, (330, 1174, .30), "point", "happy", dict(zu=(600, 850))), (L1, None, "think", "think", dict(zu=(600, 850))), (L2 + .05, None, "shock", "wow", dict(zu=(900, 850), huepf=True)), (ER[1] - .1, (745, 1182, .74), "shock", "wow", dict(zu=(480, 620), huepf=True)), (ER("Echt") - .1, None, "shrug", "wow", dict(zu=(300, 720))),
