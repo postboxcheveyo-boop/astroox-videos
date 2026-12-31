@@ -143,6 +143,12 @@ def _oxikappe():
     e = bpy.data.objects.new('gk', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .74); e.rotation_euler = (math.radians(-10), 0, 0); K_, W_, D_ = mat('gka', '17a562', .7, coat=.15), mat('gkb', 'fff6e6', .7, coat=.2), mat('gkc', '0d6b40', .7, coat=.1); T = [sphere(1, K_, e, (0, .02, .02), (.600, .600, .44), seg=64), torus(.590, .050, D_, e, (0, .02, .02)), sphere(.075, W_, e, (0, .02, .47), seg=24), sphere(1, D_, e, (0, -.60, .015), (.46, .40, .050), seg=48), sphere(1, W_, e, (0, -.500, .27), (.115, .055, .115), seg=24)]
     return Gruppe(e, T)
 PROPS['golfkappe'] = _oxikappe()
+# «laterne»: leuchtende Sturmlaterne, haengt an der linken Hand   ["laterne", t0, t1]
+def _oxilaterne():
+    e = bpy.data.objects.new('la', None); C.objects.link(e); e.parent = body; R_, G_, F_, D_ = mat('laa', 'ffb21f', .3, coat=.9), mat('lab', 'd5dae8', .2, coat=.8), mat('lac', 'ffe28a', .3), mat('lad', '7a3a12', .5, coat=.4); b_ = F_.node_tree.nodes['Principled BSDF'].inputs; b_['Emission Color'].default_value = (1, .62, .16, 1); b_['Emission Strength'].default_value = 5; T = []
+    T += [sphere(1, D_, e, (0, 0, -.78), (.23, .23, .075), seg=40), sphere(1, F_, e, (0, 0, -.55), (.175, .175, .20), seg=40), sphere(1, R_, e, (0, 0, -.33), (.22, .22, .085), seg=40), sphere(.07, R_, e, (0, 0, -.24), seg=24), torus(.19, .025, D_, e, (0, 0, -.70)), torus(.19, .025, R_, e, (0, 0, -.38))]
+    T += [ns['tube']([(s*.17, 0, -.38), (s*.235, 0, -.55), (s*.18, 0, -.74)], .020, G_, e) for s in (-1, 1)]; T.append(ns['tube']([(-.18, 0, -.34), (-.20, 0, -.16), (0, 0, -.02), (.20, 0, -.16), (.18, 0, -.34)], .020, G_, e)); return Gruppe(e, T)
+PROPS['laterne'] = _oxilaterne()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
@@ -194,6 +200,7 @@ def apply(s):
     for i, o in enumerate(FL): o.scale = (1, 1, 1.4+2.2*s['fl']); o.location.z = -.55-.09*s['fl']
     on = dict(s['props'])
     if 'eimer' in on: PROPS['eimer'].location = tuple(HAND[0].location); PROPS['eimer'].rotation_euler = (-root.rotation_euler[0]*.7, -root.rotation_euler[1]*.7, 0)     # haengt immer senkrecht an der Hand
+    if 'laterne' in on: PROPS['laterne'].location = tuple(HAND[0].location); PROPS['laterne'].rotation_euler = (-root.rotation_euler[0]*.7, -root.rotation_euler[1]*.7, 0)
     for nm, o in PROPS.items(): k = on.get(nm, 0); o.hide_render = k < .02; o.scale = (max(k, .001),)*3
 r = S.render; r.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'FAST'; cy.denoising_quality = 'FAST'
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3; cy.blur_glossy = 1
