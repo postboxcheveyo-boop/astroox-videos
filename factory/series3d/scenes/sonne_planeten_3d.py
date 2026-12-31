@@ -26,7 +26,7 @@ def pl(P, name, x, y, R, an=1., mood="happy", look=(0, 0), lon=None, glut=1., re
 def klick(P, x, y, R, t0):      # Lampe geht aus: Funken und Ring
     e = P.t - t0
     if 0 < e < .7: P.burst(x, y, t0, 22, "spark", R * 2.6 + 90, .6, 3); kurve(P, ell(x, y, R * (1.05 + .45 * eout(e / .6)), R * (1.05 + .45 * eout(e / .6))), (190, 210, 255), 8 * (1 - e / .7) + 1, .8 * (1 - e / .7))
-def aus(t, t0): return 1. if t < t0 - .16 else (.35 if t < t0 - .10 else .85 if t < t0 - .04 else max(0., 1 - (t - t0 + .04) / .08))      # flackert kurz, dann aus
+def aus(t, t0): return float(np.interp(t, (t0 - .34, t0 - .22, t0 - .12, t0 + .16), (1., .72, .92, 0.)))      # flackert kurz, dann aus (weich genug fuer check3d)
 def rand(f):      # beim Hereinfahren nichts ausserhalb des eigenen Abschnitts zeichnen
     def g(P, *a, **k):
         x0, x1 = int(P.xy(-120, 0)[0]), int(P.xy(1200, 0)[0]); alt = P.img.copy() if x0 > 0 or x1 < W else None; f(P, *a, **k)
@@ -88,11 +88,11 @@ def direct(V):
             tp(Q, "lichtschalter", 900, 1000, .56, frame=19 * cl((t - tS) / .12) * .65, sh=.45); Q.tag("Sonne", 900, 812, 52, "gold", -9); Q.tag("AUS", 900, 1200 - 25, 46, "rot", tS + .1); s_ = 2.6 * cl((t - tS) / (tM - tS))
             Q.word("MOND AUS!", 540, 270, 170, tM, None, "eis", .02, "pop"); t < tM + .02 and Q.word("VOLLMOND", 540, 270, 160, -.6, None, "cream", 0, "pop"); t > tS and Q.count(f"{s_:.1f} s".replace(".", ","), 205, 505, 120, tS, None, "gold"); Q.tag("Gedankenexperiment", 540, 385, 40, "dunkel", -9)
             schnuppe(Q, 2.2, 130, 420, 330, 120); schnuppe(Q, 3.0, 640, 900, 300, 100); oxi_an(Q, 230, 1165, .70)
-        Q = P.teil(c1, c2, "rechts", "weich")
+        Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # Oxi auf seinem Turm
             nacht(Q); reihe(Q, t); turm(Q); bett(Q, 868, 985, .33); rohr(Q, 215, 1000, .40); oxi_an(Q, 510, 1140, .60)
             Q.word("NACHTWÄCHTER", 540, 270, 128, h("Nachtwächter") - .05, h("alle") - .1, "gold", .014, "pop"); Q.word("ALLE MÜSSEN AUS!", 540, 270, 118, h("alle"), None, "eis", .012, "pop"); [t > h("alle") + .1 * i and Q.pfeil(x, y - 60, x, y, 11, (255, 226, 150), .9, h("alle") + .1 * i) for i, (x, y) in enumerate(((262, 440), (640, 350), (905, 540)))]
-        Q = P.teil(c2, None, "weich")
+        Q = P.teil(c2, None, "rechts")
         if Q:      # nah: muede Augen, Fernrohr mit rotem Stern
             nacht(Q, 1090); turm(Q, 560, 1500, 1.15); bett(Q, 930, 930, .52); rohr(Q, 235, 940, .62); oxi_an(Q, 600, 1180, .88); k = back((t - h("lange") + .1) / .4, 1.5) if t > h("lange") - .1 else 0
             if k > .05:
@@ -181,10 +181,10 @@ def direct(V):
         if Q:      # Saturn riesig ueber den Bergen
             nacht(Q, 1130); a = aus(t, tSA); x, y, R = 640, 680, 170; Q.halo(x, y, 620, (255, 214, 140), .35 * a); pl(Q, "saturn", x, y + 8 * sn(t * 2), R, a, "happy" if t < tSA - .5 else "wow", (0, 2), rest=1.5); klick(Q, x, y, R * 1.3, tSA); hh = lerp(1.2, 2.5, ss(h.a + .3, h("Stunden"), t)); zeit(Q, 145, 440, 90, hh)
             Q.word("SATURN", 540, 268, 170, h("Saturn") - .1, h("etwa") - .05, "gold", .012, "pop"); Q.word("2,5 STUNDEN", 540, 268, 150, h("2,5") - .05, None, "gold", .012, "pop"); schnuppe(Q, h("verschwindet"), 480, 400, 400, 110); turm(Q, 540, 1560, 1.15); oxi_an(Q, 240, 1172, .62)
-        Q = P.teil(c1, c2, "rechts", "weich")
+        Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # leerer Himmel; Schild
             nacht(Q); tk = h("kein") - .08; [leer_(Q, x, y, R) for x, y, R in ((120, 640, 28), (262, 520, 58), (418, 660, 44), (640, 500, 118), (905, 640, 74))]; Q.word("ALLE AUS?", 540, 268, 160, tk, None, "eis", .014, "pop"); Q.tag("von blossem Auge", 540, 385, 44, "dunkel", tk + .25); turm(Q); bett(Q, 890, 985, .33); rohr(Q, 150, 1010, .34); schnuppe(Q, c1 + .3, 200, 420, 400, 110); schnuppe(Q, c1 + 1.5, 520, 420, 380, 120); oxi_an(Q, 360, 1140, .58); Q.folge_schild(615, 905, c1 + .28, 2.05)
-        Q = P.teil(c2, None, "weich")
+        Q = P.teil(c2, None, "rechts")
         if Q:      # Oxi springt ins Bett
             nacht(Q, 1090); turm(Q, 540, 1560, 1.2); tb = h("ins") - .15; k = ss(tb, tb + .35, t); laterne(Q, 150, 985, .44, 1 - .6 * ss(tb + .5, tb + .8, t)); bett(Q, 590, 895, .72, 1. if t > tb else 0, 420 * (1 - k) * 0 + 300 * sn(pi * k) * (k < 1)); t < tb and oxi_an(Q, 250, 1165, .74); Q.word("FEIERABEND?", 540, 268, 150, h("Darf") - .02, None, "gold", .012, "pop"); Q.burst(590, 870, tb + .32, 22, "star", 420, .8, 4); zzz(Q, 790, 680, tb + .5)
         ruhig(P, .74); nachhall(P)
@@ -193,13 +193,13 @@ def direct(V):
         h = NE; c1, c2, c3, c4 = h("Im") - .14, h("Uranus") - .10, h[1] - .14, h[2] - .16; Q = P.teil(h.a, c1, None, "links")
         if Q:      # Wecker
             himmel(Q, (120, 14, 40), (220, 60, 50), 1., -100, 1300); Q.strahlen(540, 700, 1100, (255, 190, 130), 16, .28, 40); tp(Q, "uhr", 800 + 7 * sn(t * 60), 560, .62, rot=8 * sn(t * 50), frame=0, sh=.4); [kurve(Q, [(800 + s * (200 + 34 * i) * cs(b), 560 + (200 + 34 * i) * sn(b)) for b in np.linspace(-.5, .5, 9)], (255, 240, 200), 10, .8 * (.5 + .5 * sn(t * 30 + i))) for s in (-1, 1) for i in range(2)]; bett(Q, 370, 905, .68, 1., 26 * abs(sn(t * 14))); Q.word("NEIN!", 540, 262, 220, h("Nein") - .06, None, "cream", .02, "pop")
-        Q = P.teil(c1, c2, "rechts", "weich")
+        Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # im Fernrohr leuchten noch zwei
             nacht(Q); turm(Q); rohr(Q, 260, 985, .56); tz = h("zwei") - .08; k = back((t - c1) / .45, 1.3) if t > c1 else .001
             schein(Q, (372, 905), (620, 640), 26, 240, (150, 200, 255), .35 * cl(k))
             def blick(q): himmel(q, (6, 10, 40), (18, 30, 84), 1., -100, 1300); sterne(q, 1., 110, 1000, 17); pl(q, "uranus", 530, 640 + 6 * sn(t * 2), 66, 1, "happy", (3, 0)); pl(q, "neptune", 740, 560 + 6 * sn(t * 2 + 1), 54, 1, "happy", (-3, 0))
             okular(Q, 640, 610, 262 * k, blick); Q.word("NOCH ZWEI!", 540, 262, 160, tz, None, "gold", .014, "pop"); oxi_an(Q, 860, 1140, .52)
-        Q = P.teil(c2, c3, "weich", "links")
+        Q = P.teil(c2, c3, "rechts", "links")
         if Q:      # Uranus
             nacht(Q, 1130); a = aus(t, tU); hh = lerp(2.5, 5.1, ss(c2 + .2, h("Stunden") + .1, t))
             def blick(q): himmel(q, (4, 22, 50), (12, 64, 96), 1., -100, 1300); sterne(q, 1., 120, 1100, 19); pl(q, "uranus", 600, 660 + 8 * sn(t * 2), 156, a, "happy" if t < tU - .4 else "wow", (-3, 3)); klick(q, 600, 660, 156, tU); pl(q, "neptune", 800, 480, 34, 1, None)

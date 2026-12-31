@@ -46,3 +46,7 @@ Einblendung im Bild: «GEDANKENEXPERIMENT».
 - https://science.nasa.gov/neptune/neptune-facts/ (30 AE, 4 Lichtstunden, von Auge nicht sichtbar)
 - https://science.nasa.gov/image-article/apod-2016-january-18-proxima-centauri-the-closest-star/ (nächster Stern, rund 4,2 Lichtjahre)
 - https://earthsky.org/space/what-is-the-astronomical-unit/ (Abstände der Planeten in AE)
+
+## Posting
+- YouTube-Titel: Ohne Sonne verschwinden die Planeten – einer nach dem anderen 🪐 #shorts
+- Caption: Ohne Sonne geht zuerst der Mond aus, dann ein Planet nach dem anderen 🌑🪐 Der letzte hält rund 8 Stunden durch. Hättest du auf Jupiter getippt? #sonne #planeten #waswärewenn #weltall #fakten #wissen #fy #fürdich

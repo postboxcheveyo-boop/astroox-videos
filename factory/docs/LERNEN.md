@@ -238,3 +238,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - Figuren ohne Helm (`alan_*`) nie auf den Mondboden stellen, dafür `ev1_*` nehmen. Zwei weisse Kugeln oben auf dem Mond sehen aus wie Ohren: Dinge auf die Vorderseite legen.
 - Massstab-Balken als Vieleck zeichnen, runde Linienenden machen kurze Striche dreimal zu lang. Das fand der Bildprüfer.
 - Prüfer-Regel in der Praxis (funkeln-3d): 7.6, 7.98, 7.95, dann Schluss. Verrät der feste Titel die Antwort, fehlen dem Skript beim Umbau rund 0,5 Punkte.
+
+## Umbau: sonne-planeten-3d (Produktions-Agent 1, 31.12.2026)
+- Eine Liste (Venus, Mars, Jupiter …) wird zur Geschichte, wenn jemand auf das letzte Stück warten muss: Nachtwächter Oxi darf erst schlafen, wenn alle aus sind. Pointe: Beim nächsten Stern dauert die Schicht über 4 Jahre (Prüfer 7.70 auf 8.38).
+- `h("Wort")` findet Wortanfänge in der ganzen Szene: «noch», «Die» und «Stunden» standen schon in der Zeile davor. Bei Wörtern, die zweimal vorkommen, immer die Nummer angeben. `fertig.py --bilder` lässt bei einem Fehler den alten Bogen liegen.
+- Breite Landschaften ragen beim Wischen in den vorigen Abschnitt: mit `@rand` aus der Szene zeichnen.
+- Roter Punkt mit Strichen im runden Fernrohrbild wirkt wie ein Zielfernrohr: Sterne dort als Kugel ohne Kreuz. Rot-weisse Zipfelmütze liest sich als Weihnachtsmann.
