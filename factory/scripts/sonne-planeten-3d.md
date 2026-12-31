@@ -3,6 +3,7 @@
 Short · Datei `sonne-planeten-3d.mp4` · Thumbnail `sonne-planeten-3d.png` · Sendetag 28.1.2027, 18:00 (gerade = mit Schild «Folge astroox»)
 Umbau von `sonne-planeten.mp4`. (alt) = vorhandene Helmut-Aufnahme, bleibt im Wortlaut.
 Prüfer: Runde 1 7.70, Runde 2 **8.38**.
+Länge 75,6 s, -14,2 LUFS, Musik «playful», 10 neue 3D-Teile.
 Hauptfrage: Wie lange muss Nachtwächter Oxi wach bleiben, bis der letzte Planet aus ist?
 Gegenstand: Fernrohr auf Oxis Wachturm und ein kleiner roter Stern, gezeigt ab Sekunde 6, eingelöst bei Neptun (Fernrohr) und am Schluss (beim roten Stern sitzt auch ein Nachtwächter).
 Thumbnail: Oxi mit Schlafmütze und Laterne schaut erschrocken zu Jupiter hinauf, dessen Licht gerade ausgeht. Wort: «LICHT AUS!»
