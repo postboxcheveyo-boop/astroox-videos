@@ -1,19 +1,22 @@
 """planeten k2 (2.1.2027): freundliche Mars-Maske am Stiel, grosse Druckuhr mit Farbzonen + Zeiger, Forschungs-U-Boot, Luftstein (ein «Luftdruck» als Block)."""
-@M('marsmaske', (3.1, 4.3, 0, -.55), 4, amp=14, px=820)
-def _(J):     # lachende Maske am Stiel, dahinter versteckt sich der Mars
+@M('marsmaske', (3.3, 3.7, .25, -.12), 3, amp=12, px=820)
+def _(J):     # lachende Theatermaske mit offenen Augen und offenem Mund, Griff seitlich; dahinter versteckt sich der Mars (seine Augen schauen durch)
     import numpy as np
-    O_ = _c('f2793c', .32, .9); D_ = _c('c9531f', .5, .4); R_ = _c('ff9a8a', .5, .3); K = _c('3a1630', .3, .9); W_ = _c('fffaf0', .25, .9); H_ = _c('b87a44', .5, .5, bump=.12); G = _c('ffc23a', .3, .9, metal=.3)
-    capmesh(1.25, lambda v: v.y > .10, O_, None, (0, 0, 0), (1, .55, 1.06), thick=.10)
-    torus(1.25, .075, G, None, (0, .05, 0), (rad(90), 0, 0), (1, 1.06, 1))
-    f = lambda x, z: -.55*max(.02, 1.5625-x*x-(z/1.06)**2)**.5     # Vorderseite der Maske
-    for s in (-1, 1):
-        q = [(s*.45+.22*cs(a), .22+.24*sn(a)) for a in np.linspace(.12*math.pi, .88*math.pi, 12)]; tube([(x, f(x, z)-.05, z) for x, z in q], .075, K)
-        sph(.20, R_, None, (s*.78, f(s*.78, -.12)-.0, -.12), (1, .35, .72), (0, 0, rad(s*32)))
-        q = [(s*.47+.20*cs(a), .66+.09*sn(a)) for a in np.linspace(.15*math.pi, .85*math.pi, 8)]; tube([(x, f(x, z)-.03, z) for x, z in q], .04, D_)
-    X = np.linspace(-.52, .52, 15); o = [(x, -.24-.06*(1-(x/.52)**2)) for x in X]; u = [(x, -.24-.50*(1-(x/.52)**2)**.6) for x in X[::-1]]; L = outline(o+u[1:-1], .10, K, None, (0, -.74, .0), .03); L.rotation_euler = (rad(90-10), 0, 0)
-    L = outline([(x, -.27-.06*(1-(x/.52)**2)) for x in X[1:-1]]+[(x, -.38-.05*(1-(x/.52)**2)) for x in X[1:-1][::-1]], .10, W_, None, (0, -.80, .0), .02); L.rotation_euler = (rad(90-10), 0, 0)
-    for x, z, r in ((-.62, .84, .10), (.18, .98, .13), (.92, .42, .08), (-.98, -.42, .09)): torus(r, .03, D_, None, (x, f(x, z)+.01, z), (rad(90)-rad(28)*z, 0, rad(38)*x), (1, .9, 1))
-    cyl(.085, 1.9, H_, None, (0, .02, -1.95)); sph(.13, G, None, (0, .02, -2.88)); [torus(.10, .03, G, None, (0, .02, z)) for z in (-1.35, -1.5)]
+    C_ = _c('fff1d6', .45, .5); G = _c('ffb62e', .25, .9, metal=.35); R_ = _c('ff8f86', .5, .3); H_ = _c('7a3fb0', .35, .8); K = _c('3a1a4a', .6, .2)
+    W = np.linspace(0, 2*math.pi, 90, endpoint=False); um = [(1.18*cs(a)*(1-.16*max(0, -sn(a))**2), (1.12 if sn(a) > 0 else 1.52)*sn(a)+.06) for a in W]
+    auge = lambda s: [(s*.47+.27*cs(a), .30+(.24*sn(a) if sn(a) > 0 else .07*sn(a))) for a in W[::3]]
+    X = np.linspace(-.60, .60, 17); mund = [(x, -.34+.10*(x/.6)**2) for x in X]+[(x, -.34+.10-.62*(1-(x/.6)**2)**.55) for x in X[::-1][1:-1]]
+    def platte(L, tief, m, y, bev):
+        cu = bpy.data.curves.new('m', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'; cu.extrude = tief/2; cu.bevel_depth = bev; cu.bevel_resolution = 5
+        for p in L:
+            sp = cu.splines.new('POLY'); sp.points.add(len(p)-1); sp.use_cyclic_u = True
+            for q, (x, z) in zip(sp.points, p): q.co = (x, z, 0, 1)
+        o = bpy.data.objects.new('m', cu); C.objects.link(o); cu.materials.append(m); o.parent = ROOT; o.location = (0, y, 0); o.rotation_euler = (rad(90), 0, 0); return o
+    platte([um, auge(-1), auge(1), mund], .10, C_, 0, .05)
+    def rand(p, r, m, y): o = tube([(x, y, z) for x, z in p]+[(p[0][0], y, p[0][1])], r, m); return o
+    rand(um[::2], .075, G, -.05); [rand(auge(s)[::2], .035, G, -.11) for s in (-1, 1)]; rand(mund, .04, G, -.11)
+    for s in (-1, 1): sph(.20, R_, None, (s*.80, -.09, -.16), (1, .35, .72)); tube([(s*.25, -.12, .70), (s*.50, -.14, .80), (s*.74, -.12, .72)], .055, G)
+    tube([(0, -.10, .20), (.03, -.24, -.02), (-.02, -.20, -.12)], .06, C_); tube([(.95, .10, -.72), (1.45, .08, -1.35), (1.72, .06, -1.72)], .085, H_); sph(.14, G, None, (1.75, .06, -1.76))
 @M('druckuhr', (3.0, 3.35, 0, .15), 0, anim='still', px=1000)
 def _(J):     # Zeiger: druckuhr_zeiger, gleiche Bildmitte + .15 Einheiten tiefer; -120 = nichts, 0 = Erde, +120 = viel zu viel
     import numpy as np
