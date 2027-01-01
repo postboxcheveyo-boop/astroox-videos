@@ -7,3 +7,4 @@ Ohne neue Credits neu aufbauen (in /home/claude/fx/series):
   python3 word_times.py dino-spawn && python3 words_el.py dino-spawn dino-spawn/helmut.mp3 --oxi dino-spawn/oxi.mp3 --tempo 1.14
   python3 ../series3d/mk3d.py dino-spawn
 Status: fertig gerendert (66,8 s) und dem Nutzer geschickt. Nicht einplanen, nicht automatisch posten, ausser er sagt es.
+3D-Höhepunkt (Three.js, auf ausdrücklichen Wunsch des Nutzers nachträglich eingebaut): three/szenen/dino_glasregen.js ersetzt die ganze Szene «glas» (37,6–44,7 s). Vor fertig.py rendern, siehe three/README.md.

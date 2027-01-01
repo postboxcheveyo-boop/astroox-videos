@@ -126,7 +126,7 @@ def direct(V):
             if Q: bau(Q); Q.halo(540, 1000, 600, (255, 214, 150), .55); oxi_an(Q, 330, 1222, .60); maus(Q, 760, 1222, .74); Q.word("OMA?!", 540, 420, 260, E[1] - .03, None, "gold", .03, "pop"); brille(Q, 660, 992, .46)
         t < t2 - .42 and oxi()
     sc = dict(hook=hook, da=da, stern=stern_, baum=baum, fluss=fluss, glas=glas, glut=glut, bau=hoehle, ende=ende)
-    return dict(mood="suspense_2", counter=None, theme={k: "d_tag" if k in ("hook", "da", "baum", "ende") else "d_glut" for k in sc}, trans=dict(da="zoom", stern="left", baum="left", fluss="left", glas="left", glut="none", bau="up", ende="left"), scenes=sc,
+    return dict(three=[dict(clip="dino_glasregen", t0=round(V.S("glas")["start"] * 30) / 30, t1=round(V.S("glas")["end"] * 30) / 30, worte={"glas": ["GLAS!", "gold"], "aua": ["AUA!", "rot"]}, teile=["trex_gross", "trike", "baumfarn"])], mood="suspense_2", counter=None, theme={k: "d_tag" if k in ("hook", "da", "baum", "ende") else "d_glut" for k in sc}, trans=dict(da="zoom", stern="left", baum="left", fluss="left", glas="none", glut="none", bau="up", ende="left"), scenes=sc,
         cam=[(0, (0, 0, 1.03)), (AUF, (0, 0, 1.0), .4), (K("Asteroid"), (0, 0, 1.04), .5), (D.a, (0, 0, 1.0), .01), (B.a, (0, 0, 1.0), .01), (G.a, (0, 0, 1.0), .01)],
         shake=[(AUF, 14), (B("Falsch"), 14), (F("Auch") + .2, 14), (E("stirbt") + .1, 10)], rumble=[(B("Beben") - .2, B("Falsch") + .5, 10), (F("schaukelt"), F("Auch"), 4)], blur=[], warp=[], flash=[],
         oxi=oxi_plan(V, [(0.0, (235, 1165, .56), "fly", "wow", dict(zu=(700, 700))), (AUF, None, "shock", "wow", dict(zu=(760, 800))), (K("In"), None, "up", "wow", dict(zu=(900, 560))), (K[1] - .05, None, "shock", "talk", dict(zu=(540, 800))),
@@ -136,4 +136,4 @@ def direct(V):
                          (G.a, (930, 1180, .42), "up", "wow", dict(zu=(700, 300))), (G("geschmolzenes"), None, "point", "think", dict(zu=(300, 760))), (G[1] - .1, (540, 1180, .84), "shock", "sad", dict(zu=(540, 300))), (L.a, (160, 1180, .44), "shock", "wow", dict(zu=(540, 300))), (L("heiss"), None, "sad", "sad", dict(zu=(640, 800))),
                          (U.a, (880, 268, .30), "think", "think", dict(zu=(700, 400))), (U("Unter"), None, "fly", "wow", dict(zu=(600, 1200))), (U("Schon"), None, "thumbs", "joy", dict(zu=(540, 700))), (U[1], None, "point", "wow", dict(zu=(250, 1150))),
                          (E.a, (150, 1180, .42), "sad", "sad", dict(zu=(560, 800))), (E("Kleine"), (930, 1180, .42), "up", "joy", dict(zu=(540, 900))), (E("Und"), (540, 1185, .36), "think", "think", dict(zu=(300, 1000))), (E[1] - .1, (330, 1200, .60), "point", "wow", dict(zu=(760, 1050)))], hops=[], spins=[], start="da"),
-        sfx=[])
+        sfx=[(G.a + .02, "whoosh", .30), (F_ := V.wt("glas", 1, 0)) and (F_ + .06, "impact", .36), (V.wt("glas", 1, 1) + .06, "hit", .36), (V.wt("glas", 1, 2) + .06, "hit", .36)])
