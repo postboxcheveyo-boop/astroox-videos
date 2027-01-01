@@ -27,7 +27,9 @@ def aussen(n, rest):
     os.path.exists(P) and os.remove(P)
     if art == "oxi": fehler = any("Traceback" in z for z in Z) or not any("OXIDONE" in z for z in Z)     # Blender warnt harmlos «Error opening the library» (keine Grafikkarte)
     if art == "oxi": print("\n".join(Z[-12:] if fehler else Z[-1:])); print("OXI", "FEHLER" if fehler else "FERTIG"); return int(fehler)
-    i = next((i for i, z in enumerate(Z) if "Traceback" in z), None); print("\n".join(Z[i:][-14:] if i is not None else [z for z in Z if z.startswith(("ANSEHEN", "PROBLEM", "OK", "ERGEBNIS", "Kontaktbogen", "GERENDERT", "Bogen", "FERTIG"))])); return int(i is not None)
+    i = next((i for i, z in enumerate(Z) if "Traceback" in z), None); print("\n".join(Z[i:][-14:] if i is not None else dict.fromkeys(z for z in Z if z.startswith(("ANSEHEN", "PROBLEM", "OK", "ERGEBNIS", "Kontaktbogen", "GERENDERT", "Bogen", "FERTIG")))))
+    if i is None and not any(z.startswith("ERGEBNIS") for z in Z): print("PROBLEM Der Lauf brach ohne Ergebnis ab (meist Speicher voll).", f"Video ist fertig, nur die Kontrolle fehlt: python3 check3d.py {n}" if any(z.startswith("FERTIG") for z in Z) else "Denselben Befehl nochmals aufrufen, fertige Szenen bleiben."); return 1
+    return int(i is not None)
 def bogen(bilder, f, b=300, sp_=6):
     import cv2, numpy as np; M = []
     for t, im in bilder: q = cv2.resize(im, (b, b * 16 // 9) if im.shape[0] > im.shape[1] else (b * 8 // 5, b * 9 // 10), interpolation=cv2.INTER_AREA); cv2.rectangle(q, (0, 0), (74, 24), (0, 0, 0), -1); cv2.putText(q, f"{t:.1f}", (5, 18), 0, .55, (255, 255, 255), 1, cv2.LINE_AA); M.append(q)
@@ -66,13 +68,14 @@ def innen(n, rest):
         for _, a, b in neu:
             for q in range(m): f = int(a + (q + .5) * (b - a) / m); C.set(cv2.CAP_PROP_POS_FRAMES, f); g, im = C.read(); g and B.append((f / FPS, im))
         bogen(B[:18], f"/tmp/{n}_neu.jpg"); print(f"Bogen nur mit den neuen Szenen: /tmp/{n}_neu.jpg")
-    r = sp.run([PY, f"{HERE}/check3d.py", n], capture_output=True, text=True); print(r.stdout.strip()); print(r.stderr[-800:] if "ERGEBNIS" not in r.stdout else ""); print("FERTIG", aus)
+    print("FERTIG", aus, flush=True); sys.stderr.flush(); os.execv(PY, [PY, "-u", f"{HERE}/check3d.py", n])      # Endkontrolle ERSETZT diesen Prozess: Der ganze Speicher vom Rendern ist vorher frei (brach sonst bei 4 Videos ab)
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0].startswith("-"): sys.exit(__doc__)
     n, rest = a[0], a[1:]
     if "--innen" in rest: rest.remove("--innen"); innen(n, rest)
     elif "--bilder" in rest:
+        for f in [f"/tmp/{n}_bilder.jpg"] + [f"/tmp/{n}_bilder{i}.jpg" for i in range(2, 20)]: os.path.exists(f) and os.remove(f)      # scheitert die Vorschau, liegt so kein alter Bogen mehr da
         sys.argv = [sys.argv[0], n, "--preview"]; sys.path.insert(0, HERE); import stage3d as S3; st = S3.Stage(n); st.load_oxi(); ts = [float(x) for x in rest[rest.index("--bilder") + 1].split(",")]
         for i in range(0, len(ts), 12): f = f"/tmp/{n}_bilder{'' if i == 0 else i // 12 + 1}.jpg"; bogen([(t, st.frame(int(round(t * S3.FPS)))) for t in ts[i:i + 12]], f); print(f)
     else: sys.exit(aussen(n, rest))

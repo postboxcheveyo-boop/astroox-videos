@@ -266,3 +266,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - **Was ihre Starken gemeinsam haben:** Die Erde gross im Bild, und in den ersten 3 s passiert ihr etwas (Schwarzes Loch verformt sie, sie wird zur Scheibe, ein Signal trifft sie). Der erste Satz betrifft den Zuschauer («auf uns», «dein Gehirn», «die Erde, auf der du stehst»). Ein Wort Untertitel aufs Mal, wenig Text. Schwache Videos derselben Konten sind fern und allgemein («irgendwo da draussen gibt es vielleicht eine zweite Erde»).
 - **Grenzen:** Dieselben Konten haben mit ähnlichem Hook 12'900 und 743'400 Aufrufe, und ihr 1,9-Millionen-Video beginnt sogar schwarz (Thema Vollmond an Heiligabend, drei Tage vorher). Thema und Zeitpunkt zählen also auch. Die Kurven der anderen Konten sehen wir nicht.
 - **Offen:** Auch unsere besten Hooks blieben bei rund 80 Aufrufen. Das Konto kann zusätzlich bremsen. Ausserdem liefen unsere stärksten Geschichten fast alle um 12:00, und rund 80 Aufrufe pro Video sind wenig für genaue Prozentwerte.
+## Werkzeuge (1./2.1.2027, an pluto-planet-3d ganz durchgetestet, gleiche Prüfwerte wie das Original)
+- `fertig.py`: Die Endkontrolle ersetzt jetzt den Render-Prozess, der Speicher ist vorher frei. Bricht trotzdem etwas ab, steht «PROBLEM Der Lauf brach ohne Ergebnis ab» da, mit dem nächsten Befehl.
+- `fertig.py --bilder` löscht den alten Bogen zuerst: Fehlt danach die Datei, ist die Vorschau gescheitert.
+- `h("Wort")` warnt mit «ANSEHEN Wortsuche», wenn ein anderes Wort oder mehrere passen; die Nummer steht dabei. Am Treffer selbst hat sich nichts geändert.
+- `long3d.py teile` übernimmt die echten Wortzeiten selbst, `wortzeiten(V)` braucht es nicht mehr.
