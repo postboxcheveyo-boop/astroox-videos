@@ -1,0 +1,62 @@
+// dino-spawn «hook» + «da»: eine Aufnahme. Oxi spawnt neben dem T-Rex -> Kamera schwenkt zu seinem Maul -> Kran hinauf (Baum, Fluss, Erde) -> hinunter zum winzigen Tier
+// Teile fuers Paket der Render-Station (three3d.py sucht die Namen in Anfuehrungszeichen): 'w_spawn' 'w_dinos' 'w_zehn' 'w_ein' 'w_trex' 'w_nicht' 'w_prob' 'w_nur' 'w_rett' 'w_zd' 'w_z0' 'w_z1' 'w_z2' 'w_z3' 'w_z4' 'w_z5' 'w_z6' 'w_z7' 'w_z8' 'w_z9'
+import {THREE,V,cl,ss,lerp,back,rng,phys,himmel,umgebung,teil,oxi,gesicht,ARM,mischArm,schein,wiese,wort,schild,staub,ground,fahrt,start} from '../buehne.js';
+const {sin,cos,PI,max,min,abs,exp}=Math,O={},OX=-1.55,MX=1.55,MY=-3.7,LX=2.7,LY=-.9;let X,T={};
+const klein=(o,h)=>{const b=new THREE.Box3().setFromObject(o),s=b.getSize(V(0,0,0)),g=new THREE.Group();o.position.sub(V((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,b.min.z));g.add(o);g.scale.setScalar(h/s.z);return g};
+const steht=(g,x,y,rz=0)=>{g.position.set(x,y,ground(x,y)-.05);g.rotation.z=rz;return g};
+const fluss=x=>9.2+1.2*sin(x*.28+.6),BR=1.9;
+const SZENE={
+  schnell:t=>(t>T.auf-.45&&t<T.auf+.1)||(t>T.trex-.9&&t<T.trex)||(t>T.nur-.55&&t<T.nur+.2)||(t>T.und-.1&&t<T.win+.35),
+  async bau(B){const s=B.scene,h=(w,n)=>B.h(w,n);
+   Object.assign(T,{auf:h('dinos')+.10,in_:h('in'),zehn:h('10'),ast:h('asteroid'),oxi:h('10',2),vor:h('vor'),trex:h('trex'),aber:h('aber'),nicht:h('nicht'),prob:h('problem'),nur:h('nur'),rett:h('rettet'),und:h('und'),win:h('winziges'),tier:h('tier')});
+   s.add(himmel([[62,140,214],[206,232,240]],undefined,.06));s.environment=umgebung('day');s.environmentIntensity=.55;B.sonne.intensity=4.2;B.dom.color.set('#dfeaff');B.domLicht=1.7;B.kalt.intensity=.5;B.warm.intensity=.7;
+   s.add(O.w=wiese());const frei=(x,y)=>abs(y-fluss(x))<BR+.25||Math.hypot(x-LX,y-LY)<.78,M=new THREE.Matrix4(),N0=new THREE.Matrix4().makeScale(0,0,0),p=V(0,0,0);
+   const gr=O.w.children.find(c=>c.isInstancedMesh),n=5200,im=new THREE.InstancedMesh(gr.geometry,gr.material,n),q=new THREE.Quaternion(),E=new THREE.Euler(),r=rng(77),c=new THREE.Color();
+   for(let i=0;i<n;i++){const x=(r()-.5)*7.6,y=(r()-.5)*4,g=.26+.28*r();E.set((r()-.5)*.35,(r()-.5)*.35,r()*6.28);q.setFromEuler(E);M.compose(V(x,y,ground(x,y)-.02),q,V(1.3,g,g));im.setMatrixAt(i,M);gr.getColorAt(i*7,c);im.setColorAt(i,c)}im.receiveShadow=true;im.frustumCulled=false;O.w.add(im);
+   for(const g of[gr,im])for(let i=0;i<g.count;i++){g.getMatrixAt(i,M);p.setFromMatrixPosition(M);if(frei(p.x,p.y))g.setMatrixAt(i,N0);else if(Math.hypot(p.x-MX,p.y-MY)<.95||Math.hypot(p.x-MX-.5,p.y-MY+1.3)<1.1){M.scale(V(1,.5,.42));g.setMatrixAt(i,M)}}
+   O.w.children.forEach(f=>{if(f.ph!==undefined&&(frei(f.position.x,f.position.y)||Math.hypot(f.position.x-MX-.5,f.position.y-MY+1)<1.5))f.visible=false});
+   // Fluss: Ufer und Wasser als Band
+   const band=(b,dz,m)=>{const g=new THREE.PlaneGeometry(1,1,160,10),P=g.attributes.position;g.x0=[];for(let i=0;i<P.count;i++){const x=P.getX(i)*44,y=fluss(x)+P.getY(i)*2*b;P.setXYZ(i,x,y,ground(x,y)+dz)}g.computeVertexNormals();const o=new THREE.Mesh(g,m);o.receiveShadow=true;s.add(o);return o};
+   band(BR+.35,.03,phys('#8a5a34',{roughness:.95}));O.wa=band(BR,.13,phys('#2f9be8',{roughness:.12,clearcoat:1,envMapIntensity:1.3}));O.wa.b=O.wa.geometry.attributes.position.array.slice();
+   // Erdloch
+   const lo=new THREE.Group(),em=phys('#8a5734',{roughness:.95});const ri=new THREE.Mesh(new THREE.TorusGeometry(.62,.20,18,48),em);ri.scale.z=.9;lo.add(ri);const lk=new THREE.Mesh(new THREE.CircleGeometry(.56,40),new THREE.MeshBasicMaterial({color:'#120804'}));lk.position.z=.03;lo.add(lk);const z=rng(4);for(let i=0;i<26;i++){const a=z()*6.28,m=new THREE.Mesh(new THREE.SphereGeometry(.07+.10*z(),14,10),em);m.position.set((.66+.22*z())*cos(a),(.66+.22*z())*sin(a),.03+.08*z());m.castShadow=m.receiveShadow=true;lo.add(m)}ri.castShadow=ri.receiveShadow=true;steht(lo,LX,LY);lo.position.z+=.06;s.add(lo);
+   const WN=['spawn','dinos','zehn','ein','trex','nicht','prob','nur','rett'];let tr,tk,pa,ma,ba,fl,er,ws,zi;
+   [X,tr,tk,pa,ma,ba,fl,er,ws,zi]=await Promise.all([oxi(),teil('trex_gross'),teil('trike'),teil('baumfarn'),teil('urmaus'),teil('w_baum'),teil('w_fluss'),teil('w_erde'),Promise.all(WN.map(k=>wort('w_'+k))),Promise.all([...'0123456789'].map(k=>teil('w_z'+k)).concat([teil('w_zd')]))]);s.add(X.g);
+   O.leer=[];tr.traverse(o=>{if(!o.isMesh&&o.children.length>3)O.leer.push(o)});
+   O.tr=klein(tr,5.0);O.tk=steht(klein(tk,2.3),-7.5,6.3,.5);O.ma=steht(klein(ma,.66),MX,MY,.15);O.ma.position.z+=.06;s.add(O.tr,O.tk,O.ma);
+   const p0=klein(pa,1);O.pa=[[-3.9,3.9,5.6],[7.2,7,6.2],[-9,12.5,6.5],[2.6,14.5,6],[11,14,7],[-15,1,6],[12,-1,5.4],[-13,5,6],[15,3,6]].map(([x,y,g_],i)=>{const g=p0.clone();g.scale.setScalar(p0.scale.x*g_);steht(g,x,y,i*1.3);s.add(g);return g});
+   // greller Stern: der Asteroid
+   O.st=new THREE.Group();O.sk=[schein('#fff3d0',13,1.6),schein('#ffffff',5,3),schein('#ffffff',1,2.2),schein('#ffffff',1,2.2)];O.sk.forEach(o=>{o.material.fog=false;O.st.add(o)});O.st.position.set(7.5,84,12);s.add(O.st);
+   // Spawn-Lichtsaeule
+   const lm=(a)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:2,blending:THREE.AdditiveBlending,uniforms:{a:{value:0},t:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 u;uniform float a,t;void main(){float s=.55+.45*sin(u.x*75.+sin(u.y*9.+t*6.)*2.);gl_FragColor=vec4(vec3(.25,.95,1.5)*a*${a}*(1.-u.y)*(.5+.5*s),1.);}`});
+   O.sa=[1.25,.85].map((R,i)=>{const g=new THREE.CylinderGeometry(R,R,13,64,1,true);g.rotateX(PI/2);g.translate(0,0,6.5);const m=new THREE.Mesh(g,lm(i?'.50':'.42'));m.position.set(OX,0,-.35);s.add(m);return m});
+   const cm=new THREE.MeshBasicMaterial({color:new THREE.Color(.7,2.1,2.8)});O.ri=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.TorusGeometry(1.45,.045,10,64),cm);s.add(m);return m});O.wu=[...Array(30)].map((_,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),cm);m.d=[r()*6.28,.7+.9*r(),r(),.07+.10*r()];s.add(m);return m});O.pu=staub('#e9f3ff',26);O.pu.scale.setScalar(.42);O.pu.position.set(OX,0,-.1);s.add(O.pu);
+   // Schrift, Uhr, Schilder
+   O.W={};WN.forEach((k,i)=>{const o=ws[i],b=new THREE.Box3().setFromObject(o);o.br=b.max.x-b.min.x;O.W[k]=o;s.add(o)});O.sch=[[schild(ba),-3.5,1.5,2.3,.35],[schild(fl),-.2,8.9,1.1,.57],[schild(er),LX,LY,1.75,.79]].map(([o,x,y,z,dt])=>{s.add(o);o.o=[x,y,z,dt];return o});
+   const zm=phys('#ffffff',{roughness:.22,clearcoat:.9}),zs=phys('#7a1020',{roughness:.4});O.zm=zm;O.uhr=[0,1,2,3].map(()=>{const G=new THREE.Group();zi.forEach(z=>{const k=z.clone(true);G.add(k)});s.add(G);return G});const mats=new Set();O.uhr.forEach(G=>G.traverse(m=>{if(m.isMesh){const L=Array.isArray(m.material);const hell=m.material.color.r+m.material.color.g>1.05;m.material=hell?zm:zs}}));
+   [...Object.values(O.W),...O.uhr].forEach(o=>o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=false}}));Object.values(O.W).forEach(o=>o.traverse(m=>{if(m.isMesh){m.material.emissive.copy(m.material.color);m.material.emissiveIntensity=.22}}));
+   const t=T;O.kam=fahrt([[0,3.0,-15.4,2.2,.05,1,1.25],[t.auf,1.6,-16.4,2.2,.10,1,1.2],[t.ast,-.2,-16.3,2.0,.10,1,1.25],[t.oxi+.1,-1.7,-15.0,1.7,-.25,1,1.3],[t.vor-.05,-3.2,-14.6,1.3,-.35,1,1.4],[t.trex-.05,-1.0,-14.8,.55,-.15,1,1.75],[t.nicht-.2,1.9,-15.0,.7,.05,1,1.75],[t.nur-.6,2.4,-16.0,2.6,.1,1,1.5],[t.nur+.35,.3,-16.5,17.5,.15,4.2,-1.0],[t.und-.1,-.3,-16.0,16.8,.15,4.2,-1.0],[t.win+.3,2.9,-8.0,.95,MX+.02,MY,-.22],[t.tier+.3,2.2,-7.5,.55,MX-.02,MY,-.30],[B.t1,1.2,-7.2,.42,MX-.04,MY,-.30]])},
+  bild(t,B,erst){const {cam}=B,la=t-T.auf,hit=la>0?exp(-la*7):0;O.w.lebt(t,la>0?1.1*exp(-la*2.4)*min(1,la*6):0);O.pu.zeig(la);
+   const P=O.wa.geometry.attributes.position,b=O.wa.b;for(let i=0;i<b.length;i+=3)P.array[i+2]=b[i+2]+.05*sin(b[i]*1.7-t*3.2+b[i+1])+.04*sin(b[i+1]*3.1+t*2.1);P.needsUpdate=true;O.wa.geometry.computeVertexNormals();
+   // Oxi faellt in der Lichtsaeule herunter
+   const f=cl(t/T.auf),hz=la<0?.95*(1-f**2.2):0,sh=ss(T.zehn-.1,T.zehn+.15,t),ang=ss(T.vor+.25,T.trex,t)*(1-ss(T.prob+.3,T.nur-.2,t)),zu=ss(T.prob-.25,T.prob,t)*(1-ss(T.nur-.5,T.nur-.2,t)),spr=sh*(1-ang)*abs(sin((t-T.zehn)*7.5))*.16*(t<T.vor?1:0),w=sin(t*8),zit=ang*(1-zu)*.018*sin(t*70);
+   X.root.position.set(OX+zit,0,1.24+hz+spr-.34*hit);X.root.rotation.set(la<0?.12:0,.05*sin(t*3),la<0?.5*sin(t*5):.28*ang*sin(t*2.2)-.1*sin(t*1.6));X.body.scale.z=1-.13*hit*cos(max(0,la)*22)*(la>0);X.head.rotation.set(-.10*ang-.06,.06*sin(t*2.4),.10*sin(t*1.7)+.5*ang*sin((t-T.trex)*3.2));X.ant.rotation.set(.2*sin(t*8)-.5*hit,.18*sin(t*7),0);X.g.updateMatrixWorld(true);
+   const arm=[],fu=[];for(const i of[0,1]){const s=i?1:-1;let a=mischArm(ARM.jubel(s,w),ARM.schreck(s,w),max(sh,0));a=mischArm(a,[V(s*.98,-.34,.10+.04*w),V(s*.72,-.02,-.10)],zu);a=mischArm(a,ARM.unten(s,w),ss(T.nur-.3,T.nur,t));arm.push(a);const bo=X.welt(V(OX+s*.36,.02,.06+spr));if(la<0)bo.lerp(V(s*.3,.15*sin(t*14+i*3),-1.0),min(1,hz*1.5));fu.push(bo)}X.glieder(arm,fu,.35*ang*(1-zu)+.7*hit,la<0?.3:0);
+   // T-Rex: lehnt sich zur Kamera vor und bruellt
+   const br=ss(T.vor-.1,T.trex,t)*(1-ss(T.nicht-.35,T.prob+.25,t)),bru=br*(.5+.5*sin(t*26))*exp(-max(0,t-T.trex)*1.3)*(t>T.trex-.1);O.tr.position.set(4.9-3.1*br,6.2-2.0*br,ground(4,5.5)-.05+.05*abs(sin(t*2.6))+.10*abs(sin(t*9))*br*(1-br)*4);if(!O.ts)O.ts=O.tr.scale.x;O.tr.scale.setScalar(O.ts*(1+.17*br));O.tr.rotation.set(.025*sin(t*2.1),-.03*sin(t*1.9)-.13*br+.02*bru,.10*sin(t*.9)+1.22*br);O.leer.forEach((o,i)=>{if(!o.r0)o.r0=o.rotation.clone();if(i==2)o.rotation.y=o.r0.y-.16*br-.10*bru;if(i==1)o.rotation.y=o.r0.y+.05*sin(t*2.3)+.03*bru});
+   O.tk.rotation.y=.02*sin(t*3);O.pa.forEach((g,i)=>{g.rotation.x=.03*sin(t*1.4+i)});
+   // winziges Tier: schnuppert, huepft beim Nennen
+   const m=t-T.win,hu=m>0?.16*abs(sin(m*6))*ss(0,.15,m)*(1-ss(.85,1.05,m)):0;O.ma.position.z=ground(MX,MY)+.01+hu;O.ma.rotation.set(0,.035*sin(t*11),.15+.10*sin(t*1.3)-.25*ss(T.win,T.tier,t));
+   // Saeule
+   const sa=ss(-.3,.1,t)*(1-ss(T.auf+.05,T.auf+.5,t));O.sa.forEach((o,i)=>{o.visible=sa>.01;o.material.uniforms.a.value=sa;o.material.uniforms.t.value=t+i;o.scale.set(.4+.6*sa,.4+.6*sa,1)});O.ri.forEach((o,i)=>{const u=(t*1.1+i/3)%1;o.visible=sa>.05;o.position.set(OX,0,-.3+5.5*u);o.scale.setScalar(max(.001,sa*(1-.25*u)))});O.wu.forEach(o=>{const [a,R,ph,g]=o.d,u=(t*.8+ph)%1;o.visible=sa>.05;o.position.set(OX+R*cos(a+t),R*sin(a+t),-.2+6.5*u);o.rotation.set(t*3+a,t*2,a);o.scale.setScalar(max(.001,g*sa*(1-u)))});
+   const pu=1+.12*sin(t*9);O.sk[0].scale.set(13*pu,13*pu,1);O.sk[1].scale.set(5*pu,5*pu,1);O.sk[2].scale.set(24*pu,.5,1);O.sk[3].scale.set(.5,24*pu,1);
+   const c=O.kam(t),sk=.13*hit+.05*bru;cam.position.set(c[0]+sk*sin(t*71),c[1],max(.25,c[2]+sk*cos(t*83)));cam.up.set(0,0,1);cam.fov=36+9*ss(T.nur-.4,T.nur+.35,t)*(1-ss(T.und,T.win+.3,t));cam.lookAt(c[3],c[4],c[5]);cam.updateMatrixWorld(true);
+   const D=3,ft=2*D*Math.tan(cam.fov*PI/360),HQ=cam.quaternion.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-PI/2,0,0))),vor=(o,x,y,g)=>{o.position.copy(cam.localToWorld(V(x*ft,(.5-y)*ft,-D)));o.quaternion.copy(HQ);o.scale.setScalar(g*ft)};
+   const W=(k,a,e,y,g)=>{const o=O.W[k];o.zeig(t,a,e,V(0,0,0),1,cam);if(o.visible)vor(o,0,y,min(g,.475/o.br))};
+   W('spawn',-1.2,T.in_-.1,.178,.10);W('dinos',-1.2,T.in_-.1,.242,.10);W('zehn',T.zehn-.04,T.vor-.1,.178,.11);W('ein',T.ast-.05,T.vor-.1,.240,.10);W('trex',T.trex-.04,T.aber-.05,.166,.10);W('nicht',T.nicht-.05,T.nur-.45,.175,.10);W('prob',T.prob-.05,T.nur-.45,.242,.12);W('nur',T.nur+.15,T.und-.12,.172,.10);W('rett',T.rett-.05,T.und-.12,.238,.10);
+   const H5=T.vor-.32,se=max(0,t<H5?600-max(0,t-T.in_):585-(t-H5)*2),z=[Math.floor(se/60),10,Math.floor(se%60/10),Math.floor(se%60%10)],zwei=z[0]>9;O.zm.color.set(t<T.in_?'#fff6e6':t<H5?'#ff4650':'#ffc233');O.zm.emissive.copy(O.zm.color);O.zm.emissiveIntensity=.22;
+   O.uhr.forEach((G,i)=>{const gz=.062,xs=zwei?[-.050,-.006,.018,.050]:[-.046,-.021,.003,.035];let d=z[i];G.children.forEach((k,j)=>{k.visible=j==d||(i==0&&zwei&&(j==1||j==0));k.position.x=i==0&&zwei?(j==1?-.27:.30):0});vor(G,xs[i],.101,gz)});
+   O.sch.forEach(o=>{const [x,y,z,dt]=o.o,k=back((t-T.nur-dt)/.3)*(1-ss(T.und-.05,T.und+.15,t));o.visible=k>.01;o.position.set(x,y,z);o.quaternion.copy(HQ);o.scale.setScalar(max(.001,1.15*k))});
+   if(erst)gesicht(t<T.zehn?(la<-.25?'wow':'joy'):t<T.prob-.2?'wow':t<T.nur-.3?'happy':'open',t<T.oxi-.2?0:B.mund(t),B.blinzeln(t))}
+};
+start(SZENE);
