@@ -149,6 +149,28 @@ def _oxilaterne():
     T += [sphere(1, D_, e, (0, 0, -.78), (.23, .23, .075), seg=40), sphere(1, F_, e, (0, 0, -.55), (.175, .175, .20), seg=40), sphere(1, R_, e, (0, 0, -.33), (.22, .22, .085), seg=40), sphere(.07, R_, e, (0, 0, -.24), seg=24), torus(.19, .025, D_, e, (0, 0, -.70)), torus(.19, .025, R_, e, (0, 0, -.38))]
     T += [ns['tube']([(s*.17, 0, -.38), (s*.235, 0, -.55), (s*.18, 0, -.74)], .020, G_, e) for s in (-1, 1)]; T.append(ns['tube']([(-.18, 0, -.34), (-.20, 0, -.16), (0, 0, -.02), (.20, 0, -.16), (.18, 0, -.34)], .020, G_, e)); return Gruppe(e, T)
 PROPS['laterne'] = _oxilaterne()
+# «robe»: schwarze Anwaltsrobe mit weissem Beffchen und weiten Aermeln; «cowboyhut»: brauner Cowboyhut mit Stern   ["robe", t0, t1]
+def _netz_(nm, v, f, m, e, dicke=0.):
+    me = bpy.data.meshes.new(nm); me.from_pydata(v, [], f); o = bpy.data.objects.new(nm, me); C.objects.link(o); o.data.materials.append(m); o.data.polygons.foreach_set('use_smooth', [True]*len(f)); o.parent = e
+    if dicke: s_ = o.modifiers.new('s', 'SOLIDIFY'); s_.thickness = dicke
+    return o
+def _oxirobe():
+    e = bpy.data.objects.new('rb', None); C.objects.link(e); e.parent = body; K_ = mat('rba', '2a2340', .62, coat=.25); W_ = mat('rbb', 'fffaf0', .75, coat=.1); L_ = mat('rbc', '7a3fd0', .5, coat=.4); n = 72; T = []
+    PR = [(.34, .60), (.46, .54), (.575, .40), (.655, .18), (.695, -.05), (.715, -.28), (.735, -.50), (.755, -.66)]; v = [((r_*(1+(.030*math.cos(11*2*math.pi*i/n) if z < .1 else 0))*math.cos(2*math.pi*i/n)), .93*r_*(1+(.030*math.cos(11*2*math.pi*i/n) if z < .1 else 0))*math.sin(2*math.pi*i/n), z) for r_, z in PR for i in range(n)]
+    T.append(_netz_('rb', v, [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(len(PR)-1) for i in range(n)], K_, e, .03)); T.append(torus(.755, .030, L_, e, (0, 0, -.66), scale=(1, .93, 1))); T.append(torus(.37, .075, W_, e, (0, 0, .55), scale=(1.02, .93, .7)))
+    for s_ in (-1, 1): T.append(rbox((.155, .045, .40), .018, W_, e, (s_*.10, -.645, .24), (math.radians(-13), math.radians(-s_*9), 0))); T.append(rbox((.10, .05, .98), .02, L_, e, (s_*.265, -.625, -.10), (math.radians(-9), math.radians(-s_*3), math.radians(s_*22))))
+    for i in range(2): o = ns['tube']([(0, 0, .01*k) for k in range(4)], .195, K_, body); T.append(o); AERMEL.append((o, i)); T.append(torus(.20, .062, L_, HAND[i], (0, 0, -.13))); T.append(torus(.175, .05, W_, HAND[i], (0, 0, -.07)))
+    return Gruppe(e, T)
+def _oxicowboy():
+    e = bpy.data.objects.new('ch', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .74); e.rotation_euler = (math.radians(-9), math.radians(5), 0); H_, B_, G_ = mat('cha', 'a8683a', .75, coat=.12), mat('chb', '5a2f18', .6, coat=.2), mat('chc', 'ffd23f', .25, coat=.8); n = 96; N = 14; v = []; T = []; q4 = lambda R_: [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(R_) for i in range(n)]
+    for j in range(N+1):
+        q = j/N; R = .56+.62*q
+        for i in range(n): a = 2*math.pi*i/n; c_ = math.cos(a)**2; v.append((R*math.cos(a)*(1-.06*q*c_), R*math.sin(a)*.90, .34*c_*q**2.2-.07*(1-c_)*q**2))
+    T.append(_netz_('kr', v, q4(N), H_, e, .045)); v = []; Pz = [(.60, 0), (.59, .16), (.565, .36), (.52, .54), (.45, .65), (.34, .69), (.2, .68), (.001, .66)]
+    for R, z in Pz:
+        for i in range(n): a = 2*math.pi*i/n; x, y = R*math.cos(a), R*math.sin(a)*.95; v.append((x, y, z-.17*math.exp(-(x/.14)**2)*(z > .5)))
+    T.append(_netz_('kp', v, q4(len(Pz)-1), H_, e)); T.append(torus(.60, .048, B_, e, (0, 0, .07), scale=(1, .95, 1.6))); T.append(ns['outline']([(.14*(1 if i % 2 == 0 else .45)*math.sin(i*math.pi/5), .14*(1 if i % 2 == 0 else .45)*math.cos(i*math.pi/5)) for i in range(10)], .05, G_, e, (0, -.62, .12), .02)); return Gruppe(e, T)
+PROPS['robe'] = _oxirobe(); PROPS['cowboyhut'] = _oxicowboy()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
