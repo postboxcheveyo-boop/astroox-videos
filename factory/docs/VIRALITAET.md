@@ -9,7 +9,7 @@ Danach geht es mit Score und den 3 wichtigsten Änderungen zur Freigabe an den N
 
 | Kriterium | Gewicht | Was 10 Punkte bedeutet |
 |---|---|---|
-| Hook (erste 2 Sek. / erster Satz) | 30 % | max. 12 Wörter, sofort Überraschung, Frage oder Widerspruch; kein «Heute schauen wir…» |
+| Hook (erste 3 Sek., Bild **und** Satz; siehe «Hook-Regel») | 30 % | max. 12 Wörter, sofort Überraschung, Frage oder Widerspruch; kein «Heute schauen wir…» |
 | Neugier-Lücke | 15 % | Der Zuschauer will die Antwort wissen und bekommt sie erst später |
 | Tempo | 15 % | kein Satz ohne neue Info; Shorts ≤ 45 Wörter pro 20 Sek.; kein Füllwort |
 | Alltagsbezug / Vergleich | 15 % | mindestens ein greifbarer Vergleich (Fussballfeld, Auto, Teelöffel…) |
@@ -43,6 +43,37 @@ Gleiche Tabelle und Gewichte, aber strenger gelesen:
 - Sternnamen phonetisch für die Stimme schreiben, angezeigt wird der richtige Name.
 - Bereits geplante oder erstellte Videos werden nicht verändert – der Prüfer gilt nur für neue Videos.
 
+
+## Hook-Regel für die ersten 3 Sekunden (vom Nutzer beauftragt am 2.1.2027)
+Gilt für jedes **neue** Short, dessen Regie noch nicht begonnen ist. Fertige und geplante Videos bleiben unverändert. Zahlen und Belege: `docs/LERNEN.md`, Eintrag vom 2.1.2027.
+
+**Warum:** Auf TikTok sind nach 1 Sekunde im Mittel 44 % weg und nach 3 Sekunden über 70 %. Nach einer Sekunde ist der erste Satz noch nicht fertig: Das erste Bild entscheidet mit.
+
+**Fünf Pflichtpunkte**
+1. **Bild 0 ist fertig.** Schon im allerersten Bild stehen Titel und Hauptding. Kein leerer Hintergrund, kein Einblenden, nicht nur Oxi allein. Das Hauptding füllt mindestens 60 % der Breite (Oxi zählt nicht als Hauptding).
+2. **Der Titel im Bild nennt das Problem, nie das Thema.** Höchstens 4 Wörter. Gut: «SEIN LAND IST WEG», «WER STÖRT HIER?», «KEIN HEIMFLUG?». Verboten: blosser Name, Datum oder Oberbegriff («MARS», «URKNALL», «24.12.1968») und «7 Fakten».
+3. **Der erste Satz trifft jemanden.** Höchstens 12 Wörter, das stärkste Wort unter den ersten 5. Betroffen ist der Zuschauer («du», «dein», «uns»), die Erde unter seinen Füssen oder ein Mensch in Not. Der Satz enthält einen Widerspruch oder eine Gefahr und lässt eine Frage offen. Nicht weich werden («vielleicht gar kein …», «ging um die Welt»).
+4. **Bis Sekunde 3 passiert etwas Sichtbares.** Das Ereignis beginnt: etwas bricht, verschwindet, stürzt, kippt oder verformt sich. Drehen, Winken, Funkeln und Zoomen allein zählen nicht.
+5. **Der zweite Satz (bis Sekunde 8) macht es schlimmer.** Kein Jahr, kein Ort, kein Name. Das kommt danach oder als Schild im Bild.
+
+**So wird gewählt:** Fünf Hooks mit verschiedenen Mustern schreiben, jeder mit Titel, Bild 0, Ereignis bis Sekunde 3 und erstem Satz:
+| Muster | Bauplan | Eigenes Beispiel |
+|---|---|---|
+| Verlust | Person tut etwas Normales, danach fehlt das Wichtigste | «Er fliegt ins All. Bei der Landung ist sein Land weg.» (58 %) |
+| Rätsel | Etwas stört oder fehlt, niemand weiss warum | «17 Jahre lang stört ein Rätselsignal dieses Teleskop.» (53 %) |
+| Unmöglich | Ein Ding bricht eine Regel, die jeder kennt | «Dieser Nebel ist kälter als das leere Weltall.» (50 %) |
+| Gefahr jetzt | Etwas geht kaputt, das man zum Überleben braucht | «Auf dem Mond bricht der Schalter für den Heimflug ab.» (45 %) |
+| Experiment | Ein Alltagsding an einem extremen Ort, und dann … | (neu, im Februar testen) |
+
+(Prozent = Zuschauer auf TikTok nach 3 Sekunden.) Nicht zweimal hintereinander dasselbe Muster.
+
+**Test vor dem Bau:** Der Prüfer bekommt zuerst nur Titel, Bild 0 und den ersten Satz, ohne das restliche Skript. Er beantwortet: (a) Was passiert hier? (b) Wen betrifft es? (c) Was will ich jetzt wissen? Kann er eine Frage nicht in einem Satz beantworten, oder fehlt einer der fünf Punkte: Hook höchstens 5 Punkte, neue Bildidee nehmen. Im Storyboard Bild 0 und Sekunde 3 nebeneinander ansehen: Sehen sie fast gleich aus, fehlt das Ereignis.
+
+**Im Skript notieren:** `Hook-Muster: … · Titel: … · Bild 0: … · Ereignis bis 3 s: … · Betrifft: …`
+
+**Ziele:** TikTok nach 3 Sekunden mindestens 50 % (bisher im Mittel 31 %), Instagram-Wischrate unter 40 %. Eine Garantie ist die Regel nicht: Auch bei den starken Konten liegen zwischen bestem und schwächstem Video Welten.
+
+**Ehrlich bleiben:** Der Hook muss im Video eingelöst werden. Keine erfundene Gefahr. Von anderen Konten nur das Muster lernen, nie Titel, Sätze oder Bilder übernehmen.
 
 ## Spannungsaufbau: drei Pflichtpunkte (vom Nutzer beschlossen am 25.12.2026)
 Gilt für jedes **neue** Skript, Shorts und lange Videos. Nicht für fertige und geplante Videos; bei Umbauten mit vorhandenen Aufnahmen nur, was mit den ohnehin neuen Sätzen geht.
