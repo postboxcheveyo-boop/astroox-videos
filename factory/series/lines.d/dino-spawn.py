@@ -1,0 +1,17 @@
+VIDEOS["dino-spawn"] = [
+    ('hook', 'Du spawnst bei den Dinos. In zehn Minuten kommt der Asteroid!', 'Du spawnst bei den Dinos. In 10 Minuten kommt der Asteroid!'),
+    ('hook', 'Zehn Minuten?!', '10 Minuten?!', 'oxi'),
+    ('da', 'Vor dir: ein T-Rex. Aber der ist gerade nicht dein Problem.', 'Vor dir: ein T-Rex. Aber der ist gerade nicht dein Problem.'),
+    ('da', 'Nur ein Versteck rettet dich. Und ein winziges Tier kennt es.', 'Nur ein Versteck rettet dich. Und ein winziges Tier kennt es.'),
+    ('stern', 'Siehst du den hellen Stern? Das ist er. Noch zwölftausend Kilometer entfernt, ungefähr eine Erdbreite.', 'Siehst du den hellen Stern? Das ist er. Noch 12\'000 Kilometer entfernt, ungefähr eine Erdbreite.'),
+    ('stern', 'Er schlägt in Mexiko ein, dreitausend Kilometer von dir. Klingt sicher?', 'Er schlägt in Mexiko ein, 3000 Kilometer von dir. Klingt sicher?'),
+    ('baum', 'Versteck eins: der Baum. Nach rund zehn Minuten kommt das Beben. Falsch!', 'Versteck 1: der Baum. Nach rund 10 Minuten kommt das Beben. Falsch!'),
+    ('fluss', 'Versteck zwei: der Fluss. Das Beben schaukelt das Wasser auf, bis zu zehn Meter hoch. Auch falsch!', 'Versteck 2: der Fluss. Das Beben schaukelt das Wasser auf, bis zu 10 Meter hoch. Auch falsch!'),
+    ('glas', 'Und dann regnet es Glas: geschmolzenes Gestein, das vom Himmel zurückfällt.', 'Und dann regnet es Glas: geschmolzenes Gestein, das vom Himmel zurückfällt.'),
+    ('glas', 'Aua! Aua! Aua!', 'Aua! Aua! Aua!', 'oxi'),
+    ('glut', 'Jetzt glüht der ganze Himmel. Am Boden wird es wohl heiß wie unter einem Backofengrill.', 'Jetzt glüht der ganze Himmel. Am Boden wird es wohl heiss wie unter einem Backofengrill.'),
+    ('bau', 'Das richtige Versteck? Unter der Erde! Schon eine dünne Schicht Boden hält die Hitze ab.', 'Das richtige Versteck? Unter der Erde! Schon eine dünne Schicht Boden hält die Hitze ab.'),
+    ('bau', 'Und hier sitzt es, das winzige Tier vom Anfang.', 'Und hier sitzt es, das winzige Tier vom Anfang.'),
+    ('ende', 'Der T-Rex stirbt aus. Kleine Säugetiere wie dieses überleben. Und von ihnen stammst auch du ab.', 'Der T-Rex stirbt aus. Kleine Säugetiere wie dieses überleben. Und von ihnen stammst auch du ab.'),
+    ('ende', 'Oma?!', 'Oma?!', 'oxi'),
+]

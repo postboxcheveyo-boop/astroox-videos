@@ -1,0 +1,9 @@
+dino-spawn – Aufnahmen 1.1.2027 (eleven_v4, Helmut JiW03c2Gt43XNUQAumRP 938 Credits, Oxi pZAYVvMsEfWO2GZq8aRA 69 Credits)
+ElevenLabs: Helmut Flow BnRITOhpgVECEzIgykFW (gen aoPD2cOc7HoVmi6uKDvZ, Wortzeiten aus creative_transcribe_audio), Oxi Flow RZKYDxSk0kv9gg4attN6 (gen X5EfIDB51r4gOZ8m6osc)
+oxi.words.json ist ohne die Regie-Tags ([shocked] usw.) gespeichert: sonst schneidet vo_split.py falsch.
+Ohne neue Credits neu aufbauen (in /home/claude/fx/series):
+  mkdir -p dino-spawn && cp ../takes/dino-spawn/* dino-spawn/
+  python3 vo_split.py dino-spawn dino-spawn/helmut.mp3 --oxi dino-spawn/oxi.mp3 --tempo 1.14
+  python3 word_times.py dino-spawn && python3 words_el.py dino-spawn dino-spawn/helmut.mp3 --oxi dino-spawn/oxi.mp3 --tempo 1.14
+  python3 ../series3d/mk3d.py dino-spawn
+Status: fertig gerendert (66,8 s) und dem Nutzer geschickt. Nicht einplanen, nicht automatisch posten, ausser er sagt es.
