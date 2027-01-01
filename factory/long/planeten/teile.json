@@ -2,5 +2,5 @@
  {"name": "k2", "szenen": ["mars", "luft", "venus", "sonde"], "kapitel": [["mars", "Mars"], ["venus", "Venus: unten"]], "mood": "mysterious", "ruhe": 0.25},
  {"name": "k3", "szenen": ["jupiter", "atem", "saturn"], "kapitel": [["jupiter", "Jupiter und Saturn"]], "mood": "epic", "ruhe": 0.25},
  {"name": "k4", "szenen": ["uranus", "neptun", "bilanz"], "kapitel": [["uranus", "Uranus und Neptun"]], "mood": "playful", "ruhe": 0.25},
- {"name": "k5", "szenen": ["titan", "flug", "wolken"], "kapitel": [["titan", "Titan"], ["wolken", "Der Gewinner"]], "mood": "upbeat", "ruhe": 0.25},
- {"name": "k6", "szenen": ["ballon", "beweis", "fazit", "ende"], "kapitel": [["fazit", "Die Antwort"]], "mood": "warm", "ruhe": 0.25}]
+ {"name": "k5", "szenen": ["titan", "flug", "wolken", "ballon"], "kapitel": [["titan", "Titan"], ["wolken", "Der Gewinner"]], "mood": "upbeat", "ruhe": 0.25},
+ {"name": "k6", "szenen": ["beweis", "fazit", "ende"], "kapitel": [["fazit", "Die Antwort"]], "mood": "warm", "ruhe": 0.25}]

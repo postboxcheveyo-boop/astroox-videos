@@ -12,6 +12,28 @@ Regie, Vorschau und Render eines Teils wie beim Short: new3d.py, fertig.py <proj
 import sys, os, json, shutil, subprocess as sp, importlib.util, re
 H = os.path.dirname(os.path.abspath(__file__)); LONG, SER = "/home/claude/fx/long", "/home/claude/fx/series"
 def skript(p): s = importlib.util.spec_from_file_location("s", f"{LONG}/{p}/script.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+def _wortzeiten(p, meta, S, ch):
+    """Echte Wortzeiten aus long/<p>/el/*.words.json (Helmut Tempo 1.1) statt der geschaetzten, die in langen Zeilen bis 5 s danebenlagen (1.1.2027 fest eingebaut, vorher wortzeiten(V) in lichtreise_k3.py)."""
+    bu = lambda s: len(re.sub(r"[^a-zäöüß]", "", s.lower())); sp = {}; E = f"{LONG}/{p}/el"
+    for nm, idxs, te in [(f"helmut_{i + 1}", x, 1.1) for i, x in enumerate(ch["helmut"])] + [("oxi", ch["oxi"], 1.)]:
+        if not os.path.exists(f"{E}/{nm}.words.json"): continue
+        w = json.load(open(f"{E}/{nm}.words.json")); w = w if isinstance(w, list) else w["words"]; w = [x for x in w if x.get("type", "word") == "word" and x["text"].strip() and not x["text"].startswith("[")]; q = 0; ende = -9.
+        for i in idxs:
+            need, got, a = bu(S.LINES[i][1]), 0, q
+            while q < len(w) and got < need: got += bu(w[q]["text"]); q += 1
+            W = [x for x in w[a:q] if bu(x["text"])]
+            if W: lo = max((ende + W[0]["start"]) / 2 if a else 0., W[0]["start"] - .08); sp[i] = [((x["start"] - lo) / te, (x["end"] - lo) / te) for x in W]; ende = W[-1]["end"]
+    M = json.load(open(meta)); fehlt = []
+    for m in M:
+        s = sp.get(m["idx"]); k = [i for i, x in enumerate(m["words"]) if re.search(r"\w", x[0])]
+        if s and len(s) != len(k) and "minus" in S.LINES[m["idx"]][1]:       # angezeigt «-110» = gesprochen «minus hundertzehn»
+            g = S.LINES[m["idx"]][1].lower().split(); j = [i for i, x in enumerate(g) if x == "minus"]
+            if len(g) == len(s): s = [(s[i][0], s[i + 1][1]) if i in j else s[i] for i in range(len(s)) if i - 1 not in j]
+        if not s or len(s) != len(k) or s[-1][1] > m["dur"] + .6: fehlt.append(m["idx"]); continue
+        for i, (a, b) in zip(k, s): m["words"][i] = [m["words"][i][0], round(a, 3), round(b, 3)]
+        for i in range(1, len(m["words"])):
+            if i not in k: m["words"][i] = [m["words"][i][0], m["words"][i - 1][2], m["words"][i - 1][2] + .05]
+    json.dump(M, open(meta, "w"), ensure_ascii=False); print("  Wortzeiten aus den Aufnahmen:", len(M) - len(fehlt), "von", len(M), "Zeilen", f"(geschaetzt: {fehlt})" if fehlt else "")
 def teile(p):
     S = skript(p); L = S.LINES; ch = json.load(open(f"{LONG}/{p}/el/chunks.json")); echt = os.path.exists(f"{LONG}/{p}/el/oxi.mp3"); w = p
     if not echt:       # Arbeitskopie mit Platzhaltern (long/_* wird nie committet)
@@ -26,6 +48,7 @@ def teile(p):
             i = m["idx"]; f, raw = f"{D}/vo/{i}.wav", f"{D}/vo/raw_{i}.wav"; shutil.copy(m["file"], f); shutil.copy(m["raw"], raw); k = m["scene"]; aus.append(dict(idx=i, key=k, line=z.get(k, 0), file=f, raw=raw, dur=m["dur"], shown=m["shown"], speaker=m["speaker"], nach=PA.get(m["shown"], 0))); z[k] = z.get(k, 0) + 1
         json.dump(aus, open(f"{D}/vo/meta_raw.json", "w"), indent=1, ensure_ascii=False); sp.run([sys.executable, f"{SER}/word_times.py", n], check=True, stdout=sp.DEVNULL)
         E = json.load(open(f"{D}/vo/meta.json")); [e.setdefault("nach", a["nach"]) for e, a in zip(E, aus)]; json.dump(E, open(f"{D}/vo/meta.json", "w"), ensure_ascii=False)
+        _wortzeiten(p, f"{D}/vo/meta.json", S, ch)
         json.dump(dict(projekt=p, **T), open(f"{D}/long3d.json", "w"), ensure_ascii=False); import engine_time as ET; V = ET.Timeline(n); tot += V.dur; print(f"{n}: {V.dur:.1f} s, Szenen " + " ".join(f"{c['key']} {c['end'] - c['start']:.0f}s" for c in V.scenes))
     print(f"zusammen {int(tot // 60)}:{tot % 60:04.1f}")
 def fertig(p, aus):
