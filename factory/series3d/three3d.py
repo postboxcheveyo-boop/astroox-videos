@@ -1,6 +1,8 @@
 """Echte 3D-Hoehepunkte mit Three.js (1-2 pro Video). Anleitung: factory/three/README.md
   python3 three3d.py <name> --bilder 3.2,4.1     Probebilder (klein) auf einem Bogen: /tmp/<name>_three.jpg
   python3 three3d.py <name>                      alle Bilder rendern (macht beim naechsten Aufruf weiter; 9 Minuten pro Aufruf, «LAEUFT NOCH» = nochmals aufrufen)
+  python3 three3d.py <name> --paket              Auftraege fuer die Render-Station (Laptop des Nutzers): schreibt pro Hoehepunkt ein Paket und druckt den Auftrag
+  python3 three3d.py <name> --holen <clip> t1.mp4 t2.mp4   fertige Teile vom Laptop einsetzen (Reihenfolge wie im Auftrag)
 In der Regie (direct): three=[dict(clip="datei_in_szenen", t0=3.2, t1=8.0, worte={"klebt": ["KLEBT!", "rot"]}, teile=["hantel"])]
 Untertitel, Balken, Blitz und Ton kommen wie immer von stage3d.py dazu."""
 import sys, os, json, hashlib, time, base64, shutil, threading, subprocess as sp, http.server, functools
@@ -31,6 +33,25 @@ def bau(c):
     if w or t: r = sp.run([sys.executable, f"{TR}/teile.py", f"{ARB}/teile", json.dumps(dict(teile=t, worte=w))], capture_output=True, text=True); assert "TEILE FERTIG" in r.stdout, (r.stdout + r.stderr)[-1500:]; da.update({k: list(v) for k, v in w.items()}); json.dump(da, open(M, "w"))
     sp.run([f"{ARB}/node_modules/.bin/esbuild", f"{TR}/szenen/{c['clip']}.js", "--bundle", "--minify", f"--outfile={ARB}/{c['clip']}.js", "--log-level=error"], check=True, env=dict(os.environ, NODE_PATH=f"{ARB}/node_modules"))
     open(f"{ARB}/{c['clip']}.html", "w").write(f"<!doctype html><meta charset=utf8><body><script src={c['clip']}.js></script>")
+def paket(st, c):      # alles in einer JS-Datei: Teile, Bilder, Zeiten, Szene
+    import re; bau(c); q = open(f"{TR}/szenen/{c['clip']}.js").read() + open(f"{TR}/buehne.js").read(); b = lambda p: base64.b64encode(open(p, "rb").read()).decode(); P = {}
+    for g in sorted(os.listdir(f"{ARB}/teile")):
+        n = g[:-4]
+        if g.endswith(".glb") and re.search(rf"""['"]{re.escape(n)}['"]""", q): P[f"teile/{g}"] = b(f"{ARB}/teile/{g}")
+    for g in sorted(os.listdir(f"{ARB}/bilder")):
+        if re.search(rf"""['"]{re.escape(g[:-4])}['"]""", q): P[f"bilder/{g}"] = b(f"{ARB}/bilder/{g}")
+    z = f"{ARB}/paket_{st.name}_{c['clip']}.js"; open(z, "w").write(f"window.PAKET={json.dumps(P)};window.DATEN={json.dumps(daten(st, c))};\n" + open(f"{ARB}/{c['clip']}.js").read())
+    assert os.path.getsize(z) < 31e6, "Paket ueber 31 MB: weniger Teile verwenden"; r = spanne(c)
+    print("PAKET", z, round(os.path.getsize(z) / 1e6, 1), "MB"); print("AUFTRAG", json.dumps(dict(status="wartet", video=st.name, clip=c["clip"], von=r[0], bis=r[-1] + 1, n=N_, stempel=stempel(st, c), erstellt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), ensure_ascii=False))
+def holen(st, c, dateien):
+    D = ordner(st, c); os.makedirs(D, exist_ok=True); R_ = spanne(c); i = 0
+    for g in os.listdir(D): os.remove(f"{D}/{g}")
+    for p in dateien:
+        m = json.loads(sp.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=color_space,color_range,width,height", "-of", "json", p], capture_output=True, text=True, check=True).stdout)["streams"][0]; assert (m["width"], m["height"]) == (W, H), m
+        x = sp.Popen(["ffmpeg", "-v", "error", "-i", p, "-fps_mode", "passthrough", "-vf", f"scale=in_color_matrix={'bt709' if m.get('color_space') == 'bt709' else 'bt601'}:in_range={'pc' if m.get('color_range') == 'pc' else 'tv'}:out_range=pc:flags=accurate_rnd+full_chroma_int,format=bgr24", "-f", "rawvideo", "-"], stdout=sp.PIPE)
+        while len(b := x.stdout.read(W * H * 3)) == W * H * 3: assert i < len(R_), "mehr Bilder als erwartet"; cv2.imwrite(f"{D}/{R_[i]:05d}.jpg", np.frombuffer(b, np.uint8).reshape(H, W, 3), [cv2.IMWRITE_JPEG_QUALITY, 97]); i += 1
+        assert x.wait() == 0
+    assert i == len(R_), f"{i} statt {len(R_)} Bilder: Teile fehlen oder falsche Reihenfolge"; open(f"{D}/stand.txt", "w").write(stempel(st, c)); print("FERTIG", c["clip"], i, "Bilder vom Laptop eingesetzt")
 class Seite:
     def __init__(s, c, D, w=W, h=H):
         from playwright.sync_api import sync_playwright
@@ -56,7 +77,9 @@ if __name__ == "__main__":
     sys.path.insert(0, HERE); import stage3d as S3; a = sys.argv[1:]
     if not a: sys.exit(__doc__)
     st = S3.Stage(a[0]); st.load_oxi(); T = st.D.get("three", []); assert T, "In direct() fehlt three=[...]"
-    if "--bilder" in a:
+    if "--paket" in a: [paket(st, c) for c in T if not (os.path.exists(f"{ordner(st, c)}/stand.txt") and open(f"{ordner(st, c)}/stand.txt").read() == stempel(st, c) and all(os.path.exists(f"{ordner(st, c)}/{f:05d}.jpg") for f in spanne(c)))]
+    elif "--holen" in a: i = a.index("--holen"); holen(st, next(c for c in T if c["clip"] == a[i + 1]), a[i + 2:])
+    elif "--bilder" in a:
         import fertig; ts = [float(x) for x in a[a.index("--bilder") + 1].split(",")]; B = []
         for c in T:
             m = [t for t in ts if c["t0"] <= t < c["t1"]]

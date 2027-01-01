@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>astroox Render-Station</title>
+<meta name="claude:search" content="Render-Station: Solange die Seite offen ist, rendert dieser Computer wartende 3D-Szenen mit seiner Grafikkarte und gibt sie als Video zurück. Zeigt das laufende Bild, den Fortschritt und die letzten Aufträge. Auch: Render-Warteschlange, Render-Farm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#1b0f38;color:#fff6e6;color-scheme:dark;font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"></head><body>
+<style>
+main{min-height:100vh;max-width:1100px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:center}
+#schirm{width:100%;aspect-ratio:9/16;border-radius:26px;background:#0c0828;border:6px solid #ff7a26;display:block}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:700}p{margin:0 0 14px;max-width:60ch}
+#balken{height:20px;border-radius:10px;background:#3a2470;overflow:hidden;margin:18px 0}#balken i{display:block;height:100%;width:0;background:#ff7a26;border-radius:10px;transition:width .3s}
+#liste{list-style:none;padding:0;margin:22px 0 0}#liste li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #4a3385}#liste b{font-weight:600;overflow-wrap:anywhere}#liste span{flex:none;color:#d9c9ff}
+.klein{color:#d9c9ff;font-size:14px}
+@media(max-width:700px){main{grid-template-columns:1fr;align-items:start}#schirm{max-width:230px;margin:auto}}
+</style>
+<main><canvas id="schirm" width="360" height="640" aria-label="Aktuelles Bild"></canvas>
+<div><h1 id="titel">Verbinde …</h1><p id="text">Einen Moment.</p><div id="balken"><i></i></div>
+<p>Lass diesen Tab offen, solange die Agenten arbeiten. Dein Laptop übernimmt dann die 3D-Stellen von selbst. Ist die Seite zu, rendern die Agenten langsamer in der Cloud weiter.</p>
+<p class="klein" id="gpu"></p><ul id="liste"></ul></div></main>
+<script src="mp4-muxer.js"></script>
+<script>{
+const $=i=>document.getElementById(i),sag=(a,b,k)=>{$('titel').textContent=a;$('text').textContent=b||'';if(k!=null)$('balken').firstElementChild.style.width=100*k+'%'};
+const luft=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});
+const lade=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=()=>{s.remove();r()};s.onerror=()=>j(Error('Paket konnte nicht geladen werden'));document.head.appendChild(s)});
+const karte=()=>{const g=document.createElement('canvas').getContext('webgl2');if(!g)return'';const e=g.getExtension('WEBGL_debug_renderer_info'),n=g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER);g.getExtension('WEBGL_lose_context')?.loseContext();return String(n)};
+const STUECK=36,RATE=18e6;          // ein Video pro 36 Bilder: bleibt unter 4 MB, so holt der Agent jede Datei mit einem Aufruf
+let db,assets,frei=true;const ICH=Math.random().toString(36).slice(2),KARTE=karte(),GUT=!!KARTE&&!/swiftshader|llvmpipe|basic render/i.test(KARTE)&&'VideoEncoder'in window;
+const puls=()=>db.doc('station/pc').set({gesehen:new Date().toISOString(),karte:KARTE.slice(0,200),bereit:GUT,ich:ICH}).catch(()=>{});
+async function auftrag(id,j){frei=false;const ref=db.doc('jobs/'+id),t0=performance.now();let C;
+  try{await ref.update({status:'laeuft',ich:ICH,begonnen:new Date().toISOString()});const da=(await ref.get()).data();if(da.ich!==ICH)return;
+    sag('Lädt '+j.clip,'Szene für «'+j.video+'»',0);await lade('/_blob/'+j.paket);await window.init(1080,1920,window.DATEN);C=window.leinwand();
+    const teile=[],cx=$('schirm').getContext('2d');let melde=performance.now();
+    for(let a=j.von;a<j.bis;a+=STUECK){const b=Math.min(j.bis,a+STUECK);let fehler;
+      const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:1080,height:1920,frameRate:30},fastStart:'in-memory',firstTimestampBehavior:'offset'});
+      const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>fehler=e});enc.configure({codec:'avc1.640033',width:1080,height:1920,bitrate:RATE,framerate:30,latencyMode:'quality'});
+      for(let f=a;f<b;f++){window.frame(f/30,j.n,false);const v=new VideoFrame(C,{timestamp:Math.round((f-a)*1e6/30),duration:33333});enc.encode(v,{keyFrame:(f-a)%12==0});v.close();cx.drawImage(C,0,0,360,640);
+        while(enc.encodeQueueSize>4)await luft();await luft();if(fehler)throw fehler;const k=f-j.von+1,n=j.bis-j.von;sag('Rendert '+j.clip,'Bild '+k+' von '+n+' für «'+j.video+'»',k/n);
+        if(performance.now()-melde>20000){melde=performance.now();puls();ref.update({bild:k}).catch(()=>{})}}
+      await enc.flush();enc.close();mux.finalize();sag('Lädt hoch','Teil '+(teile.length+1),null);const r=await assets.upload(new Blob([mux.target.buffer],{type:'video/mp4'}));teile.push({id:r.id,von:a,bis:b,bytes:r.sizeBytes})}
+    await ref.update({status:'fertig',teile,sekunden:Math.round((performance.now()-t0)/1000)});
+  }catch(e){await ref.update({status:'fehler',fehler:String(e&&e.message||e).slice(0,400)}).catch(()=>{})}
+  finally{C?.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();delete window.init;delete window.frame;delete window.DATEN;delete window.PAKET;frei=true;schau()}}
+let letzte=[];
+function schau(){const L=letzte,w={wartet:'wartet',laeuft:'läuft',fertig:'fertig',fehler:'Fehler',abgebrochen:'in der Cloud gerendert'};$('liste').replaceChildren(...L.slice(0,6).map(({id,d})=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=d.video+': '+d.clip;s.textContent=(w[d.status]||d.status)+(d.sekunden?' in '+d.sekunden+' s':'');li.append(b,s);return li}));
+  if(!frei)return;const n=L.filter(x=>x.d.status==='wartet').pop();if(n&&GUT){auftrag(n.id,n.d);return}
+  if(!GUT)sag('Hier geht es nicht','Diese Seite braucht einen Computer mit Grafikkarte und Chrome oder Edge. Öffne sie auf deinem Laptop.',0);else sag('Bereit','Kein Auftrag offen. Neue Szenen starten von selbst.',0)}
+(async()=>{db=await claude.use('db');assets=await claude.use('assets');if(!db||!assets){sag('Keine Verbindung','Bitte die Seite neu laden. Sie funktioniert nur, wenn du in Claude angemeldet bist.');return}
+  $('gpu').textContent='Grafikkarte: '+(KARTE||'keine gefunden');if(GUT){puls();setInterval(puls,60000)}
+  db.collection('jobs').orderBy('erstellt','desc').limit(20).onSnapshot(s=>{letzte=s.docs.map(x=>({id:x.id,d:x.data()}));schau()},e=>sag('Keine Verbindung',e.message));
+})();
+}</script></body></html>
