@@ -351,11 +351,11 @@ class Stage:
         """lange Videos: Reise-Uhr oben links. D["uhr"] = [(zeit, "8 min"), ...] oder Funktion t -> Text (oder None); D["uhr_titel"] = kleine Zeile darueber"""
         u = s.D.get("uhr"); tx = u(t) if callable(u) else next((b for a, b in reversed(u or []) if a <= t), None)
         if not tx: return
-        ti = s.D.get("uhr_titel", "REISE-UHR"); k = ("uhr", tx, ti); a0 = 0 if callable(u) else max(a for a, b in u if a <= t); e = t - a0
+        ti = s.D.get("uhr_titel", "REISE-UHR"); ro = next((a for a, b in s.D.get("uhr_rot", []) if a <= t < b), None); k = ("uhr", tx, ti, ro is not None); a0 = (ro or 0) if callable(u) else max(a for a, b in u if a <= t); e = t - a0      # uhr_rot = [(von, bis), ...]: Uhr steht, rot mit Ruck
         if k not in _lab:
             if len(_lab) > 900: _lab.clear()
-            f, g = F(54), F(24); w = int(max(f.getlength(tx), g.getlength(ti)) + 80); w += -w % 40; h = 136; q = 2; im = Image.new("RGBA", (w * q, h * q)); d = ImageDraw.Draw(im); d.rounded_rectangle([8 * q, 14 * q, (w - 8) * q, (h - 6) * q], 30 * q, fill=(4, 3, 14, 200)); d.rounded_rectangle([8 * q, 6 * q, (w - 8) * q, (h - 14) * q], 30 * q, fill=(22, 15, 42, 232), outline=(255, 146, 56, 255), width=4 * q); d.text((w * q / 2, 34 * q), ti, font=F(24 * q), anchor="mm", fill=(255, 176, 96)); d.text((w * q / 2, 78 * q), tx, font=F(54 * q), anchor="mm", fill=(255, 255, 255)); _lab[k] = Spr(np.array(im)[..., [2, 1, 0, 3]].copy())
-        sp = _lab[k]; z = .5 * (1 + (.10 * math.exp(-e * 9) if a0 else 0)); blit(img, sp, 48 + sp.w * .25, 44 + sp.h * .25, z)
+            f, g = F(54), F(24); w = int(max(f.getlength(tx), g.getlength(ti)) + 80); w += -w % 40; h = 136; q = 2; im = Image.new("RGBA", (w * q, h * q)); d = ImageDraw.Draw(im); d.rounded_rectangle([8 * q, 14 * q, (w - 8) * q, (h - 6) * q], 30 * q, fill=(4, 3, 14, 200)); d.rounded_rectangle([8 * q, 6 * q, (w - 8) * q, (h - 14) * q], 30 * q, fill=(176, 26, 34, 245) if ro is not None else (22, 15, 42, 232), outline=(255, 236, 220, 255) if ro is not None else (255, 146, 56, 255), width=4 * q); d.text((w * q / 2, 34 * q), ti, font=F(24 * q), anchor="mm", fill=(255, 226, 200) if ro is not None else (255, 176, 96)); d.text((w * q / 2, 78 * q), tx, font=F(54 * q), anchor="mm", fill=(255, 255, 255)); _lab[k] = Spr(np.array(im)[..., [2, 1, 0, 3]].copy())
+        sp = _lab[k]; z = .5 * (1 + ((.28 if ro is not None else .10) * math.exp(-e * (6 if ro is not None else 9)) if a0 else 0)); blit(img, sp, 48 + sp.w * .25, 44 + sp.h * .25, z)
     def ui_text(s, img, t):
         for c in s.cap:
             if c["t0"] <= t < c["t1"]:
