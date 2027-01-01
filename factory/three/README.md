@@ -5,6 +5,7 @@
 Lohnt sich, wenn sich die **Kamera um etwas herum bewegt** oder zwei Orte ineinander übergehen. Für ruhige Erklär-Bilder nicht: das Lager kann das gleich gut und schneller.
 
 ## Ablauf
+0. **Zuerst 2–3 Referenzen** wählen und Licht, Kamera und Aufbau im Kopf der Szene notieren: `../docs/REFERENZEN.md` (Pflicht seit 2.1.2027). Das Storyboard (FACTORY.md, Schritt 4) muss vorher stehen.
 1. Szene kopieren: `szenen/beispiel_gewicht.js` → `szenen/<name>_<was>.js` und umbauen. `bau(B)` stellt alles auf, `bild(t,B,erst)` setzt es für die Zeit `t` (Sekunden im Video). `bild` darf nur von `t` abhängen, kein Zufall, kein Zählen: jedes Bild wird mehrfach und einzeln gerechnet.
 2. In der Regie (`direct`): `three=[dict(clip="<datei ohne .js>", t0=V.wt("hook",0,"Auf")-.1, t1=..., worte={"klebt": ["KLEBT!", "rot"], "kg": ["100 kg", "braun", "gelb"]}, teile=["hantel"])]`. In dieser Zeit ersetzt die Aufnahme das ganze Bild samt Oxi. Untertitel, Balken, Blitz und Ton kommen wie immer dazu. Anfang und Ende sind harte Schnitte: am besten genau auf eine Szenengrenze legen und dort `trans` auf `none` setzen. Die Szenen-Funktion darunter bleibt nötig, darf aber leer sein.
 3. Probe: `python3 series3d/three3d.py <name> --bilder 3.2,4.1,…` und den Bogen ansehen (mindestens 2 Bilder pro Sekunde bei schnellen Stellen).

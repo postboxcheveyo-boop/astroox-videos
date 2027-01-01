@@ -37,6 +37,9 @@ def innen(n, rest):
     r = sp.run([PY, f"{HERE}/stage3d.py", n, "--pruef"], capture_output=True, text=True); print(r.stdout.strip()); assert r.returncode == 0, r.stderr[-1500:]
     st = S3.Stage(n); st.load_oxi()
     if st.D.get("three"): import three3d; three3d.pruef(st)
+    if not S3.QUER and not os.path.exists(f"{HERE}/../storyboards/{n}.jpg"): print("ANSEHEN Storyboard fehlt (nur bei neuen Shorts Pflicht, nicht bei Umbau und Ueberarbeiten): python3 storyboard.py", n)
+    for c in st.D.get("three", []):
+        if "// Referenzen:" not in open(f"{HERE}/../three/szenen/{c['clip']}.js", encoding="utf-8").read(): print("ANSEHEN Referenzen fehlen im Kopf von", c["clip"] + ".js (docs/REFERENZEN.md)")
     FPS = S3.FPS; T = f"{st.dir}/teile"; os.makedirs(T, exist_ok=True); J = f"{T}/stand.json"; alt = json.load(open(J)) if os.path.exists(J) and "--alles" not in rest else {}
     zwang = [tuple(float(x) for x in q.split("-")) for q in rest[rest.index("--teil") + 1].split(",")] if "--teil" in rest else []
     G = [0] + [int(round(c["start"] * FPS)) for c in st.V.scenes[1:]] + [st.N]; SEG = [(a, b) for a, b in zip(G, G[1:]) if b > a]; stand, neu = {}, []
