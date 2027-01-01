@@ -244,3 +244,9 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - `h("Wort")` findet Wortanfänge in der ganzen Szene: «noch», «Die» und «Stunden» standen schon in der Zeile davor. Bei Wörtern, die zweimal vorkommen, immer die Nummer angeben. `fertig.py --bilder` lässt bei einem Fehler den alten Bogen liegen.
 - Breite Landschaften ragen beim Wischen in den vorigen Abschnitt: mit `@rand` aus der Szene zeichnen.
 - Roter Punkt mit Strichen im runden Fernrohrbild wirkt wie ein Zielfernrohr: Sterne dort als Kugel ohne Kreuz. Rot-weisse Zipfelmütze liest sich als Weihnachtsmann.
+
+## Umbau: pluto-planet-3d (Produktions-Agent 1, 1.1.2027)
+- Eine Streitfrage wird zur Geschichte als Gerichtsprozess: drei Regeln = drei Prüfungen, Oxi als Anwalt mit Robe, ein Brief ab Sekunde 8 auf jedem Pult und am Schluss die Lösung (Prüfer 6.90 auf 8.38). Der grösste Gewinn kam vom kürzeren Einstieg und vom Vergleich Elefant gegen Würfelzucker statt «eine Million Mal».
+- Titel über einem Vergleich müssen den gleichen Umfang haben wie der gesprochene Satz: «Alle Asteroiden» war falsch, gemeint waren nur die auf der Erdbahn. Und ein Nebending, das der These widerspricht (dichter Ring auf der Erdbahn), im Bild klein halten. Beides fand der Bildprüfer.
+- Die Pointe einer Szene (Würfelzucker) schon eine halbe Sekunde vor dem Wort zeigen und den Wechsel erst auf den Anfang des nächsten Satzes legen, sonst steht sie nur 0,4 s.
+- Im 3D-Schriftsatz fehlt «=»: `P.word` lässt es still weg.

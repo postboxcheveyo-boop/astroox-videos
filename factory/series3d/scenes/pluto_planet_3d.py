@@ -63,10 +63,10 @@ def koepfe(P, x0, y0, br, k, t0):
             n = _KO[j, i]; an = 0 < n <= q; xx = X + (i + .5) * D
             if 0 <= xx < W and not an: cv2.circle(P.img, (int(xx * 8), int(yy * 8)), int(D * .30 * 8), (150, 112, 92), -1, cv2.LINE_AA, 3)
     for j, i in zip(*np.nonzero(_KO)):
-        if _KO[j, i] <= q and i < 125 * k: c = (int((X + (i + .5) * D) * 8), int((Y + (j + .5) * D) * 8)); cv2.circle(P.img, c, int(D * .62 * 8), (40, 205, 255), -1, cv2.LINE_AA, 3)
+        if _KO[j, i] <= q and i < 125 * k: c = (int((X + (i + .5) * D) * 8), int((Y + (j + .5) * D) * 8)); cv2.circle(P.img, c, int(D * (.62 + .16 * sn(P.t * 7 + i * .09 + j * .07)) * 8), (40, 205, 255), -1, cv2.LINE_AA, 3)
 @rand
 def wueste(P, y=1080, s=.82, abend=0., tint=None):
-    o = (70, 142, 226), (255, 214, 160); q = (22, 16, 66), (226, 104, 84); m = lambda a, b: tuple(lerp(u, v, abend) for u, v in zip(a, b)); himmel(P, m(o[0], q[0]), m(o[1], q[1]), 1., -50, 900); abend > .3 and sterne(P, abend, 130, 620, 21)
+    o = (70, 142, 226), (255, 214, 160); q = (22, 16, 66), (226, 104, 84); m = lambda a, b: tuple(lerp(u, v, abend) for u, v in zip(a, b)); himmel(P, m(o[0], q[0]), m(o[1], q[1]), 1., -50, 900); abend > .3 and (sterne(P, abend, 130, 620, 21), flirren(P, .7 * abend, (255, 190, 170), 420, 1000))
     f = tint or (lerp(1., .78, abend), lerp(1., .62, abend), lerp(1., .70, abend)); tp(P, "arizona", 540, y, s, f); sp = prop("arizona")["spr"][0]; X, Y, z = P.xy(540, y); u = int(Y + (sp.h / 2 - 5) * s * z); x0, x1 = max(0, int(X - sp.w / 2 * s * z)), min(W, int(X + sp.w / 2 * s * z))
     if 0 < u < H and x1 > x0 + 4: c = P.img[u - 3:u, x0:x1].astype(np.float32).mean(0); P.img[u - 1:, x0:x1] = (c[None] * np.linspace(1, .6, H - u + 1)[:, None, None]).astype(np.uint8)
 REGEL = ("Um die Sonne", "Rund", "Bahn frei")
@@ -92,13 +92,14 @@ def urkunde(P, x, y, s, t, t1, t2, t3):
     def d_(txt, yy, sz, col, q):      # dunkle Schrift ohne Rand
         if t > q: F_ = S3.F(int(sz)); from PIL import Image, ImageDraw; w = int(F_.getlength(txt)) + 20; im = Image.new("RGBA", (w, int(sz * 1.6)), (0, 0, 0, 0)); ImageDraw.Draw(im).text((10, int(sz * 1.25)), txt, font=F_, fill=(*col, 255), anchor="ls"); A = np.array(im)[..., [2, 1, 0, 3]].copy(); X, Y, z = P.xy(x, yy); S3.blit(P.img, S3.Spr(A), X, Y, z, 0, ss(q, q + .2, t))
     d_("GESETZ", y - 205 * s, 92 * s, (150, 34, 44), -9); d_("Staat Arizona, 2024", y - 128 * s, 44 * s, (110, 90, 80), t1); d_("Pluto ist der", y - 42 * s, 66 * s, (44, 34, 70), t2); d_("offizielle Planet", y + 38 * s, 74 * s, (44, 34, 70), t3); d_("von Arizona", y + 118 * s, 66 * s, (44, 34, 70), t3 + .45)
-    kreis(P, x + 255 * s, y + 205 * s, 78 * s, (214, 44, 54)); kreis(P, x + 255 * s, y + 205 * s, 60 * s, (240, 80, 80)); tp(P, "kaktus", x + 255 * s, y + 203 * s, .10 * s, (.5, .8, 1.1), frame=0)
+    kreis(P, x + 280 * s, y + 212 * s, 78 * s, (214, 44, 54)); kreis(P, x + 280 * s, y + 212 * s, 60 * s, (240, 80, 80)); tp(P, "kaktus", x + 280 * s, y + 210 * s, .10 * s, (.5, .8, 1.1), frame=0)
 
 # ------------------------------------------------------------------ Regie
 def direct(V):
     Z = worte(V); T = V.dur; HK, KL, RE, KO, UR, EN = (Z[k] for k in ("hook", "klage", "regeln", "konter", "urteil", "ende"))
     tB1, tB2 = RE("Bestanden") - .02, RE("Bestanden", 2) - .02; tX = RE("Eisbrocken") + .05; tEL = KO("Elefant") - .02; tWZ = KO("Würfelzucker") - .02; tHA = UR("Urteil") + .30; tZW = UR("Zwergplanet") + .05; tAUF = EN("öffnet") + .05
 
+    tWB = KO("zusammen") + .22
     def hook(P, t, oxi):
         h = HK; c1, c2, c3 = h[1] - .14, h("Platz") - .16, h[2] - .16; Q = P.teil(0, c1, None, "links")
         if Q:      # Pressekonferenz
@@ -112,7 +113,7 @@ def direct(V):
             bank(Q, 875, 1040, .88, "sad", look=(-6, -2)); Q.word("VOR GERICHT!", 540, 268, 150, h("vor") - .05, None, "gold", .014, "pop"); oxi_an(Q, 225, 1175, .76); Q.tag("Anwalt Oxi", 250, 610, 50, "orange", h("Oxi") - .05)
         Q = P.teil(c2, c3, "rechts", "links")
         if Q:      # der leere Stuhl
-            saal(Q, (.40, .34, .36), False, dunkel=.35); schein(Q, (600, -60), (600, 1080), 60, 330, (255, 230, 160), .55); stuhl(Q, 620, 760, .86, "9", glut=.9); pluto(Q, 190, 930 - 14 * abs(sn(t * 5)), 100, "love", (6, -5)); Q.word("PLATZ 9", 540, 262, 170, h("Platz") - .02, None, "gold", .018, "pop"); flirren(Q, .8, (255, 224, 150)); Q.tag("frei", 830, 900, 56, "gruen", h("neun")); oxi_an(Q, 905, 1168, .42)
+            saal(Q, (.40, .34, .36), False, dunkel=.35); schein(Q, (600, -60), (600, 1080), 60, 330, (255, 230, 160), .55); stuhl(Q, 620, 760, .86, "9", glut=.9); pluto(Q, 190, 930 - 14 * abs(sn(t * 5)), 100, "love", (6, -5)); Q.word("PLATZ 9", 540, 262, 170, h("Platz") - .02, None, "gold", .018, "pop"); flirren(Q, .8, (255, 224, 150)); Q.tag("frei", 285, 690, 60, "gruen", h("neun")); oxi_an(Q, 905, 1168, .42)
         Q = P.teil(c3, None, "rechts")
         if Q:      # Beweise und ein Brief
             saal(Q, (.50, .44, .48), True, dunkel=.15); tb, tl = h("Beweise") - .08, h("Brief") - .12; Q.strahlen(740, 660, 800, (255, 220, 140), 14, .22 * ss(tl, tl + .2, t), 16)
@@ -170,7 +171,7 @@ def direct(V):
         ruhig(P, .74); nachhall(P)
 
     def konter(P, t, oxi):
-        h = KO; c1, c2, c3, c4 = h("Ist") - .16, h[1] - .14, h("wären") + .22, h[2] - .14
+        h = KO; c1, c2, c3, c4 = h("Ist") - .16, h[1] - .14, h("wären") + .22, h[2] + .06
         Q = P.teil(h.a, c1, None, "links")
         if Q:      # Einspruch
             saal(Q, (.56, .50, .56), True, mood="wow", dunkel=.10); ta = h("Asteroiden") - .2; ex, ey = 745, 720
@@ -178,7 +179,7 @@ def direct(V):
             Q.word("EINSPRUCH!", 540, 262, 165, h.a + .12, ta - .1, "rot", .014, "pop"); Q.word("AUCH ASTEROIDEN!", 540, 262, 128, ta, None, "gold", .012, "pop"); Q.tag("Erdbahn", ex, 1055, 48, "blau", h("Erdbahn") - .05); oxi_an(Q, 265, 1180, .88)
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # die Erde wackelt auf ihrem Stuhl
-            saal(Q, mood="wow"); tw = h("kein") - .1; r_ = 9 * sn(t * 15) * ss(tw - .3, tw + .1, t); brief(Q, 475, 1115, .20, 0., 6); stuhl(Q, 715, 760, .88, "3", rot=r_); a = rad(r_); erde(Q, 715 + 60 * sn(a), 700, 150, "happy" if t < h("dann") else "wow", 1., t * 10, (-40, 20), (-4, 1)); Q.word("KEIN PLANET?", 540, 262, 150, tw, None, "rot", .012, "pop"); Q.word("UND DIE ERDE?", 540, 262, 142, h("Ist") + .02, tw - .1, "cream", .012, "pop"); oxi_an(Q, 265, 1180, .84)
+            saal(Q, mood="wow"); tw = h("kein") - .1; r_ = 9 * sn(t * 15) * ss(tw - .3, tw + .1, t); brief(Q, 455, 1120, .18, 0., 6); stuhl(Q, 715, 760, .88, "3", rot=r_); a = rad(r_); erde(Q, 715 + 60 * sn(a), 700, 150, "happy" if t < h("dann") else "wow", 1., t * 10, (-40, 20), (-4, 1)); Q.word("KEIN PLANET?", 540, 262, 150, tw, None, "rot", .012, "pop"); Q.word("UND DIE ERDE?", 540, 262, 142, h("Ist") + .02, tw - .1, "cream", .012, "pop"); oxi_an(Q, 265, 1180, .84)
         Q = P.teil(c2, c3, "rechts", "links")
         if Q:      # Erde wird Elefant
             himmel(Q, (18, 40, 110), (60, 130, 210), 1., -100, 1300); Q.strahlen(560, 690, 1100, (190, 226, 255), 18, .24, 12); k = pop(t, tEL, .42, 1.6); d = cl((t - tEL + .18) / .18)
@@ -191,13 +192,13 @@ def direct(V):
             zs = [0, 0]
             def li(x, y): tp(Q, "erdelefant", x, y - 112, .42, sh=.3)
             def re_(x, y):
-                zs[:] = [x, y]; g = ss(h("zusammen"), tWZ, t)
+                zs[:] = [x, y]; g = ss(h("zusammen"), tWB, t)
                 if g < 1: [tp(Q, "asteroid", x + (70 * sn(i * 2.4) + 20 * sn(t * 3 + i)) * (1 - g), y - 30 - (26 * (i % 4) + 10) * (1 - g), (.10 + .03 * (i % 3)) * (1 - .6 * g), (1.25, 1.2, 1.2), phase=i * .3, sh=.2) for i in range(12) if t > ta + .03 * i]
-                if t > tWZ: tp(Q, "zuckerwuerfel", x, y - 12, .052, frame=0, sh=.3)
-            waage(Q, 540, 555, .53, kk, li, re_); q = pop(t, tWZ + .12, .4, 1.5)
+                if t > tWB: tp(Q, "zuckerwuerfel", x, y - 12, .052, frame=0, sh=.3)
+            waage(Q, 540, 555, .53, kk, li, re_); q = pop(t, tWB + .12, .4, 1.5)
             if q > .05:
                 gx, gy = 810, 925; linie(Q, (zs[0], zs[1]), (gx, gy - 100), 7, (255, 214, 120)); kurve(Q, ell(zs[0], zs[1] - 12, 30, 30), (255, 214, 120), 6); okular(Q, gx, gy, 140 * q, lambda R_: (himmel(R_, (40, 60, 130), (90, 130, 200), 1., 700, 1100), tp(R_, "zuckerwuerfel", gx, gy + 6, .36, frame=int(t * 30) % 60, sh=.3)))
-            t > tWZ and Q.tag("Asteroiden", 810, 1118, 46, "grau", tWZ + .2); Q.tag("Erde", 228, 1095, 52, "blau", c3 + .15); Q.word("ALLE ASTEROIDEN", 540, 262, 128, ta, tWZ - .12, "cream", .010, "pop"); Q.word("1 WÜRFELZUCKER!", 540, 262, 130, tWZ, None, "gold", .012, "pop"); oxi_an(Q, 540, 1176, .44)
+            t > tWB and Q.tag("Asteroiden der Erdbahn", 852, 1120, 33, "grau", tWB + .2); Q.tag("Erde", 228, 1095, 52, "blau", c3 + .15); Q.word("AUF DER ERDBAHN", 540, 262, 128, ta, tWB - .12, "cream", .010, "pop"); Q.word("1 WÜRFELZUCKER!", 540, 262, 130, tWB, None, "gold", .012, "pop"); oxi_an(Q, 520, 1176, .42)
         Q = P.teil(c4, None, "rechts")
         if Q:      # Pluto gegen das Eis
             himmel(Q, (14, 22, 66), (40, 96, 150), 1., -100, 1300); sterne(Q, .9, 130, 1200, 61); Q.strahlen(700, 640, 1000, (150, 200, 255), 16, .16, 7); tv = h("viel") - .05; m = h("Plutos"); kk = lerp(-.25 + .06 * sn(t * 3), 1., 0) if t < tv else -.25 + 1.25 * spring_(t - tv); n = int(20 * ss(h("Eisbrocken") - .2, h("zusammen", 2) + .3, t))
@@ -215,7 +216,7 @@ def direct(V):
             Q.word("DAS URTEIL", 540, 262, 160, h("Urteil") - .1, None, "gold", .014, "pop"); oxi_an(Q, 165, 1174, .50)
         Q = P.teil(c0, c1, "rechts", "links")
         if Q:      # Zwergplanet; der Stuhl wird weggetragen
-            saal(Q, mood="sad", dunkel=.1); g = ss(tZW + .15, c1, t); stuhl(Q, 885 + 420 * g, 690 - 12 * abs(sn(t * 11)) * (g > 0), .58, "9"); bank(Q, 480, 1000, 1.28, "sad", 118, (6, 2), 34); brief(Q, 735, 815, .19, 0., 5); Q.stempel("ZWERGPLANET", 440, 1010, tZW, sz=104, rot=-7); Q.word("ABGELEHNT!", 540, 262, 160, tZW - .1, None, "rot", .014, "pop"); oxi_an(Q, 960, 1176, .42)
+            saal(Q, mood="sad", dunkel=.1); g = ss(tZW + .15, c1, t); stuhl(Q, 885 + 420 * g, 690 - 12 * abs(sn(t * 11)) * (g > 0), .58, "9"); bank(Q, 480, 1000, 1.28, "sad", 118, (6, 2), 34); brief(Q, 735, 815, .19, 0., 5); Q.stempel("ZWERGPLANET", 462, 1010, tZW, sz=98, rot=-7); Q.word("ABGELEHNT!", 540, 262, 160, tZW - .1, None, "rot", .014, "pop"); oxi_an(Q, 960, 1176, .42)
         Q = P.teil(c1, c2, "rechts", "links")
         if Q:      # 2006: gelbe Karten
             himmel(Q, (16, 46, 72), (40, 120, 130), 1., -100, 1300); Q.strahlen(540, 500, 1100, (150, 220, 220), 16, .18, 8)
@@ -241,14 +242,14 @@ def direct(V):
             saal(Q, (.44, .38, .46), True, mood="wow", dunkel=.15); au = ss(tAUF, tAUF + .75, t); Q.strahlen(620, 560, 1000, (255, 214, 130), 18, .40 * au, 18); Q.halo(620, 520, 620, (255, 200, 110), .8 * au); brief(Q, 630, 880, .84 * (1 + .02 * sn(t * 5)), au, 2.5 * sn(t * 3)); Q.burst(620, 560, tAUF + .35, 40, "star", 620, 1.2, 8); Q.word("DER BRIEF!", 540, 262, 165, h("öffnet") - .05, None, "gold", .014, "pop"); oxi_an(Q, 165, 1178, .62)
         Q = P.teil(c2, c3, "zoom", "links")
         if Q:      # Abend in Arizona, die Sternwarte
-            wueste(Q, 1080, .82, .9); te = h("entdeckt") - .1; tp(Q, "observatory", 330, 790, 1.02, (.90, .80, .84), frame=0, sh=.4); px, py = 800, 540; k = pop(t, te - .35, .5, 1.5); schein(Q, (275, 600), (px, py), 10, 60, (200, 220, 255), .55 * ss(te - .5, te, t)); k > .02 and pluto(Q, px, py, 104 * k, "happy", (-5, 3)); tp(Q, "kaktus", 955, 905, .50, (.66, .62, .66), sh=.35); brief(Q, 590, 1095, .24, 1., -6)
-            Q.word("ARIZONA", 540, 262, 185, h("Arizona") - .06, te - .12, "gold", .016, "pop"); Q.word("HIER ENTDECKT!", 540, 262, 140, te, None, "cream", .012, "pop"); Q.tag("1930", px, py + 155, 62, "orange", te + .25); schnuppe(Q, h("wo"), 420, 340, 330, 110); oxi_an(Q, 800, 1178, .44)
+            wueste(Q, 1080, .82, .9); te = h("entdeckt") - .1; tp(Q, "observatory", 330, 790, 1.02, (.90, .80, .84), frame=0, sh=.4); px, py = 800, 540; k = pop(t, te - .35, .5, 1.5); vx, vy = lerp(300, px, ss(c2, te - .1, t)), lerp(330, py, ss(c2, te - .1, t)) - 60 * sn(3.1 * ss(c2, te - .1, t)); schein(Q, (275, 600), (vx, vy), 10, 60, (200, 220, 255), .34); k > .02 and pluto(Q, px, py, 104 * k, "happy", (-5, 3)); tp(Q, "kaktus", 955, 905, .50, (.66, .62, .66), sh=.35); brief(Q, 590, 1095, .24, 1., -6)
+            Q.word("ARIZONA", 540, 262, 185, h("Arizona") - .06, te - .12, "gold", .016, "pop"); Q.word("HIER ENTDECKT!", 540, 262, 140, te, None, "cream", .012, "pop"); Q.tag("1930", px, py + 155, 62, "orange", te + .25); [schnuppe(Q, q_, x_, 360 + 30 * i_, 340, 120) for i_, (q_, x_) in enumerate(((c2 + .15, 120), (c2 + .75, 480), (c2 + 1.25, 200), (h("wo") + .3, 560)))]; oxi_an(Q, 800, 1178, .44)
         Q = P.teil(c3, c4, "rechts", "links")
         if Q:      # das Gesetz
-            wueste(Q, 1110, .82, 0.); tp(Q, "kaktus", 85, 930, .46, sh=.35); to = h("offizielle"); pu = 1 + .03 * math.exp(-max(0, t - to) * 4) * (t > to); urkunde(Q, 575, 690, 1.10 * pu, t, h("2024") + .1, h("Pluto") - .05, to - .05); hp = 40 * abs(sn((t - to) * 6)) * (t > to); pluto(Q, 640, 1092 - hp, 78, "happy" if t < to else "love", (-4, -4)); Q.burst(560, 560, to + .1, 60, "confetti", 760, 1.6, 7); Q.word("SEIT 2024", 540, 245, 145, h("2024") - .05, h("Pluto") - .12, "gold", .014, "pop"); Q.word("STAATSPLANET!", 540, 245, 130, to - .05, None, "gold", .012, "pop"); oxi_an(Q, 110, 1180, .42)
+            wueste(Q, 1110, .82, 0.); tp(Q, "kaktus", 85, 930, .46, sh=.35); to = h("offizielle"); pu = 1 + .03 * math.exp(-max(0, t - to) * 4) * (t > to); Q.wolken(190, 330, 620, 6, .80, .85, 3); flirren(Q, .9, (255, 236, 200), 560, 1190); urkunde(Q, 575 + 9 * sn(t * 2.1), 690 + 10 * sn(t * 2.9), 1.10 * pu * lerp(.94, 1.03, ss(c3, c4, t)), t, h("2024") + .1, h("Pluto", 2) - .05, to - .05); t < h("Pluto", 2) + .1 and Q.tag("§", 575, 765, 118 * (1 + .06 * sn(t * 6)), "gold", h("steht") - .9, h("Pluto", 2) - .25, 8 * sn(t * 3.4)); hp = 40 * abs(sn((t - to) * 6)) * (t > to); pluto(Q, 640, 1092 - hp, 78, "happy" if t < to else "love", (-4, -4)); Q.burst(560, 560, to + .1, 60, "confetti", 760, 1.6, 7); Q.word("SEIT 2024", 540, 245, 145, h("2024") - .05, h("Pluto", 2) + .1, "gold", .014, "pop"); Q.word("PLANET VON ARIZONA!", 540, 245, 118, to - .05, None, "gold", .012, "pop"); oxi_an(Q, 110, 1180, .42)
         Q = P.teil(c4, None, "rechts")
         if Q:      # Umzug
-            wueste(Q, 1110, .82, 0.); Q.sonne(165, 420, 62); tp(Q, "kaktus", 1000, 760, .58, sh=.35); stuhl(Q, 745, 800, .84, "9", glut=.35); th = h("Pluto") - .1; pluto(Q, 745, 775 - 20 * abs(sn(t * 6)), 124, "happy" if t < th else "love", (-4, 2), pop(t, th, .45, 1.5)); k1 = pop(t, h("Koffer") - .1, .36, 2.0); [tp(Q, "koffer", x, y, s_ * k1, tt, r, 0, sh=.45) for x, y, s_, tt, r in ((930, 1085, .44, (1, 1, 1), 4), (600, 1110, .36, (1.5, .95, .55), -5))] if k1 > .02 else None
+            wueste(Q, 1110, .82, 0.); Q.sonne(165, 420, 62); tp(Q, "kaktus", 1000, 760, .58, sh=.35); stuhl(Q, 745, 800, .84, "9", glut=.35); th = h("Pluto", 3) - .1; pluto(Q, 745, 775 - 20 * abs(sn(t * 6)), 124, "happy" if t < th else "love", (-4, 2), pop(t, th, .45, 1.5)); k1 = pop(t, h("Koffer") - .1, .36, 2.0); [tp(Q, "koffer", x, y, s_ * k1, tt, r, 0, sh=.45) for x, y, s_, tt, r in ((930, 1085, .44, (1, 1, 1), 4), (600, 1110, .36, (1.5, .95, .55), -5))] if k1 > .02 else None
             Q.word("PACK DIE KOFFER!", 540, 250, 128, h("Pack") - .05, h("Wir") - .12, "cream", .010, "pop"); Q.word("HALLO ARIZONA!", 540, 250, 128, h("Wir") - .02, None, "gold", .010, "pop"); Q.burst(700, 560, h("Wir"), 50, "confetti", 700, 1.7, 11); oxi_an(Q, 290, 1182, .88)
         ruhig(P, .74); nachhall(P)
 

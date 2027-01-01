@@ -1,7 +1,7 @@
 # Ist Pluto wieder ein Planet? (Umbau in 3D)
 
 Short · Datei `pluto-planet-3d.mp4` · Thumbnail `pluto-planet-3d.png` · Sendetag 29.1.2027, 18:00 (ungerade = ohne Schild)
-Umbau von `pluto-planet.mp4`. Prüfer: Runde 1 6.90, Runde 2 **8.38** (danach 3 kleine Korrekturen eingebaut). Länge 77,0 s.
+Umbau von `pluto-planet.mp4`. Prüfer: Runde 1 6.90, Runde 2 **8.38** (danach 3 kleine Korrekturen eingebaut). Länge 77,0 s, -14,2 LUFS, Musik «epic», 12 neue 3D-Teile (dazu Robe und Cowboyhut für Oxi).
 Helmut erzählt, OXI (Maskottchen, kleiner Astronaut) ruft dazwischen. (alt) = vorhandene Aufnahme, Wortlaut fest. Bilder in Klammern.
 Hauptfrage: Gewinnt Oxi den Prozess, wird Pluto wieder ein Planet?
 Gegenstand: ein verschlossener Brief mit Kaktus-Briefmarke, gezeigt bei Sek. 7–9, liegt danach in jeder Gerichtsszene auf dem Pult, eingelöst am Schluss.
