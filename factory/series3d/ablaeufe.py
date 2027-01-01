@@ -24,14 +24,25 @@ class _Szene:
     def __init__(s, c): s.c, s.a, s.z, s.d = c, c["start"], c["end"], c["end"] - c["start"]
     def __getitem__(s, i): return s.c["lines"][i]["t0"]
     def ende(s, i=-1): return s.c["lines"][i]["t1"]
-    def __call__(s, wort, n=1):
-        q = re.sub(r"[^\w'äöüÄÖÜß]", "", str(wort)).lower()
+    def __call__(s, wort, n=None):
+        q = re.sub(r"[^\w'äöüÄÖÜß]", "", str(wort)).lower(); s._warnen(wort, q, n); n = n or 1
         for L in s.c["lines"]:
             for x in L["words"]:
                 if re.sub(r"[^\w'äöüÄÖÜß]", "", x[0]).lower().startswith(q):
                     n -= 1
                     if n == 0: return L["t0"] + x[1]
         raise KeyError(f"Wort «{wort}» nicht in Szene «{s.c['key']}»: " + " ".join(x[0] for L in s.c["lines"] for x in L["words"]))
+_GEWARNT = set()
+def _warnen(s, wort, q, n):
+    """Sagt, wenn h("wie") auch «wiegst» trifft oder ein Wort mehrmals vorkommt. Aendert nichts am Treffer (immer noch Wortanfang, erstes Vorkommen)."""
+    key = s.c["key"]; rein = lambda x: re.sub(r"[^\w'äöüÄÖÜß]", "", x).lower()
+    if (key, q, n) in _GEWARNT: return
+    _GEWARNT.add((key, q, n)); M = [(rein(x[0]), x[0], L["t0"] + x[1]) for L in s.c["lines"] for x in L["words"] if rein(x[0]).startswith(q)]; i = (n or 1) - 1
+    if i >= len(M): return
+    genau = [m for m in M if m[0] == q]; r = M[i]; alle = ", ".join(f"{k + 1}: «{m[1]}» {m[2]:.1f} s" for k, m in enumerate(M))
+    if r[0] != q and (genau or (len(q) <= 3 and not q.isdigit())): print(f"ANSEHEN Wortsuche Szene «{key}»: h(\"{wort}\") nimmt «{r[1]}» bei {r[2]:.1f} s. Treffer: {alle}", flush=True)
+    elif n is None and len(M) > 1: print(f"ANSEHEN Wortsuche Szene «{key}»: h(\"{wort}\") kommt {len(M)}-mal vor, genommen wird das erste. Nummer angeben: {alle}", flush=True)
+_Szene._warnen = _warnen
 def worte(V): return {c["key"]: _Szene(c) for c in V.scenes}
 
 # ------------------------------------------------------------------ Oxi
