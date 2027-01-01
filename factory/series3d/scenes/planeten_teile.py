@@ -91,4 +91,4 @@ def ballon(P, seite=1, hoch=1., sc=1., a=1.):
     PO = P.fixed; x, y, s, bx, by, bs, zug = _ballon_ort(P, seite, hoch, sc); t = P.t; sp = prop("luftballon"); rot_ = seite * 5 + 4 * sn(t * 1.25 + .6) - 16 * zug; w = math.radians(rot_); L = sp["spr"][0].h * bs * .262; kx, ky = bx - sn(w) * L, by + cs(w) * L; ax, ay = x + seite * 40 * s, y - 430 * s; pts = []
     for i in range(25): u = i / 24; d = sn(math.pi * u) * 34 * s * (1 + .4 * sn(t * 2.1)); pts.append(PO.xy(lerp(kx, ax, u) + seite * d, lerp(ky, ay, u) + d * .4, .35)[:2])
     for c, th in (((70, 40, 60), 7), ((236, 232, 250), 4)): cv2.polylines(P.img, [np.int32(np.array(pts) * 16)], False, c, max(2, int(th * s / .46)), cv2.LINE_AA, 4)
-    X, Y, z = PO.xy(bx, by, .35); q = sp["spr"][int(t * 30) % sp["n"]]; blit(P.img, q.shadow(), X + 14, Y + 26, bs * z * 4, rot_, .34 * a); blit(P.img, q, X, Y, bs * z, rot_, a)
+    X, Y, z = PO.xy(bx, by, .35); q = sp["spr"][0]; blit(P.img, q.shadow(), X + 14, Y + 26, bs * z * 4, rot_, .34 * a); blit(P.img, q, X, Y, bs * z, rot_, a, tint=(1.05, 1.05, 1.18))
