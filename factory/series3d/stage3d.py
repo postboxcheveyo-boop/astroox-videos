@@ -374,7 +374,12 @@ class Stage:
             if 0 <= e < .7: q = g * math.exp(-e * 7); rx += q * math.sin(e * 71); ry += q * math.cos(e * 83)
         for a, b, g in s.D.get("rumble", []): q = g * ss(a, a + .3, t) * (1 - ss(b - .3, b, t)); rx += q * math.sin(t * 61) + q * .6 * math.sin(t * 97); ry += q * math.cos(t * 73)
         return cx, cy, z, rx, ry
+    def three(s, t):      # Three.js-Hoehepunkt zu dieser Zeit? (three3d.py, nur wenn direct() «three» liefert)
+        if not s.D.get("three"): return None
+        import three3d; q = three3d.finde(s, t); return q and three3d.bild(s, *q)
     def raw(s, t):
+        d3 = s.three(t)
+        if d3 is not None: return d3
         c = s.V.at(t); i = s.keys.index(c["key"]); th = THEMES[s.D["theme"][c["key"]]]; col = np.array(th, float); k = ss(-.05, .55, t - c["start"])
         if i and k < 1: col = np.array(THEMES[s.D["theme"][s.keys[i - 1]]], float) * (1 - k) + col * k
         cam = s.camera(t); img = np.empty((H, W, 3), np.uint8); C_ = col[:, ::-1].astype(np.float32).copy(); C_[0] *= .8; C_[1] *= .8; C_[2] *= .36; C_[3] *= .32; C_[4] *= .42; off = np.array([cam[0] * .25 + t * 14 + 300, cam[1] * .25 + t * 9, cam[0] * .4 - t * 20, cam[1] * .4 + 900 + t * 6, W / 2 + 90 * math.sin(t * .4), 470 if QUER else 760, 1100 if QUER else 760], np.float32); FX.backdrop(_p(img), W, H, _p(C_), _p(N1), _p(N2), _N, _N * 2, _p(off), _p(GR), 512, int(t * FPS)); s.stars(img, t, cam[0], cam[1])
@@ -384,10 +389,13 @@ class Stage:
             if m and m != "none" and a < (E if sg == 1 else I): q = ein(1 - a / E, 3) if sg == 1 else -(1 - eout(a / I, 3)); v = {"left": (-1250, 0), "right": (1250, 0), "up": (0, -1700), "down": (0, 1700), "zoom": (0, 0)}[m]; dx += v[0] * q * (1.75 if QUER else 1); dy += v[1] * q; zt *= (1 + 1.6 * q if q > 0 else 1 + .75 * q) if m == "zoom" else 1
         P = Pen(s, img, t, (cam[0] - dx, cam[1] - dy, cam[2] * zt, cam[3], cam[4])); PO = Pen(s, img, t, (7 * math.sin(t * .9), 6 * math.sin(t * .7 + 1), cam[2], cam[3], cam[4])); P.fixed = PO; fn = s.D["scenes"][c["key"]]; fn(P, t, lambda: s.draw_oxi(img, t, PO)); return img
     def frame(s, f):
-        t = f / FPS; c = s.V.at(t); fast = min([abs(t - q["start"]) for q in s.V.scenes[1:]] + [9]) < .24 or any(a <= t <= b for a, b in s.D.get("blur", []))
+        t = f / FPS; d3 = s.three(t)
+        if d3 is not None: s.ui(d3, t); return s.blitz(d3, t)
+        c = s.V.at(t); fast = min([abs(t - q["start"]) for q in s.V.scenes[1:]] + [9]) < .24 or any(a <= t <= b for a, b in s.D.get("blur", []))
         if fast: img = np.zeros((H, W, 3), np.uint16); [np.add(img, s.raw(max(0, min(s.dur - .01, c["start"] + .001 if t + d < c["start"] else c["end"] - .001 if t + d >= c["end"] else t + d))), out=img, casting="unsafe") for d in (0, .004, .008, .012, .016)]; img = np.ascontiguousarray((img // 5).astype(np.uint8))
         else: img = s.raw(t)
-        sm = cv2.resize(cv2.subtract(img, (168, 168, 168, 0)), (W // 4, H // 4), interpolation=cv2.INTER_AREA); sm = cv2.addWeighted(cv2.GaussianBlur(sm, (0, 0), 5), .9, cv2.GaussianBlur(sm, (0, 0), 17), .9, 0); FX.addscaled(_p(img), W, H, _p(np.ascontiguousarray(sm)), W // 4, H // 4, _f(.85)); s.ui(img, t)
+        sm = cv2.resize(cv2.subtract(img, (168, 168, 168, 0)), (W // 4, H // 4), interpolation=cv2.INTER_AREA); sm = cv2.addWeighted(cv2.GaussianBlur(sm, (0, 0), 5), .9, cv2.GaussianBlur(sm, (0, 0), 17), .9, 0); FX.addscaled(_p(img), W, H, _p(np.ascontiguousarray(sm)), W // 4, H // 4, _f(.85)); s.ui(img, t); return s.blitz(img, t)
+    def blitz(s, img, t):
         for a, g in s.D.get("flash", []):
             if 0 <= t - a < .4: img = cv2.addWeighted(img, 1, np.full_like(img, 255), g * min(1, (t - a + .034) / .12) * math.exp(-max(0, t - a - .09) * 12), 0)
         return img

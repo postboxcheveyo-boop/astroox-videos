@@ -52,6 +52,7 @@ Namen und Rohdaten: Exoplaneten (`exo_*`) und Sterne sind Künstlerbilder, nie a
 
 ## Was `direct(V)` zurückgibt
 `scenes` (Funktion pro Szene: `fn(P, t, oxi)`; `oxi()` an der Stelle aufrufen, an der Oxi in der Tiefe liegen soll), `theme`, `trans` (left/right/up/down/zoom/none), `cam` (Kamerafahrt x, y, Zoom), `shake`, `rumble`, `flash`, `warp` (Sterne rasen), `blur` (Bewegungsunschärfe bei schnellen Schwenks), `oxi` (`keys` Posen, `pos` Platz/Grösse, `face` Gesicht, `hops`, `spins`, `props`), `sfx`, `mood`.
+Dazu freiwillig `three` (1–2 echte 3D-Höhepunkte mit Three.js, siehe `../../three/README.md`).
 
 Stift `P`: `P.p(requisite, x, y, grösse, auftritt, abgang, anchor="foot", inn="drop|pop")`, `P.planet(name, x, y, radius, lon, lat)`, `P.eyes(x, y, radius, "happy|sad|love|wow", t)` (Gesicht auf Planeten), `P.word(text, x, y, grösse, auftritt, abgang, "cream|gold|rot|blau|gruen|lila|eis|weiss", versatz, "drop|pop")`, `P.count(...)` (laufender Zähler), `P.dim(x0, x1, y, t)` (Massband), `P.strike`, `P.burst(x, y, t, anzahl, "spark|heart|star|confetti|ice")`, `P.trail(punkte)`, `P.halo`, `P.label`. `P.fixed` = Stift ohne Kameraschwenk.
 
