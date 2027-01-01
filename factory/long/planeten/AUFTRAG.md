@@ -1,0 +1,12 @@
+# Auftrag: ein Teil des langen 3D-Videos «Ohne Raumanzug: Wo überlebst du am längsten?» (Projekt planeten)
+Sendetag So 24.1.2027, 17:00, nur YouTube. Vom Nutzer am 1.1.2027 in Auftrag gegeben («langes Video für den 24. Januar»). kX = dein Teil (steht in deinem Auftragstext). Andere Agenten bauen gleichzeitig die übrigen Teile.
+1. Lies FACTORY.md (Harte Regeln, Umgebung, Repo-Regeln unter «Mehrere Agenten gleichzeitig», Qualitäts-Massstab), richte ein (setup.sh, setup3d.sh). Dann anleitung/LANG3D.md, long/planeten/bildplan.md, lang/planeten/skript.md, series3d/scenes/README.md, docs/LERNEN.md und die Abschnitte «Lichtreise» in docs/LERNEN_LANG.md. Shorts und Reservierungen gehen dich nichts an.
+2. Liegt für kX schon etwas im Repo (scenes/planeten_kX.py, Modelle) oder auf dem Branch lang-planeten-kX: dort weitermachen. Ist der Teil schon abgegeben: still beenden.
+3. Baue NUR Teil kX nach LANG3D.md «Ablauf für EINEN Teil»: `long3d.py teile planeten`, `new3d.py planeten-kX`, Regie mit eigenen, starken Bildideen aus dem Bildplan. Höchstens 12 neue 3D-Teile, vorher git pull und `suche.py`: Planeten, Thermometer, Stoppuhr, Venus-, Jupiter- und Titan-Teile gibt es schon. Früh und oft committen (git pull --rebase, nie force-push).
+4. Aufnahmen sind fertig im Repo (long/planeten/el). Nichts bei ElevenLabs erzeugen. Die Wortzeiten kommen aus den Aufnahmen; `long3d.py teile` übernimmt sie selbst.
+5. Qualität: Regie-Prüfung und Endkontrolle beheben, Kontaktbogen und grosse Standbilder ansehen, ein unabhängiger Prüf-Sub-Agent (nur Bilder und Text) nennt die 3 schwächsten Stellen, diese verbessern. Massstab: pluto3d, filzstift und die Lichtreise-Teile.
+6. `long3d.py abgeben planeten kX`. Nicht in die Studio-Datenbank schreiben, dem Nutzer keine Nachricht schicken, ausser ein Fehler lässt sich gar nicht lösen.
+Harte Regeln: Fertige Videos und fremde Dateien nie ändern oder löschen. Nichts posten. Keine Schlüssel oder Passwörter speichern oder eingeben. Keine KI-Bilder oder KI-Videos. Keine geschützten Figuren oder Bilder anderer nachbauen.
+
+## Zusammensetzen (nur der Lauf, der dafür beauftragt ist)
+Sind alle Branches lang-planeten-k1 bis k6 da: `long3d.py holen planeten`, `long3d.py fertig planeten /tmp/planeten.mp4`, dann LANG.md Punkt 4 (thumb.py A und B nach skript.md, youtube.md), 5 und 6, Job `2026-12-22-ueberleben-planeten-lang` im Studio auf «freigabe» (plannedDate 2027-01-24), Nutzer informieren.

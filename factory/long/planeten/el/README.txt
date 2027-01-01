@@ -1,0 +1,1 @@
+planeten, 1.1.2027. ElevenLabs-Flows: helmut_1 5F6oBh7xG8Lwpeu2C2pf, helmut_2 CWN69qr5bpwXIFVWuj6q, helmut_3 tPeWsoX46mZPl2fHb7dI, oxi vZuic80QNUfraQHiSlpH. Wortzeiten Helmut aus Scribe (scribe_words.py). Nichts neu aufnehmen.
