@@ -49,8 +49,14 @@ def _(J):     # violetter Gummianzug mit Kapuze, gelben Handschuhen und Stiefeln
     for h in T['HA']: h.scale = (1.35, 1.35, 1.35); h.data.materials.clear(); h.data.materials.append(Y_)
     for f_ in T['FT']: f_.scale = (1.20, 1.65, .95)
     [torus(.19, .045, Y_, b, (s*.17, 0, -.80), scale=(1, 1, 1.5)) for s in (-1, 1)]
-    capmesh(.60, lambda v: v.y < -.06 and (v.x/.45)**2+((v.z+.05)/.43)**2 < 1 or v.z < -.46, V_, H, (0, .04, .10), thick=.07); torus(.465, .055, D_, H, (0, -.33, .05), (rad(90), 0, 0), (1.02, .97, 1)); sph(.47, mat('bfeeff', .03, coat=1, alpha=.16, emit=.05), H, (0, -.20, .10), (1, .72, 1))
-    _k5maske(H); tube([(0, -.72, -.08), (.16, -.84, -.30), (.36, -.62, -.62), (.54, -.10, -.66), (.34, .34, -.60)], .045, _c('2f9fff', .3, .9, emit=.10), H); lathe([(0, -.42), (.17, -.40), (.20, -.30), (.20, .22), (.13, .34), (0, .38)], _c('2f8fff', .25, 1), b, (.0, .52, .10), sy=1)
+    hr = srgb(ROLLEN['du']['hair'])
+    for o in H.children_recursive:      # Haare unter die Kapuze
+        if o.type == 'MESH' and o.data.materials and max(o.dimensions) > .30:
+            q = [n for n in o.data.materials[0].node_tree.nodes if n.type == 'BSDF_PRINCIPLED']; c = q and q[0].inputs['Base Color'].default_value
+            if c and sum(abs(c[i]-hr[i]) for i in range(3)) < .03: o.hide_render = True
+    capmesh(.60, lambda v: v.y < -.06 and (v.x/.46)**2+((v.z+.03)/.46)**2 < 1 or v.z < -.46, V_, H, (0, .04, .10), thick=.07)
+    torus(.475, .062, K, H, (0, -.33, .07), (rad(90), 0, 0), (1.0, 1.0, 1)); sph(.475, mat('bfeeff', .03, coat=1, alpha=.20, emit=.08), H, (0, -.33, .07), (1, .62, 1))
+    cyl(.15, .20, K, H, (0, -.60, -.30), (rad(68), 0, 0)); cyl(.10, .05, _c('e8453f', .3, .8), H, (0, -.70, -.34), (rad(68), 0, 0)); tube([(.10, -.66, -.34), (.50, -.62, -.40), (.82, -.28, .05), (.80, -.05, .70), (.66, 0, 1.75)], .055, _c('2f9fff', .3, .9, emit=.10), H)
     return an
 @M('du_atmet', (3.2, 3.55, 0, .37), 5, anim='still_an', px=1040, frames=60, step=2)
 def _(J):     # Bild 0 ausgeatmet, 30 = Brust ganz voll, Arme weit offen, Augen zu, laechelt (Schleife)
