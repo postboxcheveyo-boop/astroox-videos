@@ -1,6 +1,8 @@
 # Ein kleines Loch, und der ganze See ist weg
 
-Stand: in Arbeit (2027-01-02T03:15:00+01:00), liegt beim Prüfer
+Stand: fertig (Score 8.30)
+
+Prüfer: Runde 1 7.33 (erster Satz ohne Mensch in Not), Runde 2 **8.30**, danach 3 kleine Korrekturen eingebaut. 145 Helmut-Wörter, 3 Oxi-Rufe, rund 75 s.
 
 Ideen-id: `2026-12-23-see-verschwindet` · name: `see-weg` · Bereich: Wahre Geschichte · Kulisse: Bergwerk · Format: «Unglaublich, aber wahr»
 
@@ -10,11 +12,11 @@ Ideen-id: `2026-12-23-see-verschwindet` · name: `see-weg` · Bereich: Wahre Ges
 **Neuer Haken (Sek. 30–40):** Vier Bergleute sehen das Warnsignal nicht.
 **Gegenstand:** der Lastkahn mit Oxis gelber Badeente an Deck, gezeigt in Bild 0 und bei Sek. 10–14, verschluckt beim Strudel, eingelöst am Schluss: Kahn und Ente ploppen wieder hoch.
 
-`Hook-Muster: Verlust · Titel im Bild: DER SEE IST WEG · Bild 0: grosser runder See von schräg oben (rund 85 % der Breite), in der Mitte ein Bohrturm und ein Lastkahn mit gelber Ente · Ereignis bis 3 s: Der Turm kippt und wird verschluckt, um ihn sackt das Wasser als Trichter ab · Betrifft: rund 50 Menschen unter dem See`
+`Hook-Muster: Verlust · Titel im Bild: DER SEE LÄUFT AUS · Bild 0: Schnitt durch die Erde, rund 90 % der Breite: oben der blaue See mit Bohrturm und Lastkahn samt gelber Ente, unten ein heller Salzstollen mit Leuten und Helmlampen · Ereignis bis 3 s: Der Fels dazwischen reisst auf, ein Wasserstrahl schiesst in den Stollen, oben kippt der Turm · Betrifft: rund 50 Menschen unter dem See`
 
 ## Fünf Hooks
-1. **Verlust (gewählt):** «Sie bohren ein kleines Loch, dann verschwindet der ganze See!» Titel: DER SEE IST WEG. Bild 0: See mit Bohrturm. Ereignis: Turm kippt, Trichter entsteht.
-2. Gefahr jetzt: «Über ihren Köpfen läuft gerade ein ganzer See aus.» Titel: SEE ÜBER DIR. Bild 0: Schnitt, Stollen unten, See oben. Ereignis: Decke bricht, Strahl schiesst herein.
+1. **Verlust (gewählt, nach Runde 1):** «Rund fünfzig Menschen arbeiten unter einem See, da läuft er aus!» Titel: DER SEE LÄUFT AUS. Bild 0: Schnitt, See oben, Stollen unten. Ereignis: Fels reisst, Strahl schiesst herein.
+2. Verlust (Entwurf 1, ohne Mensch in Not): «Sie bohren ein kleines Loch, dann verschwindet der ganze See!» Titel: DER SEE IST WEG. Bild 0: See mit Bohrturm. Ereignis: Turm kippt, Trichter entsteht.
 3. Unmöglich: «Ein Kanal fliesst plötzlich rückwärts und stürzt in die Tiefe.» Titel: FALSCHE RICHTUNG. Bild 0: Boot auf dem Kanal. Ereignis: Strömung dreht, Boot rutscht zurück.
 4. Rätsel: «Elf Schiffe verschwinden in einem See, der drei Meter tief ist.» Titel: WO SIND SIE? Bild 0: Kähne auf flachem See. Ereignis: Der erste kippt weg.
 5. Experiment: «Zieh bei einem See den Stöpsel, und schau, was passiert.» Titel: STÖPSEL RAUS. Bild 0: See mit Kette und Stöpsel. Ereignis: Plopp, Strudel.
@@ -27,23 +29,25 @@ Ideen-id: `2026-12-23-see-verschwindet` · name: `see-weg` · Bereich: Wahre Ges
 ## Text mit Bildidee
 | # | Szene | Wer | Text | Bild |
 |---|---|---|---|---|
-| 1 | hook | Helmut | Sie bohren ein kleines Loch, dann verschwindet der ganze See! | Bohrturm kippt, Wasser sackt als Trichter ab |
-| 2 | hook | Helmut | Und darunter arbeiten gerade rund fünfzig Menschen. | Kamera taucht durch Wasser und Fels: helle Stollen, kleine Figuren mit Helmlampen |
+| 1 | hook | Helmut | Rund fünfzig Menschen arbeiten unter einem See, da läuft er aus! | Schnitt: See oben, heller Stollen unten; Fels reisst auf, Strahl schiesst hinein |
+| 2 | hook | Helmut | Über ihnen klafft ein Loch, und es wächst. | Kamera rast durch Fels und Bohrloch nach oben, die Ränder bröckeln weg |
 | 3 | hook | Oxi | Raus da! Sofort! | Oxi klopft von oben an den Seeboden |
-| 4 | ort | Helmut | 1980 in Louisiana: Der Bohrer steckt fest, der Turm kippt. | Schild «Louisiana, 1980»; Bohrgestänge ruckt, Team springt auf ein Boot, daneben Kahn mit Ente |
-| 5 | ort | Helmut | Das Loch ist schmal wie ein Lenkrad. Doch darunter liegt ein Salzbergwerk. | Lenkrad fällt passgenau aufs Loch; Schnitt zeigt das Bohrloch direkt über den Stollen |
+| 4 | ort | Helmut | 1980 in Louisiana: Ein Ölbohrer steckt fest, der Turm kippt. | Schild «Louisiana, 1980»; Bohrgestänge ruckt, Team springt auf ein Boot, daneben Kahn mit Ente |
+| 5 | ort | Helmut | Das Loch ist schmal wie ein Lenkrad. Doch darunter liegt ein Salzbergwerk. | Lenkrad fällt passgenau aufs Loch; Schnitt zeigt Bohrloch und Stollen; Schild «Genaue Ursache: offiziell nie geklärt» |
 | 6 | spur1 | Helmut | Vierhundert Meter tief: Fässer treiben im Schlamm auf einen Elektriker zu. | Tiefenanzeige 400 m, Mann mit Lampe, Fässer scheppern aus dem Dunkeln heran |
 | 7 | spur1 | Oxi | Das ist der See?! | Oxi steht bis zum Bauch im Schlamm, ein Fisch schaut heraus |
-| 8 | spur1 | Helmut | Dreimal macht er das Licht aus. Das heisst: Alle raus! | Ganzer Stollen dunkel, hell, dunkel; beim dritten Mal rennen alle |
+| 8 | spur1 | Helmut | Dreimal macht er das Licht aus. Das heisst: Alle raus! | Dieser eine Stollen dunkel, hell, dunkel; beim dritten Mal rennen alle |
 | 9 | spur2 | Helmut | Aber vier Bergleute sehen das Signal nicht. | Karte des Bergwerks: alle Punkte laufen zum Schacht, vier bleiben hinten stehen |
-| 10 | spur2 | Helmut | Ein Kollege fährt noch tiefer hinein und findet sie. | Lastwagen gegen den Strom der Fliehenden, Scheinwerfer treffen vier überraschte Gesichter |
-| 11 | spur2 | Helmut | Oben wächst das Loch: Wasser löst Salz wie Zucker im Tee. | Salzsäule wird dünner; daneben Zuckerwürfel im Teeglas, gleiche Bewegung |
+| 10 | spur2 | Helmut | Wasser löst Salz wie Zucker im Tee. Alles hier ist Salz! | Salzsäule schmilzt am Rand an (keine einstürzende Decke); daneben Zuckerwürfel im Teeglas, gleiche Bewegung; hinten die vier Ahnungslosen |
+| 11 | spur2 | Helmut | Ein Kollege fährt in entlegene Stollen und findet sie. | Lastwagen gegen den Strom der Fliehenden, Scheinwerfer treffen vier überraschte Gesichter |
 | 12 | loesung | Helmut | Nur ein Aufzug! Viermal fährt er, dann sind alle draussen. | Gitterkorb voller Leute, Zähler 1–4, letzte Fahrt ans Tageslicht |
-| 13 | loesung | Helmut | Kurz danach schluckt ein Strudel elf Lastkähne, Bäume und zwei Bohrtürme. | Riesiger Strudel, Kähne kreisen, die Ente kippt als Letzte über den Rand |
-| 14 | loesung | Helmut | Nach drei Stunden ist der See leer. Ein Kanal fliesst rückwärts, fünfzig Meter in die Tiefe. | Schlammkrater; Kanal stürzt als Wasserfall hinein, Rheinfall halb so hoch daneben |
-| 15 | ende | Helmut | Zwei Tage später ist er wieder voll: salzig und viel tiefer. | Zeitraffer: Krater füllt sich mit Meerwasser, Massband 3 m → 60 m |
-| 16 | ende | Helmut | Und neun der elf Kähne? Tauchen von selbst wieder auf! | Stille Fläche, dann schiessen neun Kähne nacheinander hoch |
+| 13 | loesung | Helmut | Doch oben schluckt ein Strudel Bohrtürme, Bäume und elf Lastkähne. | Riesiger Strudel, Kähne kreisen, die Ente kippt als Letzte über den Rand |
+| 14 | loesung | Helmut | Nach drei Stunden ist der See leer. Ein Kanal fliesst rückwärts, fünfzig Meter in die Tiefe. | Schlammkrater; Kanal stürzt als Wasserfall hinein (Schild «rund 50 m»), Rheinfall halb so hoch daneben |
+| 15 | ende | Helmut | Zwei Tage später ist der See voll: salzig und viel tiefer. | Zeitraffer: Krater füllt sich mit Meerwasser; Massband «3 m» → «rund 60 m an der tiefsten Stelle» |
+| 16 | ende | Helmut | Und neun der elf Kähne? Tauchen von selbst auf! | Zeitraffer über Tage: neun Kähne schiessen nacheinander hoch |
 | 17 | ende | Oxi | Plopp! Wie meine Badeente! | Die gelbe Ente ploppt neben Oxi hoch |
+
+**Hinweise für die Regie (vom Prüfer):** In Bild 0 dominieren See und Stollen, Turm und Leute klein, die Ente aber gross genug fürs Handy. Der Strahl schlägt neben den Leuten ein, niemand wird getroffen. Thumbnail-Wörter zweizeilig («50 MENSCHEN» / «DARUNTER»).
 
 ## Fakten
 | Aussage | Quelle |
@@ -55,14 +59,14 @@ Ideen-id: `2026-12-23-see-verschwindet` · name: `see-weg` · Bereich: Wahre Ges
 | Elektriker Junius Gaddison, 1'300 Fuss = 396 m tief, Fässer im mehr als 60 cm tiefen Schlammstrom | MSHA; Damn Interesting; Amusing Planet |
 | Signal: Strom dreimal aus und ein, das Licht blinkt | MSHA; Damn Interesting |
 | Vier Bergleute hatten das Signal nicht gesehen; Randy La Salle fuhr mit dem Lastwagen in die entlegenen Teile und holte sie | MSHA; Damn Interesting (Warnung der Abgelegenen) |
-| Wasser löste das Salz, Loch und Stollen wuchsen | Damn Interesting; University of Louisiana; Wikipedia |
-| Ein einziger Aufzug; vier Fahrten, 8.40–9.00 Uhr, alle oben, keine Verletzten | MSHA (vier Fahrten, keine Toten und Verletzten); Wikipedia und Damn Interesting (ein Aufzug) |
+| Wasser löste das Salz, Loch und Salzsäulen verschwanden | Damn Interesting; University of Louisiana; Wikipedia |
+| Ein einziger Aufzug; vier Fahrten, 8.40–9.00 Uhr, alle oben, keine Verletzten. Im Bild keine Personenzahl pro Fahrt zeigen (Quellen passen nicht zusammen) | MSHA (vier Fahrten, keine Toten und Verletzten); Wikipedia und Damn Interesting (ein Aufzug) |
 | Strudel: elf Lastkähne, zwei Bohrplattformen, Bäume | University of Louisiana; Damn Interesting; MSHA (zwei Bohrtürme, Kähne) |
 | See in rund drei Stunden leer | MSHA; Damn Interesting; Amusing Planet |
 | Kanal floss rückwärts, Wasserfall 45–50 m (Rheinfall 23 m) | MSHA (Kanal); 64 Parishes 150 Fuss; Wikipedia 164 Fuss |
 | Nach zwei Tagen wieder voll, jetzt salzig, rund 60 statt 3 m tief | MSHA (zwei Tage); University of Louisiana (rund 200 statt 11 Fuss, salzig) |
 | Neun der elf Kähne tauchten wieder auf | University of Louisiana; Damn Interesting; MSHA (Kähne kamen hoch) |
-| **Ursache:** offiziell nie genau geklärt (MSHA), Gerichte und Firmen stritten | Im Text keine Schuld zuweisen; kleines Schild bei Satz 15: «Genaue Ursache: offiziell nie geklärt» |
+| **Ursache:** offiziell nie genau geklärt (MSHA), Gerichte und Firmen stritten | Im Text keine Schuld zuweisen; kleines Schild bei Satz 5: «Genaue Ursache: offiziell nie geklärt» |
 | Kein Mensch starb; drei Hunde sollen umgekommen sein (Wikipedia) | Im Text nicht «niemand kam zu Schaden» sagen |
 
 ## Teile
@@ -70,7 +74,7 @@ Ideen-id: `2026-12-23-see-verschwindet` · name: `see-weg` · Bereich: Wahre Ges
 - Neu (11): See von oben mit Ufer, Strudel (Bildreihe), Lastkahn, Salzstollen mit Säulen, Bergmann (Helmlampe), Fass, Gitterkorb-Aufzug, Gruben-Lastwagen, Krater mit Wasserfall, Lenkrad, Teeglas mit Zuckerwürfel
 
 ## Three.js-Stelle
-Satz 2 (Sek. 4–8): Kamera stürzt vom See durch Wasser und Fels dem Bohrloch entlang 400 m hinunter bis in den hellen Stollen.
+Satz 2 (Sek. 5–9): Kamera rast vom hellen Stollen dem wachsenden Bohrloch entlang 400 m hinauf bis an den Seeboden, gegen das stürzende Wasser.
 
 ## Posting
 - YouTube-Titel: Ein kleines Loch, und der ganze See ist weg #shorts
