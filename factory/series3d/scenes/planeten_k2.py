@@ -148,6 +148,8 @@ def direct(V):
                 h = lambda a: fall(t, a); s_ = (.98, .97, 1.03)
                 for n, x, y, sc, a, rot, fl in (("sonnenschirm", 1062, 1075, 1.05, C1 + .25, 8, False), ("surfboard" if 0 else "surfbrett", 1362, 1062, .74, C1 + 1.15, 5, False), ("liegestuhl", 915, 1130, .78, C1 + .62, 0, True), ("kokosdrink", 1225, 1135, .40, C1 + 1.50, 0, False), ("badeente", 600, 1150, .30, C1 + 1.85, 0, False)):
                     d = h(a); d is not None and tp(Q, n, x, y - d, sc, s_, rot + (3 * sn(t * 2.2) if n in ("badeente", "sonnenschirm") else 0), foot=True, flip=fl, frame=None if n == "kokosdrink" else 0)
+                u = t - warm20 + .25      # Ball huepft in der schwachen Schwerkraft des Mars hoch und langsam vorbei
+                if 0 < u < 3.2: q_ = (u / 1.15) % 1; tp(Q, "fussball", 1560 - 640 * u, 1105 - 300 * (4 * q_ * (1 - q_)) * .74 ** int(u / 1.15), .26, s_, -260 * u, frame=0, sh=.25)
                 th = warm20 - .95; d = h(th)
                 if d is not None: tp(Q, "thermometer", 255, 1165 - d, 1.02, s_, -4, foot=True, frame=TF(.22 * ss(warm20 - .5, warm20 + .2, t))); staub(Q, 255, 1150, th + .3, (.45, .62, .95), 8, .5, 160)
                 u = 1 if t < hier + .6 else 1 - ein((t - hier - .6) / .3); u > .03 and (Q.count(f"{int(20 * ss(warm20 - .5, warm20 + .2, t))} °C", 585, 470 - 400 * (1 - u), 190, warm20 - .5, None, "gold"), Q.tag("Boden am Äquator, mittags", 585, 610 - 400 * (1 - u), 42, "dunkel", warm20 - .2))
@@ -174,7 +176,7 @@ def direct(V):
             druckuhr(Q, 455, 930, .27, .02 * sn(t * 9), druck - .2); druckuhr(Q, 1335, 930, .27, -.97 + .012 * sn(t * 31), druck - .05); Q.word("DRUCK", 630, 350, 105, druck - .05, hun - .33, "cream", .02, "pop"); Q.word("über 100x kleiner", 630, 350, 122, hun - .2, None, "gold", .014, "pop", maxw=900)
         Q = P.teil(H1, D1, "oben", "unten")
         if Q:      # eine Fahrt: hinauf auf 35 km, dann zurueck auf den ganzen Massstab
-            k = ss(H1, km35 + .15, t); km = 35 * k; z = ss(hoehe_ - .1, drei + .35, t); ppk = math.exp(lerp(lerp(math.log(118), math.log(25), k), math.log(15.2), z)); yf = lerp(lerp(905, 790, k), 622, z); Y = hoch(Q, km, ppk, yf); y0 = Y(0); sc = lerp(1.5, .95, z)
+            k = ss(H1, km35 + .15, t); km = 35 * k; z = ss(km35 + .35, drei + .35, t); ppk = math.exp(lerp(lerp(math.log(118), math.log(25), k), math.log(15.2), z)); yf = lerp(lerp(905, 790, k), 622, ss(hoehe_ - .1, hoehe_ + .4, t)); Y = hoch(Q, km, ppk, yf); y0 = Y(0); sc = lerp(1.5, .95, z)
             if y0 < 1700: land(Q, "tagland", y0 + 6, max(sc, 1.25), tint=(1, 1, 1)); z > .5 and Q.halo(540, y0, 1200, (170, 210, 255), .35 * z)
             if z < .6: [Q.trail([(x, 1500 - ((t - H1) * 3300 * (.8 + .3 * (i % 3)) + 330 * i) % 1900 + 36 * j) for j in range(5, -1, -1)], (255, 236, 220), 7, .5 * (1 - z / .6) * ss(0, .3, k) * (1 - ss(.9, 1, k))) for i, x in enumerate((-330, -60, 560, 820, 1120, 1400))]
             for a_, x_, y_, d_ in ((26.35, 700, 300, 1), (27.15, -380, 330, 1), (27.75, 1100, 560, -1)):      # Sternschnuppen
@@ -188,7 +190,7 @@ def direct(V):
                 fx = lerp(-700, 820, ss(drei - .1, flug + .35, t)) + 40 * (t - flug); fy = Y(35 / 3) + 4 * sn(t * 3); [Q.trail([(fx - 900, fy + 12 + j), (fx - 420, fy + 12 + j), (fx - 90, fy + 12 + j)], (255, 250, 245), 9, .6) for j in (-7, 11)]; tp(Q, "flugzeug", fx, fy, .42, frame=0); Q.tag("Flugzeug", fx - 20, fy + 86, 42, "weiss", flug - .1); Q.trail([(fx + 130, fy), (x - 120, fy)], (230, 236, 250), 5, .5 * ss(flug, flug + .4, t))
         Q = P.teil(D1, E2, "zoom", "oben")
         if Q:      # Wippe: was wiegt schwerer, Temperatur oder Druck?
-            k = back((t - drk + .05) / .5, 1.9) if t > drk - .05 else 0; k = lerp(-.45 * ss(L("Problem") - .2, temp + .1, t) * 0, 1, k); w = lerp(3 * sn(t * 2.2), 15, cl(k, 0, 1.2)); cx, cy = 560, 905; r = math.radians(w); tp(Q, "wippe_fuss", cx, cy + 84, .62, foot=False); tp(Q, "wippe_brett", cx, cy - 72, 1.95 * 520 / max(prop("wippe_brett")["spr"][0].w, 1), rot=w)
+            k = back((t - drk + .05) / .5, 1.9) if t > drk - .05 else 0; k = lerp(-.45 * ss(L("Problem") - .2, temp + .1, t) * 0, 1, k); w = lerp(4.5 * sn(t * 2.6), 15, cl(k, 0, 1.2)); cx, cy = 560, 905; r = math.radians(w); tp(Q, "wippe_fuss", cx, cy + 84, .62, foot=False); tp(Q, "wippe_brett", cx, cy - 72, 1.95 * 520 / max(prop("wippe_brett")["spr"][0].w, 1), rot=w)
             p = lambda d, h: (cx + d * cs(r) + h * sn(r), cy - 72 + d * sn(r) - h * cs(r)); sink = max(0, t - drk) if t > drk else 0; a, b = p(-405, 14), p(405, 14); hop = 34 * sn(pi * cl((t - drk - .05) / .7)) if t > drk else 0
             tp(Q, "thermometer", a[0], a[1] + 6 - hop, .74, (1, 1, 1), w * .8 + hop * .12, foot=True, frame=0); druckuhr(Q, b[0] + 20 * sn(r), b[1] - 205, .44, -.5 * ss(drk, drk + .6, t) + .05 * sn(t * 7), rot=w * .8)
             Q.tag("Temperatur", a[0] - 20 - 190 * cl(k), max(372, a[1] - 440) + 60 * cl(k), 64, "blau", L("grösstes")); Q.word("DRUCK", 965, 400, 190, drk - .12, None, "rot", .03); t > temp and Q.strike(a[0] - 20 - 190 * cl(k), max(372, a[1] - 440) + 60 * cl(k), 330, -16, temp + .15, E2 + .4); Q.burst(b[0], 1000, drk + .18, 40, "spark", 560, .8, 5); staub(Q, b[0], 1040, drk + .15, (.7, .6, .8), 10, .7, 260)
