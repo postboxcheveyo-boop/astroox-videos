@@ -90,7 +90,7 @@ def wuerfel(P, x0, y0, x1, y1, n, N=38, s0=.34):
     for i in range(min(N, int(n) + 1))[::-1]:
         e = cl(n - i); X = x0 + ux * ab * g * (i + .5); Y = y0 + uy * ab * g * (i + .5)
         if X < 1180: tp(P, "luftwuerfel", X, Y + 5 * sn(P.t * 3 + i * .6), s0 * (.27 + .73 * (g - 1) / (130 / ab - 1)) * back(e, 1.6), a=.95, tint=((1.35, 1.28, 1.2) if i % 2 else (1., .74, .55)))
-def kanzel(P, dreh, zeig=0.):
+def kanzel(P, dreh, zeig=()):
     """Blick aus der Rakete: Sterne und die zwei Punkte drehen sich um die Fenstermitte; beide leuchten genau gleich ruhig"""
     def bild(q):
         R = np.random.default_rng(8)
@@ -101,7 +101,7 @@ def kanzel(P, dreh, zeig=0.):
             punkt(q, 540 + r * cs(a0 + dreh), 610 + r * sn(a0 + dreh), 21, 0., (255, 246, 226))
     im = np.empty_like(P.img); im[:] = (34, 10, 8); Q = S3.Pen(P.st, im, P.t, P.cam); Q.fixed = Q; Q.halo(760, 420, 560, (70, 50, 160), .5); Q.halo(300, 840, 460, (30, 70, 150), .45); bild(Q); x0, x1 = max(0, int(P.xy(0, 0)[0]) - 60), min(W, int(P.xy(1080, 0)[0]) + 60)
     if x1 > x0: P.img[:, x0:x1] = im[:, x0:x1]
-    tp(P, "raketencockpit", 540, 955, 1.03, (1.06, 1.02, 1.0))
+    P.t and [schnuppe(P, a_, x_, y_, 300, 90) for a_, x_, y_ in zeig]; tp(P, "raketencockpit", 540, 955, 1.03, (1.06, 1.02, 1.0))
 
 # ------------------------------------------------------------------ Regie
 def direct(V):
@@ -170,7 +170,7 @@ def direct(V):
             Q.word("SO WEIT WEG!", 540, 275, 150, h("so") - .05, n - .1, "eis", .014, "pop"); Q.word("NUR EIN PUNKT", 540, 245, 130, n, None, "cream", .012, "pop"); oxi_an(Q, 250, 1176, .66)
         Q = P.teil(c1, None, "rechts")
         if Q:      # Planet: nah und eine Scheibe
-            himmel(Q, (20, 8, 44), (110, 44, 96), 1., -100, 1300); sterne(Q, .8, 120, 1100, 14); na, sc = h("näher") - .1, h("eigentlich") - .05; y = 985; k = ss(c1 + .2, na, t)
+            himmel(Q, (20, 8, 44), (110, 44, 96), 1., -100, 1300); sterne(Q, .8, 120, 1100, 14); flirren(Q, .55, (255, 190, 220), 260, 1120); schnuppe(Q, c1 + .7, 560, 330, 340, 120); schnuppe(Q, c1 + 1.5, 120, 560, 300, 90); schnuppe(Q, c1 + 2.5, 20, 400, 300, 120); schnuppe(Q, c1 + 3.1, 760, 800, 300, 60); na, sc = h("näher") - .1, h("eigentlich") - .05; y = 985; k = ss(c1 + .2, na, t)
             for (x0, x1, c, nm) in ((250, 250 + 190 * k, GOLD, 0), (250, 250 + 1100 * k, EIS, 1)): kurve(Q, [(x0, y - 44 * nm), (x1, y - 44 * nm)], c, 12, .9, .5)
             k > .97 and punkt(Q, 440, y, 17, 0.); Q.tag("Planet", 470, y + 66, 44, "gold", na); k > .5 and Q.pfeil(900, y - 44, 1030, y - 44, 14, EIS, .95, c1 + .3); Q.tag("Stern: viel weiter", 810, y - 112, 44, "blau", na + .25, sc - .05)
             g = auf(t, sc, .5); x, yy, R = 600, 620, 248
@@ -210,7 +210,7 @@ def direct(V):
             ex, ey = 232, 900; zx, zy = 985, 800; punkt(Q, zx, zy, 30, .55, (255, 214, 150)); kurve(Q, [(ex, ey), (zx - 30, zy + 9)], (255, 226, 150), 8, .7, .5); wuerfel(Q, ex + 10, ey - 4, zx - 40, zy + 12, n * (g > 0))
             p = 1 + .18 * math.exp(-max(0, t - ho) * 4) * (t > ho); punkt(Q, 165, 300, 24, 0.); kurve(Q, [(165, 330), (165, 790)], (190, 230, 255), 8, .7, .5); tp(Q, "luftwuerfel", 165, 510, .40 * max(.01, g) * p, a=.95); Q.tag("1 x Luft", 180, 640, 46, "blau", h[1] + .15)
             Q.count(f"{min(40, int(round(n * 40 / 38)))} x", 680, 330, 210, h[1] + .1, None, "gold"); t > h("fast") + .05 and Q.word("FAST", 680, 205, 84, h("fast") + .05, None, "cream", .01, "pop"); Q.tag("am Horizont", 690, 470, 52, "orange", h("unten"))
-            oxi_an(Q, 180, 1174, .50); Q.folge_schild(590, 1005, SCH)
+            flirren(Q, .5, (170, 220, 255), 320, 1000); schnuppe(Q, h('hoch'), 430, 560, 330, 90); oxi_an(Q, 180, 1174, .50); Q.folge_schild(590, 1005, SCH)
         ruhig(P, .74); nachhall(P)
 
     def rohr_(P, t, oxi):
@@ -240,7 +240,7 @@ def direct(V):
             himmel(Q, (2, 2, 14), (10, 10, 44), 1., -100, 1300); sterne(Q, 0.9, 150, 1000, 17); u = t - c1; R = 1500; Q.halo(540, 2260, 1.14 * R, (90, 190, 255), 0.); [kreis(Q, 540, 2380, R + 90 - 15 * i, tuple(int(lerp(a, b, i / 5)) for a, b in zip((10, 24, 70), (110, 205, 255)))) for i in range(6)]; Q.planet("earth", 540, 2380, R, lon=10 + t * 2, lat=35, sun=(-20, 40)); Q.tag("Luft", 140, 880, 50, "blau", c1 + .1); rak(Q, 560, 700 - 40 * u, .40, 12 + 3 * sn(t * 2), .8, 1.); Q.word("KEINE LUFT!", 540, 275, 160, h("keine", 1) - .05, None, "eis", .012, "pop")
         Q = P.teil(c2, c3, "rechts", "links")
         if Q:      # Kanzel: beide ruhig, dann dreht sich alles
-            a, b = h("dreht") - .35, h("Welcher") - .05; dreh = 6 * pi * ss(a, b, t); kanzel(Q, dreh); Q.word("KEINER FUNKELT!", 540, 345, 110, h("funkelt") - .1, h("Die") - .05, "eis", .012, "pop", maxw=730); Q.word("ALLES DREHT SICH!", 540, 345, 110, a + .1, b - .1, "gold", .010, "pop", maxw=730); Q.word("WELCHER WAR ES?", 540, 345, 110, b, None, "rot", .012, "pop", maxw=730); [Q.tag("?", x, 720, 72, "gold", b + .15 + .15 * i) for i, x in enumerate((322, 758))]; oxi_an(Q, 540, 1182, .66)
+            a, b = h("dreht") - .35, h("Welcher") - .05; dreh = 6 * pi * ss(a, b, t); kanzel(Q, dreh, ((c2 + .35, 380, 440), (c2 + .95, 190, 700), (b + .25, 480, 420), (b + .8, 250, 760))); Q.word("KEINER FUNKELT!", 540, 345, 110, h("funkelt") - .1, h("Die") - .05, "eis", .012, "pop", maxw=730); Q.word("ALLES DREHT SICH!", 540, 345, 110, a + .1, b - .1, "gold", .010, "pop", maxw=730); Q.word("WELCHER WAR ES?", 540, 345, 110, b, None, "rot", .012, "pop", maxw=730); [Q.tag("?", x, 720, 72, "gold", b + .15 + .15 * i) for i, x in enumerate((322, 758))]; oxi_an(Q, 540, 1182, .66)
         Q = P.teil(c3, None, "rechts")
         if Q:      # das Fernrohr steht allein im Garten, Oxi fliegt zum falschen
             k = ss(c4 - .1, c4 + .35, t); garten(Q); hit = T - .55; punkt(Q, *LI, 25 + 7 * k * (1 + .3 * sn(t * 9)), 1.); punkt(Q, *RE, 25, 0.); fernrohr(Q, 268, 905, 92, -34, False, .9 * (1 - k)); Q.word("STEHT IM GARTEN!", 540, 290, 122, h("Steht") - .05, c4, "gold", .010, "pop"); Q.blase("Hallo?", 520, 800, 54, h("Garten") - .1, c4, -1)
