@@ -95,6 +95,13 @@ def himmel_(P, k=1.): verlauf(P, [(0, (6, 5, 20)), (.55, (26, 18, 52)), (1, (60,
 def sterne_(P, a=1., seed=3, n=120, y1=560):
     r = np.random.default_rng(seed); dx, dy = schieb(P)
     for i in range(n): x, y, q = r.uniform(0, S3.W) + dx, r.uniform(0, y1) + dy, r.uniform(.6, 2.6); h = a * (.55 + .45 * sn(P.t * 3 + i)); h > .05 and cv2.circle(P.img, (int(x * 8), int(y * 8)), int(q * 8), (255 * h, 240 * h, 230 * h), -1, cv2.LINE_AA, 3)
+def flirren(P, k, farbe=(255, 226, 190), n=60, v=(70, -150), seed=2, x0=0., x1=1., gr=1.):
+    """schwebende Lichtpunkte, ziehen ueber das Bild (haelt ruhige Bilder lebendig); x0..x1 = Anteil der Breite"""
+    if k < .03: return
+    r = np.random.default_rng(seed); W, H = S3.W, S3.H; L = np.zeros((H // 2, W // 2, 3), np.uint8)
+    for i in range(n):
+        q, a, b, g = r.uniform(.5, 1.5), r.random(), r.random(), r.uniform(1.6, 4.2) * gr; x = W * (x0 + (x1 - x0) * ((a + P.t * v[0] * q / W) % 1)) + 22 * sn(P.t * 2 + i); y = (b * H + P.t * v[1] * q) % (H + 40) - 20; h = k * (.45 + .55 * abs(sn(P.t * 2.6 * q + i))); cv2.circle(L, (int(x * 4), int(y * 4)), int(g * 4), tuple(c * h for c in farbe[::-1]), -1, cv2.LINE_AA, 3)
+    L = cv2.resize(cv2.add(L, cv2.GaussianBlur(L, (0, 0), 4)), (W, H)); P.img[:] = cv2.add(P.img, L)
 def nachhall(P):
     """alter Untertitel blendet 0,18 s aus (helle Boeden), Querformat"""
     for c in P.st.cap:
@@ -219,7 +226,7 @@ def direct(V):
         gu = E3 < t; PT.ballon(P, 1, 1 if t > D3 else .92); gu and gummiseil(P, stopp - .62, stopp + .06); oxi(); gu and gummiseil(P, stopp - .62, stopp + .06, vorn=True)
         if tn and S_: f = (1 - ss(D3 - .26, D3 - .02, t)) * ss(A3 - .1, A3 + .1, t); tagnacht(S_ if abs(schieb(S_)[1]) < 30 else P, tn[0] * f, tn[1] * f)
         if S_:      # Schrift erst nach der Faerbung
-            Q = S_; weg = ein((t - M[1] + .1) / .3) if t > M[1] - .1 else 0
+            Q = S_; kz = 1 - ss(D3 - .3, D3, t); xg = Q.xy(540, 760)[0] / S3.W; 0 < xg < 1 and abs(schieb(Q)[1]) < 30 and (flirren(Q, ss(tag_, tag_ + .6, t) * kz, (255, 130, 40), 80, (30, -330), 3, 0, xg, 1.5), flirren(Q, ss(nacht_, nacht_ + .6, t) * kz, (150, 200, 255), 80, (-40, 210), 4, xg, 1, 1.5)); weg = ein((t - M[1] + .1) / .3) if t > M[1] - .1 else 0
             if weg < 1: dy = -420 * weg; t > g430 - .8 and Q.count(f"{int(430 * ss(g430 - .8, g430 + .06, t))} °C", 260, 420 + dy, 180, g430 - .8, None, "rot"); t > k180 - .6 and Q.count(f"–{int(180 * ss(k180 - .6, k180 + .1, t))} °C", 1060, 420 + dy, 180, k180 - .5, None, "eis"); Q.tag("am Tag", 330, 560 + dy * 1.4, 50, "orange", tag_ - .05); Q.tag("in der Nacht", 1190, 560 + dy * 1.4, 50, "blau", nacht_ - .05)
             if M[1] + .45 < t < erfr - .1:      # Schweisstropfen
                 for j in range(3):
@@ -252,6 +259,7 @@ def direct(V):
                         r = np.random.default_rng(4)
                         for i in range(int(150 * bl)): u = (t * r.uniform(.5, .9) + r.random()) % 1; yy = 820 + r.uniform(-290, 290); x = KX - LR + 2 * LR * u; y = lerp(820, yy, min(1, u * 2.2)) + 18 * sn(t * 4 + i); X, Y, z = P_.xy(x, y); cv2.circle(P.img, (int(X * 8), int(Y * 8)), int(r.uniform(5, 10) * 8), (255, 206, 110), -1, cv2.LINE_AA, 3); cv2.circle(P.img, (int((X - 2) * 8), int((Y - 3) * 8)), 20, (255, 250, 236), -1, cv2.LINE_AA, 3)
                 kammer(Q, innen, 1. if not al else .8 + .2 * puls, rt * .9, .72 * ss(tech, st4 + .5, t) if not a2 else .72 * (1 - ss(L("strömt"), L("Kammer"), t)), bl)
+                if not a2: flirren(Q, .8 * ss(B4 + .1, B4 + .6, t) * (1 - ss(C4 - .5, C4 - .25, t)), (190, 215, 255), 90, (90, -160), 7, gr=1.3)
                 if not los and int(t * 2.4) % 2: [Q.halo(x, yy, 90, c, .9) for x, yy, c in ((-95, 640, (90, 255, 140)), (985, 400, (255, 190, 70)))]
                 if not a2 and t < loest: rauch(Q, 60, 980, B4 + .5, 10, (.75, .82, .95), .55, 2.2, 3, 200, 420); rauch(Q, 60, 980, B4 + 2.2, 10, (.75, .82, .95), .55, 2.2, 4, 200, 420)
                 if rt > .05: [Q.halo(x, 400, 420, (255, 40, 30), .75 * rt) for x in (-330, 1410)]
@@ -269,6 +277,7 @@ def direct(V):
             Q.word("KOCHT!", 740, 400, 200, koch - .10, None, "rot", .03, "pop")
         Q = P.teil(E4, F4, "rechts", "oben")
         if Q:      # wichtigste Regel
+            flirren(Q, .9 * ss(E4, E4 + .5, t) * (1 - ss(F4 - .4, F4 - .1, t)), (255, 190, 220), 90, (60, -230), 5, gr=1.4)
             d = fall(t, rs_ - .32); Q.halo(640, 640, 800, (255, 190, 90), .35)
             if d is not None: schrift_schild(Q, 520, 822 - d, .98, [("NIE", 200, L("Im") - .25, "rot"), ("LUFT ANHALTEN", 130, L("Luft", 2) - .15, "rot")]); staub(Q, 520, 1160, rs_, (.9, .72, .86), 10, .7, 260); Q.tag("WICHTIGSTE REGEL", 520, 388, 64, "gold", L("wichtigste") - .05)
             e = t - L("wichtigste") + .1
@@ -278,7 +287,7 @@ def direct(V):
         if Q:      # die Lunge: zwei Ballons, die zu gross werden
             x, y = 600, 905; u = ss(L("dehnt") - .15, zer + .05, t); k = t < pop; dr = 7 * u * sn(t * 52) * k; Q.halo(x, 760, 760, (120, 120, 255), .35)
             fig(Q, "du_backen" if k else "du_shock", x + dr, 1205, 1.12); roentgen(Q, x + dr, y, u, t, pop); Q.tag("Luft dehnt sich aus", 1215, 560, 46, "blau", aus_ - .3, pop - .05); Q.word("RISS!", 1210, 620, 200, pop - .02, None, "rot", .02, "pop", maxw=480); Q.burst(x, y, pop, 50, "spark", 900, .8, 3, col=((255, 210, 150), (255, 255, 255)))
-        kh = ss(G4 - .1, G4 + .3, t) * (1 - ss(X4 - .2, X4 + .15, t)); himmel_(P.fixed, round(kh, 2)); kh > .02 and sterne_(P.fixed, kh, 11, 130, 900)
+        kh = ss(G4 - .1, G4 + .3, t) * (1 - ss(X4 - .2, X4 + .15, t)); himmel_(P.fixed, round(kh, 2)); kh > .02 and (sterne_(P.fixed, kh, 11, 130, 900), flirren(P.fixed, kh * .8, (200, 210, 255), 90, (-260, 20), 6, gr=1.2))
         Q = P.teil(G4, X4, "zoom", "oben")
         if Q:
             Q.tag("UNSERE REISE", 590, 400, 62, "gold", G4 + .15)      # drei Planeten weiter
@@ -309,7 +318,7 @@ def direct(V):
     return dict(
         mood="suspense", counter=None, theme=dict(hook="space", teaser="gold", merkur="deep", leblanc="rose"), trans=dict(teaser="left", merkur="zoom", leblanc="left"),
         scenes=dict(hook=hook, teaser=teaser, merkur=merkur, leblanc=leblanc), uhr=uhr, uhr_titel="STOPPUHR", uhr_rot=[(stopp, L.a), (st4, C4)],
-        cam=[(0, (40, 10, 1.05)), (W1, (0, 0, 1.0), .5), (lang_, (0, 0, 1.0)), (O1, (0, 10, 1.05), 1.3), (R1 + .2, (0, 0, 1.0), .5), (D1 + .2, (0, 0, 1.03), 2.5), (X1, (0, 0, 1.0), .5), (A3 + .3, (0, 0, 1.04), 4.), (D3, (0, 0, 1.0), .4), (B4 + .1, (0, 0, 1.0), .4), (plo - .1, (45, 0, 1.07), 3.6), (loest - .05, (45, 30, 1.11), .6), (L[1] - .45, (0, 0, 1.0), .5), (D4 + .3, (0, 4, 1.02), 2.5), (E4, (0, 0, 1.0), .4)],
+        cam=[(0, (40, 10, 1.05)), (W1, (0, 0, 1.0), .5), (lang_, (0, 0, 1.0)), (O1, (0, 10, 1.05), 1.3), (R1 + .2, (0, 0, 1.0), .5), (D1 + .2, (0, 0, 1.03), 2.5), (X1, (0, 0, 1.0), .5), (A3 + .3, (0, 0, 1.04), 4.), (D3, (0, 0, 1.0), .4), (B4 + .1, (0, 0, 1.0), .4), (plo - .1, (45, 0, 1.07), 3.6), (loest - .05, (45, 30, 1.11), .6), (L[1] - .45, (0, 0, 1.0), .5), (D4 + .3, (0, 4, 1.02), 2.5), (E4, (0, 0, 1.0), .4), (F4 - .35, (50, 0, 1.06), F4 - E4 - .5), (F4 + .05, (0, 0, 1.0), .35), (G4 + .1, (-25, 0, 1.0), .3), (X4 - .3, (40, 0, 1.05), X4 - G4 - .5), (X4 + .05, (0, 0, 1.0), .35)],
         shake=[(RISS, 30), (HELM, 18), (lang_ + .04, 26), (lb + .1, 12), (SUB[1], 24), (zeit + .04, 24), (stopp, 22), (loest, 30), (st4, 22), (rs_, 18), (pop, 36)], rumble=[(RISS - .4, RISS, 7), (W1, lang_ - .3, 6), (loest, L[1], 5), (L("dehnt"), pop, 6)], blur=[(RISS, RISS + .28), (HELM, HELM + .5), (W1, W1 + 1.1)], warp=[(W1, 1.4), (T - .5, .55)], flash=[(RISS, .14), (SUB[1], .3), (stopp, .3), (st4, .3), (pop, .55)],
         oxi=oxi_plan(V, [(0.0, (-700, 1500, .5), "fly", "wow"), (O1 + .05, (-20, 1080, .50), "fly", "joy", dict(zu=(-200, 620))), (H("testet") + .05, (540, 1125, .64), "point", "wow", dict(zu=(540, 400), huepf=True)), (H("alle") + .05, (1060, 1100, .52), "up", "joy", dict(zu=(1290, 600))), (R1 - .1, (-300, 1150, .46), "side", "think", dict(zu=(700, 800))), (ding1, None, "think", "think", dict(zu=(700, 700))), (nimmt + .3, None, "point", "wow", dict(zu=(1000, 600))), (lb + .1, None, "up", "joy", dict(zu=(560, 700), huepf=True)),
                          (D1 + .05, (-150, 1150, .50), "side", "meh", dict(zu=(830, 700))), (merk, None, "point", "happy", dict(zu=(830, 700))), (X1 + .02, (40, 1160, .68), "talk", "joy", dict(zu=(300, 500), huepf=True)), (H("leicht"), None, "up", "joy", dict(zu=(300, 400))), (H("Perfekt"), None, "thumbs", "joy", dict(zu=(900, 700), huepf=True)),
