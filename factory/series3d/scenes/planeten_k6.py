@@ -82,7 +82,7 @@ def vega(P, x, y, s, rot=0., kugel=True):
     r = math.radians(rot); kugel and teil_(P, "vega_kugel", x + sn(r) * 345 * s, y - cs(r) * 345 * s, .72 * s, rot); teil_(P, "vega_sonde", x, y, s, rot)
 def vballon(P, x, y, s, auf=1., sw=0., lampe=0., gl=1., a=1.):
     """Vega-Ballon mit Gondel; (x, y) = Mitte der Huelle, auf = aufgeblasen 0..1"""
-    u = 339.6 * s; r = math.radians(sw); R = 2 * u * auf; gx, gy = x - sn(r) * (2 * u + 3.1 * u), y + cs(r) * (2 * u + 3.1 * u); A, B = P.xy(x - sn(r) * (R + .3 * u * auf), y + cs(r) * (R + .3 * u * auf)), P.xy(gx + sn(r) * 1.65 * u, gy - cs(r) * 1.65 * u)
+    u = 339.6 * s; r = math.radians(sw); R = 2 * u * auf; gx, gy = x - sn(r) * (2 * u + 2.35 * u), y + cs(r) * (2 * u + 2.35 * u); A, B = P.xy(x - sn(r) * (R + .3 * u * auf), y + cs(r) * (R + .3 * u * auf)), P.xy(gx + sn(r) * 1.65 * u, gy - cs(r) * 1.65 * u)
     for c, th in (((70, 50, 60), 4), ((240, 246, 255), 2.2)): cv2.line(P.img, (int(A[0] * 8), int(A[1] * 8)), (int(B[0] * 8), int(B[1] * 8)), c, max(1, int(th * s / .2)), cv2.LINE_AA, 3)
     g = s * 339.6 / 273.8 * .86; teil_(P, "vega_gondel", gx, gy, g, sw); teil_(P, "vega_ballon", x, y + .40 * u * auf * 1, s * auf, sw * .4, a)
     if lampe: P.halo(gx - 40 * g, gy + 250 * g, 90 * g / .3 * (1 + .25 * sn(P.t * 9)), (255, 90, 60), .9 * lampe); P.halo(x, y, 2.6 * u, (150, 170, 255), .25 * lampe)
@@ -147,13 +147,13 @@ def direct(V):
             funk(Q, gx + 20, gy - 130 * g, fnk - .05, A4 - .3, -14, 58, 3, (150, 245, 255), 900); funk(Q, x2, y2 + 60, fnk + .10, A4 - .3, -22, 60, 3, (150, 245, 255), 420); Q.word("46 STUNDEN", 800, 420 if t < 0 else 830, 170, s46 - .04, fnk - .10, "gold", .025, "pop", maxw=900)
         Q = P.teil(A4, A5, "unten", "oben")
         if Q:      # Bauplan: das hat noch niemand versucht
-            papier(Q); R = 236; x, y = 560, 640; s, s2, yr, ys = masse(x, y, R); u = (t - A4 + .2) / 1.25
+            papier(Q); R = 196; x, y = 560, 560; s, s2, yr, ys = masse(x, y, R); u = (t - A4 + .2) / 1.25
             kl = ss(atl - .05, atl + .35, t); X, Y, z = Q.xy(x, y); O = P.img.copy(); cv2.circle(O, (int(X), int(Y)), int(R * .97 * kl), (255, 210, 120), -1, cv2.LINE_AA); cv2.addWeighted(O, .42, P.img, .58, 0, P.img); r = np.random.default_rng(4)
             for i in range(16): w, q, v = r.uniform(0, 6.28), r.uniform(.05, 1) ** .5, r.uniform(.5, 1.2); kl > .3 and teil_(Q, "teil_luft", x + cs(w + t * .5 * v) * q * R * .74, y + sn(w * 1.3 + t * .6 * v) * q * R * .74, .105 * back(cl((t - atl - .02 * i) / .35)), 15 * sn(t * 2 + i), 1., r.random(), sh=.15)
             plan_(Q, "riesenballon", x, y + 221 * s, s, u); plan_(Q, "du_schaukel", x, yr + 623 * s2 - prop("du_schaukel")["spr"][0].h * 0 - 0 * s2, s2, (u - .55) * 1.8); mk = back((t - mens + .05) / .4, 1.8) if t > mens - .05 else 0
-            if mk > .03: sp = prop("du_schaukel")["spr"][int(t * 30) % 60]; X, Y, z = Q.xy(1120, 800); O = P.img.copy(); cv2.circle(O, (int(X), int(Y)), int(190 * mk), (214, 150, 90), -1, cv2.LINE_AA); P.img[:] = O; blit(P.img, sp, X, Y, .56 * mk, 2 * sn(t * 1.5), 1., None, sp.h / 2 + 95) if 0 else du(Q, "du_shirt", 1120, 975, .52 * mk); cv2.circle(P.img, (int(X), int(Y)), int(190 * mk), (255, 250, 240), 8, cv2.LINE_AA); ax, ay, _ = Q.xy(x + 60, yr + 300 * s2); cv2.line(P.img, (int(X - 190 * mk), int(Y + 30)), (int(ax), int(ay)), (255, 250, 240), 6, cv2.LINE_AA)
-            Q.tag("Atemluft", 205, 560, 54, "blau", atl - .02); Q.tag("Mensch", 1120, 1035, 54, "orange", mens + .05)
-            Q.stempel("NOCH NIE VERSUCHT", 700, 730, niem + .05, None, "rot", 118, -9)
+            if mk > .03: sp = prop("du_schaukel")["spr"][int(t * 30) % 60]; X, Y, z = Q.xy(1130, 720); O = P.img.copy(); cv2.circle(O, (int(X), int(Y)), int(190 * mk), (214, 150, 90), -1, cv2.LINE_AA); P.img[:] = O; blit(P.img, sp, X, Y, .56 * mk, 2 * sn(t * 1.5), 1., None, sp.h / 2 + 95) if 0 else du(Q, "du_shirt", 1130, 895, .52 * mk); cv2.circle(P.img, (int(X), int(Y)), int(190 * mk), (255, 250, 240), 8, cv2.LINE_AA); ax, ay, _ = Q.xy(x + 60, yr + 300 * s2); cv2.line(P.img, (int(X - 190 * mk), int(Y + 30)), (int(ax), int(ay)), (255, 250, 240), 6, cv2.LINE_AA)
+            Q.tag("Atemluft", 225, 520, 54, "blau", atl - .02); Q.tag("Mensch", 1130, 950, 54, "orange", mens + .05)
+            Q.stempel("NOCH NIE VERSUCHT", 600, 905, niem + .05, None, "rot", 86, -6)
         Q = P.teil(A5, None, "rechts") if t > A5 - .3 else None
         if Q:      # der Haken bringt die Wolke, der Tropfen wird boese
             e = t - A5; pos = (30 + .12 * e, 60 + .25 * e, 2.6); wolken_zeit(Q, pos, 0, -7, .0, .25 * ss(nich, wass, t)); hx = 560 + 190 * math.exp(-max(0, t - hak) * 2.2) * sn((t - hak) * 4.6 + .5) * (t > hak - .8); hy = lerp(-420, 470, eout((t - und - .25) / (hak - und - .2), 2.4)) - 70 * 0; rt = (hx - 560) * -.035
@@ -161,7 +161,7 @@ def direct(V):
             teil_(Q, "kranhaken", hx, hy - 95, .62, rt)
             if fg > 0:
                 sp = prop("wolke")["spr"][int(t * 30) % prop("wolke")["n"]]; X, Y, z = Q.xy(cx, cy + 40); blit(P.img, sp.shadow(), X + 20, Y + 36, 1.35 * z * 4, 0, .35); blit(P.img, sp, X, Y, 1.35 * z * zk, rt, 1., tint=mix3((1, 1, 1), (.58, 1.0, .90), gr))
-            if t > hak - .10 and t < dies + .1: Q.word("DER HAKEN", 980 if 0 else 1060, 700, 150, hak - .04, dies - .22, "rot", .025, "pop", maxw=720)
+            if t > hak - .10 and t < dies + .1: Q.word("DER HAKEN", 980 if 0 else 1060, 700, 150, hak - .28, dies - .22, "rot", .025, "pop", maxw=720)
             tx, ty = cx - 20, cy + 150; gk = back((t - dies - .30) / .5, 1.6) if t > dies + .3 else 0; f = cl((t - tropf) / (treff - tropf)); dx, dy = lerp(tx, 760, f), lerp(ty + 70, 1015, f ** 1.8); mx = 800
             if t < treff - .02: du(Q, "du_shirt", mx, 1180 + 300 * (1 - eout((t - dies) / .45)), .54) if t > dies else None
             else: kl = (t - treff) / .7; du_loch(Q, "du_faellt", mx + 5 * sn(t * 46) * math.exp(-(t - treff) * 2), 1180 + 20, .54, [(.475, .565, .060)], kl, fr=int(t * 20) % 40 // 2 * 2)
