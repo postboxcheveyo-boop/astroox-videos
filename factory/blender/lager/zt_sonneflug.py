@@ -72,7 +72,7 @@ def _(J):     # Maul links; Bild 0 offen, 11 zu
     return f
 @M('haltestelle', (4.9, 4.5, 0, .1), 9, anim='still', px=1200)
 def _(J):     # Bushaltestelle auf einem Felsbrocken: Schild links, Dach mit Bank rechts
-    S_ = _c('8a5a6a', .85, .05, bump=.5, bscale=3); o = sph(1, S_, None, (0, .1, -1.55), (2.2, 1.2, .62), seg=96); _noisy(o, .22, 1.1, 3); o = cyl(1.95, .16, _c('b9a2b4', .8, .1, bump=.2, bscale=8), None, (0, 0, -1.06), bev=.06); o.scale = (1, .55, 1)
+    S_ = _c('8a5a6a', .85, .05, bump=.5, bscale=3); o = sph(1, S_, None, (0, .1, -1.68), (2.2, 1.2, .56), seg=96); _noisy(o, .22, 1.1, 3); o = cyl(1.95, .16, _c('b9a2b4', .8, .1, bump=.2, bscale=8), None, (0, 0, -1.06), bev=.06); o.scale = (1, .55, 1)
     K_ = _c('2b2f45', .4, .5); M_ = _c('d5dae8', .2, .8, metal=.7); G_ = _c('12924a', .3, .8); Y_ = _c('ffd21f', .3, .9); W_ = _c('fff6e6', .4, .6); H_ = _holz('b57a42', 7); r9 = (rad(90), 0, 0)
     cyl(.06, 2.9, M_, None, (-1.35, -.25, .35), bev=.02); cyl(.50, .08, G_, None, (-1.35, -.34, 1.62), r9, bev=.02); cyl(.43, .05, Y_, None, (-1.35, -.38, 1.62), r9, bev=.01); [box((.11, .05, .50), G_, None, (-1.35+s*.15, -.42, 1.62), bev=.02) for s in (-1, 1)]; box((.28, .05, .11), G_, None, (-1.35, -.42, 1.62), bev=.02)
     box((1.28, .07, .36), W_, None, (-1.35, -.34, .92), bev=.05); text('PROXIMA', .22, K_, None, (-1.35, -.39, .84), .010)

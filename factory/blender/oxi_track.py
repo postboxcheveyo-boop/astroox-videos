@@ -138,6 +138,18 @@ def _oxistab():
     e = bpy.data.objects.new('zs', None); C.objects.link(e); e.parent = HAND[1]; e.rotation_euler = (math.radians(62), 0, math.radians(-14)); K_, W_ = mat('zsa', '1c1630', .25, coat=.9), mat('zsb', 'fffaf0', .3, coat=.7, )
     return Gruppe(e, [ns['tube']([(0, 0, -.22), (0, 0, .30), (0, 0, .62)], .050, K_, e), ns['tube']([(0, 0, .62), (0, 0, .72), (0, 0, .84)], .054, W_, e), ns['tube']([(0, 0, -.34), (0, 0, -.28), (0, 0, -.22)], .054, W_, e)])
 PROPS['zylinder'] = _oxizylinder(); PROPS['zauberstab'] = _oxistab()
+# «schaffnermuetze»: dunkelblaue Muetze mit rotem Band und goldenem Rad; «griffhand»: abgebrochener roter Notbremsen-Griff in der rechten Hand   ["schaffnermuetze", t0, t1]
+def _oxischaffner():
+    e = bpy.data.objects.new('sf', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .78); e.rotation_euler = (math.radians(-9), 0, 0); B_, R_, G_, K_ = mat('sfa', '2346a8', .55, coat=.25), mat('sfb', 'e8303f', .4, coat=.5), mat('sfc', 'ffd23f', .2, coat=.9), mat('sfd', '16182a', .15, coat=1); n = 64; T = []
+    PR = [(0, .0), (.58, .0), (.60, .04), (.60, .24), (.62, .27), (.76, .40), (.77, .46), (.70, .51), (.40, .55), (0, .56)]; v = [(max(r_, .002)*math.cos(2*math.pi*i/n), max(r_, .002)*math.sin(2*math.pi*i/n), z) for r_, z in PR for i in range(n)]; f = [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(len(PR)-1) for i in range(n)]
+    me = bpy.data.meshes.new('sf'); me.from_pydata(v, [], f); o = bpy.data.objects.new('sf', me); C.objects.link(o); o.data.materials.append(B_); o.data.polygons.foreach_set('use_smooth', [True]*len(f)); o.parent = e; T.append(o)
+    T += [torus(.605, .05, R_, e, (0, 0, .13), scale=(1, 1, 2.0)), sphere(1, K_, e, (0, -.56, .02), (.48, .36, .05), (math.radians(14), 0, 0), seg=48), torus(.765, .018, G_, e, (0, 0, .44)), torus(.095, .028, G_, e, (0, -.70, .31), (math.radians(62), 0, 0)), sphere(.035, G_, e, (0, -.71, .31), seg=16)]
+    T += [ns['tube']([(0, -.705, .31), (.045*math.cos(a), -.707, .31+.045*math.sin(a)), (.09*math.cos(a), -.71+.0*a, .31+.09*math.sin(a))], .012, G_, e) for a in [i*math.pi/3 for i in range(6)]]; return Gruppe(e, T)
+def _oxigriff():
+    e = bpy.data.objects.new('gh', None); C.objects.link(e); e.parent = HAND[1]; e.rotation_euler = (math.radians(20), 0, math.radians(-10)); R_, W_, M_ = mat('gha', 'ff2d3d', .2, coat=1), mat('ghb', 'fff6e6', .35, coat=.7), mat('ghc', 'd5dae8', .2, coat=.8)
+    q = lambda a, b, r, m: ns['tube']([(a, 0, .46), ((a+b)/2, 0, .46), (b, 0, .46)], r, m, e)
+    return Gruppe(e, [ns['tube']([(0, 0, -.30), (0, 0, .1), (0, 0, .42)], .062, M_, e), q(-.40, .40, .115, R_), q(-.28, -.18, .124, W_), q(.18, .28, .124, W_), sphere(.115, R_, e, (-.40, 0, .46), seg=24), sphere(.115, R_, e, (.40, 0, .46), seg=24)])
+PROPS['schaffnermuetze'] = _oxischaffner(); PROPS['griffhand'] = _oxigriff()
 # «golfkappe»: gruene Schirmmuetze mit weissem Knopf und Ballzeichen   ["golfkappe", t0, t1]
 def _oxikappe():
     e = bpy.data.objects.new('gk', None); C.objects.link(e); e.parent = head; e.location = (0, .03, .74); e.rotation_euler = (math.radians(-10), 0, 0); K_, W_, D_ = mat('gka', '17a562', .7, coat=.15), mat('gkb', 'fff6e6', .7, coat=.2), mat('gkc', '0d6b40', .7, coat=.1); T = [sphere(1, K_, e, (0, .02, .02), (.600, .600, .44), seg=64), torus(.590, .050, D_, e, (0, .02, .02)), sphere(.075, W_, e, (0, .02, .47), seg=24), sphere(1, D_, e, (0, -.60, .015), (.46, .40, .050), seg=48), sphere(1, W_, e, (0, -.500, .27), (.115, .055, .115), seg=24)]
