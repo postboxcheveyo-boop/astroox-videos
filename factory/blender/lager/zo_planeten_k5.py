@@ -62,7 +62,7 @@ def _k5gelb(bew, brau=9):
 @M('du_shirt', (2.6, 3.55, 0, .37), 5, anim='still_an', px=1040, frames=60, step=2)
 def _(J):     # steht im T-Shirt und freut sich, leichtes Winken
     an, T, nach = _k5gelb('wave')
-    def f(u): an(u); T['b'].rotation_euler = (0, 0, rad(6*sn(2*math.pi*u))); nach()
+    def f(u): an(u); T['b'].rotation_euler = (0, 0, rad(6*sn(2*math.pi*u))); nach(); T['smile'].hide_render = False; T['MO'].hide_render = True; setp(T['smile'], [(-.12, -.462, -.07), (0, -.474, -.150), (.12, -.462, -.07)])
     return f
 @M('du_faellt', (3.1, 3.7, 0, .37), 5, anim='still_an', px=1080, frames=40, step=2)
 def _(J):     # faellt: Arme hoch, zappelt, Haare und Shirt flattern

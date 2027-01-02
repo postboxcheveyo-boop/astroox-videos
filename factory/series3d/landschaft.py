@@ -45,7 +45,7 @@ def wolken(P, pos, yaw=0., pitch=-8., fov=46., zeit=0., licht=(206, 142, 86), sc
     _laden(); w, h = S3.W // q, S3.H // q; c = np.array(_kam(pos, yaw, pitch, fov, roll) + sonne(*so) + [zeit, weite, hoch, bis], np.float32); o = np.empty((h, w, 4), np.uint8); L_.wolken(_p(o), w, h, _p(c), _p(_f3(licht, schatten, dunst)), _p(_N["v"]), 128, _p(_N["h"]), 1024)
     if roh: return o
     k > .01 and _legen(P, o, k)
-def duenen(P, pos, yaw=0., pitch=-6., fov=46., zeit=0., licht=(255, 164, 74), schatten=(76, 38, 44), dunst=(222, 142, 78), see_=(24, 20, 38), spiegel=(236, 168, 108), so=(-35, 17), weite=18., pegel=.13, roll=0., k=1., q=2, roh=False):
+def duenen(P, pos, yaw=0., pitch=-6., fov=46., zeit=0., licht=(255, 164, 74), schatten=(76, 38, 44), dunst=(222, 142, 78), see_=(24, 20, 38), spiegel=(236, 168, 108), so=(-35, 17), weite=18., pegel=.13, roll=0., k=1., q=1, roh=False):
     _laden(); w, h = S3.W // q, S3.H // q; c = np.array(_kam(pos, yaw, pitch, fov, roll) + sonne(*so) + [zeit, weite, pegel, 0], np.float32); o = np.empty((h, w, 4), np.uint8); L_.duenen(_p(o), w, h, _p(c), _p(_f3(licht, schatten, dunst, see_, spiegel)), _p(_N["H"]), 1024, _p(_N["K"]), 1024)
     if roh: return o
     k > .01 and _legen(P, o, k)
