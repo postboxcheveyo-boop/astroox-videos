@@ -86,3 +86,10 @@ Nächstes Mal besser:
 - Drucknadel bei einer Tauchfahrt nicht linear mit der Tiefe führen: In 200 m herrscht schon 21-facher Druck. Logarithmisch rechnen (`v` in der Tauchszene); der mitgenommene Ballon schrumpft nach Boyle mit.
 - Bildfüllende Himmel (`verlauf`) nie mit «zoom» wechseln, sondern «unten», «oben», «links», «rechts»; dazu denselben Himmel über `P.fixed` als Grund legen, dann blitzt beim Wischen keine fremde Farbwelt durch.
 - `luftballon` ist ein Ablauf (Bild 0 prall, 38 geschrumpft): immer `frame=0`.
+
+## planeten k5 (2.1.2027)
+- Echte Kameraflüge ohne Three.js: `series3d/landschaft.py` rechnet Wolkenmeer und Dünen mit See für jedes Bild (Wolken rund 0,4 s, Dünen rund 1 s). Dinge mitten in den Wolken: Wolken zeichnen, Ding zeichnen, dann `LS.wolken(..., bis=4)` noch einmal für alles davor.
+- Bildfüllende Landschaften fahren beim «zoom» nicht mit, das gibt harte Sprünge: mit «links», «rechts», «oben», «unten» wechseln oder 0,3 s überblenden (Bild vorher kopieren, `addWeighted`), dazu eine passende Grundfarbe über `P.fixed`, sonst blitzt am Rand der lila Nebel durch.
+- Wolken aus vielen Kugeln mit je einer kleinen Kugel obendrauf wirken anzüglich: gerechnete Wolken nehmen.
+- Der Bildprüfer fand: Ein Gegenstand, der die ganze Zeit zu sehen ist, lässt sich nicht «enthüllen» (Ballon jetzt vorher hinter Oxi versteckt); ein grüner Haken zwischen Person und verbotenem Ding liest sich als «ja» (Kreuz auf das Ding, Haken an die Füsse); ist der Mensch im echten Massstab winzig, hilft eine Lupe daneben.
+- `fertig.py` bricht bei grossen Teilen (über 90 MB) beim Verkleinern manchmal wegen Speicher ab: derselbe Befehl nochmals genügt, die Szenen bleiben.
