@@ -171,6 +171,19 @@ def _oxicowboy():
         for i in range(n): a = 2*math.pi*i/n; x, y = R*math.cos(a), R*math.sin(a)*.95; v.append((x, y, z-.17*math.exp(-(x/.14)**2)*(z > .5)))
     T.append(_netz_('kp', v, q4(len(Pz)-1), H_, e)); T.append(torus(.60, .048, B_, e, (0, 0, .07), scale=(1, .95, 1.6))); T.append(ns['outline']([(.14*(1 if i % 2 == 0 else .45)*math.sin(i*math.pi/5), .14*(1 if i % 2 == 0 else .45)*math.cos(i*math.pi/5)) for i in range(10)], .05, G_, e, (0, -.62, .12), .02)); return Gruppe(e, T)
 PROPS['robe'] = _oxirobe(); PROPS['cowboyhut'] = _oxicowboy()
+# «hemd»: tuerkises Ferien-Hemd mit weissen Blumen und kurzen Aermeln   ["hemd", t0, t1]
+def _oxihemd():
+    e = bpy.data.objects.new('hm', None); C.objects.link(e); e.parent = body; A_ = mat('hma', '12b8b0', .70, coat=.12); W_ = mat('hmb', 'fffaf0', .75, coat=.08); G_ = mat('hmc', 'ffd23f', .5, coat=.3); n = 72; T = []
+    PR = [(.36, .59), (.47, .53), (.58, .40), (.650, .18), (.672, -.05), (.672, -.26), (.680, -.44), (.70, -.56)]; v = [(r_*math.cos(2*math.pi*i/n), .93*r_*math.sin(2*math.pi*i/n), z) for r_, z in PR for i in range(n)]
+    T.append(_netz_('hm', v, [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(len(PR)-1) for i in range(n)], A_, e, .035)); T.append(torus(.70, .030, W_, e, (0, 0, -.56), scale=(1, .93, 1))); T.append(torus(.38, .060, W_, e, (0, 0, .56), scale=(1.02, .93, .6)))
+    rad_ = lambda z: [a+(b-a)*(z-z0)/(z1-z0) for (a, z0), (b, z1) in zip(PR, PR[1:]) if z1 <= z <= z0][0]
+    for w_, z in ((-128, .30), (-52, .34), (-92, .08), (-140, -.06), (-44, -.02), (-112, -.30), (-66, -.28), (-20, .20), (-162, .22), (-10, -.30), (-172, -.32)):
+        a = math.radians(w_); r_ = rad_(z)+.022
+        for k in range(5): b = 2*math.pi*k/5+w_; u, d = .062*math.cos(b), .062*math.sin(b); a2 = a+u/r_; T.append(sphere(1, W_, e, (r_*math.cos(a2), .93*r_*math.sin(a2), z+d), (.042, .042, .042), seg=16))
+        T.append(sphere(.034, G_, e, ((r_+.022)*math.cos(a), .93*(r_+.022)*math.sin(a), z), seg=16))
+    for i in range(2): o = ns['tube']([(0, 0, .01*k) for k in range(4)], .225, A_, body); T.append(o); AERMEL.append((o, i+10))
+    return Gruppe(e, T)
+PROPS['hemd'] = _oxihemd()
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; bg = n['Background']
 im_ = n.new('ShaderNodeTexEnvironment'); im_.image = bpy.data.images.load(os.path.abspath('sky.exr')); l.new(im_.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .8
 def light(kind, e, col, loc, size=1):
@@ -212,8 +225,15 @@ def state(t):
     for h in TR.get('hops', []): 
         u = t-h; hq += (-.10*math.exp(-((u+.07)/.05)**2) + .09*math.exp(-((u-.10)/.09)**2) - .11*math.exp(-((u-.42)/.055)**2) + .04*math.exp(-((u-.54)/.05)**2)) if -.3 < u < .8 else 0; tk = max(tk, .7*math.exp(-((u-.2)/.13)**2))
     return dict(arms=a, rot=(pit+2*sn(t*1.7), rol+2.5*sn(t*1.1), yaw+3*sn(t*.9)+sp), hd=(-lp+2.5*sn(t*1.9)+talk*4*sn(t*7.3), tl+3.5*sn(t*1.25)+talk*5*sn(t*3.9), ly+3*sn(t*1.05)), sq=1+.012*sn(t*3.2)+hq,
-                ant=(9*sn(t*5.3)+60*hq, 8*sn(t*4.4)), tuck=tk, fy=fy, lk=.08*sn(t*2.2)*(1-.6*fy)+fy*.05*sn(t*9), fl=fl*(1+.18*sn(t*65)), props=[(nm, max(0, bk((t-p)/.4, 2)*(1-ss(q-.25, q, t)))*(1+.05*max(0, sn(t*8)))) for nm, p, q in TR.get('props', []) if p < t < q])
+                ant=(9*sn(t*5.3)+60*hq, 8*sn(t*4.4)), tuck=tk, fy=fy, lk=.08*sn(t*2.2)*(1-.6*fy)+fy*.05*sn(t*9), fl=fl*(1+.18*sn(t*65)), props=[(nm, max(0, bk((t-p)/.4, 2)*(1-ss(q-.25, q, t)))*(1+.05*max(0, sn(t*8))*(nm != 'hemd'))) for nm, p, q in TR.get('props', []) if p < t < q])
 def aermel_(o, i):     # Jackenaermel folgt Oxis Arm, etwas kuerzer
+    if i > 9:     # kurze Aermel (hemd): nur der Oberarm
+        q = [Vector(p.co[:3]) for p in (ARM[i-10].data.splines[0].bezier_points or ARM[i-10].data.splines[0].points)]; L = [(b-a).length for a, b in zip(q, q[1:])]; ziel = [f_*sum(L) for f_ in (0, .17, .34, .50)]; R = []
+        for z in ziel:
+            j = 0
+            while j < len(L)-1 and z > L[j]: z -= L[j]; j += 1
+            R.append(tuple(q[j].lerp(q[j+1], z/max(L[j], 1e-6))))
+        ns['setp'](o, R); return
     P_ = [p.co for p in (ARM[i].data.splines[0].bezier_points or ARM[i].data.splines[0].points)]; Q_ = [Vector(p[:3]) for p in P_]; Q_[-1] = Q_[-2].lerp(Q_[-1], .80); ns['setp'](o, [tuple(q) for q in Q_])
 def apply(s):
     a = s['arms']; arm(0, a[0], a[1]); arm(1, a[2], a[3]); [aermel_(o, i) for o, i in AERMEL]; root.location = (0, 0, 0); root.rotation_euler = [math.radians(x) for x in s['rot']]; head.rotation_euler = [math.radians(x) for x in s['hd']]
@@ -236,7 +256,7 @@ idx = {}; t00 = time.time(); todo = 0; ZW = []; HS = {}
 def mitte(p, m, q):     # liegt m wirklich in der Mitte? (Huepfer, Landungen und Richtungswechsel nicht)
     v = lambda s: [x for a in s['arms'] for x in a]; d = lambda A, M_, B: max(abs((x+y)/2-z) for x, z, y in zip(A, M_, B)); return d(v(p), v(m), v(q)) < .012 and d(p['rot']+p['hd'], m['rot']+m['hd'], q['rot']+q['hd']) < .7 and abs((p['sq']+q['sq'])/2-m['sq']) < .004 and abs(p['sq']-q['sq']) < .03
 def nah(p, q):     # ruhige Bewegung zwischen zwei Zustaenden? Dann darf das Bild dazwischen berechnet werden
-    v = lambda s: [x for a in s['arms'] for x in a]; return max(abs(x-y) for x, y in zip(v(p), v(q))) < .11 and max(abs(x-y) for x, y in zip(p['rot']+p['hd'], q['rot']+q['hd'])) < 7 and abs(p['tuck']-q['tuck']) < .12 and [n_ for n_, _ in p['props']] == [n_ for n_, _ in q['props']] and not p['props']
+    v = lambda s: [x for a in s['arms'] for x in a]; return max(abs(x-y) for x, y in zip(v(p), v(q))) < .11 and max(abs(x-y) for x, y in zip(p['rot']+p['hd'], q['rot']+q['hd'])) < 7 and abs(p['tuck']-q['tuck']) < .12 and [n_ for n_, _ in p['props']] == [n_ for n_, _ in q['props']] and all(n_ == 'hemd' and abs(k_-1) < .01 for n_, k_ in p['props'])     # das Hemd sitzt fest, andere Requisiten bewegen sich
 for f in (ONLY or range(NF)):
     s = state(f/FPSX); h = hashlib.md5(('v4'+str(RH)+str(SPP)+json.dumps({k: rnd_(v) for k, v in s.items()}, sort_keys=True)).encode()).hexdigest()[:14]; p = f'{OUT}/{h}.png'; HS[f] = h; apply(s); bpy.context.view_layer.update()
     pr = lambda q: [round(q.x*RW, 1), round((1-q.y)*RH, 1)]; mw = head.matrix_world; nr = (mw.to_3x3() @ Vector((0, -1, 0))).normalized()

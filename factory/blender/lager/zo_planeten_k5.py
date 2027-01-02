@@ -1,5 +1,5 @@
 """planeten k5 (2.1.2027): «du» im geheizten Anzug mit Atemmaske (Titan), mit Fluegeln, als Taucher, im gelben T-Shirt (faellt, sitzt auf der Schaukel unter dem Ballon, atmet aus dem Schlauch);
-Riesenballon mit Seilnetz und derselbe aufgeschnitten, goldenes Wolkenmeer, CO2- und Luftteilchen mit Gesicht, scharfes Haus."""
+Riesenballon mit Seilnetz und derselbe aufgeschnitten, CO2- und Luftteilchen mit Gesicht, scharfes Haus."""
 ROLLEN['du_kalt'] = dict(ROLLEN['du'], top='ff8a24', leg='ff8a24', shoe='2b2f45', out='hemdlos')
 ROLLEN['du_neopren'] = dict(ROLLEN['du'], top='22304f', leg='22304f', shoe='ffc62e', out='pulli')
 ROLLEN['du_gelb'] = dict(ROLLEN['du'], top='ffc928', leg='2f7fe8', out='hemdlos')
@@ -121,20 +121,6 @@ def _(J):     # schweres CO2-Teilchen: dunkler Kern, zwei rote Kugeln, schaut gr
 @M('teil_luft', (3.0, 1.9, 0, 0), 4, anim='sway', amp=10, px=620)
 def _(J):     # leichtes Luftteilchen: zwei hellblaue Kugeln, lacht
     sph(.66, _c('6fc8ff', .15, 1), None, (-.40, 0, 0)); sph(.66, _c('8fd8ff', .15, 1), None, (.46, .04, 0)); e = empty(None, (0.02, -.06, .02)); _k5gesicht(e, .64)
-# ---------------------------------------------------------------- Wolken, Haus
-@M('goldwolken', (4.4, 1.5, 0, -.24), 9, anim='still', px=2600)
-def _(J):     # Wolkenmeer zum Anreihen (links = rechts): grosse Tuerme hinten, feiner Blumenkohl vorn; unten geschlossen
-    from random import Random; R_ = Random(5); W_ = mat('fff0cc', .95, coat=0, sss=.25, bump=.25, bscale=6); B = 11.0; Q = .4
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=28, ring_count=14); P0 = bpy.context.object; ME = P0.data; ME.polygons.foreach_set('use_smooth', [True]*len(ME.polygons)); ME.materials.append(W_); bpy.data.objects.remove(P0)
-    def kugel(x, y, z, r):
-        for dx in (-B, 0, B):
-            if -B*.5-r*1.3 < x+dx < B*.5+r*1.3: o = bpy.data.objects.new('w', ME); C.objects.link(o); o.parent = ROOT; o.location = ((x+dx)*Q, y*Q, z*Q); o.scale = (r*1.06*Q, r*Q, r*.94*Q)
-    hoehe = lambda x, y: .42*sn(2*math.pi*x/B+y*.9)+.26*sn(4*math.pi*x/B+1.7+y*1.6)+.16*sn(6*math.pi*x/B+4-y)
-    def blume(x, y, z, r, st):
-        kugel(x, y, z, r)
-        if st == 0: return
-        for j in range(9 if st == 2 else 7): a, e = R_.uniform(0, 6.283), R_.uniform(.0, 1.45); blume(x+r*.90*cs(a)*cs(e), y+r*.90*sn(a)*cs(e), z+r*.86*sn(e), r*R_.uniform(.30, .50), st-1)
-    for i in range(150): x, y = R_.uniform(-B/2, B/2), R_.uniform(-2.2, 2.6); h = hoehe(x, y)*(.60+.25*(y+2)/2)-.34*max(0, -y)+.10*y; r = R_.uniform(.36, .66); blume(x, y, h-r*.5, r, 2)
-    box(((B+1)*Q, 2.0*Q, 3.0*Q), W_, None, (0, .2*Q, -2.0*Q), bev=.0)
+# ---------------------------------------------------------------- Haus
 @M('haus_gross', (2.4, 2.4, 0, .05), 8, anim='still', yaw=-24, px=1100)
 def _(J): REG['haus'][0](J)
