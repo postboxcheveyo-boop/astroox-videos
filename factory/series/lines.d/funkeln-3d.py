@@ -1,4 +1,4 @@
-# ENTWURF, noch nicht freigegeben und nicht vertont (Pruefer Runde 3: 7.95, siehe scripts/funkeln-3d.md)
+# Entwurf 4, vom Nutzer am 1.1.2027 zur Produktion freigegeben (siehe scripts/funkeln-3d.md)
 VIDEOS["funkeln-3d"] = [
     ("hook", "Einer dieser Punkte ist ein Planet. Der andere verbrennt dich.", "Einer dieser Punkte ist ein Planet. Der andere verbrennt dich."),
     ("hook", "Oxis Rakete startet gleich. Welcher ist der richtige?", "Oxis Rakete startet gleich. Welcher ist der richtige?"),

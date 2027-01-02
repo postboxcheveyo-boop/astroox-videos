@@ -1,6 +1,6 @@
 # funkeln-3d: Funkelt er? Dann ist es kein Planet (Umbau, Sendetag 26.1.2027)
 
-**Stand 30.12.2026: WARTET AUF ENTSCHEID DES NUTZERS.** Der unabhängige Prüfer gab in drei Runden 7.6, 7.98 und 7.95 (nötig 8.0). Laut FACTORY.md ist nach 3 Runden Schluss. Noch nichts aufgenommen, keine Credits verbraucht.
+**Stand 2.1.2027: Entwurf 4 vom Nutzer am 1.1.2027 zur Produktion freigegeben, aufgenommen.** Vorgeschichte: Der unabhängige Prüfer gab in drei Runden 7.6, 7.98 und 7.95 (nötig 8.0). Laut FACTORY.md ist nach 3 Runden Schluss.
 
 ## Entwurf 4 (Prüfer-Änderungen aus Runde 3 eingebaut, selbst NICHT mehr geprüft)
 Steht auch in `series/lines.d/funkeln-3d.py`.
