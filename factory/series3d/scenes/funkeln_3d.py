@@ -79,7 +79,7 @@ _lp = [(i, j) for j in range(-7, 8) for i in range(-7, 8) if math.hypot(i + .5 *
 def lampen(P, x, y, R, k, t0):
     """Planet aus vielen Laempchen in Jupiterfarben; jedes flackert, zusammen bleibt es gleich hell; k = aufgebaut 0..1"""
     sp = S3.planet_img("jupiter", 220, 30, 6, (-10, 10)); jup = cv2.GaussianBlur(sp.m[0], (0, 0), 5); jh, jw, jr = jup.shape[0] // 2, jup.shape[1] // 2, sp.R if sp.R < jup.shape[0] / 2 else 220
-    t = P.t; d = R / 6.9; P.halo(x, y, R * 1.9, (255, 196, 130), .55 * k); kreis(P, x, y, R * 1.07 * min(1, k), (38, 24, 60))
+    t = P.t; d = R / 6.9; P.halo(x, y, R * 1.9, (255, 196, 130), .55 * k); poly(P, ell(x, y, R * 1.06, R * 1.06), (38, 24, 60), min(1, k))
     for n, (i, j) in enumerate(_lp):
         q = cl(k * 1.6 - .6 * n / len(_lp)); r = d * .47 * q
         if r < 1: continue
@@ -106,7 +106,7 @@ def kanzel(P, dreh, zeig=()):
 # ------------------------------------------------------------------ Regie
 def direct(V):
     Z = worte(V); T = V.dur; HK, LU, PU, RU, TI, RO, EN = (Z[k] for k in ("hook", "luft", "punkt", "ruhig", "tief", "rohr", "ende"))
-    fBR, fHO = HK("Der", 1) - .10, HK[1] - .14
+    fBR, fHO = HK("Der", 1) + .22, HK[1] - .14
     SCH = TI("fast") + .12      # Folge-Schild
 
     def hook(P, t, oxi):
@@ -185,7 +185,7 @@ def direct(V):
     def ruhe(P, t, oxi):
         h = RU; c1, c2 = h[1] - .14, h[2] - .30; Q = P.teil(h.a, c1, None, "rechts")
         if Q:      # viele Laempchen gleichen sich aus
-            himmel(Q, (26, 6, 38), (120, 30, 70), 1., -100, 1300); lampen(Q, 318, 640, 262, ss(h.a, h.a + .55, t) if t < h.a + .6 else 1., h.a); g = h("gleichen") - .1; Q.word("VIELE LICHTER", 540, 265, 142, h.a + .1, g - .1, "cream", .012, "pop"); Q.word("GLEICHT SICH AUS!", 540, 265, 124, g, None, "gold", .010, "pop")
+            himmel(Q, (26, 6, 38), (120, 30, 70), 1., -100, 1300); v_ = ss(h.a + .45, h.a + 1.0, t); v_ < 1 and Q.planet("jupiter", 318, 640, 262, lon=30, lat=6, sun=(-10, 10), glow=(255, 200, 140)); v_ > 0 and lampen(Q, 318, 640, 262, v_, h.a); Q.tag("1 Planet", 318, 972, 52, "gold", h.a + .1); g = h("gleichen") - .1; Q.word("VIELE LICHTER", 540, 265, 142, h.a + .1, g - .1, "cream", .012, "pop"); Q.word("GLEICHT SICH AUS!", 540, 265, 124, g, None, "gold", .010, "pop")
             poly(Q, [(612, 385), (1040, 385), (1040, 875), (612, 875)], (22, 14, 44), .82)      # Messgeraet: Kurven in echter Rechnung
             for i, (y0, c, f, nm) in enumerate(((545, EIS, 1., "Stern: zuckt"), (785, GOLD, .05, "Planet: ruhig"))): Q.label(nm, 826, y0 - 112, 54, c); kurve(Q, [(636, y0 + 74), (1016, y0 + 74)], (120, 110, 160), 4); q = [(636 + 376 * j / 60, y0 + 4 - 66 * (flack(t - (60 - j) * .022, f) - 1)) for j in range(61)]; kurve(Q, q, c, 11, 1., .6); kreis(Q, *q[-1], 15, (255, 255, 255))
             oxi_an(Q, 850, 1182, .36)
@@ -208,7 +208,7 @@ def direct(V):
         if Q:      # 1 Wuerfel Luft gegen fast 40
             himmel(Q, (4, 20, 46), (30, 110, 130), 1., -100, 1100); sterne(Q, .6, 80, 700, 21); garten_rand(Q); z_ = h("40-mal"); n = 38 * ss(h[1] + .1, h("fast") + .2, t); g = auf(t, h[1]); ho = h("hoch") - .15
             ex, ey = 232, 900; zx, zy = 985, 800; punkt(Q, zx, zy, 30, .55, (255, 214, 150)); kurve(Q, [(ex, ey), (zx - 30, zy + 9)], (255, 226, 150), 8, .7, .5); wuerfel(Q, ex + 10, ey - 4, zx - 40, zy + 12, n * (g > 0))
-            p = 1 + .18 * math.exp(-max(0, t - ho) * 4) * (t > ho); punkt(Q, 165, 300, 24, 0.); kurve(Q, [(165, 330), (165, 790)], (190, 230, 255), 8, .7, .5); tp(Q, "luftwuerfel", 165, 510, .40 * max(.01, g) * p, a=.95); Q.tag("1 x Luft", 180, 640, 46, "blau", h[1] + .15)
+            p = 1 + .18 * math.exp(-max(0, t - ho) * 4) * (t > ho); punkt(Q, 165, 300, 24, 0.); kurve(Q, [(165, 330), (165, 850)], (190, 230, 255), 8, .7, .5); tp(Q, "luftwuerfel", 165, 510, .40 * max(.01, g) * p, a=.95); Q.tag("1 x Luft", 180, 640, 46, "blau", h[1] + .15)
             Q.count(f"{min(40, int(round(n * 40 / 38)))} x", 680, 330, 210, h[1] + .1, None, "gold"); t > h("fast") + .05 and Q.word("FAST", 680, 205, 84, h("fast") + .05, None, "cream", .01, "pop"); Q.tag("am Horizont", 690, 470, 52, "orange", h("unten"))
             flirren(Q, .5, (170, 220, 255), 320, 1000); schnuppe(Q, h('hoch'), 430, 560, 330, 90); oxi_an(Q, 180, 1174, .50); Q.folge_schild(590, 1005, SCH)
         ruhig(P, .74); nachhall(P)
@@ -245,7 +245,7 @@ def direct(V):
         if Q:      # das Fernrohr steht allein im Garten, Oxi fliegt zum falschen
             k = ss(c4 - .1, c4 + .35, t); garten(Q); hit = T - .55; punkt(Q, *LI, 25 + 7 * k * (1 + .3 * sn(t * 9)), 1.); punkt(Q, *RE, 25, 0.); fernrohr(Q, 268, 905, 92, -34, False, .9 * (1 - k)); Q.word("STEHT IM GARTEN!", 540, 290, 122, h("Steht") - .05, c4, "gold", .010, "pop"); Q.blase("Hallo?", 520, 800, 54, h("Garten") - .1, c4, -1)
             if t > c4 - .1:
-                v = ss(c4 - .1, T - .15, t); x, y = lerp(1190, 445, v), lerp(330, 500, v) + 8 * sn(t * 3); rak(Q, x, y, .17, -98, 1., 0.); g = auf(t, c4 + .05, .45); schein(Q, (x, y), (770, 870), 10, 180 * g, (150, 190, 255), .22); li = h("linke") - .35; [kreis(Q, lerp(x - 95, LI[0] + 75, j / 6), lerp(y, LI[1], j / 6), 7, (150, 225, 255)) for j in range(7) if x - 130 > LI[0] + 75 and j / 6 < cl((t - c4) * 3)]; Q.tag("links?", LI[0], LI[1] - 128, 66, "blau", li)
+                v = ss(c4 - .1, T - .15, t); x, y = lerp(1190, 445, v), lerp(300, 500, v ** 2.2) + 8 * sn(t * 3); rak(Q, x, y, .17, -98, 1., 0.); g = auf(t, c4 + .05, .45); schein(Q, (x, y), (770, 870), 10, 180 * g, (150, 190, 255), .22); li = h("linke") - .35; [kreis(Q, lerp(x - 95, LI[0] + 75, j / 6), lerp(y, LI[1], j / 6), 7, (150, 225, 255)) for j in range(7) if x - 130 > LI[0] + 75 and j / 6 < cl((t - c4) * 3)]; Q.tag("links?", LI[0], LI[1] - 128, 66, "blau", li)
                 def blick(q): himmel(q, (30, 36, 96), (70, 64, 150), 1., -100, 1300); oxi_an(q, 770, 1310, .80)
                 okular(Q, 770, 870, 232 * g, blick)
         ruhig(P, .72); nachhall(P)

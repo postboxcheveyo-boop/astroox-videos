@@ -271,3 +271,8 @@ Neue Einträge unten anhängen, kurz und nur Neues. Lange Videos: `LERNEN_LANG.m
 - `fertig.py --bilder` löscht den alten Bogen zuerst: Fehlt danach die Datei, ist die Vorschau gescheitert.
 - `h("Wort")` warnt mit «ANSEHEN Wortsuche», wenn ein anderes Wort oder mehrere passen; die Nummer steht dabei. Am Treffer selbst hat sich nichts geändert.
 - `long3d.py teile` übernimmt die echten Wortzeiten selbst, `wortzeiten(V)` braucht es nicht mehr.
+
+## Umbau: funkeln-3d (Produktions-Agent 2, 2.1.2027)
+- Ein «Welcher von zwei?»-Rätsel braucht immer dieselben zwei Plätze im Bild, und die falsche Wahl am Schluss muss man sehen: Schild, gepunktete Flugbahn und die Rakete, die wirklich zum linken Punkt fliegt. Winken allein las der Bildprüfer als Abschied.
+- Beim Schnitt auf ein Gegenbild («Der andere verbrennt dich») muss das alte Bild bis zum letzten Wort davor stehen bleiben, sonst heisst die Sonne ohne Ton «Planet».
+- check3d «Spitze 0.7 dBTP», obwohl die Mischung sauber ist: Aussetzer des AAC-Encoders bei 256k an einer einzigen Stelle. Ohne neuen Render beheben: Video kopieren, `mix3d.wav` mit dem gleichen Filter und `-b:a 320k` neu einsetzen, dann `python3 check3d.py <name>`.

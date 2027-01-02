@@ -61,3 +61,9 @@ Bildwissen: Im ersten Bild funkelt der LINKE Punkt (Stern), der rechte (Jupiter)
 - [ende] Nur: Im Weltall gibt es keine Luft. Hier funkelt gar nichts. Und die Rakete hat sich gedreht.
 - [ende] Und das Fernrohr? Steht im Garten.
 - [ende] OXI: Äh… der linke?
+
+## Posting
+- Sendetag: Di 26.1.2027, 18:00 · Länge 65,9 s · Musik mysterious_2 · mit Folge-Schild
+- YouTube-Titel: Funkelt er? Dann ist es kein Planet ✨ #shorts
+- Caption: Funkelt er? Dann ist es kein Planet ✨ So erkennst du heute Abend Sterne und Planeten, am besten hoch am Himmel. #sterne #planeten #sternenhimmel #weltall #fakten #wissen #fy #fürdich
+- Quellen: https://www.scientificamerican.com/article/why-do-stars-twinkle/ · https://earthsky.org/astronomy-essentials/why-dont-planets-twinkle-as-stars-do/ · https://aty.sdsu.edu/explain/extinction/airmass/intro.html
