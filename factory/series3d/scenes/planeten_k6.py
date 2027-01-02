@@ -164,8 +164,8 @@ def direct(V):
                 if 0 < u < 1 and u < 1: teil_(Q, "teil_helium", lerp(sx, x, u), lerp(sy, y + R, u) - 200 * sn(pi * u), .20 * (1 - .5 * u), 220 * u, 1., .1 * i)
             Q.word("HELIUM", 1130, 620, 190, hel - .12, None, "gold", .03, "pop", maxw=620); Q.burst(x, y, gef + .55, 26, "star", 620, .8, 3, size=.6)
         if A3 <= t < A4 + .05:      # 46 Stunden: von der Nacht in den Tag
-            Q = P; e = t - A3; kn = 1 - ss(auw - .9, auw + .75, t); ab = ss(auw - 1.3, auw - .2, t) * (1 - ss(auw + .2, auw + 1.0, t)); pos = (4 + .55 * e, 40 + 1.5 * e, 2.25 + .05 * e); wolken_zeit(Q, pos, 4, -3.5, kn, ab); z = 1 + .05 * e
-            x2, y2 = 1010 + 16 * e, 690 - 6 * e; vballon(Q, x2, y2, .085, 1, 4 * sn(t * 1.3 + 1), kn); x, y = 330 - 20 * e, 560 + 8 * sn(t * 1.2); gx, gy, g = vballon(Q, x, y, .265 * z, 1, 3.5 * sn(t * 1.05), kn)
+            Q = P; e = t - A3; v0 = 1 - ss(A3, A3 + .5, t); kn = (1 - ss(auw - .9, auw + .75, t)) * lerp(1, .35, v0); ab = .9 * v0 + ss(auw - 1.3, auw - .2, t) * (1 - ss(auw + .2, auw + 1.0, t)); pos = (4 + .55 * e, 40 + 1.5 * e, 2.25 + .05 * e); wolken_zeit(Q, pos, 4, -3.5, kn, ab); z = 1 + .05 * e
+            x2, y2 = 1010 + 16 * e, 690 - 6 * e; vballon(Q, x2, y2, .085, 1, 4 * sn(t * 1.3 + 1), kn); x, y = lerp(330 - 20 * e, 500, v0), lerp(560 + 8 * sn(t * 1.2), 550, v0); gx, gy, g = vballon(Q, x, y, lerp(.265 * z, .32, v0), 1, 3.5 * sn(t * 1.05), kn)
             LS.wolken(Q, pos, 4, -3.5, 46, t, licht=mix3((206, 142, 86), (46, 54, 118), round(kn * 40) / 40), schatten=mix3((176, 104, 74), (17, 17, 52), round(kn * 40) / 40), dunst=mix3(VD, (40, 42, 100), round(kn * 40) / 40), so=(26, 15), bis=1.4)
             ex, ey = 1330, 440; ek = back((t - fnk + .25) / .4, 1.6) if t > fnk - .25 else 0
             if ek > .02: Q.halo(ex, ey, 190, (110, 180, 255), .6 * ek); Q.planet("earth", ex, ey, 66 * ek, lon=t * 20, lat=12, sun=(-38, 22)); Q.eyes(ex, ey, 66 * ek, "happy", t, (-.7, .3)); Q.tag("Erde", ex, ey + 104, 40, "blau", fnk)
@@ -181,7 +181,7 @@ def direct(V):
             Q.stempel("NOCH NIE VERSUCHT", 560, 1010, niem + .05, None, "rot", 76, -4)
         Q = P.teil(A5, None, "rechts") if t > A5 - .3 else None
         if Q:      # der Haken bringt die Wolke, der Tropfen wird boese
-            e = t - A5; pos = (30 + .12 * e, 60 + .25 * e, 2.6); wolken_zeit(Q, pos, 0, -7, .0, .25 * ss(nich, wass, t)); hx = 560 + 190 * math.exp(-max(0, t - hak) * 2.2) * sn((t - hak) * 4.6 + .5) * (t > hak - .8); hy = lerp(-420, 470, eout((t - und - .25) / (hak - und - .2), 2.4)) - 70 * 0; rt = (hx - 560) * -.035
+            e = t - A5; pos = (30 + .12 * e, 60 + .25 * e, 2.6); wolken_zeit(Q, pos, 0, -7, .0, .25 * ss(nich, wass, t)); hx = 560 + 190 * math.exp(-max(0, t - hak) * 2.2) * sn((t - hak) * 4.6 + .5) * (t > hak - .8); hy = lerp(-420, 470, eout((t - und + .22) / (hak - und + .1), 1.9)) - 70 * 0; rt = (hx - 560) * -.035
             fg = eout((t - dies + .32) / .5, 2.2) if t > dies - .32 else 0; cx, cy = lerp(1900, hx, fg), lerp(470, 600, fg); gr = ss(nich - .05, nich + .45, t); zk = 1 + .10 * math.exp(-max(0, t - dies - .15) * 6) * sn(max(0, t - dies - .15) * 20)
             teil_(Q, "kranhaken", hx, hy - 95, .62, rt)
             if fg > 0:
@@ -194,8 +194,8 @@ def direct(V):
                 wb = 1 + .10 * sn(t * 11); bl = prop("tropfen")["spr"][0]; X, Y, z = Q.xy(dx, dy); g_ = .56 * gk
                 if gr < 1: blit(P.img, bl, X, Y, g_ * z * (1 - gr) ** .3 * 1.0, 4 * sn(t * 5), 1 - gr, sx=1 / wb)
                 if gr > 0: teil_(Q, "saeuretropfen", dx, dy, .50 * gk * (1 + .25 * sn(pi * gr)) * (1 - .25 * f), 4 * sn(t * 5), gr)
-                Q.tag("Wasser?", dx - 250, dy + 10, 62, "blau", dies + .45, tropf); t < tropf + .1 and Q.strike(dx - 250, dy + 10, 330, -6, nich + .10, tropf + .1)
-            if t > treff: Q.burst(mx - 25, 1040, treff, 26, "spark", 300, .6, 2, ((90, 255, 190), (255, 255, 255))); rauch(Q, mx + 70, 1010, treff, 7, (.80, 1., .88), .55, 1.3, 3, 60, 300); Q.word("ZISCH!", 1130, 700, 170, treff + .02, None, "gruen", .02, "pop", maxw=560)
+                Q.tag("Wasser?", dx - 250, dy + 10, 62, "blau", dies + .45, nich - .05); Q.tag("KEIN WASSER!", cx - 385, cy + 228, 62, "rot", nich + .05, None)
+            if t > treff: Q.burst(mx - 25, 1040, treff, 26, "spark", 300, .6, 2, ((90, 255, 190), (255, 255, 255))); rauch(Q, mx + 70, 1010, treff, 7, (.80, 1., .88), .55, 1.3, 3, 60, 300); Q.word("ZISCH!", 1190, 740, 150, treff + .02, None, "gruen", .02, "pop", maxw=560)
         PT.ballon(P, 1); oxi(); A2 < t and nachhall(P)
 
     # ------------------------------------------------ Fazit
@@ -221,15 +221,16 @@ def direct(V):
             if dz < 1: verlauf(Q, [(0, (22, 16, 58)), (1, (64, 32, 96))])
             if dz > 0:      # Stunden und Tage ueber den Wolken: es wird zweimal Nacht
                 B_ = P.img.copy(); e = t - bruch; n = .5 - .5 * cs(2 * pi * e / 1.15); n = n * n * (3 - 2 * n); wolken_zeit(Q, (70 + 2.6 * e, 60 + 5.2 * e, 2.5), 8, -5, n, 4 * n * (1 - n)); dz < 1 and cv2.addWeighted(P.img, dz, B_, 1 - dz, 0, P.img)
+            dz < .05 and flirren(Q, .5, (190, 170, 255), 46, (-90, -14), 9, gr=.9)
             k = cl((t - RENN[0]) / (RENN[1] - RENN[0])); zu = .10 * math.exp(-max(0, t - minu) * 6) * sn(max(0, t - minu) * 30) if t > minu else 0
             for i, y in enumerate(LY):
                 if cw > 1500 or dz >= 1: break
-                X0, Y0, z = Q.xy(-225 - cw, y - 44); X1, Y1, _ = Q.xy(WAND - 70 - cw, y + 44); O = P.img[max(0, int(Y0)):max(0, int(Y1)), max(0, int(X0)):max(0, int(X1))]; O.size and O[:].__setitem__(slice(None), cv2.add(O, np.full_like(O, (34, 20, 24) if i % 2 else (16, 8, 12))))
-                o = (1, 0, 2, 3, 4, 5, 6, 7)[i]; gr = {1: .055, 0: .20, 2: .235}.get(o); zi = gr if gr else 1.; xa, xb = -165, WAND - 128 - 0 * i; u = min(k, zi); aus = gr is not None and k >= gr; x = lerp(xa, xb, u) - cw; rt = (not aus) and k < 1
-                h = -10 * abs(sn(t * 11 + i * 1.3)) if rt and k > 0 else 0; x += (26 * zu * 10 * (1 if i % 2 else .7) if not gr else 0); R = 41; Q.planet(ACHT[o][0], x, y + h, R * (.74 if o == 4 else 1), lon=(u * 900 if rt else zi * 900) + 50 * i, lat=8, sun=(-38, 22)); Q.eyes(x, y + h, R * (.74 if o == 4 else 1), "sad" if aus else "wow" if k >= 1 else "happy", t, (.6, 0))
+                X0, Y0, z = Q.xy(-140 - cw, y - 44); X1, Y1, _ = Q.xy(WAND - 70 - cw, y + 44); O = P.img[max(0, int(Y0)):max(0, int(Y1)), max(0, int(X0)):max(0, int(X1))]; O.size and O[:].__setitem__(slice(None), cv2.add(O, np.full_like(O, (34, 20, 24) if i % 2 else (16, 8, 12))))
+                o = (1, 0, 2, 3, 4, 5, 6, 7)[i]; gr = {1: .055, 0: .20, 2: .235}.get(o); zi = gr if gr else 1.; xa, xb = -85, WAND - 128 - 0 * i; u = min(k, zi); aus = gr is not None and k >= gr; x = lerp(xa, xb, u) - cw; rt = (not aus) and k < 1
+                h = -10 * abs(sn(t * 11 + i * 1.3)) if rt and k > 0 else 0; x += (26 * zu * 10 * (1 if i % 2 else .7) - 44 * (t > minu + .25) * abs(sn((t - minu - .25) * 7.5 + .9 * i)) * ss(minu + .25, minu + .6, t) if not gr else 7 * sn(t * 2.4 + i) * ss(minu - 1, minu, t)); R = 41; Q.planet(ACHT[o][0], x, y + h, R * (.74 if o == 4 else 1), lon=(u * 900 if rt else zi * 900) + 50 * i, lat=8, sun=(-38, 22)); Q.eyes(x, y + h, R * (.74 if o == 4 else 1), "sad" if aus else "wow" if k >= 1 else "happy", t, (.6, 0))
                 if rt and k > .02: Q.trail([(x - 46 - 90 * q, y + h) for q in (1, .6, .3, 0)], (255, 190, 150), 8, .5)
-                if aus: ta = RENN[0] + gr * (RENN[1] - RENN[0]); Q.tag("Sekunden" if o == 1 else "10–15 s", x + 165, y, 40, "rot", ta + .05)
-            bx = lerp(-900, 610, eout((t - ball_ + .30) / .75, 2.4)) if t > ball_ - .3 else -900; R = 190; rs = prop("mauerstein")["spr"][0]; r = np.random.default_rng(8)
+                if aus: ta = RENN[0] + gr * (RENN[1] - RENN[0]); Q.tag(ACHT[o][1] + (": Sekunden" if o == 1 else ": 10–15 s"), x + 232, y, 40, "rot", ta + .05)
+            bx = lerp(-900, 610, eout((t - ball_ + .75) / 1.0, 2.4)) if t > ball_ - .75 else -900; R = 190; rs = prop("mauerstein")["spr"][0]; r = np.random.default_rng(8)
             bk = ein(cl((t - daraus + .12) / (bruch - daraus + .12)), 2); bwx = bx + bk * 480 if t < bruch else lerp(1090, 520, ss(bruch + .03, bruch + .42, t))
             for x, y, v, i in MAUER:
                 x0 = x - cw
@@ -237,7 +238,7 @@ def direct(V):
                 else: q = t - bruch; a, sp, dr = r.uniform(-.7, .7), r.uniform(500, 1500), r.uniform(-500, 500); X, Y, z = Q.xy(x - cw * .55 + sp * q * cs(a), y + sp * q * sn(a) - 380 * q + 1300 * q * q); q < 1.4 and blit(P.img, rs, X, Y, 74 / rs.w * 1.14 * z * (1 + q), dr * q, 1., tint=(.85, .85, 1.0) if v else (1, 1, 1))
             if t < bruch: Q.tag("1 MINUTE", WAND + 200, 700 - 0, 62, "rot", G1 + .25) if 0 else Q.word("1 min", WAND + 205, 700, 118, G1 + .35, None, "rot", .02, "pop", maxw=235)
             Q.burst(1140, 600, tage, 30, "star", 800, 1., 3, size=.7); Q.word("STUNDEN", 1120, 620, 170, stund - .02, vllt - .05, "gold", .015, "pop", maxw=700); Q.word("TAGE?", 1140, 620, 215, tage - .22, None, "gold", .02, "pop", maxw=700)
-            if t > ball_ - .3: dr = ss(bruch, bruch + .5, t) * (1 - ss(tage - .2, tage + .4, t)); y = 560 + 12 * sn(t * 1.6) + 20 * dr; [Q.trail([(bwx - 180 - 420 * q, y + o) for q in (1, .7, .4, .1, 0)], (255, 236, 214), 12, .5 * dr) for o in (-120, -30, 70, 330)] if dr > .05 else None; last(Q, bwx, y, R, 0., 1., -10 * dr - 14 * bk * (t < bruch) + 3 * sn(t * 1.7))
+            if t > ball_ - .75: dr = ss(bruch, bruch + .5, t) * (1 - ss(tage - .2, tage + .4, t)); y = 560 + 12 * sn(t * 1.6) + 20 * dr; [Q.trail([(bwx - 180 - 420 * q, y + o) for q in (1, .7, .4, .1, 0)], (255, 236, 214), 12, .5 * dr) for o in (-120, -30, 70, 330)] if dr > .05 else None; last(Q, bwx, y, R, 0., 1., -10 * dr - 14 * bk * (t < bruch) + 3 * sn(t * 1.7))
             Q.burst(WAND - cw * .6, 640, bruch, 60, "spark", 900, .8, 4, size=1.5)
         Q = P.teil(G3, G4, "rechts", "unten")
         if Q:      # die Venus steigt vom letzten auf den ersten Platz
@@ -265,6 +266,7 @@ def direct(V):
             if t > mask + .15: Q.tag("Maske", 1150, 640, 54, "blau", mask + .15, aber - .3)
             if t >= an: schlauch_(Q, [(x + 199, fs - 850), (x + 190, fs - 900), (x + 150, 180)])
             if t > an: Q.tag("säurefester Anzug", 1150, 770, 54, "lila", an + .12, aber - .3); Q.p("haken", 1440, 750, .24, hlt + .05, aber - .3, frame=0); Q.p("haken", 1300, 625, .24, hlt - .05, aber - .3, frame=0)
+            if t < an: lo_ = ss(reicht, reicht + .25, t); mu = (x - 2, fs - 492); en = (lerp(mu[0], x + 250 + 24 * sn(t * 2.2), lo_), lerp(mu[1], 560 + 10 * sn(t * 2), lo_)); schlauch_(Q, [en, (en[0] + 40, en[1] + 62 * (1 - lo_) + 30 * lo_), (x + 215, 600 - 60 * lo_), (x + 205, 420), (x + 150, 180)]); X, Y, z = Q.xy(*en); cv2.circle(P.img, (int(X), int(Y)), 27, (48, 36, 40), -1, cv2.LINE_AA); cv2.circle(P.img, (int(X) - 3, int(Y) - 3), 13, (76, 78, 240), -1, cv2.LINE_AA)
             reicht < t < an and [rauch(Q, x + q, 960, reicht + .1, 6, (.80, 1., .88), .5, 1.5, 400 + q, 70, 320) for q in (-190, 190)]
             Q.tag("SCHWEFELSÄURE", 1060, 440, 74, "gruen", swf - .10, mask - .35)
             if t > aber - .3:      # Druckanzug: unnoetig
@@ -291,7 +293,7 @@ def direct(V):
         for i in range(3): u = (t * .11 + i * .3) % 1; tp(P, "vogel", lerp(-560, 1640, u), 470 + 60 * i + 26 * sn(t * 2 + i), .22, sh=0)
     def heim(P, t):
         """von der Venus nach Hause: die Erde waechst, durch die Wolken, auf die Wiese"""
-        lan = an_ + .10; u = ss(G6, lan, t); w = ss(lan - .32, lan - .04, t); auf_ = ss(lan + .02, lan + .55, t)
+        lan = an_ + .10; u = ss(G6, lan, t); w = ss(lan - .22, lan - .02, t); auf_ = ss(lan - .03, lan + .30, t)
         if t < lan:
             R = 46 * (1050 / 46) ** (u ** 1.1); x, y = lerp(700, 560, u), lerp(690, 900, u); P.halo(x, y, R * 1.7, (90, 160, 255), .55); P.planet("earth", x, y, R, lon=10 + 9 * (t - G6), lat=lerp(14, 40, u), sun=(-30, 24), glow=(120, 190, 255)); R < 420 and P.eyes(x, y, R, "love", t, (0, 0), 1 - ss(300, 420, R)); P.word("DER BESTE", 560, 410, 170, allen - .30, lan - .45, "gold", .018, "pop", maxw=900)
             if w > .01: P.img[:] = (P.img * (1 - w) + np.array((250, 244, 236), np.float32) * w).astype(np.uint8)
@@ -309,7 +311,7 @@ def direct(V):
     SACHEN = [("liegestuhl", -1, .30, -1), ("kuh", 1, .38, -1), ("kuechenofen", -1, .24, -1), ("donut", 1, .30, -1), ("marsmaske", -1, .26, -1), ("sonnenschirm", 1, .34, -1), ("bleisoldat", -1, .24, -1), ("kokosdrink", 1, .30, -1), ("vega_gondel", -1, .17, -1), ("druckuhr", 1, .24, -1), ("pool", -1, .30, -1), ("vega_sonde", 1, .20, -1)]
     def ende(P, t, oxi):
         dk = ss(N.a - .0, N.a + .45, t); tief = ss(harm - .2, hier, t)
-        if t < N.a + .5: B_ = P.img.copy(); wiese(P, t); P.img[:] = (P.img * (1 - dk) + B_ * dk).astype(np.uint8)
+        if t < N.a + .5: B_ = P.img.copy(); heim(P, t); P.img[:] = (P.img * (1 - dk) + B_ * dk).astype(np.uint8)
         r = 118 * back((t - harm + .10) / .6, 1.3) if t > harm - .1 else 0; r *= 1 + .02 * sn(t * 1.7); gz = ss(hier - .1, hier + .5, t)
         if r > 1: P.halo(LX, LYY, 1100, (255, 130, 60), .30 * tief); LO.loch(P, LX, LYY, r, 80, 1., "gold", -14 + 3 * sn(t * .35), 1., tempo=1.0)
         for n_, x, y, R, d in HP:
@@ -324,8 +326,8 @@ def direct(V):
         for i, (x, tx) in enumerate(((-75, "Sturz ins Schwarze Loch"), (1155, "Noch mehr Weltall"))):
             t0 = hier - .06 + .25 * i; k = back((t - t0) / .45, 1.4)
             if t > t0: w, h = 620 * k, 350 * k; a, b = P.xy(x - w / 2, 660 - h / 2), P.xy(x + w / 2, 660 + h / 2); karte(P.img, a, b, 24); i == 0 and vorschau(P, a, b, t, 1 - ss(61.9, 62.4, t)); P.tag(tx, x, 428, 44, "orange" if i == 0 else "blau", t0 + .25)
-        if t > abo - .15: k = back((t - abo + .15) / .45, 1.6); X, Y, z = P.xy(LX, LYY); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(118 * k * z * 16), (20, 12, 16), -1, cv2.LINE_AA, 4); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int((118 + 3 * sn(t * 4)) * k * z * 16), (70, 80, 255), 9, cv2.LINE_AA, 4); P.tag("Abonnieren", LX, 812, 44, "rot", abo + .1)
-        PT.ballon(P, lerp(-1, 1, ss(N.a, N.a + .5, t)), lerp(.78, .60, ss(N.a, N.a + .5, t)), lerp(1, .8, ss(N.a, N.a + .5, t))); oxi()
+        if t > abo - .15: k = back((t - abo + .15) / .45, 1.6); X, Y, z = P.xy(LX, LYY); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(118 * k * z * 16), (20, 12, 16), -1, cv2.LINE_AA, 4); cv2.circle(P.img, (int(X * 16), int(Y * 16)), int((118 + 3 * sn(t * 4)) * k * z * 16), (70, 80, 255), 9, cv2.LINE_AA, 4);
+        PT.ballon(P, lerp(-1, 1, ss(N.a, N.a + .5, t)), lerp(.78, .60, ss(N.a, N.a + .5, t)), lerp(1, .8, ss(N.a, N.a + .5, t))); oxi(); t > abo and P.tag("Abonnieren", LX, 812, 44, "rot", abo + .1)
 
     L1 = (A3, std + .25, 46)
     def uhr(t):
