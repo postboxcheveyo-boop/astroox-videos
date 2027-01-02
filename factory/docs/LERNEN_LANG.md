@@ -79,3 +79,10 @@ Nächstes Mal besser:
 - Abdunklungen und Himmel über das ganze Bild gehören nicht zu `P.teil`: Sie springen hart an und aus, weil der Abschnitt schon 0,3 s früher beginnt. Immer mit `ss(...)` an beiden Enden ein- und ausblenden. Auf Einzelbildern sieht man das nicht: nach dem Render um jeden Wechsel herum 8 Bilder mit 15 fps ansehen (`fps=15,tile=4x2`).
 - «OXI FEHLER» mit «CUEW initialization failed» ist ein Fehlalarm (keine Grafikkarte); zählt «OXIDONE», sind alle Bilder da. Oxis Animation für 80 s dauerte 65 Min., das Video quer 30 Min.
 - `Z["x"]("30'000")` mit Apostroph suchen; `("30")` trifft schon «300».
+
+## planeten k2 (2.1.2027)
+- Gemeinsame Bausteine eines langen Videos in eine eigene Datei legen (`scenes/planeten_teile.py`), nicht in die Szene eines Teils: Die anderen Teile können sie dann laden, während die Szene noch im Umbau ist.
+- Der Bildprüfer fand: runde Maske am Stiel neben dem roten Ballon las sich als zweiter Ballon (jetzt Theatermaske mit offenen Augen, der Mars schaut durch); ein Seil hinter Oxis Kopf wirkt makaber (jetzt Rettungsring); ein Wärmebild mit leuchtend gelber Venus las sich als Sonne (jetzt echte Farben auf Hitze-Säulen).
+- Drucknadel bei einer Tauchfahrt nicht linear mit der Tiefe führen: In 200 m herrscht schon 21-facher Druck. Logarithmisch rechnen (`v` in der Tauchszene); der mitgenommene Ballon schrumpft nach Boyle mit.
+- Bildfüllende Himmel (`verlauf`) nie mit «zoom» wechseln, sondern «unten», «oben», «links», «rechts»; dazu denselben Himmel über `P.fixed` als Grund legen, dann blitzt beim Wischen keine fremde Farbwelt durch.
+- `luftballon` ist ein Ablauf (Bild 0 prall, 38 geschrumpft): immer `frame=0`.

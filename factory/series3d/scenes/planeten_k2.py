@@ -177,7 +177,7 @@ def direct(V):
         Q = P.teil(H1, D1, "oben", "unten")
         if Q:      # eine Fahrt: hinauf auf 35 km, dann zurueck auf den ganzen Massstab
             k = ss(H1, km35 + .15, t); km = 35 * k; z = ss(km35 + .35, drei + .35, t); ppk = math.exp(lerp(lerp(math.log(118), math.log(25), k), math.log(15.2), z)); yf = lerp(lerp(905, 790, k), 622, ss(hoehe_ - .1, hoehe_ + .4, t)); Y = hoch(Q, km, ppk, yf); y0 = Y(0); sc = lerp(1.5, .95, z)
-            if y0 < 1700: land(Q, "tagland", y0 + 6, max(sc, 1.25), tint=(1, 1, 1)); z > .5 and Q.halo(540, y0, 1200, (170, 210, 255), .35 * z)
+            if y0 < 2700: land(Q, "tagland", y0 + 6, max(sc, 1.25), tint=(1, 1, 1)); z > .5 and Q.halo(540, y0, 1200, (170, 210, 255), .35 * z)
             if z < .6: [Q.trail([(x, 1500 - ((t - H1) * 3300 * (.8 + .3 * (i % 3)) + 330 * i) % 1900 + 36 * j) for j in range(5, -1, -1)], (255, 236, 220), 7, .5 * (1 - z / .6) * ss(0, .3, k) * (1 - ss(.9, 1, k))) for i, x in enumerate((-330, -60, 560, 820, 1120, 1400))]
             for a_, x_, y_, d_ in ((26.35, 700, 300, 1), (27.15, -380, 330, 1), (27.75, 1100, 560, -1)):      # Sternschnuppen
                 u = (t - a_) / .55; 0 < u < 1 and Q.trail([(x_ + d_ * 620 * max(0, u - .22 + .022 * j), y_ + 190 * max(0, u - .22 + .022 * j)) for j in range(11)], (255, 244, 226), 9, sn(pi * u))
@@ -187,7 +187,7 @@ def direct(V):
                 for i in range(3):
                     u = back((t - drei - .05 - .24 * i) / .35, 1.3)
                     if u > .02: ya, yb = Y(0) - h3 * i - 5, Y(0) - h3 * i - h3 * u + 5; c = ((255, 176, 84), (110, 200, 255), (120, 214, 120))[i]; A, B = Q.xy(x, ya), Q.xy(x, yb); cv2.line(P.img, (int(A[0]), int(A[1]) - 18), (int(B[0]), int(B[1]) + 18), (30, 20, 40), 44, cv2.LINE_AA); cv2.line(P.img, (int(A[0]), int(A[1]) - 18), (int(B[0]), int(B[1]) + 18), c, 32, cv2.LINE_AA); Q.tag(f"{i + 1}x", x - 86, (ya + yb) / 2, 40, "dunkel", drei + .2 + .24 * i)
-                fx = lerp(-700, 820, ss(drei - .1, flug + .35, t)) + 40 * (t - flug); fy = Y(35 / 3) + 4 * sn(t * 3); [Q.trail([(fx - 900, fy + 12 + j), (fx - 420, fy + 12 + j), (fx - 90, fy + 12 + j)], (255, 250, 245), 9, .6) for j in (-7, 11)]; tp(Q, "flugzeug", fx, fy, .42, frame=0); Q.tag("Flugzeug", fx - 20, fy + 86, 42, "weiss", flug - .1); Q.trail([(fx + 130, fy), (x - 120, fy)], (230, 236, 250), 5, .5 * ss(flug, flug + .4, t))
+                fx = lerp(-760, 820, ss(drei - .45, flug + .45, t)) + 40 * (t - flug); fy = Y(35 / 3) + 4 * sn(t * 3); [Q.trail([(fx - 900, fy + 12 + j), (fx - 420, fy + 12 + j), (fx - 90, fy + 12 + j)], (255, 250, 245), 9, .6) for j in (-7, 11)]; tp(Q, "flugzeug", fx, fy, .42, frame=0); Q.tag("Flugzeug", fx - 20, fy + 86, 42, "weiss", flug - .1); Q.trail([(fx + 130, fy), (x - 120, fy)], (230, 236, 250), 5, .5 * ss(flug, flug + .4, t))
         Q = P.teil(D1, E2, "zoom", "oben")
         if Q:      # Wippe: was wiegt schwerer, Temperatur oder Druck?
             k = back((t - drk + .05) / .5, 1.9) if t > drk - .05 else 0; k = lerp(-.45 * ss(L("Problem") - .2, temp + .1, t) * 0, 1, k); w = lerp(4.5 * sn(t * 2.6), 15, cl(k, 0, 1.2)); cx, cy = 560, 905; r = math.radians(w); tp(Q, "wippe_fuss", cx, cy + 84, .62, foot=False); tp(Q, "wippe_brett", cx, cy - 72, 1.95 * 520 / max(prop("wippe_brett")["spr"][0].w, 1), rot=w)
