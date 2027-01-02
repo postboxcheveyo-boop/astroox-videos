@@ -65,6 +65,17 @@ def oxi(n):
         r=subprocess.run(['ffmpeg','-v','error','-c:v','libvpx-vp9','-i',n+'.webm','-f','rawvideo','-pix_fmt','rgba','-'],capture_output=True).stdout
         _ox[n]=np.frombuffer(r,np.uint8).reshape(-1,1280,720,4)
     return _ox[n]
+import face,soundfile as sf
+MU={}
+for l in L:
+    if l['ox']:
+        x,sr=sf.read(l['file']);x=x.mean(1) if x.ndim>1 else x;e=np.array([np.sqrt((x[int(k/FPS*sr):int(k/FPS*sr)+int(.045*sr)]**2).mean()+1e-9) if int(k/FPS*sr)<len(x) else 0 for k in range(int(len(x)/sr*FPS)+1)]);e=np.clip(e/np.percentile(e,92),0,1)
+        for k,v in enumerate(np.convolve(e,[.2,.6,.2],'same')):MU[round(l['a']*FPS)+k]=float(v)
+GS={n:json.load(open(n+'.json'))['frames_data'] for n in('shock','talk','point_r')}
+def mit_gesicht(n,j,i,ex):
+    F=oxi(n)[j];b=np.ascontiguousarray(F[...,2::-1]);d=GS[n][str(j)];mo=MU.get(i,0)
+    face.draw_face(b,d['grid'],ex if mo<.12 or ex=='wow' else 'talk',mo,face.blink_at(i/FPS,3),facing=d.get('facing',1.),glow=1.2)
+    return np.dstack([b[...,::-1],F[...,3]])
 OX=[(L[2]['a']-.05,TT.get('x',L[3]['a']-.1),'shock','talk',560,520),(L[7]['a']-.05,TT['mond'],'shock','talk',420,520),(L[14]['a']-.05,TT['nein2'],'point_r','talk',60,520)]
 def bild(i):
     t=i/FPS;I=cv2.imread(f'fr/{i:05d}.jpg').astype(np.float32)
@@ -73,7 +84,7 @@ def bild(i):
     g=np.ones((H,1,1),np.float32);y=np.arange(H);g[:,0,0]-=.34*np.clip(1-np.abs(y-300)/330,0,1)+.38*np.clip(1-np.abs(y-1385)/200,0,1);I*=g
     for a,e,n1,n2,x,y in OX:
         if a<=t<e:
-            k=t-a;A=oxi(n1 if k<.95 and n1=='shock' else n1 if n1!='shock' else n2);F=A[int(k*24)%len(A)];p=1-(1-min(1,k/.28))**3;sc=.72;F=cv2.resize(F,None,fx=sc,fy=sc,interpolation=3);dx=int((1-p)*700*(1 if x>300 else -1));yy=int(y-150+10*np.sin(t*3))
+            k=t-a;nn=n1 if k<.95 or n1!='shock' else n2;F=mit_gesicht(nn,int(k*24)%min(len(oxi(nn)),len(GS[nn])),i,'wow');p=1-(1-min(1,k/.28))**3;sc=.72;F=cv2.resize(F,None,fx=sc,fy=sc,interpolation=3);dx=int((1-p)*700*(1 if x>300 else -1));yy=int(y-150+10*np.sin(t*3))
             S=F.copy();S[...,:3]=(60,120,220);S=cv2.GaussianBlur(S,(0,0),14);lay(I,S,yy,x+dx,.5);lay(I,F,yy,x+dx)
     for a,e,q,z in TI:
         if a<=t<e:
