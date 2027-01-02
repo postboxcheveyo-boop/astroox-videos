@@ -89,9 +89,9 @@ def _(J):     # Wand einer grossen Vakuumkammer (fuellt das Querformat), echtes 
     outline(rrect(3.9, .56, .14), .14, K_, None, (0, .22, 2.92), .04); text('VAKUUMKAMMER', .36, mat('fff3dc', .4, emit=.25), None, (0, .12, 2.92), .02)
 @M('zunge_kocht', (4.6, 3.7, 0, 0), 4, anim='still_an', px=1240, frames=40, step=2)
 def _(J):     # grosser Comic-Mund: Zunge mit Spucke, Blaeschen wachsen und platzen (Schleife, harmlos)
-    import numpy as np; from random import Random; L_ = mat('e8564f', .32, coat=.8, sss=.15); I_ = mat('5a0f1e', .7, coat=.1); Z_ = mat('ff7f8e', .30, coat=.9, sss=.25, bump=.10, bscale=34); T_ = mat('fffdf4', .2, coat=1); W_ = mat('bfeaff', .04, coat=1, alpha=.34, emit=.10); H_ = mat('ffffff', .1, emit=1.2)
+    import numpy as np; from random import Random; L_ = mat('eaa886', .55, coat=.1, sss=.15); I_ = mat('5a0f1e', .7, coat=.1); Z_ = mat('ff7f8e', .30, coat=.9, sss=.25, bump=.10, bscale=34); T_ = mat('fffdf4', .2, coat=1); W_ = mat('bfeaff', .04, coat=1, alpha=.34, emit=.10); H_ = mat('ffffff', .1, emit=1.2)
     W = np.linspace(0, 2*math.pi, 80, endpoint=False); um = [(1.85*cs(a)*(1+.05*cs(2*a)), (1.18 if sn(a) > 0 else 1.45)*sn(a)) for a in W]; outline(um, .2, I_, None, (0, .75, 0), .02)
-    o = tube([(x, .05, z) for x, z in um[::2]], .24, L_); o.data.splines[0].use_cyclic_u = True
+    o = tube([(x, .05, z) for x, z in um[::2]], .17, L_); o.data.splines[0].use_cyclic_u = True
     for i in range(-3, 4): x = i*.44; z = 1.06-.13*abs(i)**1.55*.55; box((.41, .26, .58-.045*abs(i)), T_, None, (x, .18, z-.24), (0, rad(-3*i), 0), bev=.10)
     def zu(p):      # Hoehe der Zunge
         x, y = p; return 0
