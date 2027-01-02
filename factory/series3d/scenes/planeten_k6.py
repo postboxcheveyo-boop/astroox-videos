@@ -14,6 +14,16 @@ from sl_reise_3d import dehn
 from venus_landung import rauch
 sn, cs, pi = math.sin, math.cos, math.pi
 _c = {}
+class Lager(dict):
+    """haelt hoechstens rund 1,3 GB entpackte Teile im Speicher; was am laengsten nicht gezeigt wurde, fliegt raus und wird bei Bedarf neu geladen (sonst bricht der Render mit vollem Speicher ab)"""
+    def __init__(s, d): super().__init__(d); s.alt = {k: 0 for k in d}; s.n = 0; s.gb = {}
+    def __getitem__(s, k): s.n += 1; s.alt[k] = s.n; return super().__getitem__(k)
+    def __setitem__(s, k, v):
+        super().__setitem__(k, v); s.n += 1; s.alt[k] = s.n; s.gb[k] = sum(q.w * q.h for q in v["spr"]) * 4 * 1.4
+        for q in sorted(s, key=lambda q: s.alt[q]):
+            if sum(s.gb.values()) < 1.3e9 or q == k: break
+            s.pop(q); s.gb.pop(q, 0)
+S3._props = Lager(S3._props)
 
 # ------------------------------------------------ Werkzeuge
 mix3 = lambda a, b, k: tuple(lerp(x, y, k) for x, y in zip(a, b))
@@ -55,7 +65,7 @@ def plan_(P, name, x, y, s, k, rot=0.):
     """Zeichnung waechst von oben nach unten, k = 0..1"""
     m = plan(name); h = m.shape[0]; q = int(cl(k) * 40)
     if q < 1: return
-    if ("pq", name, q) not in _c: o = m.copy(); n = int(h * q / 40); o[n:, :, 3] = 0; _c["pq", name, q] = Spr(o)
+    if ("pq", name, q) not in _c: [_c.pop(z) for z in [z for z in _c if z[:2] == ("pq", name)]]; o = m.copy(); n = int(h * q / 40); o[n:, :, 3] = 0; _c["pq", name, q] = Spr(o)
     X, Y, z = P.xy(x, y); blit(P.img, _c["pq", name, q], X, Y, s * z, rot)
 def papier(Q):
     """blaues Planpapier mit Raster"""
@@ -67,7 +77,7 @@ def locher(sp, key, P_, k):
     q = int(cl(k) * 20); kk = ("lo", key, q)
     if q == 0: return sp
     if kk not in _c:
-        if len(_c) > 700: [_c.pop(z) for z in [z for z in _c if z[0] == "lo"]]
+        if sum(z[0] == "lo" for z in _c) > 70: [_c.pop(z) for z in [z for z in _c if z[0] == "lo"]]
         im = sp.m[0].copy(); h, w = im.shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); al = im[..., 3:4].astype(np.float32) / 255; f = im[..., :3].astype(np.float32)
         for i, (x, y, r) in enumerate(P_):
             R = r * w * eout(cl(q / 20 * (1 + .5 * (len(P_) > 1)) - i * .5 / len(P_)), 2)
