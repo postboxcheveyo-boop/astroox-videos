@@ -87,7 +87,13 @@ def mars_himmel(P, e, sx=1180):
     """e = 1 Mittag .. 0 Sonnenuntergang (blau)"""
     e = round(e * 24) / 24; m = lambda a, b: tuple(lerp(p, q, e) for p, q in zip(a, b)); sy = lerp(668, 130, e); hx, hy = sx + 420, sy - 285
     verlauf(P, [(0, m((50, 38, 52), (196, 140, 96))), (.40, m((112, 82, 84), (226, 176, 128))), (.62, m((150, 116, 104), (240, 204, 160))), (1, m((120, 86, 76), (230, 180, 140)))], 1., (hx, hy, lerp(330, 300, e), m((120, 190, 255), (255, 244, 224)), lerp(.95, .55, e))); return sy - 285 + 0
-def venus_himmel(P, k=0.): verlauf(P, [(0, (92 + 30 * k, 40 - 6 * k, 14)), (.45, (206, 110 - 24 * k, 36)), (.62, (244, 164 - 30 * k, 70)), (1, (190, 96, 34))])
+def venus_himmel(P, k=0., a=1.): verlauf(P, [(0, (92 + 30 * k, 40 - 6 * k, 14)), (.45, (206, 110 - 24 * k, 36)), (.62, (244, 164 - 30 * k, 70)), (1, (190, 96, 34))], a)
+def sand(P, n=70, y0=700, y1=1180, a=1., tempo=230, farbe=(150, 190, 240)):
+    """feiner Sand weht ueber den Boden (nach rechts)"""
+    r = np.random.default_rng(12)
+    for i in range(n):
+        d = r.uniform(.4, 1.5); x = (r.uniform(0, 2100) + P.t * tempo * d) % 2100 - 510; y = lerp(y0, y1, r.uniform(0, 1) ** 1.3) + 9 * sn(P.t * 3 * d + i); X, Y, z = P.xy(x, y); L = int(10 * d * z) + 2; h = a * r.uniform(.35, .8)
+        if 6 < X < S3.W - 30 and 6 < Y < S3.H - 6: q = P.img[int(Y) - 2:int(Y) + 3, int(X):int(X) + L]; q[:] = (q * (1 - h) + np.array(farbe) * h).astype(np.uint8)
 def venus_boden(P, hor=905, k=0.): land(P, "venusboden", hor, 1.5, tint=(.82, .92 - .08 * k, 1.05 + .1 * k)); P.halo(540, hor - 10, 1100, (255, 150, 60), .30)
 
 KMW = [(.3, 1.9, 1.5), (1.05, 3.1, 1.2), (.62, 4.6, 1.6), (.1, 5.9, 1.2), (.9, 7.2, 1.4), (.45, 8.6, 1.1), (1.1, 9.9, 1.3), (.15, 10.9, 1.)]
@@ -96,7 +102,7 @@ def hoch(P, km, ppk, yf):
     Y = lambda k: yf - (k - km) * ppk; rows = np.arange(0, S3.H, 4); ho = km - (rows + 285 - yf) / ppk; B = np.stack([np.interp(ho, [-2, 0, 4, 12, 22, 35, 50], v) for v in ((232, 250, 224, 158, 88, 40, 24), (196, 222, 166, 84, 38, 16, 10), (150, 176, 100, 40, 20, 12, 8))], 1).astype(np.uint8)[:, None].repeat(S3.W // 4, 1); lege(P, cv2.resize(B, (S3.W, S3.H), interpolation=cv2.INTER_LINEAR))
     g = ss(18, 33, km); r = np.random.default_rng(5)
     for i in range(150):
-        x, y, q = r.uniform(0, S3.W), r.uniform(0, 620), r.uniform(.5, 2.4); hk = km - (y + 285 - yf) / ppk; a = ss(17, 32, hk) * (.6 + .4 * sn(P.t * 3 + i))
+        x, y, q = (r.uniform(0, S3.W) + P.t * 26) % S3.W, (r.uniform(0, 620) + P.t * 9) % 620, r.uniform(.5, 2.4); hk = km - (y + 285 - yf) / ppk; a = ss(17, 32, hk) * (.6 + .4 * sn(P.t * 3 + i))
         a > .05 and cv2.circle(P.img, (int(x * 8), int(y * 8)), int(q * 8), (255 * a, 245 * a, 235 * a), -1, cv2.LINE_AA, 3)
     sc = ppk / 120
     for i, (u, k, q) in enumerate(KMW * 2):
@@ -122,7 +128,7 @@ def blasen(P, x, y, n=10, h=420, sp=60, r=11, seed=0):
     for i in range(n): u = (P.t * (.5 + .08 * (i % 4)) + i / n + seed * .37) % 1; X, Y, z = P.xy(x + sp * sn(i * 5 + u * 5) * (.3 + u), y - h * u); R = r * (.4 + .3 * (i % 3) + .5 * u) * z; a = 1 - u * u; cv2.circle(P.img, (int(X * 16), int(Y * 16)), int(R * 16), (255 * a + 40 * (1 - a), 226 * a + 20 * (1 - a), 180 * a), 3, cv2.LINE_AA, 4)
 # Steine auf der Dose, Planeten mit Temperatur in Grad
 STEINE = [(i % 15, i // 15) for i in range(90)] + [(6, 6), (8, 6)]
-PLAN = [("mercury", "Merkur", 50, 430), ("venus", "Venus", 86, 465), ("earth", "Erde", 90, 15), ("mars", "Mars", 58, 20), ("jupiter", "Jupiter", 140, -110), ("saturn", "Saturn", 88, -140), ("uranus", "Uranus", 84, -195), ("neptune", "Neptun", 82, -200)]
+PLAN = [("mercury", "Merkur", 50, 430), ("venus", "Venus", 86, 465), ("earth", "Erde", 90, 15), ("mars", "Mars", 58, -65), ("jupiter", "Jupiter", 140, -110), ("saturn", "Saturn", 88, -140), ("uranus", "Uranus", 84, -195), ("neptune", "Neptun", 82, -200)]
 def TF(k): return int(round(30 / pi * math.acos(1 - 2 * cl(k))))      # Bild des Thermometers mit Fuellstand k
 def direct(V):
     Z = worte(V); T = V.dur; M, L, VE, SO = Z["mars"], Z["luft"], Z["venus"], Z["sonde"]
@@ -136,6 +142,8 @@ def direct(V):
         if Q:      # eine Landschaft: Abend, dann Mittag am Strand, dann laeuft die Stoppuhr
             e = 1 - ss(blau - .35, sonn + .50, t) if t < C1 else ss(C1, C1 + .55, t); sy = mars_himmel(Q, e) + 285; t > B1 + .2 and Q.halo(1180, sy, 150, (255, 255, 245), .9); X, Y, z = Q.xy(1180, sy); t > B1 + .2 and cv2.circle(P.img, (int(X * 8), int(Y * 8)), int(30 * 8 * z), (255, 252, 244), -1, cv2.LINE_AA, 3)
             q = lerp(.52, 1.02, e); land(Q, "marsduene", 712, 1.50, tint=(q * lerp(1.25, 1, e), q, q)); Q.halo(1180, 820, 700, (110, 170, 255), .28 * (1 - e))
+            if B1 - .3 < t < C1 + .9: rx = 210 + 150 * (t - B1) + 900 * ein((t - C1) / .9, 2) * (t > C1); tp(Q, "marsrover", rx, 985, .58, (q * lerp(1.2, 1, e), q, q), 1.2 * sn(t * 9), foot=True); staub(Q, rx - 170, 975, B1 + .2 + int((t - B1) / .5) * .5, (.35 * q, .5 * q, .82 * q), 5, .45, 70)
+            sand(Q, 80, 760, 1190, lerp(.45, .8, e))
             if t > C1:
                 h = lambda a: fall(t, a); s_ = (.98, .97, 1.03)
                 for n, x, y, sc, a, rot, fl in (("sonnenschirm", 1062, 1075, 1.05, C1 + .25, 8, False), ("surfboard" if 0 else "surfbrett", 1362, 1062, .74, C1 + 1.15, 5, False), ("liegestuhl", 915, 1130, .78, C1 + .62, 0, True), ("kokosdrink", 1225, 1135, .40, C1 + 1.50, 0, False), ("badeente", 600, 1150, .30, C1 + 1.85, 0, False)):
@@ -153,12 +161,12 @@ def direct(V):
         PT.ballon(P, 1); t < E1 + .1 and gummiseil(P, stopp - .30, stopp + .22); oxi(); t < E1 + .1 and gummiseil(P, stopp - .30, stopp + .22, vorn=True)
 
     # ================================================= Die Luft ist ein Betrug
-    bet, da, druck, hun = L("Betrug"), L("da"), L("Druck"), L("100-mal"); M1 = da - .22; H1 = L[1] - .12; km35, hoehe_, drei, flug, D1 = L("35"), L("Höhe"), L("3-mal"), L("Flugzeug"), L[2] - .16; temp, es, drk, wenig, verl, zuviel = L("Temperatur"), L("Es"), L("Es") - .02, L("wenig", 2), L("verloren"), L("Und", 2); E2 = wenig - .42; F2 = L[3] - .34
+    bet, da, druck, hun = L("Betrug"), L("da"), L("Druck"), L("100-mal"); M1 = da - .22; H1 = L[1] - .12; km35, hoehe_, drei, flug, D1 = L("35"), L("Höhe"), L("3-mal"), L("Flugzeug"), L[2] - .16; temp, es, drk, wenig, verl, zuviel = L("Temperatur"), L("Es"), L("Es") - .02, L("wenig", 2), L("verloren"), L("Und", 2); E2 = wenig - .42; F2 = L[3] - .08
     def luft(P, t, oxi):
         Q = P.teil(L.a, M1, None, "links")
         if Q:      # die nette Maske faellt
             x, y, R = 680, 700, 325; b = bet - .08; Q.planet("mars", x, y, R, lon=150 + 6 * t, lat=6, sun=(-42, 20), glow=(255, 120, 80)); Q.eyes(x, y, R, "wow", t, (.9 * sn(t * (7 if t > b else 2.6)), .1)); e = max(0, t - b); w = 2 * sn(t * 2) * (e == 0) + 150 * e * e + 30 * e; zu = eout((t - L.a) / .5); tp(Q, "marsmaske", x + 47 + 300 * e + 500 * (1 - zu), y + 104 + 1700 * e * e - 220 * e, .88, rot=w)
-            Q.stempel("BETRUG!", x + 430, 455, bet + .05, None, "rot", 100, -9); Q.p("warnung", x + 560, 830, .42, bet + .28, rot=6 * sn(t * 6))
+            Q.stempel("BETRUG!", x + 430, 455, bet + .05, M1 - .36, "rot", 100, -9); Q.p("warnung", x + 560, 830, .42, bet + .28, M1 - .36, rot=6 * sn(t * 6))
         Q = P.teil(M1, H1, "rechts", "unten")
         if Q:      # gleicher Wuerfel, gleiche Luft? 220 gegen 2 Teilchen
             k = ss(M1 + .1, M1 + 1.0, t); wuerfel(Q, 190, 765, 1.10, int(220 * k), (120, 196, 255), 10, 1., 2); wuerfel(Q, 1070, 765, 1.10, 2, (255, 160, 90), 10, 1., 11)
@@ -169,7 +177,9 @@ def direct(V):
             k = ss(H1, km35 + .15, t); km = 35 * k; z = ss(hoehe_ - .1, drei + .35, t); ppk = math.exp(lerp(lerp(math.log(118), math.log(25), k), math.log(15.2), z)); yf = lerp(lerp(905, 790, k), 622, z); Y = hoch(Q, km, ppk, yf); y0 = Y(0); sc = lerp(1.5, .95, z)
             if y0 < 1700: land(Q, "tagland", y0 + 6, max(sc, 1.25), tint=(1, 1, 1)); z > .5 and Q.halo(540, y0, 1200, (170, 210, 255), .35 * z)
             if z < .6: [Q.trail([(x, 1500 - ((t - H1) * 3300 * (.8 + .3 * (i % 3)) + 330 * i) % 1900 + 36 * j) for j in range(5, -1, -1)], (255, 236, 220), 7, .5 * (1 - z / .6) * ss(0, .3, k) * (1 - ss(.9, 1, k))) for i, x in enumerate((-330, -60, 560, 820, 1120, 1400))]
-            a = lerp(.0, 1, ss(.0, .05, k)); Q.count(f"{km:.0f} km", 900, lerp(560, 455, z), lerp(230, 170, z), H1 + .25, None, "gold", maxw=700)
+            for a_, x_, y_, d_ in ((26.35, 700, 300, 1), (27.15, -380, 330, 1), (27.75, 1100, 560, -1)):      # Sternschnuppen
+                u = (t - a_) / .55; 0 < u < 1 and Q.trail([(x_ + d_ * 620 * max(0, u - .22 + .022 * j), y_ + 190 * max(0, u - .22 + .022 * j)) for j in range(11)], (255, 244, 226), 9, sn(pi * u))
+            Q.count(f"{km:.0f} km", 900, lerp(560, 455, z), lerp(230, 170, z), H1 + .25, None, "gold", maxw=700)
             if z > .3:      # Massstab: dreimal die Flughoehe
                 x = 1385; h3 = (Y(0) - Y(35)) / 3
                 for i in range(3):
@@ -190,7 +200,7 @@ def direct(V):
             if g > .9: Q.burst(cx + 250, cy + 130, zuviel + .9, 24, "spark", 380, .6, 8)
         Q = P.teil(F2, None, "rechts")
         if Q:      # ertappt
-            x, y, R = 330, 690, 285; Q.planet("mars", x, y, R, lon=100 + 8 * t, lat=6, sun=(-42, 20), glow=(255, 120, 80)); Q.eyes(x, y, R, "sad", t, (.8, .3)); tp(Q, "marsmaske", 655, 1010, .62, rot=52 + 2 * sn(t * 2)); Q.stempel("BETRUG!", x - 20, 425, F2 - 1, None, "rot", 62, -9)
+            x, y, R = 330, 690, 285; Q.planet("mars", x, y, R, lon=100 + 8 * t, lat=6, sun=(-42, 20), glow=(255, 120, 80)); Q.eyes(x, y, R, "sad", t, (.8, .3)); tp(Q, "marsmaske", 665, 955, .60, rot=52 + 2 * sn(t * 2)); Q.stempel("BETRUG!", x - 20, 425, F2 - 1, None, "rot", 62, -9)
         bal = H1 - .2 < t < D1; (not M1 - .3 < t < H1) and PT.ballon(P, 1, lerp(.9, .66, ss(hoehe_ - .1, hoehe_ + .5, t)) if bal else 1.); oxi()
 
     # ================================================= Venus
@@ -235,7 +245,7 @@ def direct(V):
                 [druckuhr(Q, x, 560, .36, .97 + .015 * sn(t * 41 + x), tief - .02) for x in (-235, 850)]; Q.tag("gut 900 m Tiefe", 90, 1120, 50, "blau", tief + .08); Q.tag("Venus-Boden", 950, 1120, 50, "orange", tief + .2); Q.tag("gleich viel Druck", 585, 360, 54, "weiss", tief + .3)
         Q = P.teil(E3, F3, "rechts", "links")
         if Q:      # Backofen gibt auf
-            k = ss(E3, g465 + 1.1, t); venus_himmel(Q, 1.); venus_boden(Q, 905, 1.); tp(Q, "thermometer", 265, 1165, 1.28, rot=-3, foot=True, frame=TF(.05 + .95 * ss(g465 - .45, VE("Grad"), t))); gr = int(round(465 * ss(g465 - .45, VE("Grad") - .05, t))); Q.halo(265, 760, 420, (255, 70, 30), .5 * k); Q.count(f"{gr} °C", 660, 420, 215, g465 - .45, None, "gold", maxw=720)
+            k = ss(E3, g465 + 1.1, t); venus_himmel(Q, 1.); venus_boden(Q, 905, 1.); th = fall(t, E3 + .32); th is not None and tp(Q, "thermometer", 265, 1165 - th, 1.28, rot=-3, foot=True, frame=TF(.05 + .95 * ss(g465 - .45, VE("Grad"), t))); gr = int(round(465 * ss(g465 - .45, VE("Grad") - .05, t))); Q.halo(265, 760, 420, (255, 70, 30), .5 * k); Q.count(f"{gr} °C", 660, 420, 215, g465 - .45, None, "gold", maxw=720)
             ox, oy = 905, 1150; h = fall(t, E3 + .25); m = ss(viel, ofen + .6, t)
             if h is not None:
                 tp(Q, "kuechenofen", ox + 5 * sn(t * 47) * m, oy - h + 20 * m, .66 * (1 - .06 * m), (1 - .35 * m, 1 - .25 * m, 1.15), 5 * m + 2 * sn(t * 3), foot=True); Q.eyes(ox - 12, oy - 250 - h + 30 * m, 205, "sad" if t > viel - .1 else "happy", t, (-.5, 0)); Q.tag("Backofen", ox, 690 - h, 44, "dunkel", E3 + .6); fahne(Q, ox + 190, oy - 350, 1.15, ofen - .05); rauch(Q, ox, oy - 380, viel + .1, 12, (.30, .32, .38), 1.0, 1.6, 7, 140, 260); rauch(Q, ox, oy - 380, ofen + .35, 9, (.30, .32, .38), .9, 1.5, 8, 140, 240)
@@ -243,13 +253,13 @@ def direct(V):
         Q = P.teil(F3, None, "rechts")
         if Q:      # Blei schmilzt, einer nach dem anderen
             venus_himmel(Q, 1.); venus_boden(Q, 840, 1.); Q.tag("Blei", 560, 400, 84, "grau", F3 + .2)
-            for i, (x, y, s_) in enumerate(((270, 960, .52), (860, 960, .52), (-20, 1060, .74), (1130, 1060, .74), (555, 1165, 1.06))): a = VE("würde") - .22 + (.0, .0, 0, 0, 0)[i] + .20 * ((i + 1) % 5); h = fall(t, F3 - .2 + .05 * i, 300, .2) or 0; u = cl((t - a) / 1.05); Q.halo(x, y - 60, 300 * s_, (255, 110, 40), .6 * u); tp(Q, "bleisoldat", x, y - h, s_, (1 - .25 * u, 1 - .05 * u, 1 + .35 * u), frame=int(38 * u), foot=True)
+            for i, (x, y, s_) in enumerate(((270, 960, .52), (860, 960, .52), (-20, 1060, .74), (1130, 1060, .74), (555, 1165, 1.06))): a = VE("würde") - .22 + (.0, .0, 0, 0, 0)[i] + .20 * ((i + 1) % 5); h = fall(t, F3 - .2 + .05 * i, 300, .2) or 0; u = cl((t - a) / 1.05); Q.halo(x, y - 60, 300 * s_, (255, 110, 40), .6 * u); tp(Q, "bleisoldat", x, y - h, s_, (1.06, 1.08, 1.12 + .18 * u), frame=int(32 * u), foot=True)
         if not D3 - .31 < t < E3: PT.ballon(P, 1); oxi()
 
     # ================================================= Sonde, du, Rangliste
     masch, geben, laeng, ven, dz, zwei, sieb = SO("Maschinen"), SO("geben"), SO("längsten"), SO("Venera"), SO("13"), SO("2"), SO("7"); B4 = SO("Am") - .16; du, paar, sek4, hoech, soh, keinem, plan = SO("du", 2), SO("paar"), SO("Sekunden"), SO("höchstens"), SO("So", 2), SO("keinem"), SO("Planeten"); C4, W4 = SO[1] - .14, soh - .14; G4 = SO[2] - .2; vfuer, vorerst, auge = SO("für"), SO("Vorerst"), SO("Auge"); O4 = SO[3] - .3; LAUF2 = (du - .05, sek4 + .25, 3)
     def sonde(P, t, oxi):
-        if t < W4 - .32: venus_himmel(P.fixed, .8)
+        if t < W4 + .1: venus_himmel(P.fixed, .8, 1 - ss(W4 - .25, W4 + .08, t))
         Q = P.teil(SO.a, B4, None, "links")
         if Q:      # Maschinen ergeben sich
             venus_himmel(Q, .8); venus_boden(Q, 860, .7)
@@ -259,11 +269,11 @@ def direct(V):
         if Q:      # Venera 13: Rekord am Boden
             venus_himmel(Q, .5); venus_boden(Q, 905, .5); la = laeng + .05; aus = sieb + .78; h = lerp(900, 0, ss(B4 - .1, la, t) ** 1.0) if t < la else 14 * math.exp(-(t - la) * 7) * abs(sn((t - la) * 12)); fertig_ = ss(aus, aus + .1, t); x, y = 320, 1122; Q.halo(x, 800, 560, (255, 226, 160), .42 * (1 - fertig_)); q = 1 - .42 * fertig_; tp(Q, "venera13_licht", x, y - h, .82, (q, q, q), 3 * sn(t * 5) * (t < la), frame=0 if t < aus else 1, foot=True); staub(Q, x, y - 10, la, (.38, .62, .95), 18, 1.1, 420)
             Q.burst(965, 700, sieb + .3, 40, "star", 700, .9, 3, size=.7); Q.word("VENERA 13", 965, 425, 160, ven - .06, None, "cream", .025, maxw=830); m = int(round(127 * ss(dz + .25, sieb + .25, t))); Q.count(f"{m // 60} h {m % 60:02d} min", 965, 670, 200, dz + .25, None, "rot" if t > aus else "gold", maxw=850); Q.tag("Rekord am Boden der Venus", 890, 850, 48, "gruen", sieb + .1); rauch(Q, x, y - 430, aus, 9, (.28, .30, .36), .9, 1.4, 3, 110, 240); [P.fixed and Q.p("medaille", 1345, 905, .42, sieb + .22, rot=8 * sn(t * 3)) for _ in (0,)]
-        Q = P.teil(C4, W4, "unten", "zoom")
+        Q = P.teil(C4, W4, "unten", "links")
         if Q:      # und du?
             k = ss(C4, sek4, t); venus_himmel(Q, 1.); venus_boden(Q, 905, 1.); steht = t > LAUF2[1]; ru = 12 * math.exp(-max(0, t - LAUF2[1]) * 5) * sn((t - LAUF2[1]) * 46) * steht; steht and Q.halo(1010, 690, 600, (255, 40, 40), .5); n = prop("stoppuhr")["n"]; u = cl((t - LAUF2[0]) / (LAUF2[1] - LAUF2[0])); tp(Q, "stoppuhr", 1010 + ru, 715, 1.15, (.72, .72, 1.25) if steht else (1, 1, 1), frame=int(n * .05 * u), sh=.4); Q.burst(1010, 700, LAUF2[1], 36, "spark", 640, .7, 6, col=((70, 70, 255), (190, 190, 255))); Q.word("UND DU?", 440, 400, 165, du - .2, paar - .05, "gold", .03, "pop"); Q.word("SEKUNDEN", 470, 400, 165, sek4 - .08, None, "rot", .025, "pop", maxw=660)
             [flamme(Q, x, 1160 + 18 * (i % 2), .25 + .06 * (i % 2), i) for i, x in enumerate((-340, 60, 190, 560, 690, 1380))]; P.extrem("hitze", .34 * k * (1 - ss(W4 - .34, W4 - .05, t)))
-        Q = P.teil(W4, G4, "zoom", "links")
+        Q = P.teil(W4, G4, "rechts", "links")
         if Q:      # jeder Planet steht auf seiner Hitze-Saeule (Hoehe = Temperatur ab dem absoluten Nullpunkt, Werte aus skript.md)
             heiss = ss(keinem, keinem + .5, t); base = 1085; x = -385; gap = (1850 - sum(2 * r for _, _, r, _ in PLAN) - 90) / 7
             for i, (n, nm, r, c) in enumerate(PLAN):
@@ -272,7 +282,7 @@ def direct(V):
                     A, B = Q.xy(x - b_, base - h), Q.xy(x + b_, base); z = A[2]; cv2.rectangle(P.img, (int(A[0]), int(A[1])), (int(B[0]), int(B[1])), tuple(col[::-1]), -1, cv2.LINE_AA); cv2.rectangle(P.img, (int(A[0]), int(A[1])), (int(A[0] + 16 * z), int(B[1])), tuple(min(255, v * .8 + 70) for v in col[::-1]), -1); cv2.fillConvexPoly(P.img, np.int32([(B[0], A[1]), (B[0] + 20, A[1] - 13), (B[0] + 20, B[1] - 13), (B[0], B[1])]), tuple(v * .55 for v in col[::-1]), cv2.LINE_AA); cv2.fillConvexPoly(P.img, np.int32([(A[0], A[1]), (A[0] + 20, A[1] - 13), (B[0] + 20, A[1] - 13), (B[0], A[1])]), tuple(min(255, v * 1.1 + 40) for v in col[::-1]), cv2.LINE_AA)
                 n == "venus" and Q.halo(x, base - h * .6, 460, (255, 80, 30), .7 * heiss); Q.planet(n, x, base - h - r * .96 - 8, r, lon=t * 14 + i * 40, lat=8, sun=(-38, 22)); n == "venus" and Q.eyes(x, base - h - r - 6, r, "happy", t, (.5, .2), heiss)
                 n == "venus" and heiss > .3 and [flamme(Q, x + d, base + 4, .20 * heiss, j) for j, d in enumerate((-62, 62))]; Q.label(nm, x, base + 38, 40 if n != "venus" else 46, (255, 240, 220), W4 + .1)
-                if n in ("venus", "mercury"): Q.label(f"{c} °C", x + (6 if n == "venus" else 0), base - h * .5, 34 if n == "venus" else 29, (255, 255, 255), soh + .35)
+                n == "venus" and Q.tag("465 °C", x + 228, 520, 62, "rot", keinem - .1)
                 x += w_ + gap
             Q.word("HEISSESTER PLANET", 620, 375, 130, keinem - .05, None, "gold", .012, "pop", maxw=1150)
         Q = P.teil(G4, O4, "rechts", "oben")
