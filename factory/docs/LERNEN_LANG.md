@@ -93,3 +93,10 @@ Nächstes Mal besser:
 - Wolken aus vielen Kugeln mit je einer kleinen Kugel obendrauf wirken anzüglich: gerechnete Wolken nehmen.
 - Der Bildprüfer fand: Ein Gegenstand, der die ganze Zeit zu sehen ist, lässt sich nicht «enthüllen» (Ballon jetzt vorher hinter Oxi versteckt); ein grüner Haken zwischen Person und verbotenem Ding liest sich als «ja» (Kreuz auf das Ding, Haken an die Füsse); ist der Mensch im echten Massstab winzig, hilft eine Lupe daneben.
 - `fertig.py` bricht bei grossen Teilen (über 90 MB) beim Verkleinern manchmal wegen Speicher ab: derselbe Befehl nochmals genügt, die Szenen bleiben.
+
+## planeten k6 (2.1.2027)
+- Ein Teil mit vielen grossen Requisiten füllte beim Rendern 6 GB, der Lauf brach ab oder wurde siebenmal langsamer. Die Klasse `Lager` (planeten_k6.py) wirft lange nicht gezeigte Teile aus dem Speicher: danach 3,5 GB und rund 30 Min. für 82 s.
+- `S3.blit` und `S3.halo` zeichnen immer auf ein Bild in voller Grösse (W x H). Auf einem kleineren Bild stürzt Python ohne Fehlermeldung ab («corrupted size»): auf einer vollen Fläche zeichnen und danach zuschneiden.
+- YouTube-Endkarten gehen nur in den letzten 20 s. Stehen die Rahmen früher da, bis dahin ein eigenes Bild hineinlegen (`vorschau()`).
+- Der Bildprüfer fand: runde Atemmaske mit Ring las sich als Schnuller (jetzt Vollmaske); die Figur stand frei in der Luft, obwohl gerade erklärt wurde, dass nur der Ballon trägt (jetzt Schaukel und Schlauch); «Abonnieren» lag hinter Oxis Ballon (Schild nach `oxi()` zeichnen).
+- `h("beste")` trifft auch «bestehen», `h("Und")` auch «und» mitten im Satz: Nummer angeben.
