@@ -59,7 +59,7 @@ Ideen-id: `2026-12-23-see-verschwindet` · name: `see-weg` · Bereich: Wahre Ges
 | Elektriker Junius Gaddison, 1'300 Fuss = 396 m tief, Fässer im mehr als 60 cm tiefen Schlammstrom | MSHA; Damn Interesting; Amusing Planet |
 | Signal: Strom dreimal aus und ein, das Licht blinkt | MSHA; Damn Interesting |
 | Vier Bergleute hatten das Signal nicht gesehen; Randy La Salle fuhr mit dem Lastwagen in die entlegenen Teile und holte sie | MSHA; Damn Interesting (Warnung der Abgelegenen) |
-| Wasser löste das Salz, Loch und Salzsäulen verschwanden | Damn Interesting; University of Louisiana; Wikipedia |
+| Wasser löste das Salz, das Loch wuchs, Salzsäulen verschwanden | Damn Interesting; University of Louisiana; Wikipedia |
 | Ein einziger Aufzug; vier Fahrten, 8.40–9.00 Uhr, alle oben, keine Verletzten. Im Bild keine Personenzahl pro Fahrt zeigen (Quellen passen nicht zusammen) | MSHA (vier Fahrten, keine Toten und Verletzten); Wikipedia und Damn Interesting (ein Aufzug) |
 | Strudel: elf Lastkähne, zwei Bohrplattformen, Bäume | University of Louisiana; Damn Interesting; MSHA (zwei Bohrtürme, Kähne) |
 | See in rund drei Stunden leer | MSHA; Damn Interesting; Amusing Planet |
