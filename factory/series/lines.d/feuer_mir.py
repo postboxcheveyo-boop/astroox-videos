@@ -1,0 +1,18 @@
+VIDEOS["feuer-mir"] = [
+    ('hook', 'Die Raumstation brennt, und nur drei von sechs können noch fliehen!', 'Die Raumstation brennt, und nur drei von sechs können noch fliehen!'),
+    ('hook', 'Das Rettungsschiff der anderen drei liegt hinter Flammen.', 'Das Rettungsschiff der anderen drei liegt hinter Flammen.'),
+    ('hook', 'Schnell, Fenster auf!', 'Schnell, Fenster auf!', 'oxi'),
+    ('ort', 'Bloß nicht! Draußen ist keine Luft.', 'Bloss nicht! Draussen ist keine Luft.'),
+    ('ort', 'Neunzehnhundertsiebenundneunzig auf der Mir: Diese Dose macht Sauerstoff, genug für einen Menschen und einen Tag.', '1997 auf der Mir: Diese Dose macht Sauerstoff, genug für einen Menschen und einen Tag.'),
+    ('spur1', 'Aus ihr schießt die Flamme, lang wie eine Gitarre. Flüssiges Metall spritzt.', 'Aus ihr schiesst die Flamme, lang wie eine Gitarre. Flüssiges Metall spritzt.'),
+    ('spur1', 'Der Deutsche Reinhold Ewald sieht keine Armlänge weit.', 'Der Deutsche Reinhold Ewald sieht keine Armlänge weit.'),
+    ('spur1', 'Dscherri Linnendscher greift eine Maske. Keine Luft! Erst die zweite funktioniert.', 'Jerry Linenger greift eine Maske. Keine Luft! Erst die zweite funktioniert.'),
+    ('spur2', 'Der Kommandant sprüht Schaum. Der haftet nicht. Dann Wasser. Das wird zu Dampf.', 'Der Kommandant sprüht Schaum. Der haftet nicht. Dann Wasser. Das wird zu Dampf.'),
+    ('spur2', 'Schwerelos würde er dabei wegtreiben. Also hält ihn Linnendscher an den Beinen fest.', 'Schwerelos würde er dabei wegtreiben. Also hält ihn Linenger an den Beinen fest.'),
+    ('spur2', 'Nicht loslassen, Dscherri!', 'Nicht loslassen, Jerry!', 'oxi'),
+    ('loesung', 'Drei Löscher, und der Fluchtweg brennt weiter. Warum?', 'Drei Löscher, und der Fluchtweg brennt weiter. Warum?'),
+    ('loesung', 'Die Dose füttert das Feuer mit eigenem Sauerstoff. Wie eine Kerze, die du nicht auspusten kannst.', 'Die Dose füttert das Feuer mit eigenem Sauerstoff. Wie eine Kerze, die du nicht auspusten kannst.'),
+    ('ende', 'Nach vierzehn Minuten, sagt Linnendscher, ist sie leer gebrannt. Alle sechs überleben.', 'Nach vierzehn Minuten, sagt Linenger, ist sie leer gebrannt. Alle sechs überleben.'),
+    ('ende', 'Ein Kosmonaut nennt es später nicht Feuer, sondern «ungeplantes Verbrennen einer Sauerstoffdose».', 'Ein Kosmonaut nennt es später nicht Feuer, sondern «ungeplantes Verbrennen einer Sauerstoffdose».'),
+    ('ende', 'So nenn ich ab jetzt meine Pizza!', 'So nenn ich ab jetzt meine Pizza!', 'oxi'),
+]
